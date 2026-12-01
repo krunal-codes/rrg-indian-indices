@@ -138,6 +138,7 @@ def test_terminal_and_crisis_payloads():
 
     rot = intel.get("rotationIntelligence")
     assert rot is not None and rot["benchmark"] == "NIFTY 50"
+    assert rot["rotationCharacter"]["timeframe"] == "Monthly RRG"
     assert len(rot["sectors"]) >= 30
     for sr in rot["sectors"]:
         assert 0.0 <= sr["headingDeg"] < 360.0

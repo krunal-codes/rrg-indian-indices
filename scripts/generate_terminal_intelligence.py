@@ -727,41 +727,58 @@ def _compute_rotation_intelligence(
     )
 
     by_id = {r["id"]: r for r in rows}
-    mid = by_id.get("NIFTY_MIDCAP_150")
-    sml = by_id.get("NIFTY_SMALLCAP_250")
-    fmcg = by_id.get("NIFTY_FMCG")
-    gold = by_id.get("GOLD_BEES")
-    silver = by_id.get("SILVER_BEES")
+    monthly_by_id: dict[str, dict] = {}
+    monthly_as_of = ""
+    for inst in boot.get("instruments", []):
+        iid = inst.get("id", "")
+        if iid not in by_id:
+            continue
+        m_pts = inst.get("seriesByBenchmark", {}).get("NIFTY_50", {}).get("monthly", [])
+        m_rot = compute_rotation_analytics(m_pts, unit="m")
+        if m_rot:
+            monthly_as_of = monthly_as_of or m_rot["asOfCompletedDate"]
+            m_rot["pctAbove200Dma"] = by_id[iid].get("pctAbove200Dma")
+            monthly_by_id[iid] = m_rot
+
+    mid = monthly_by_id.get("NIFTY_MIDCAP_150")
+    sml = monthly_by_id.get("NIFTY_SMALLCAP_250")
+    fmcg = monthly_by_id.get("NIFTY_FMCG")
+    gold = monthly_by_id.get("GOLD_BEES")
+    silver = monthly_by_id.get("SILVER_BEES")
 
     cyclical_ids = ["NIFTY_AUTO", "NIFTY_METAL", "NIFTY_REALTY", "NIFTY_BANK", "NIFTY_INDIA_MANUFACTURING", "NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250"]
     defensive_ids = ["NIFTY_FMCG", "NIFTY_PHARMA", "GOLD_BEES", "SILVER_BEES"]
-    cyc_ne = sum(1 for cid in cyclical_ids if cid in by_id and 0.0 <= by_id[cid]["headingDeg"] <= 90.0)
-    def_ne = sum(1 for did in defensive_ids if did in by_id and 0.0 <= by_id[did]["headingDeg"] <= 90.0)
+    cyc_strong = sum(1 for cid in cyclical_ids if cid in monthly_by_id and monthly_by_id[cid]["quadrant"] in ("Leading", "Improving"))
+    def_ne_or_lead = sum(
+        1 for did in defensive_ids
+        if did in monthly_by_id and (monthly_by_id[did]["quadrant"] in ("Leading", "Improving") and 0.0 <= monthly_by_id[did]["headingDeg"] <= 90.0)
+    )
     sml_in_lag = sml is not None and sml["quadrant"] == "Lagging"
-    def_leading_or_impr = sum(1 for did in defensive_ids if did in by_id and by_id[did]["quadrant"] in ("Leading", "Improving"))
+    sml_in_lead = sml is not None and sml["quadrant"] in ("Leading", "Improving")
+    gold_weak = gold is None or gold["quadrant"] in ("Weakening", "Lagging")
 
-    if cyc_ne >= 3 and not sml_in_lag and (sml is None or (sml.get("pctAbove200Dma") or 0) >= 55):
+    if cyc_strong >= 3 and sml_in_lead and gold_weak:
         rot_char_label = "Risk-On Cyclical Leadership"
-    elif (def_ne >= 2 or def_leading_or_impr >= 2) and (sml_in_lag or (us_vix is not None and us_vix >= 20.0)):
+    elif (def_ne_or_lead >= 2 or not gold_weak) and sml_in_lag:
         rot_char_label = "Defensive / Risk-Off Rotation"
-    elif def_ne >= 1 and sml_in_lag:
-        rot_char_label = "Selective Defensive Lean (Mixed Tape)"
+    elif cyc_strong >= 3 and not sml_in_lag:
+        rot_char_label = "Constructive Cyclical Bias"
     else:
         rot_char_label = "Mixed / Balanced Rotation"
 
     cyc_bits = []
     if mid:
-        cyc_bits.append(f"Midcap 150 {mid['quadrant']} ({mid['headingDeg']:.0f}° {mid['compass']})")
+        cyc_bits.append(f"Midcap 150 {mid['transition']} ({mid['headingDeg']:.0f}° {mid['compass']})")
     if sml:
         b200_s = f", {sml['pctAbove200Dma']:.0f}% >200D" if sml.get("pctAbove200Dma") is not None else ""
         cyc_bits.append(f"Smallcap 250 {sml['transition']} ({sml['headingDeg']:.0f}° {sml['compass']}{b200_s})")
     def_bits = []
     if fmcg:
-        def_bits.append(f"FMCG {fmcg['quadrant']} ({fmcg['headingDeg']:.0f}° {fmcg['compass']})")
+        def_bits.append(f"FMCG {fmcg['transition']} ({fmcg['headingDeg']:.0f}° {fmcg['compass']})")
     if gold:
-        def_bits.append(f"Gold BeES {gold['quadrant']} ({gold['headingDeg']:.0f}° {gold['compass']})")
+        def_bits.append(f"Gold BeES {gold['transition']} ({gold['headingDeg']:.0f}° {gold['compass']})")
     if silver:
-        def_bits.append(f"Silver BeES {silver['quadrant']} ({silver['headingDeg']:.0f}° {silver['compass']})")
+        def_bits.append(f"Silver BeES {silver['transition']} ({silver['headingDeg']:.0f}° {silver['compass']})")
 
     return {
         "benchmark": "NIFTY 50",
@@ -784,9 +801,11 @@ def _compute_rotation_intelligence(
         },
         "rotationCharacter": {
             "label": rot_char_label,
+            "timeframe": "Monthly RRG",
+            "asOfCompletedDate": monthly_as_of or as_of_completed,
             "cyclicalSummary": " · ".join(cyc_bits) or "Cyclicals neutral",
             "defensiveSummary": " · ".join(def_bits) or "Defensives neutral",
-            "note": "The same RRG formation carries different implications depending on risk appetite — compare Cyclical/Smallcap leadership vs Defensive/Gold demand alongside VIX & breadth before acting.",
+            "note": "Evaluated on Monthly RRG (completed month bars) to separate multi-month Risk-On vs Risk-Off structure from weekly sector moves.",
         },
         "sectors": rows,
     }

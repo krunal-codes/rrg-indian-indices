@@ -154,7 +154,9 @@ export const SectorRotationIntel: React.FC<{
         {rc && (
           <div className="rot-verdict-card">
             <div className="rot-verdict-top">
-              <span className="regime-kicker">Rotation Character (Risk-On vs Risk-Off Check)</span>
+              <span className="regime-kicker">
+                Rotation Character ({rc.timeframe ?? 'Monthly RRG'} · {rc.asOfCompletedDate ?? ''})
+              </span>
               <span className="rot-verdict-badge">{rc.label}</span>
             </div>
             <div className="rot-pulse-split">

@@ -91,6 +91,8 @@ export interface RotationIntelligencePayload {
   };
   rotationCharacter?: {
     label: string;
+    timeframe?: string;
+    asOfCompletedDate?: string;
     cyclicalSummary: string;
     defensiveSummary: string;
     note: string;

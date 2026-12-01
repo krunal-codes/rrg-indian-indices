@@ -303,6 +303,7 @@ def _heading_compass(deg: float, speed: float) -> str:
 def compute_rotation_analytics(
     weekly_points: list[dict],
     rules: dict | None = None,
+    unit: str = "w",
 ) -> dict | None:
     """Compute completed-bar rotation vector analytics and pattern detections.
 
@@ -411,7 +412,7 @@ def compute_rotation_analytics(
         "asOfCompletedDate": cur["date"],
         "quadrant": cur_q,
         "prevQuadrant": prev_q,
-        "transition": f"{prev_q} → {cur_q}" if prev_q != cur_q else f"{cur_q} ({quad_streak}w)",
+        "transition": f"{prev_q} → {cur_q}" if prev_q != cur_q else f"{cur_q} ({quad_streak}{unit})",
         "quadrantStreakWeeks": quad_streak,
         "rsRatio": round(cur["rsRatio"], 2),
         "rsMomentum": round(cur["rsMomentum"], 2),
