@@ -11,11 +11,8 @@ import {
 import { RrgChart } from './components/RrgChart';
 import { RrgSidebar } from './components/RrgSidebar';
 import { RrgTable } from './components/RrgTable';
-import { MultiAssetView } from './components/MultiAssetView';
-import { RatiosDashboard } from './components/RatiosDashboard';
 import { MacroFlowsDashboard } from './components/MacroFlowsDashboard';
 import { RegimeStressReplay } from './components/RegimeStressReplay';
-import { PortfolioAiPanel } from './components/PortfolioAiPanel';
 import {
   DEFAULT_IDS_BY_TYPE,
   WORLD_DEFAULT_IDS_BY_TYPE,
@@ -529,20 +526,6 @@ export function App() {
           </button>
           <button
             type="button"
-            className={`page-nav-btn ${activeModule === 'multi-asset' ? 'active' : ''}`}
-            onClick={() => setActiveModule('multi-asset')}
-          >
-            <span>Multi-Asset</span>
-          </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'ratios' ? 'active' : ''}`}
-            onClick={() => setActiveModule('ratios')}
-          >
-            <span>Ratios</span>
-          </button>
-          <button
-            type="button"
             className={`page-nav-btn ${activeModule === 'macro-flows' ? 'active' : ''}`}
             onClick={() => setActiveModule('macro-flows')}
           >
@@ -550,36 +533,26 @@ export function App() {
           </button>
           <button
             type="button"
-            className={`page-nav-btn ${activeModule === 'regime-crisis' ? 'active' : ''}`}
-            onClick={() => setActiveModule('regime-crisis')}
+            className={`page-nav-btn ${activeModule === 'market-risk' ? 'active' : ''}`}
+            onClick={() => setActiveModule('market-risk')}
           >
-            <span>Regime &amp; Crisis</span>
-          </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'portfolio-ai' ? 'active' : ''}`}
-            onClick={() => setActiveModule('portfolio-ai')}
-          >
-            <span>Portfolio &amp; AI</span>
+            <span>Market Risk</span>
           </button>
         </nav>
         <div className="topbar-meta">
           <span>
             {activeModule === 'india'
-              ? 'Indian Equities, Indices & Gold BeES · INR · RRG-Style'
+              ? 'Indian Equities, Indices, Gold & Silver BeES · INR · RRG-Style'
               : activeModule === 'world'
-                ? `Global Markets & Commodities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
-                : 'Think Globally, Invest Locally · Institutional Research Terminal'}
+                ? `Global Macro Proxies & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
+                : 'Ride the Whale · Liquidity, Institutional Flows & Market Risk'}
           </span>
           <span className="topbar-dot">•</span>
           <span>Data through {bootstrap.asOfDate}</span>
         </div>
       </header>
-      {activeModule === 'multi-asset' && <MultiAssetView />}
-      {activeModule === 'ratios' && <RatiosDashboard />}
       {activeModule === 'macro-flows' && <MacroFlowsDashboard />}
-      {activeModule === 'regime-crisis' && <RegimeStressReplay />}
-      {activeModule === 'portfolio-ai' && <PortfolioAiPanel />}
+      {activeModule === 'market-risk' && <RegimeStressReplay />}
       {(activeModule === 'india' || activeModule === 'world') && (
       <div className="rrg-layout">
         {/* Left Main Card */}

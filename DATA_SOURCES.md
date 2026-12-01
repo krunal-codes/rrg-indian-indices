@@ -1,16 +1,14 @@
 # DATA_SOURCES.md
 
-## Active Free Data Providers
-
-| Dataset | Provider | Basis / Freq | Currency | Output / Cache | Notes / Limitations |
-| --- | --- | --- | --- | --- | --- |
-| 103 NSE Equity & Thematic Indices | NSE Indices (`niftyindices.com`) | Price Return (`PR`), Daily | INR | `rrg-indian-indices/data/processed/official_daily_prices.csv.gz` | Unofficial web endpoint; excludes dividends. |
-| Indian Stocks, `GOLDBEES.NS`, `SILVERBEES.NS` | Yahoo Finance (`yfinance`, `auto_adjust=True`) | Total Return (`TR`), Daily | INR | `official_daily_prices.csv.gz` / `india_stocks_daily.csv.gz` | Split/dividend adjusted. |
-| 51 Global World RRG & 15 Global Multi-Asset Instruments | Yahoo Finance (`yfinance`, `auto_adjust=True`) | Mixed (`TR`/`PR`/`ETF`/`FUT`/`FX`), Daily | USD-normalized & Local | `world-rrg/data/processed/world_daily_prices.csv.gz` | Incremental tail caching + `ffill(limit=5)`. |
-| AMFI Mutual Fund Proxies (`143269` PPFAS Liquid, `118987` HDFC Corp Bond) | AMFI (`api.mfapi.in`) | Total Return (`TR` Direct Growth NAV), Daily | INR | `src/data/multiAssetBootstrap.json` | Avoids `LIQUIDBEES.NS` daily IDCW flat-price artifact. |
-| Macro & Stress Time Series (`FEDFUNDS`, `DGS10`, `BAMLH0A0HYM2`, `WALCL`, `INDCPIALLMINMEI`, etc.) | FRED (`fred.stlouisfed.org/graph/fredgraph.csv`) + Yahoo Finance | Daily / Weekly / Monthly | Mixed | `src/data/terminalIntelligence.json` | API-key-free CSV downloads; lagged series tagged `Delayed`. |
-| India Institutional Cash Activity (FII/FPI & DII) | NSE India (`nseindia.com/api/fiidiiTradeReact`) | Daily Cash Net INR Cr | INR | `src/data/terminalIntelligence.json` | Requires cookie session pre-warm on `nseindia.com`. |
-| ETF Turnover Intensity | Yahoo Finance (`SPY`, `GLD`, `EEM`, `NIFTYBEES.NS`, `GOLDBEES.NS`) | Derived 20D/60D Avg Price × Volume | USD / INR | `src/data/terminalIntelligence.json` | Explicitly distinguished from net creation/redemption flows. |
-
-## Cost
-- **\$0 / month** recurring data infrastructure cost. Optional `/api/ai/analyze` LLM calls occur only when the user manually supplies an API key and submits a prompt.
+## Active Free Data Sources (\$0 / month)
+- **NSE Indices (`niftyindices.com`)**: `103` Indian equity index daily closes (`PR`, INR, `2019-01-01+`).
+- **NSE Live API (`nseindia.com/api/`)**:
+  - `fiidiiTradeReact` (`200 OK`): Daily FII/FPI & DII cash net flows.
+  - `allIndices` (`200 OK`): Live `pe`/`pb`/`dy` & Advances/Declines for Nifty 50, Nifty Midcap 150, Nifty Smallcap 250, Nifty 500, India VIX.
+  - `snapshot-capital-market-largedeal`, `corporates-pit`, `top-corp-info` (`200 OK`): Daily Bulk/Block deals, Promoter/Insider trades, quarterly Promoter/Public shares.
+  - *Blocked (`403`)*: `quote-equity` (Delivery %); *external to Trendlyne/Sharpely*.
+- **Yahoo Finance (`yfinance`, `auto_adjust=True`)**: `GOLDBEES.NS`, `SILVERBEES.NS`, `10` `.NS` stocks, `51` global instruments, 14 FX pairs, global macro proxies (`^VIX`, `^INDIAVIX`, `BZ=F`, `DX-Y.NYB`, `INR=X`).
+- **FRED (`fredgraph.csv`)**: `WALCL`, `ECBASSETSW`, `JPNASSETS`, `M2SL`, `WTREGEN`, `RRPONTSYD`, `FEDFUNDS`, `DGS2`, `DGS10`, `DGS30`, `DFII10`, `T10Y2Y`, `BAMLH0A0HYM2`, `NFCI`, `CPIAUCSL`, `CPILFESL`, `INDPRO`, `IRSTCI01INM156N`, `CRDQINAPABIS`. (`INDCPIALLMINMEI` lagged at `2025-03`; OECD M2/M3 discontinued `2017–2023`; `INDGDPRQDSMEI` `404`).
+- **ECB Data Portal (`data-api.ecb.europa.eu`)**: Official Eurozone M2 (`200 OK` CSV).
+- **World Bank API (`api.worldbank.org/v2`)**: Annual India GDP growth & CPI (`200 OK`).
+- **CDSL / AMFI Portals (`200 OK` HTML)**: Require fortnightly/monthly link/report parsing; EPFR, WGC, PMI, and consensus earnings revisions are paid/unavailable free.

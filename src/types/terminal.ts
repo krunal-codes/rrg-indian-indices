@@ -3,11 +3,8 @@ import type { Quadrant, RrgBootstrapPayload } from './rrg';
 export type TerminalModule =
   | 'india'
   | 'world'
-  | 'multi-asset'
-  | 'ratios'
   | 'macro-flows'
-  | 'regime-crisis'
-  | 'portfolio-ai';
+  | 'market-risk';
 
 export type MultiAssetMode = 'global' | 'india';
 
