@@ -19,6 +19,7 @@ const PHASE_META: Record<
     shortDesc: string;
     actionNote: string;
     color: string;
+    ribbonColor: string;
     bandFill: string;
     pillClass: string;
   }
@@ -27,32 +28,36 @@ const PHASE_META: Record<
     stage: 'Stage 1 · Range Consolidation',
     shortDesc: 'Price oscillates near a flattening 200-Day SMA without sustained directional follow-through.',
     actionNote: 'Breakouts often fail in choppy tape; keep position sizes selective and wait for rising 200-DMA confirmation.',
-    color: '#2563eb',
-    bandFill: 'rgba(37, 99, 235, 0.09)',
+    color: '#1d4ed8',
+    ribbonColor: '#3b82f6',
+    bandFill: 'rgba(59, 130, 246, 0.15)',
     pillClass: 'phase-sideways',
   },
   'Trending Market': {
     stage: 'Stage 2 · Uptrend Markup',
     shortDesc: 'Price trades cleanly above a rising 200-Day SMA and 50-Day SMA near 52-week highs with positive 3M momentum.',
     actionNote: 'Favorable primary tape to ride Leading & Improving RRG sectors backed by sustained NSDL FPI inflows.',
-    color: '#059669',
-    bandFill: 'rgba(16, 185, 129, 0.11)',
+    color: '#047857',
+    ribbonColor: '#10b981',
+    bandFill: 'rgba(16, 185, 129, 0.17)',
     pillClass: 'phase-trending',
   },
   'Distribution Phase': {
     stage: 'Stage 3 · Topping / Stalling',
     shortDesc: 'Momentum stalls off highs — 200-DMA slope flattens and price slips below its 50-DMA or churns below recent peaks.',
     actionNote: 'Trim laggards, tighten trailing stops, and avoid chasing crowded late-stage RRG rotations.',
-    color: '#d97706',
-    bandFill: 'rgba(245, 158, 11, 0.12)',
+    color: '#b45309',
+    ribbonColor: '#f59e0b',
+    bandFill: 'rgba(245, 158, 11, 0.22)',
     pillClass: 'phase-distribution',
   },
   Downtrend: {
     stage: 'Stage 4 · Markdown',
     shortDesc: 'Price trades strictly below its 200-Day SMA alongside negative slope or 50-DMA weakness.',
     actionNote: 'Capital preservation priority — hold cash or watch defensive assets until breadth (<20%) and price reclaim the 200-DMA.',
-    color: '#dc2626',
-    bandFill: 'rgba(239, 68, 68, 0.10)',
+    color: '#b91c1c',
+    ribbonColor: '#ef4444',
+    bandFill: 'rgba(239, 68, 68, 0.18)',
     pillClass: 'phase-downtrend',
   },
 };
@@ -341,22 +346,31 @@ export const Nifty500PhaseView: React.FC = () => {
               aria-label={`Nifty 500 daily price and 200-day SMA with detected market phases over ${range}`}
               onMouseLeave={() => setHoverIdx(null)}
             >
-              {/* Contiguous Phase Background Bands */}
+              {/* Contiguous Phase Background Bands + Crisp Top Timeline Ribbon */}
               {phaseSpans.map((sp) => {
                 const x1 = sp.startIdx === 0 ? pad.left : (toX(sp.startIdx - 1) + toX(sp.startIdx)) / 2;
                 const x2 =
                   sp.endIdx === visiblePoints.length - 1
                     ? pad.left + pw
                     : (toX(sp.endIdx) + toX(sp.endIdx + 1)) / 2;
+                const bw = Math.max(1, x2 - x1);
                 return (
-                  <rect
-                    key={`${sp.startIdx}-${sp.phase}`}
-                    x={x1}
-                    y={pad.top}
-                    width={Math.max(1, x2 - x1)}
-                    height={ph}
-                    fill={PHASE_META[sp.phase].bandFill}
-                  />
+                  <g key={`${sp.startIdx}-${sp.phase}`}>
+                    <rect
+                      x={x1}
+                      y={pad.top}
+                      width={bw}
+                      height={ph}
+                      fill={PHASE_META[sp.phase].bandFill}
+                    />
+                    <rect
+                      x={x1}
+                      y={pad.top}
+                      width={bw}
+                      height={5}
+                      fill={PHASE_META[sp.phase].ribbonColor}
+                    />
+                  </g>
                 );
               })}
 
@@ -368,7 +382,8 @@ export const Nifty500PhaseView: React.FC = () => {
                     x2={w - pad.right}
                     y1={toY(tick)}
                     y2={toY(tick)}
-                    stroke="#e2e8f0"
+                    stroke="#cbd5e1"
+                    strokeOpacity={0.7}
                     strokeDasharray="4 4"
                   />
                   <text x={pad.left - 8} y={toY(tick) + 4} textAnchor="end" fontSize="11" fill="#64748b">
@@ -380,41 +395,41 @@ export const Nifty500PhaseView: React.FC = () => {
               {/* X-Axis Ticks */}
               {xTicks.map((t) => (
                 <g key={`${t.idx}-${t.label}`}>
-                  <line x1={toX(t.idx)} x2={toX(t.idx)} y1={pad.top + ph} y2={pad.top + ph + 5} stroke="#cbd5e1" />
+                  <line x1={toX(t.idx)} x2={toX(t.idx)} y1={pad.top + ph} y2={pad.top + ph + 5} stroke="#94a3b8" />
                   <text x={toX(t.idx)} y={h - 10} textAnchor="middle" fontSize="11" fill="#64748b">
                     {t.label}
                   </text>
                 </g>
               ))}
 
-              {/* Optional 50-Day SMA */}
+              {/* Optional 50-Day SMA (Cyan Dashed) */}
               {showSma50 && (
                 <path
                   d={sma50Path}
                   fill="none"
-                  stroke="#2563eb"
-                  strokeWidth={1.5}
-                  strokeDasharray="4 3"
-                  opacity={0.8}
+                  stroke="#0891b2"
+                  strokeWidth={1.65}
+                  strokeDasharray="5 3"
+                  opacity={0.9}
                 />
               )}
 
-              {/* 200-Day SMA */}
+              {/* 200-Day SMA (Vivid Violet — sharp contrast vs all 4 background bands) */}
               <path
                 d={sma200Path}
                 fill="none"
-                stroke="#f97316"
-                strokeWidth={2.3}
+                stroke="#7c3aed"
+                strokeWidth={2.5}
                 strokeLinejoin="round"
                 strokeLinecap="round"
               />
 
-              {/* Nifty 500 Daily Close */}
+              {/* Nifty 500 Daily Close (Deep Obsidian Ink) */}
               <path
                 d={closePath}
                 fill="none"
-                stroke="#0f172a"
-                strokeWidth={range === '10Y' ? 1.55 : 1.95}
+                stroke="#090d16"
+                strokeWidth={range === '10Y' ? 1.7 : 2.1}
                 strokeLinejoin="round"
                 strokeLinecap="round"
               />
@@ -453,7 +468,7 @@ export const Nifty500PhaseView: React.FC = () => {
                   <text x={tooltipX + 10} y={tooltipY + 35} fontSize="11" fill="#e2e8f0">
                     Close: {activePt.close.toLocaleString('en-IN')} ({activePt.dist200Pct >= 0 ? '+' : ''}{activePt.dist200Pct.toFixed(1)}% vs 200D)
                   </text>
-                  <text x={tooltipX + 10} y={tooltipY + 51} fontSize="11" fill="#fdba74">
+                  <text x={tooltipX + 10} y={tooltipY + 51} fontSize="11" fill="#c4b5fd">
                     200-DMA: {activePt.sma200.toLocaleString('en-IN')} (Slope {activePt.slope200Pct >= 0 ? '+' : ''}{activePt.slope200Pct.toFixed(2)}%)
                   </text>
                   <text x={tooltipX + 10} y={tooltipY + 67} fontSize="10" fill="#cbd5e1">
@@ -480,16 +495,16 @@ export const Nifty500PhaseView: React.FC = () => {
 
             <div className="breadth-legend" style={{ marginTop: 10 }}>
               <span className="breadth-legend-item">
-                <span className="breadth-legend-swatch" style={{ background: '#0f172a' }} />
+                <span className="breadth-legend-swatch" style={{ background: '#090d16' }} />
                 Nifty 500 Close
               </span>
               <span className="breadth-legend-item">
-                <span className="breadth-legend-swatch" style={{ background: '#f97316' }} />
+                <span className="breadth-legend-swatch" style={{ background: '#7c3aed' }} />
                 200-Day SMA
               </span>
               {showSma50 && (
                 <span className="breadth-legend-item">
-                  <span className="breadth-legend-swatch" style={{ background: '#2563eb' }} />
+                  <span className="breadth-legend-swatch" style={{ background: '#0891b2' }} />
                   50-Day SMA
                 </span>
               )}
@@ -498,10 +513,13 @@ export const Nifty500PhaseView: React.FC = () => {
                   <span
                     className="breadth-legend-swatch"
                     style={{
-                      width: 12,
-                      height: 10,
+                      width: 14,
+                      height: 11,
                       background: PHASE_META[nm].bandFill,
-                      border: `1px solid ${PHASE_META[nm].color}`,
+                      borderTop: `3px solid ${PHASE_META[nm].ribbonColor}`,
+                      borderLeft: `1px solid ${PHASE_META[nm].ribbonColor}`,
+                      borderRight: `1px solid ${PHASE_META[nm].ribbonColor}`,
+                      borderBottom: `1px solid ${PHASE_META[nm].ribbonColor}`,
                     }}
                   />
                   {nm}
