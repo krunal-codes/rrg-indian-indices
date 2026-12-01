@@ -18,6 +18,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE_ROOT = ROOT / "rrg-indian-indices"
 CACHE_PATH = ENGINE_ROOT / "data" / "processed" / "official_daily_prices.csv.gz"
+STOCKS_CACHE_PATH = ENGINE_ROOT / "data" / "processed" / "india_stocks_daily.csv.gz"
 NSE_BASE = "https://www.niftyindices.com"
 NSE_HISTORY_URL = f"{NSE_BASE}/BackPage/getHistoricaldatatabletoString"
 NSE_CATALOG_URL = f"{NSE_BASE}/BackPage/gethistoricaltypeindexdata"
@@ -25,11 +26,22 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36",
     "Referer": f"{NSE_BASE}/reports/historical-data",
 }
-sys.path.insert(0, str(ENGINE_ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
-from src.rrg.relative_strength import relative_strength  # noqa: E402
-from src.rrg.rs_momentum import rs_momentum  # noqa: E402
-from src.rrg.rs_ratio import rs_ratio  # noqa: E402
+from rrg_math import compute_rrg_style_series  # noqa: E402
+
+STARTER_STOCKS = [
+    ("RELIANCE.NS", "Reliance Industries Ltd.", "Nifty 50 Core"),
+    ("HDFCBANK.NS", "HDFC Bank Ltd.", "Nifty 50 Core"),
+    ("ICICIBANK.NS", "ICICI Bank Ltd.", "Nifty 50 Core"),
+    ("BHARTIARTL.NS", "Bharti Airtel Ltd.", "Nifty 50 Core"),
+    ("TCS.NS", "Tata Consultancy Services Ltd.", "IT Leaders"),
+    ("INFY.NS", "Infosys Ltd.", "IT Leaders"),
+    ("SBIN.NS", "State Bank of India", "Banking & Finance"),
+    ("AXISBANK.NS", "Axis Bank Ltd.", "Banking & Finance"),
+    ("LT.NS", "Larsen & Toubro Ltd.", "Infrastructure & FMCG"),
+    ("ITC.NS", "ITC Ltd.", "Infrastructure & FMCG"),
+]
 
 PALETTE = [
     "#1677ff", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6",
@@ -124,25 +136,8 @@ def compute_jdk_series(
     market_series: pd.Series,
     benchmark_series: pd.Series,
 ) -> tuple[pd.Series, pd.Series]:
-    """Compute JdK-style RS-Ratio = SMA(10)/SMA(30)*100 and RS-Momentum = Ratio/SMA(9)*100."""
-    valid = pd.concat([market_series, benchmark_series], axis=1).dropna()
-    if valid.empty:
-        empty = pd.Series(dtype=float)
-        return empty, empty
-
-    rs = 100.0 * (valid.iloc[:, 0] / valid.iloc[:, 1])
-    n = len(rs)
-    if n >= 39:
-        fast, slow, mom_win = 10, 30, 9
-        ratio = (rs.rolling(fast).mean() / rs.rolling(slow).mean()) * 100.0
-        momentum = (ratio / ratio.rolling(mom_win).mean()) * 100.0
-    else:
-        # Short-history fallback (e.g., newer thematic indices < 39 months)
-        slow = max(6, n // 2)
-        fast = max(3, slow // 3)
-        mom_win = max(3, min(9, n - slow))
-        ratio = (rs.rolling(fast, min_periods=fast).mean() / rs.rolling(slow, min_periods=slow).mean()) * 100.0
-        momentum = (ratio / ratio.rolling(mom_win, min_periods=mom_win).mean()) * 100.0
+    """Backwards-compatible wrapper around compute_rrg_style_series."""
+    ratio, momentum, _ = compute_rrg_style_series(market_series, benchmark_series)
     return ratio, momentum
 
 
@@ -153,12 +148,13 @@ def compute_timeframe_series(
     timeframe: str,
     latest_daily_date: pd.Timestamp,
     max_points: int = 100,
-) -> dict[str, list[dict]]:
+) -> tuple[dict[str, list[dict]], set[str]]:
     valid_tickers = [t for t in tickers if t in prices.columns]
     market_prices = prices[valid_tickers]
     benchmark = prices[benchmark_col]
 
     result: dict[str, list[dict]] = {}
+    short_window_tickers: set[str] = set()
     for t in valid_tickers:
         if t == benchmark_col:
             s = market_prices[t].dropna()
@@ -181,7 +177,9 @@ def compute_timeframe_series(
             result[t] = pts
             continue
 
-        ratio_s, momentum_s = compute_jdk_series(market_prices[t], benchmark)
+        ratio_s, momentum_s, is_short = compute_rrg_style_series(market_prices[t], benchmark)
+        if is_short:
+            short_window_tickers.add(t)
         df = pd.DataFrame({
             "rsRatio": ratio_s,
             "rsMomentum": momentum_s,
@@ -202,7 +200,7 @@ def compute_timeframe_series(
                 pt["isPartial"] = True
             pts.append(pt)
         result[t] = pts
-    return result
+    return result, short_window_tickers
 
 
 def _normal_name(name: str) -> str:
@@ -323,6 +321,57 @@ def _fetch_gold(start: pd.Timestamp = HISTORY_START) -> pd.Series:
     return series.loc[series.index >= start]
 
 
+def _fetch_india_stocks(start: pd.Timestamp = HISTORY_START) -> pd.DataFrame:
+    """Fetch adjusted INR daily closes for starter Indian large-cap stocks via yfinance."""
+    import yfinance as yf  # type: ignore
+
+    yf.set_tz_cache_location(str(ENGINE_ROOT / ".yf-cache"))
+    series: dict[str, pd.Series] = {}
+    for sym, _, _ in STARTER_STOCKS:
+        try:
+            raw = yf.download(
+                sym,
+                period="10y",
+                interval="1d",
+                auto_adjust=True,
+                progress=False,
+                threads=False,
+                timeout=25,
+            )
+            if raw.empty:
+                continue
+            close = raw["Close"]
+            if isinstance(close, pd.DataFrame):
+                close = close.iloc[:, 0]
+            close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
+            close = close[~close.index.duplicated(keep="last")].dropna().sort_index()
+            col = slug_ticker(sym)
+            series[col] = close.loc[close.index >= start].astype(float).rename(col)
+        except Exception:
+            continue
+    if not series:
+        return pd.DataFrame()
+    frame = pd.DataFrame(series).sort_index()
+    frame.index.name = "date"
+    STOCKS_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    tmp = STOCKS_CACHE_PATH.with_suffix(".tmp.gz")
+    frame.to_csv(tmp, compression="gzip")
+    tmp.replace(STOCKS_CACHE_PATH)
+    return frame
+
+
+def _load_or_fetch_stocks() -> pd.DataFrame:
+    if STOCKS_CACHE_PATH.exists():
+        try:
+            return pd.read_csv(STOCKS_CACHE_PATH, parse_dates=["date"], index_col="date").sort_index()
+        except Exception:
+            pass
+    try:
+        return _fetch_india_stocks()
+    except Exception:
+        return pd.DataFrame()
+
+
 def refresh_official_prices() -> tuple[pd.DataFrame, list[str]]:
     """Download 5 years of official NSE index closes and Yahoo Gold BeES, saving atomically."""
     cfg = parse_markets_yaml(ENGINE_ROOT / "config" / "markets.yaml")
@@ -378,6 +427,10 @@ def refresh_official_prices() -> tuple[pd.DataFrame, list[str]]:
     tmp_path = CACHE_PATH.with_suffix(".tmp.gz")
     frame.to_csv(tmp_path, compression="gzip")
     tmp_path.replace(CACHE_PATH)
+    try:
+        _fetch_india_stocks()
+    except Exception as exc:
+        errors.append(f"Starter stocks refresh warning: {exc}")
     return frame, errors
 
 
@@ -385,6 +438,8 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
     cfg = parse_markets_yaml(ENGINE_ROOT / "config" / "markets.yaml")
     if daily is None:
         daily = pd.read_csv(CACHE_PATH, parse_dates=["date"], index_col="date").sort_index()
+    stocks_daily = _load_or_fetch_stocks()
+    combined_daily = daily.join(stocks_daily, how="left") if not stocks_daily.empty else daily
 
     benchmark_meta = cfg["benchmark"]
     benchmark_col = benchmark_meta["ticker"]
@@ -394,13 +449,33 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
     for group_name, names in cfg["groups"].items():
         for name in names:
             ticker = slug_ticker(name)
-            if ticker in daily.columns:
+            if ticker in combined_daily.columns:
+                asset_type = "ETF" if group_name == "Alternative Assets" else "Index"
+                is_yahoo = ticker == "GOLD_BEES"
                 markets.append({
                     "name": name,
                     "ticker": ticker,
                     "group": group_name,
+                    "assetType": asset_type,
                     "yahoo": yahoo_symbols.get(name, f"{ticker}.NS"),
+                    "currency": "INR",
+                    "returnBasis": "TR" if is_yahoo else "PR",
+                    "provider": "Yahoo Finance" if is_yahoo else "NSE Indices",
                 })
+    for sym, full_name, group_label in STARTER_STOCKS:
+        ticker = slug_ticker(sym)
+        if ticker in combined_daily.columns:
+            markets.append({
+                "name": full_name,
+                "shortCode": sym.replace(".NS", ""),
+                "ticker": ticker,
+                "group": group_label,
+                "assetType": "Stock",
+                "yahoo": sym,
+                "currency": "INR",
+                "returnBasis": "TR",
+                "provider": "Yahoo Finance",
+            })
 
     tickers = [m["ticker"] for m in markets]
     latest_date = pd.Timestamp(daily.index[-1])
@@ -411,24 +486,26 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
         ("Nifty 50", "NIFTY_50", yahoo_symbols.get("Nifty 50", "^NSEI")),
         ("Nifty 500", "NIFTY_500", yahoo_symbols.get("Nifty 500", "NIFTY_500.NS")),
     ]
-    active_benchmarks = [(n, c, y) for (n, c, y) in benchmark_defs if c in daily.columns]
+    active_benchmarks = [(n, c, y) for (n, c, y) in benchmark_defs if c in combined_daily.columns]
 
     resampled_by_tf = {
-        tf: resample_for_timeframe(daily, tf)
+        tf: resample_for_timeframe(combined_daily, tf)
         for tf in ("weekly", "monthly")
     }
 
     series_by_bench: dict[str, dict[str, dict[str, list[dict]]]] = {}
+    short_window_all: set[str] = set()
     for _, b_col, _ in active_benchmarks:
-        series_by_bench[b_col] = {
-            tf: compute_timeframe_series(
+        series_by_bench[b_col] = {}
+        for tf in ("weekly", "monthly"):
+            tf_series, short_set = compute_timeframe_series(
                 resampled_by_tf[tf], b_col, tickers, tf, latest_date, max_points=100
             )
-            for tf in ("weekly", "monthly")
-        }
+            series_by_bench[b_col][tf] = tf_series
+            short_window_all.update(short_set)
 
     def pct_change_1d(col: str) -> float:
-        s = daily[col].dropna()
+        s = combined_daily[col].dropna()
         if len(s) < 2:
             return 0.0
         return round(float((s.iloc[-1] / s.iloc[-2] - 1.0) * 100.0), 2)
@@ -457,7 +534,10 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
             "id": b_col,
             "name": b_name,
             "yfTicker": b_yf,
-            "price": round(float(daily[b_col].dropna().iloc[-1]), 2),
+            "currency": "INR",
+            "returnBasis": "PR",
+            "provider": "NSE Indices",
+            "price": round(float(combined_daily[b_col].dropna().iloc[-1]), 2),
             "changePct": pct_change_1d(b_col),
             "series": benchmark_price_series(b_col),
         }
@@ -472,7 +552,6 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
         monthly_pts = default_bench["monthly"].get(t, [])
         if not weekly_pts or not monthly_pts:
             continue
-        asset_type = "ETF" if m["group"] == "Alternative Assets" else "Index"
         per_bench = {
             b_col: {
                 tf: series_by_bench[b_col][tf].get(t, [])
@@ -482,11 +561,15 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
         }
         instruments.append({
             "id": t,
-            "shortCode": short_code(m["name"]),
+            "shortCode": m.get("shortCode") or short_code(m["name"]),
             "name": m["name"],
             "yfTicker": m["yahoo"],
-            "assetType": asset_type,
+            "assetType": m["assetType"],
             "watchlist": m["group"],
+            "currency": m["currency"],
+            "returnBasis": m["returnBasis"],
+            "provider": m["provider"],
+            "dataStatus": "short_window" if t in short_window_all else "ok",
             "color": PALETTE[idx % len(PALETTE)],
             "changePct": pct_change_1d(t),
             "series": {

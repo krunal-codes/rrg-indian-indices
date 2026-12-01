@@ -8,7 +8,7 @@ import type {
   RrgUniverse,
   Timeframe,
 } from '../types/rrg';
-import { getQuadrant } from '../types/rrg';
+import { getQuadrant, resolveSeriesWindow } from '../types/rrg';
 import { IndiaFlag } from './IndiaFlag';
 
 interface RrgSidebarProps {
@@ -213,8 +213,18 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         {/* Selected Symbols Pills */}
         <div className="selected-pills">
           {selectedInstruments.map((inst) => {
-            const series = inst.series[timeframe];
-            const pt = series[Math.min(windowEndIndex, series.length - 1)];
+            const refSeries = selectedInstruments[0]?.series[timeframe];
+            const refEndDate =
+              refSeries && refSeries.length > 0
+                ? refSeries[Math.min(windowEndIndex, refSeries.length - 1)]?.date
+                : undefined;
+            const { endPoint: pt } = resolveSeriesWindow(
+              inst.series[timeframe],
+              windowEndIndex,
+              0,
+              refEndDate,
+            );
+            if (!pt) return null;
             const quadrant = getQuadrant(pt.rsRatio, pt.rsMomentum);
 
             return (
@@ -250,22 +260,11 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
           <strong>Tip:</strong> Click and Drag an area of the chart to zoom.
         </p>
         <p className="note-text">
-          <strong>Note:</strong> RRG® charts show you the relative strength and momentum
-          for a group of stocks. Stocks with strong relative strength and momentum appear
-          in the green Leading quadrant. As relative momentum fades, they typically move
-          into the yellow Weakening quadrant. If relative strength then fades, they move
-          into the red Lagging quadrant. Finally, when momentum starts to pick up again,
-          they shift into the blue Improving quadrant. The terms &ldquo;Relative Rotation
-          Graph&rdquo; and &ldquo;RRG&rdquo; are registered trademarks of{' '}
-          <a
-            href="https://www.relativerotationgraphs.com/"
-            target="_blank"
-            rel="noreferrer"
-            className="rrg-research-link"
-          >
-            RRG Research
-          </a>
-          .
+          <strong>Methodology:</strong> This RRG-style chart plots 10/30 SMA relative
+          strength (RS-Ratio) against 9-period ratio momentum (RS-Momentum), centered at
+          100. Leaders sit in green (Leading); fading momentum rotates clockwise into
+          yellow (Weakening), then red (Lagging), and recovering momentum into blue
+          (Improving).
         </p>
       </div>
     </aside>

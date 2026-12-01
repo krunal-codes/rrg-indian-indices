@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Shared RRG-style calculation and FX normalization utilities."""
+
+from __future__ import annotations
+
+import pandas as pd
+
+
+def classify_quadrant(ratio: float, momentum: float) -> str:
+    """Classify (RS-Ratio, RS-Momentum) into the four RRG-style quadrants.
+
+    Boundary rule: values exactly equal to 100.00 are treated as >= 100.
+    """
+    if ratio >= 100.0 and momentum >= 100.0:
+        return "Leading"
+    if ratio >= 100.0 and momentum < 100.0:
+        return "Weakening"
+    if ratio < 100.0 and momentum < 100.0:
+        return "Lagging"
+    return "Improving"
+
+
+def compute_rrg_style_series(
+    market_series: pd.Series,
+    benchmark_series: pd.Series,
+) -> tuple[pd.Series, pd.Series, bool]:
+    """Compute RRG-style RS-Ratio = SMA(10)/SMA(30)*100 and RS-Momentum = Ratio/SMA(9)*100.
+
+    Returns (rs_ratio, rs_momentum, is_short_window).
+    """
+    valid = pd.concat([market_series, benchmark_series], axis=1).dropna()
+    if valid.empty:
+        empty = pd.Series(dtype=float)
+        return empty, empty, False
+
+    rs = 100.0 * (valid.iloc[:, 0] / valid.iloc[:, 1])
+    n = len(rs)
+    if n >= 39:
+        fast, slow, mom_win = 10, 30, 9
+        ratio = (rs.rolling(fast).mean() / rs.rolling(slow).mean()) * 100.0
+        momentum = (ratio / ratio.rolling(mom_win).mean()) * 100.0
+        return ratio, momentum, False
+
+    # Short-history fallback (< 39 observations) explicitly flagged for transparency
+    slow = max(6, n // 2)
+    fast = max(3, slow // 3)
+    mom_win = max(3, min(9, max(3, n - slow)))
+    ratio = (
+        rs.rolling(fast, min_periods=fast).mean()
+        / rs.rolling(slow, min_periods=slow).mean()
+    ) * 100.0
+    momentum = (ratio / ratio.rolling(mom_win, min_periods=mom_win).mean()) * 100.0
+    return ratio, momentum, True
+
+
+def convert_to_usd(
+    local_prices: pd.Series,
+    fx_series: pd.Series | None,
+    fx_quote: str,
+) -> pd.Series:
+    """Convert a local-currency price series to USD.
+
+    fx_quote:
+      - 'USD': already USD-denominated (no conversion)
+      - 'USD_PER_LOCAL': quote is USD per 1 unit of local currency (e.g. EURUSD=X, GBPUSD=X) -> multiply
+      - 'LOCAL_PER_USD': quote is local currency per 1 USD (e.g. INR=X, JPY=X) -> divide
+    """
+    if fx_quote == "USD" or fx_series is None:
+        return local_prices.dropna().astype(float)
+
+    aligned = pd.concat([local_prices, fx_series], axis=1).dropna()
+    if aligned.empty:
+        return pd.Series(dtype=float, index=local_prices.index[:0])
+
+    px = aligned.iloc[:, 0].astype(float)
+    fx = aligned.iloc[:, 1].astype(float).replace(0.0, float("nan"))
+
+    if fx_quote == "USD_PER_LOCAL":
+        return (px * fx).dropna()
+    if fx_quote == "LOCAL_PER_USD":
+        return (px / fx).dropna()
+    raise ValueError(f"Unsupported fx_quote: {fx_quote}")

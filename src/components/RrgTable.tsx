@@ -2,12 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import type {
   BenchmarkInfo,
+  CurrencyMode,
   Quadrant,
   RrgInstrument,
   RrgUniverse,
   Timeframe,
 } from '../types/rrg';
-import { getQuadrant } from '../types/rrg';
+import { getQuadrant, resolveSeriesWindow } from '../types/rrg';
 import { IndiaFlag } from './IndiaFlag';
 
 interface RrgTableProps {
@@ -20,6 +21,7 @@ interface RrgTableProps {
   tailLength: number;
   benchmark: BenchmarkInfo;
   universe?: RrgUniverse;
+  currencyMode?: CurrencyMode;
 }
 
 type SortDir = 'none' | 'ascending' | 'descending';
@@ -38,7 +40,12 @@ const QUADRANT_ROW_CLASS: Record<Quadrant, string> = {
   Lagging: 'row-lagging',
 };
 
-function formatPrice(val: number, universe: RrgUniverse, ticker?: string): string {
+function formatPrice(
+  val: number,
+  universe: RrgUniverse,
+  currencyMode: CurrencyMode,
+  currency?: string,
+): string {
   if (universe === 'india') {
     return `₹ ${val.toLocaleString('en-IN', {
       minimumFractionDigits: 2,
@@ -49,7 +56,10 @@ function formatPrice(val: number, universe: RrgUniverse, ticker?: string): strin
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-  return ticker === 'ACWI' || ticker === 'GLD' ? `$ ${formatted}` : formatted;
+  if (currencyMode === 'usd' || currency === 'USD') {
+    return `$ ${formatted}`;
+  }
+  return currency ? `${formatted} ${currency}` : formatted;
 }
 
 export const RrgTable: React.FC<RrgTableProps> = ({
@@ -62,31 +72,42 @@ export const RrgTable: React.FC<RrgTableProps> = ({
   tailLength,
   benchmark,
   universe = 'india',
+  currencyMode = 'usd',
 }) => {
   const [sortDir, setSortDir] = useState<SortDir>('none');
   const [statusMessage, setStatusMessage] = useState('');
 
+  const refEndDate = useMemo(() => {
+    const refSeries = instruments[0]?.series[timeframe];
+    if (!refSeries || refSeries.length === 0) return undefined;
+    return refSeries[Math.min(windowEndIndex, refSeries.length - 1)]?.date;
+  }, [instruments, timeframe, windowEndIndex]);
+
   const rows = useMemo(() => {
-    const mapped = instruments.map((inst) => {
-      const series = inst.series[timeframe];
-      const endIdx = Math.min(windowEndIndex, series.length - 1);
-      const startIdx = Math.max(0, endIdx - tailLength);
-      const pt = series[endIdx];
-      const startPt = series[startIdx];
-      const changePct =
-        tailLength > 0 && startPt && startPt.price > 0
-          ? ((pt.price / startPt.price) - 1) * 100
-          : inst.changePct;
-      const quadrant = getQuadrant(pt.rsRatio, pt.rsMomentum);
-      return {
-        instrument: inst,
-        rsRatio: pt.rsRatio,
-        rsMomentum: pt.rsMomentum,
-        price: pt.price,
-        changePct,
-        quadrant,
-      };
-    });
+    const mapped = instruments
+      .map((inst) => {
+        const { endPoint: pt, startPoint: startPt } = resolveSeriesWindow(
+          inst.series[timeframe],
+          windowEndIndex,
+          tailLength,
+          refEndDate,
+        );
+        if (!pt) return null;
+        const changePct =
+          tailLength > 0 && startPt && startPt.price > 0
+            ? ((pt.price / startPt.price) - 1) * 100
+            : inst.changePct;
+        const quadrant = getQuadrant(pt.rsRatio, pt.rsMomentum);
+        return {
+          instrument: inst,
+          rsRatio: pt.rsRatio,
+          rsMomentum: pt.rsMomentum,
+          price: pt.price,
+          changePct,
+          quadrant,
+        };
+      })
+      .filter((row): row is NonNullable<typeof row> => row !== null);
 
     if (sortDir === 'ascending') {
       return [...mapped].sort((a, b) => a.changePct - b.changePct);
@@ -99,32 +120,28 @@ export const RrgTable: React.FC<RrgTableProps> = ({
       if (qDiff !== 0) return qDiff;
       return a.instrument.name.localeCompare(b.instrument.name);
     });
-  }, [instruments, timeframe, windowEndIndex, tailLength, sortDir]);
+  }, [instruments, timeframe, windowEndIndex, tailLength, refEndDate, sortDir]);
 
   const benchmarkDisplay = useMemo(() => {
     const bSeries = benchmark.series?.[timeframe];
     if (!bSeries || bSeries.length === 0) {
       return { price: benchmark.price, changePct: benchmark.changePct };
     }
-    const refSeries = instruments[0]?.series[timeframe];
-    const refEndDate =
-      refSeries && refSeries.length > 0
-        ? refSeries[Math.min(windowEndIndex, refSeries.length - 1)]?.date
-        : undefined;
-    const matchedIdx = refEndDate
-      ? bSeries.findIndex((pt) => pt.date === refEndDate)
-      : -1;
-    const endIdx =
-      matchedIdx >= 0 ? matchedIdx : bSeries.length - 1;
-    const startIdx = Math.max(0, endIdx - tailLength);
-    const endPt = bSeries[endIdx];
-    const startPt = bSeries[startIdx];
+    const { endPoint: endPt, startPoint: startPt } = resolveSeriesWindow(
+      bSeries,
+      windowEndIndex,
+      tailLength,
+      refEndDate,
+    );
+    if (!endPt) {
+      return { price: benchmark.price, changePct: benchmark.changePct };
+    }
     const changePct =
       tailLength > 0 && startPt && startPt.price > 0
         ? ((endPt.price / startPt.price) - 1) * 100
         : benchmark.changePct;
     return { price: endPt.price, changePct };
-  }, [benchmark, instruments, timeframe, windowEndIndex, tailLength]);
+  }, [benchmark, timeframe, windowEndIndex, tailLength, refEndDate]);
 
   const allChecked =
     instruments.length > 0 && instruments.every((inst) => checkedIds.has(inst.id));
@@ -159,7 +176,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
 
       <table className="rrg-table">
         <caption id="rrg-table-caption" className="sr-only">
-          Relative Rotation Graph sector metrics
+          RRG-style relative strength metrics
         </caption>
         <thead>
           <tr>
@@ -178,10 +195,10 @@ export const RrgTable: React.FC<RrgTableProps> = ({
               Name
             </th>
             <th scope="col" className="col-num">
-              JdK RS-Ratio
+              RS-Ratio
             </th>
             <th scope="col" className="col-num">
-              JdK RS-Momentum
+              RS-Momentum
             </th>
             <th scope="col" className="col-num">
               Price
@@ -234,12 +251,34 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                       <IndiaFlag size={18} />
                     )}
                     <span>{instrument.name}</span>
+                    {instrument.returnBasis && (
+                      <span
+                        className="basis-badge"
+                        title={
+                          instrument.returnBasis === 'TR'
+                            ? 'Total Return (dividend/split adjusted)'
+                            : instrument.returnBasis === 'PR'
+                              ? 'Price Return (excludes dividends)'
+                              : 'Adjusted ETF close'
+                        }
+                      >
+                        {instrument.returnBasis}
+                      </span>
+                    )}
+                    {instrument.dataStatus === 'short_window' && (
+                      <span
+                        className="basis-badge warn"
+                        title="History shorter than 39 periods; proportional smoothing window used"
+                      >
+                        &lt;39p
+                      </span>
+                    )}
                   </div>
                 </th>
                 <td className="col-num">{rsRatio.toFixed(2)}</td>
                 <td className="col-num">{rsMomentum.toFixed(2)}</td>
                 <td className="col-num">
-                  {formatPrice(price, universe, instrument.yfTicker)}
+                  {formatPrice(price, universe, currencyMode, instrument.currency)}
                 </td>
                 <td className="col-num">{changePct.toFixed(2)} %</td>
               </tr>
@@ -259,12 +298,20 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                   <IndiaFlag size={18} />
                 )}
                 <span>{benchmark.name}</span>
+                {benchmark.returnBasis && (
+                  <span className="basis-badge">{benchmark.returnBasis}</span>
+                )}
               </div>
             </th>
             <td className="col-num" />
             <td className="col-num" />
             <td className="col-num">
-              {formatPrice(benchmarkDisplay.price, universe, benchmark.yfTicker)}
+              {formatPrice(
+                benchmarkDisplay.price,
+                universe,
+                currencyMode,
+                benchmark.currency,
+              )}
             </td>
             <td className="col-num">{benchmarkDisplay.changePct.toFixed(2)} %</td>
           </tr>

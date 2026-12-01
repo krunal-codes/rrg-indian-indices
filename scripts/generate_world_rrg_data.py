@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch/load World RRG Yahoo Finance prices and generate JdK-style Sharpely bootstrap JSON."""
+"""Fetch World RRG prices + FX rates and generate USD-normalized & local-currency RRG JSON."""
 
 from __future__ import annotations
 
@@ -20,13 +20,39 @@ OUT_PATH = ROOT / "src" / "data" / "worldIndicesBootstrap.json"
 sys.path.insert(0, str(ROOT / "scripts"))
 from generate_rrg_data import (  # noqa: E402
     PALETTE,
-    compute_jdk_series,
     format_sharpely_date,
     resample_for_timeframe,
 )
+from rrg_math import compute_rrg_style_series, convert_to_usd  # noqa: E402
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140.0 Safari/537.36"
+}
+WORLD_HISTORY_START = pd.Timestamp("2020-01-01")
+
+# (currency, fx_ticker, fx_quote, return_basis)
+WORLD_INSTRUMENT_META: dict[str, tuple[str, str | None, str, str]] = {
+    "ACWI": ("USD", None, "USD", "TR"),
+    "^GSPC": ("USD", None, "USD", "PR"),
+    "^GSPTSE": ("CAD", "CAD=X", "LOCAL_PER_USD", "PR"),
+    "^BVSP": ("BRL", "BRL=X", "LOCAL_PER_USD", "PR"),
+    "^MXX": ("MXN", "MXN=X", "LOCAL_PER_USD", "PR"),
+    "^GDAXI": ("EUR", "EURUSD=X", "USD_PER_LOCAL", "TR"),
+    "^FTSE": ("GBP", "GBPUSD=X", "USD_PER_LOCAL", "PR"),
+    "^FCHI": ("EUR", "EURUSD=X", "USD_PER_LOCAL", "PR"),
+    "^SSMI": ("CHF", "CHF=X", "LOCAL_PER_USD", "PR"),
+    "^AEX": ("EUR", "EURUSD=X", "USD_PER_LOCAL", "PR"),
+    "FTSEMIB.MI": ("EUR", "EURUSD=X", "USD_PER_LOCAL", "PR"),
+    "^IBEX": ("EUR", "EURUSD=X", "USD_PER_LOCAL", "PR"),
+    "^NSEI": ("INR", "INR=X", "LOCAL_PER_USD", "PR"),
+    "^N225": ("JPY", "JPY=X", "LOCAL_PER_USD", "PR"),
+    "^HSI": ("HKD", "HKD=X", "LOCAL_PER_USD", "PR"),
+    "000001.SS": ("CNY", "CNY=X", "LOCAL_PER_USD", "PR"),
+    "^KS11": ("KRW", "KRW=X", "LOCAL_PER_USD", "PR"),
+    "^TWII": ("TWD", "TWD=X", "LOCAL_PER_USD", "PR"),
+    "^AXJO": ("AUD", "AUDUSD=X", "USD_PER_LOCAL", "PR"),
+    "^STI": ("SGD", "SGD=X", "LOCAL_PER_USD", "PR"),
+    "GLD": ("USD", None, "USD", "ETF"),
 }
 
 
@@ -69,9 +95,6 @@ def parse_world_markets_yaml(path: Path) -> dict:
     return {"benchmark": benchmark, "markets": markets}
 
 
-WORLD_HISTORY_START = pd.Timestamp("2020-01-01")
-
-
 def _fetch_yahoo_daily(
     session: requests.Session,
     ticker: str,
@@ -96,8 +119,8 @@ def _fetch_yahoo_daily(
             data = resp.json()
             result = data["chart"]["result"][0]
             timestamps = result["timestamp"]
-            quote = result["indicators"]["quote"][0]
-            closes = quote["close"]
+            adj = result["indicators"].get("adjclose", [{}])[0].get("adjclose")
+            closes = adj if adj is not None else result["indicators"]["quote"][0]["close"]
             dates = pd.to_datetime(timestamps, unit="s").tz_localize(None).normalize()
             s = pd.Series(closes, index=dates, dtype=float, name=ticker).dropna()
             s = s[~s.index.duplicated(keep="last")].sort_index()
@@ -111,7 +134,16 @@ def _fetch_yahoo_daily(
 def refresh_world_prices() -> tuple[pd.DataFrame, list[str]]:
     cfg = parse_world_markets_yaml(WORLD_ROOT / "config" / "markets.yaml")
     bench_ticker = cfg["benchmark"]["ticker"]
-    tickers = [bench_ticker] + [m["ticker"] for m in cfg["markets"]]
+    asset_tickers = [bench_ticker] + [m["ticker"] for m in cfg["markets"]]
+    fx_tickers = sorted(
+        {
+            meta[1]
+            for t in asset_tickers
+            for meta in [WORLD_INSTRUMENT_META.get(t, ("USD", None, "USD", "PR"))]
+            if meta[1] is not None
+        }
+    )
+    tickers = asset_tickers + fx_tickers
 
     series: dict[str, pd.Series] = {}
     warnings: list[str] = []
@@ -126,7 +158,7 @@ def refresh_world_prices() -> tuple[pd.DataFrame, list[str]]:
                     t,
                     period="10y",
                     interval="1d",
-                    auto_adjust=False,
+                    auto_adjust=True,
                     progress=False,
                     threads=False,
                     timeout=25,
@@ -163,7 +195,7 @@ def refresh_world_prices() -> tuple[pd.DataFrame, list[str]]:
 
     frame = pd.DataFrame(series).sort_index()
     frame.index.name = "date"
-    # Forward-fill across minor regional market holidays so weekly/monthly alignments stay dense
+    # Forward-fill across minor regional holidays so multi-exchange alignments stay continuous
     frame = frame.ffill(limit=5)
     CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
     tmp = CACHE_PATH.with_suffix(".tmp.gz")
@@ -176,18 +208,38 @@ def _slug_id(ticker: str) -> str:
     return re.sub(r"[^A-Z0-9]+", "_", ticker.upper()).strip("_")
 
 
+def _build_usd_frame(daily: pd.DataFrame, tickers: list[str]) -> pd.DataFrame:
+    usd_cols: dict[str, pd.Series] = {}
+    for t in tickers:
+        if t not in daily.columns:
+            continue
+        _, fx_ticker, fx_quote, _ = WORLD_INSTRUMENT_META.get(t, ("USD", None, "USD", "PR"))
+        fx_series = daily[fx_ticker] if fx_ticker and fx_ticker in daily.columns else None
+        usd_cols[t] = convert_to_usd(daily[t], fx_series, fx_quote)
+    return pd.DataFrame(usd_cols).sort_index()
+
+
 def build_world_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
     cfg = parse_world_markets_yaml(WORLD_ROOT / "config" / "markets.yaml")
     if daily is None:
         if CACHE_PATH.exists():
             daily = pd.read_csv(CACHE_PATH, parse_dates=["date"], index_col="date").sort_index()
+            required_fx = {
+                meta[1]
+                for meta in WORLD_INSTRUMENT_META.values()
+                if meta[1] is not None
+            }
+            if not required_fx.issubset(set(daily.columns)):
+                daily, _ = refresh_world_prices()
         else:
             daily, _ = refresh_world_prices()
 
     bench_meta = cfg["benchmark"]
     bench_ticker = bench_meta["ticker"]
     markets = [m for m in cfg["markets"] if m["ticker"] in daily.columns]
+    asset_tickers = [bench_ticker] + [m["ticker"] for m in markets]
 
+    usd_daily = _build_usd_frame(daily, asset_tickers)
     latest_date = pd.Timestamp(daily.index[-1])
     as_of_date = format_sharpely_date(latest_date)
 
@@ -198,21 +250,19 @@ def build_world_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
     ]
     active_benchmarks = [(n, t, f) for (n, t, f) in benchmark_defs if t in daily.columns]
 
-    resampled_by_tf = {
-        tf: resample_for_timeframe(daily, tf)
-        for tf in ("weekly", "monthly")
-    }
+    local_resampled = {tf: resample_for_timeframe(daily, tf) for tf in ("weekly", "monthly")}
+    usd_resampled = {tf: resample_for_timeframe(usd_daily, tf) for tf in ("weekly", "monthly")}
 
-    def pct_change_1d(col: str) -> float:
-        s = daily[col].dropna()
+    def pct_change_1d(frame: pd.DataFrame, col: str) -> float:
+        s = frame[col].dropna()
         if len(s) < 2:
             return 0.0
         return round(float((s.iloc[-1] / s.iloc[-2] - 1.0) * 100.0), 2)
 
-    def build_bench_series(col: str) -> dict[str, list[dict]]:
+    def build_bench_series(resampled: dict[str, pd.DataFrame], col: str) -> dict[str, list[dict]]:
         out: dict[str, list[dict]] = {}
         for tf in ("weekly", "monthly"):
-            s = resampled_by_tf[tf][col].dropna()
+            s = resampled[tf][col].dropna()
             if len(s) > 100:
                 s = s.iloc[-100:]
             pts = []
@@ -228,21 +278,34 @@ def build_world_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
             out[tf] = pts
         return out
 
-    benchmarks = [
-        {
-            "id": _slug_id(b_ticker),
-            "name": b_name,
-            "yfTicker": b_ticker,
-            "flag": b_flag,
-            "price": round(float(daily[b_ticker].dropna().iloc[-1]), 2),
-            "changePct": pct_change_1d(b_ticker),
-            "series": build_bench_series(b_ticker),
-        }
-        for (b_name, b_ticker, b_flag) in active_benchmarks
-    ]
+    def make_benchmarks(frame: pd.DataFrame, resampled: dict[str, pd.DataFrame], usd_mode: bool) -> list[dict]:
+        rows = []
+        for b_name, b_ticker, b_flag in active_benchmarks:
+            cur, _, _, basis = WORLD_INSTRUMENT_META.get(b_ticker, ("USD", None, "USD", "PR"))
+            rows.append({
+                "id": _slug_id(b_ticker),
+                "name": b_name,
+                "yfTicker": b_ticker,
+                "flag": b_flag,
+                "currency": "USD" if usd_mode else cur,
+                "returnBasis": basis,
+                "provider": "Yahoo Finance",
+                "price": round(float(frame[b_ticker].dropna().iloc[-1]), 2),
+                "changePct": pct_change_1d(frame, b_ticker),
+                "series": build_bench_series(resampled, b_ticker),
+            })
+        return rows
 
-    def build_inst_series(m_ticker: str, b_ticker: str, tf: str) -> list[dict]:
-        prices_df = resampled_by_tf[tf]
+    benchmarks = make_benchmarks(usd_daily, usd_resampled, usd_mode=True)
+    benchmarks_local = make_benchmarks(daily, local_resampled, usd_mode=False)
+
+    def build_inst_series(
+        resampled: dict[str, pd.DataFrame],
+        m_ticker: str,
+        b_ticker: str,
+        tf: str,
+    ) -> tuple[list[dict], bool]:
+        prices_df = resampled[tf]
         if m_ticker == b_ticker:
             s = prices_df[m_ticker].dropna()
             if len(s) > 38:
@@ -261,9 +324,9 @@ def build_world_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
                 if tf in ("weekly", "monthly") and ts.normalize() > latest_date.normalize():
                     pt["isPartial"] = True
                 pts.append(pt)
-            return pts
+            return pts, False
 
-        ratio_s, momentum_s = compute_jdk_series(prices_df[m_ticker], prices_df[b_ticker])
+        ratio_s, momentum_s, is_short = compute_rrg_style_series(prices_df[m_ticker], prices_df[b_ticker])
         df = pd.DataFrame({
             "rsRatio": ratio_s,
             "rsMomentum": momentum_s,
@@ -283,22 +346,33 @@ def build_world_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
             if tf in ("weekly", "monthly") and ts.normalize() > latest_date.normalize():
                 pt["isPartial"] = True
             pts.append(pt)
-        return pts
+        return pts, is_short
 
     default_bench_id = _slug_id(bench_ticker)
     instruments = []
     for idx, m in enumerate(markets):
         t = m["ticker"]
-        per_bench = {
-            _slug_id(b_ticker): {
-                tf: build_inst_series(t, b_ticker, tf)
-                for tf in ("weekly", "monthly")
-            }
-            for (_, b_ticker, _) in active_benchmarks
-        }
-        default_series = per_bench[default_bench_id]
+        cur, _, _, basis = WORLD_INSTRUMENT_META.get(t, ("USD", None, "USD", "PR"))
+        per_bench_usd: dict[str, dict[str, list[dict]]] = {}
+        per_bench_local: dict[str, dict[str, list[dict]]] = {}
+        is_short_any = False
+
+        for _, b_ticker, _ in active_benchmarks:
+            bid = _slug_id(b_ticker)
+            per_bench_usd[bid] = {}
+            per_bench_local[bid] = {}
+            for tf in ("weekly", "monthly"):
+                u_pts, u_short = build_inst_series(usd_resampled, t, b_ticker, tf)
+                l_pts, l_short = build_inst_series(local_resampled, t, b_ticker, tf)
+                per_bench_usd[bid][tf] = u_pts
+                per_bench_local[bid][tf] = l_pts
+                is_short_any = is_short_any or u_short or l_short
+
+        default_series = per_bench_usd[default_bench_id]
+        default_local = per_bench_local[default_bench_id]
         if not default_series["weekly"] or not default_series["monthly"]:
             continue
+
         asset_type = "ETF" if m["region"] == "Commodities" else "Index"
         short_label = f"{m['country']} ({m['index']})" if m["country"] != "Gold" else "GLD (Gold)"
         instruments.append({
@@ -309,16 +383,24 @@ def build_world_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
             "assetType": asset_type,
             "watchlist": m["region"],
             "flag": m.get("flag", "🌐"),
+            "currency": cur,
+            "returnBasis": basis,
+            "provider": "Yahoo Finance",
+            "dataStatus": "short_window" if is_short_any else "ok",
             "color": PALETTE[idx % len(PALETTE)],
-            "changePct": pct_change_1d(t),
+            "changePct": pct_change_1d(usd_daily, t),
+            "localChangePct": pct_change_1d(daily, t),
             "series": default_series,
-            "seriesByBenchmark": per_bench,
+            "seriesByBenchmark": per_bench_usd,
+            "localSeries": default_local,
+            "localSeriesByBenchmark": per_bench_local,
         })
 
     payload = {
         "source": "yfinance",
         "asOfDate": as_of_date,
         "benchmarks": benchmarks,
+        "benchmarksLocal": benchmarks_local,
         "instruments": instruments,
     }
     OUT_PATH.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")

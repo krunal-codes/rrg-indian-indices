@@ -18,12 +18,13 @@ import {
 } from './data/rrgData';
 import type {
   AssetType,
+  CurrencyMode,
   RrgBootstrapPayload,
   RrgUniverse,
   Timeframe,
   ZoneFilter,
 } from './types/rrg';
-import { getQuadrant } from './types/rrg';
+import { getQuadrant, resolveSeriesWindow } from './types/rrg';
 
 const DISTINCT_PALETTE = [
   '#1677ff', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
@@ -48,9 +49,14 @@ export function App() {
     world: getWorldBootstrapData(),
   }));
 
+  const [currencyMode, setCurrencyMode] = useState<CurrencyMode>('usd');
+
   const bootstrap = dataByUniverse[universe];
   const allInstruments = bootstrap.instruments;
-  const benchmarks = bootstrap.benchmarks;
+  const benchmarks =
+    universe === 'world' && currencyMode === 'local' && bootstrap.benchmarksLocal
+      ? bootstrap.benchmarksLocal
+      : bootstrap.benchmarks;
 
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [refreshFeedback, setRefreshFeedback] = useState<{
@@ -168,17 +174,27 @@ export function App() {
   const activeInstruments = useMemo(() => {
     const filterPts = (pts: (typeof allInstruments)[number]['series']['weekly']) =>
       includePartial ? pts : pts.filter((pt) => !pt.isPartial);
+    const useLocalWorld = universe === 'world' && currencyMode === 'local';
     return allInstruments.map((inst) => {
-      const baseSeries = inst.seriesByBenchmark?.[benchmarkId] ?? inst.series;
+      const baseSeries = useLocalWorld
+        ? inst.localSeriesByBenchmark?.[benchmarkId] ??
+          inst.localSeries ??
+          inst.seriesByBenchmark?.[benchmarkId] ??
+          inst.series
+        : inst.seriesByBenchmark?.[benchmarkId] ?? inst.series;
       return {
         ...inst,
+        changePct:
+          useLocalWorld && inst.localChangePct !== undefined
+            ? inst.localChangePct
+            : inst.changePct,
         series: {
           weekly: filterPts(baseSeries.weekly),
           monthly: filterPts(baseSeries.monthly),
         },
       };
     });
-  }, [allInstruments, benchmarkId, includePartial]);
+  }, [allInstruments, benchmarkId, includePartial, universe, currencyMode]);
 
   const selectedInstruments = useMemo(() => {
     const usedColors = new Set<string>();
@@ -204,29 +220,33 @@ export function App() {
 
   useEffect(() => {
     setWindowEndIndex(maxWindowIndex);
-  }, [universe, timeframe, includePartial, benchmarkId, maxWindowIndex]);
+  }, [universe, timeframe, includePartial, benchmarkId, currencyMode, maxWindowIndex]);
 
   const effectiveWindowEndIndex = Math.min(windowEndIndex, maxWindowIndex);
-
-  const zoneFilteredInstruments = useMemo(() => {
-    if (zoneFilter === 'All') return selectedInstruments;
-    return selectedInstruments.filter((inst) => {
-      const s = inst.series[timeframe];
-      const pt = s[Math.min(effectiveWindowEndIndex, s.length - 1)];
-      return getQuadrant(pt.rsRatio, pt.rsMomentum) === zoneFilter;
-    });
-  }, [selectedInstruments, zoneFilter, timeframe, effectiveWindowEndIndex]);
-
-  const visibleIds = useMemo(() => {
-    const allowed = new Set(zoneFilteredInstruments.map((i) => i.id));
-    return new Set([...checkedIds].filter((id) => allowed.has(id)));
-  }, [zoneFilteredInstruments, checkedIds]);
 
   const currentEndDate = useMemo(() => {
     const refInst = selectedInstruments[0] ?? activeInstruments[0];
     const s = refInst.series[timeframe];
     return s[Math.min(effectiveWindowEndIndex, s.length - 1)]?.date ?? bootstrap.asOfDate;
   }, [selectedInstruments, activeInstruments, timeframe, effectiveWindowEndIndex, bootstrap.asOfDate]);
+
+  const zoneFilteredInstruments = useMemo(() => {
+    if (zoneFilter === 'All') return selectedInstruments;
+    return selectedInstruments.filter((inst) => {
+      const { endPoint: pt } = resolveSeriesWindow(
+        inst.series[timeframe],
+        effectiveWindowEndIndex,
+        0,
+        currentEndDate,
+      );
+      return pt ? getQuadrant(pt.rsRatio, pt.rsMomentum) === zoneFilter : false;
+    });
+  }, [selectedInstruments, zoneFilter, timeframe, effectiveWindowEndIndex, currentEndDate]);
+
+  const visibleIds = useMemo(() => {
+    const allowed = new Set(zoneFilteredInstruments.map((i) => i.id));
+    return new Set([...checkedIds].filter((id) => allowed.has(id)));
+  }, [zoneFilteredInstruments, checkedIds]);
 
   // Historic animation playback
   useEffect(() => {
@@ -347,16 +367,7 @@ export function App() {
       if (!resp.ok || !data.ok || !data.payload) {
         throw new Error(data.error || `Refresh failed (HTTP ${resp.status})`);
       }
-      let nextPayload: RrgBootstrapPayload = data.payload;
-      if (universe === 'india') {
-        const stockSnapshot = dataByUniverse.india.instruments.filter(
-          (inst) => inst.assetType === 'Stock',
-        );
-        nextPayload = {
-          ...data.payload,
-          instruments: [...data.payload.instruments, ...stockSnapshot],
-        };
-      }
+      const nextPayload: RrgBootstrapPayload = data.payload;
       setDataByUniverse((prev) => ({ ...prev, [universe]: nextPayload }));
       const warnText =
         Array.isArray(data.warnings) && data.warnings.length > 0
@@ -454,8 +465,8 @@ export function App() {
         <div className="topbar-meta">
           <span>
             {universe === 'india'
-              ? 'Indian Indices & Gold BeES · JdK Style'
-              : 'Global Equity Markets & Gold · JdK Style'}
+              ? 'Indian Equities, Indices & Gold BeES · INR · RRG-Style'
+              : `Global Markets & Gold · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`}
           </span>
           <span className="topbar-dot">•</span>
           <span>Data through {bootstrap.asOfDate}</span>
@@ -467,34 +478,56 @@ export function App() {
           {/* Header Row */}
           <div className="rrg-header-row">
             <div className="rrg-title-group">
-              <h1 className="rrg-title">Relative Rotation Graph ®</h1>
+              <h1 className="rrg-title">Relative Strength Rotation</h1>
               <div className="info-wrap">
                 <button
                   type="button"
                   className="info-btn"
-                  aria-label="About Relative Rotation Graph"
+                  aria-label="About RRG-style methodology"
                   onClick={() => setShowInfo((v) => !v)}
                 >
                   <Info size={16} />
                 </button>
                 {showInfo && (
                   <div className="info-popover" role="tooltip">
-                    Relative Rotation Graphs (RRG®) visualize JdK RS-Ratio
-                    (10/30 relative-strength trend) and JdK RS-Momentum
-                    (9-period ratio momentum) against a benchmark across four
-                    quadrants: Leading, Weakening, Lagging, and Improving.
+                    RRG-style chart plotting 10/30 SMA relative-strength ratio
+                    (RS-Ratio) against 9-period ratio momentum (RS-Momentum),
+                    centered at 100 across Leading, Weakening, Lagging, and
+                    Improving quadrants.
                   </div>
                 )}
               </div>
             </div>
 
             <div className="timeframe-group">
+              {universe === 'world' && (
+                <div
+                  className="currency-toggle"
+                  role="group"
+                  aria-label="World RRG currency basis"
+                >
+                  <button
+                    type="button"
+                    className={`currency-btn ${currencyMode === 'usd' ? 'active' : ''}`}
+                    onClick={() => setCurrencyMode('usd')}
+                  >
+                    USD
+                  </button>
+                  <button
+                    type="button"
+                    className={`currency-btn ${currencyMode === 'local' ? 'active' : ''}`}
+                    onClick={() => setCurrencyMode('local')}
+                  >
+                    Local
+                  </button>
+                </div>
+              )}
               <button
                 type="button"
                 className="refresh-btn"
                 onClick={handleRefreshData}
                 disabled={isRefreshing}
-                title={`Data through ${bootstrap.asOfDate}. Click to fetch latest NSE Indices + Gold BeES closes.`}
+                title={`Data through ${bootstrap.asOfDate}. Click to refresh latest prices.`}
               >
                 <RefreshCw
                   size={14}
@@ -726,6 +759,7 @@ export function App() {
             tailLength={tailLength}
             benchmark={activeBenchmark}
             universe={universe}
+            currencyMode={universe === 'world' ? currencyMode : 'local'}
           />
         </main>
 

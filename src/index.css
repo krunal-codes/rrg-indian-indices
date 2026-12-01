@@ -186,6 +186,51 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
+.currency-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: #eef2f6;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+}
+
+.currency-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.currency-btn.active {
+  background: #ffffff;
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.basis-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(15, 23, 42, 0.07);
+  color: #475569;
+  margin-left: 4px;
+}
+
+.basis-badge.warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
 .timeframe-group {
   display: flex;
   align-items: center;

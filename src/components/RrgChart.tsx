@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import type { RrgInstrument, RrgPoint, Timeframe } from '../types/rrg';
+import { resolveSeriesWindow } from '../types/rrg';
 
 interface RrgChartProps {
   instruments: RrgInstrument[];
@@ -115,17 +116,12 @@ export const RrgChart: React.FC<RrgChartProps> = ({
     return instruments
       .filter((inst) => visibleIds.has(inst.id))
       .map((inst) => {
-        const full = inst.series[timeframe];
-        if (full.length === 0) return { instrument: inst, points: [] };
-        const matchedIdx = refEndDate
-          ? full.findIndex((p) => p.date === refEndDate)
-          : -1;
-        const endIdx =
-          matchedIdx >= 0
-            ? matchedIdx
-            : Math.min(windowEndIndex, full.length - 1);
-        const startIdx = Math.max(0, endIdx - tailLength);
-        const slice = full.slice(startIdx, endIdx + 1);
+        const { slice } = resolveSeriesWindow(
+          inst.series[timeframe],
+          windowEndIndex,
+          tailLength,
+          refEndDate,
+        );
         return { instrument: inst, points: slice };
       })
       .filter((s) => s.points.length > 0);
@@ -388,16 +384,16 @@ export const RrgChart: React.FC<RrgChartProps> = ({
           </text>
 
           {/* Subtle Watermark */}
-          <g opacity={0.35} pointerEvents="none">
+          <g opacity={0.32} pointerEvents="none">
             <text
               x={MARGIN.left + PLOT_W / 2}
-              y={MARGIN.top + 26}
+              y={MARGIN.top + 24}
               textAnchor="middle"
-              fontSize="15"
+              fontSize="13.5"
               fontWeight="500"
               fill="#64748b"
             >
-              RRG® Powered by ⚡ sharpely
+              RRG-Style Relative Strength · Think Globally, Invest Locally
             </text>
           </g>
 
@@ -539,7 +535,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
           fill="#475569"
           fontWeight="500"
         >
-          JdK RS-Momentum
+          RS-Momentum (9 SMA)
         </text>
 
         {/* X-Axis Ticks & Label */}
@@ -567,7 +563,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
           fill="#475569"
           fontWeight="500"
         >
-          JdK RS-Ratio
+          RS-Ratio (10/30 SMA)
         </text>
       </svg>
 
@@ -583,11 +579,11 @@ export const RrgChart: React.FC<RrgChartProps> = ({
         >
           <div className="rrg-tooltip-date">{hovered.point.date}</div>
           <div className="rrg-tooltip-row">
-            <span>JdK RS-Ratio:</span>
+            <span>RS-Ratio:</span>
             <strong>{hovered.point.rsRatio.toFixed(2)}</strong>
           </div>
           <div className="rrg-tooltip-row">
-            <span>JdK RS-Momentum:</span>
+            <span>RS-Momentum:</span>
             <strong>{hovered.point.rsMomentum.toFixed(2)}</strong>
           </div>
         </div>
