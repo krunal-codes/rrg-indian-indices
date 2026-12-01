@@ -1,14 +1,36 @@
 import React, { useMemo, useState } from 'react';
-import { RefreshCw, X } from 'lucide-react';
-import { formatOrdinal, getCrossAssetRatios, getTerminalIntelligence } from '../data/terminalData';
+import { RefreshCw, Trash2, Upload, X } from 'lucide-react';
+import {
+  getTerminalIntelligence,
+  loadSavedNsdlSectorFpi,
+  NSDL_SECTOR_FPI_STORAGE_KEY,
+  parseNsdlSectorFpiText,
+} from '../data/terminalData';
 import type {
-  CrossAssetRatio,
   MacroIndicator,
   MacroSeriesPoint,
+  SectorFpiFlowRow,
   TerminalIntelligencePayload,
 } from '../types/terminal';
 
-type MacroSubTab = 'liquidity' | 'flows' | 'cycle' | 'ratios';
+const CORE_FII_DRIVER_IDS = new Set([
+  'US_NET_LIQUIDITY',
+  'DGS10',
+  'DFII10',
+  'DX-Y.NYB',
+  'INR=X',
+  'BZ=F',
+]);
+
+const SECONDARY_CONTEXT_IDS = new Set([
+  'M2SL',
+  'IRSTCI01INM156N',
+  'CRDQINAPABIS',
+  'CPIAUCSL',
+  'INDCPIALLMINMEI',
+  'WB_INDIA_GDP',
+  'WB_INDIA_CPI',
+]);
 
 const Sparkline: React.FC<{ series: MacroSeriesPoint[]; color?: string }> = ({
   series,
@@ -16,7 +38,7 @@ const Sparkline: React.FC<{ series: MacroSeriesPoint[]; color?: string }> = ({
 }) => {
   if (series.length < 2) return null;
   const w = 180;
-  const h = 40;
+  const h = 36;
   const vals = series.map((s) => s.value);
   const lo = Math.min(...vals);
   const hi = Math.max(...vals);
@@ -35,7 +57,7 @@ const Sparkline: React.FC<{ series: MacroSeriesPoint[]; color?: string }> = ({
   );
 };
 
-const IndicatorCard: React.FC<{ item: MacroIndicator }> = ({ item }) => {
+const DriverCard: React.FC<{ item: MacroIndicator }> = ({ item }) => {
   const fLower = item.freshness.toLowerCase();
   const arrow = item.delta > 0 ? '↗' : item.delta < 0 ? '↘' : '→';
   return (
@@ -68,95 +90,30 @@ const IndicatorCard: React.FC<{ item: MacroIndicator }> = ({ item }) => {
         <span>{item.source}</span>
         <span>Obs: {item.observationDate}</span>
       </div>
-      <details className="card-details">
-        <summary>Metadata &amp; caveats</summary>
-        <p>
-          <strong>Period:</strong> {item.reportingPeriod} · <strong>Published:</strong> {item.publicationDate}
-          <br />
-          {item.limitations}
-        </p>
-      </details>
     </div>
   );
 };
 
-const RatioChart: React.FC<{ ratio: CrossAssetRatio }> = ({ ratio }) => {
-  const pts = ratio.series;
-  if (pts.length < 2) return <div className="empty-state">Insufficient history.</div>;
-  const width = 760;
-  const height = 240;
-  const pad = { top: 18, right: 20, bottom: 28, left: 54 };
-  const plotW = width - pad.left - pad.right;
-  const plotH = height - pad.top - pad.bottom;
-
-  const vals: number[] = [];
-  for (const p of pts) {
-    vals.push(p.value);
-    if (p.sma10 !== null) vals.push(p.sma10);
-    if (p.sma40 !== null) vals.push(p.sma40);
-  }
-  const minV = Math.min(...vals);
-  const maxV = Math.max(...vals);
-  const span = Math.max(1e-6, maxV - minV);
-  const lo = minV - span * 0.08;
-  const hi = maxV + span * 0.08;
-  const toX = (i: number) => pad.left + (i / (pts.length - 1)) * plotW;
-  const toY = (v: number) => pad.top + ((hi - v) / (hi - lo)) * plotH;
-  const pathOf = (fn: (p: (typeof pts)[number]) => number | null) => {
-    let d = '';
-    for (let i = 0; i < pts.length; i++) {
-      const yv = fn(pts[i]);
-      if (yv === null) continue;
-      d += `${d ? ' L ' : 'M '}${toX(i).toFixed(1)} ${toY(yv).toFixed(1)}`;
-    }
-    return d;
-  };
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => lo + t * (hi - lo));
-
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="ratio-svg" role="img" aria-label={ratio.title}>
-      {yTicks.map((t, idx) => (
-        <g key={idx}>
-          <line x1={pad.left} x2={width - pad.right} y1={toY(t)} y2={toY(t)} stroke="#e2e8f0" strokeDasharray="3 3" />
-          <text x={pad.left - 8} y={toY(t) + 4} textAnchor="end" fontSize="11" fill="#64748b">
-            {t >= 100 ? t.toFixed(0) : t.toFixed(3)}
-          </text>
-        </g>
-      ))}
-      <path d={pathOf((p) => p.sma40)} fill="none" stroke="#94a3b8" strokeWidth={1.4} strokeDasharray="5 4" />
-      <path d={pathOf((p) => p.sma10)} fill="none" stroke="#f59e0b" strokeWidth={1.6} />
-      <path d={pathOf((p) => p.value)} fill="none" stroke="#1677ff" strokeWidth={2.2} />
-      <text x={pad.left} y={height - 8} fontSize="11" fill="#64748b">{pts[0].date}</text>
-      <text x={width / 2} y={height - 8} textAnchor="middle" fontSize="11" fill="#64748b">
-        Blue: Ratio · Amber: 10W SMA · Gray: 40W SMA
-      </text>
-      <text x={width - pad.right} y={height - 8} textAnchor="end" fontSize="11" fill="#64748b">{pts[pts.length - 1].date}</text>
-    </svg>
-  );
-};
-
-function fmtPct(v: number | null): string {
-  if (v === null || Number.isNaN(v)) return 'Unavailable';
-  return `${v > 0 ? '+' : ''}${v.toFixed(2)}%`;
-}
-
 export const MacroFlowsDashboard: React.FC = () => {
   const [data, setData] = useState<TerminalIntelligencePayload>(() => getTerminalIntelligence());
-  const [ratios, setRatios] = useState(() => getCrossAssetRatios().ratios);
-  const [subTab, setSubTab] = useState<MacroSubTab>('liquidity');
-  const [selectedRatioId, setSelectedRatioId] = useState<string>(ratios[0]?.id ?? '');
+  const [sectorFpi, setSectorFpi] = useState<SectorFpiFlowRow[]>(() => loadSavedNsdlSectorFpi());
+  const [pasteInput, setPasteInput] = useState<string>('');
+  const [periodInput, setPeriodInput] = useState<string>('16–30 Nov 2026');
+  const [parseErr, setParseErr] = useState<string | null>(null);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [refreshMsg, setRefreshMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
-  const liquidityItems = useMemo(
-    () => data.indicators.filter((i) => i.section === 'liquidity'),
+  const coreDrivers = useMemo(() => {
+    const order = ['US_NET_LIQUIDITY', 'DGS10', 'DFII10', 'DX-Y.NYB', 'INR=X', 'BZ=F'];
+    return order
+      .map((id) => data.indicators.find((i) => i.id === id))
+      .filter((x): x is MacroIndicator => Boolean(x && CORE_FII_DRIVER_IDS.has(x.id)));
+  }, [data.indicators]);
+
+  const secondaryContext = useMemo(
+    () => data.indicators.filter((i) => SECONDARY_CONTEXT_IDS.has(i.id)),
     [data.indicators],
   );
-  const cycleItems = useMemo(
-    () => data.indicators.filter((i) => i.section === 'cycle' || i.id === 'CRDQINAPABIS'),
-    [data.indicators],
-  );
-  const selectedRatio = ratios.find((r) => r.id === selectedRatioId) ?? ratios[0];
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
@@ -167,15 +124,11 @@ export const MacroFlowsDashboard: React.FC = () => {
         const err = await res.json().catch(() => ({}));
         throw new Error(err.error || `HTTP ${res.status}`);
       }
-      const body = (await res.json()) as {
-        terminal?: TerminalIntelligencePayload;
-        ratios?: { ratios: CrossAssetRatio[] };
-      };
+      const body = (await res.json()) as { terminal?: TerminalIntelligencePayload };
       if (body.terminal) setData(body.terminal);
-      if (body.ratios?.ratios) setRatios(body.ratios.ratios);
       setRefreshMsg({
         kind: 'ok',
-        text: `Refreshed FRED, ECB M2, World Bank, NSE FII/DII & Ratios through ${body.terminal?.asOfDate ?? data.asOfDate}.`,
+        text: `Refreshed FII Macro Drivers & NSE Capital Flows through ${body.terminal?.asOfDate ?? data.asOfDate}.`,
       });
     } catch (e) {
       setRefreshMsg({
@@ -184,6 +137,37 @@ export const MacroFlowsDashboard: React.FC = () => {
       });
     } finally {
       setIsRefreshing(false);
+    }
+  };
+
+  const handleApplyNsdlText = (raw: string) => {
+    setParseErr(null);
+    const parsed = parseNsdlSectorFpiText(raw, periodInput.trim() || 'Latest NSDL Fortnight');
+    if (parsed.length === 0) {
+      setParseErr('No valid rows found. Use format: Financial Services, 4250 (comma or tab separated).');
+      return;
+    }
+    setSectorFpi(parsed);
+    try {
+      window.localStorage.setItem(NSDL_SECTOR_FPI_STORAGE_KEY, JSON.stringify(parsed));
+    } catch {
+      // ignore
+    }
+    setPasteInput('');
+  };
+
+  const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    handleApplyNsdlText(await file.text());
+  };
+
+  const clearSectorFpi = () => {
+    setSectorFpi([]);
+    try {
+      window.localStorage.removeItem(NSDL_SECTOR_FPI_STORAGE_KEY);
+    } catch {
+      // ignore
     }
   };
 
@@ -198,31 +182,15 @@ export const MacroFlowsDashboard: React.FC = () => {
       <div className="terminal-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">Macro Liquidity, Institutional Capital Tracker &amp; Cycle</h1>
+            <h1 className="rrg-title">FII Macro Drivers &amp; Institutional Capital Flows</h1>
             <p className="terminal-subtitle">
-              Global liquidity → Capital flows → Economic cycle → Cross-asset intelligence. Free public feeds only; gated series explicitly disclosed.
+              Focused on what actually moves foreign &amp; domestic capital into Indian equities, gold, and silver — paired directly with India RRG.
             </p>
           </div>
-          <div className="timeframe-group">
-            <div className="currency-toggle" role="group" aria-label="Macro & Flows subsections">
-              <button type="button" className={`currency-btn ${subTab === 'liquidity' ? 'active' : ''}`} onClick={() => setSubTab('liquidity')}>
-                A. Liquidity ({liquidityItems.length})
-              </button>
-              <button type="button" className={`currency-btn ${subTab === 'flows' ? 'active' : ''}`} onClick={() => setSubTab('flows')}>
-                B. Capital Tracker
-              </button>
-              <button type="button" className={`currency-btn ${subTab === 'cycle' ? 'active' : ''}`} onClick={() => setSubTab('cycle')}>
-                C. Economic Cycle
-              </button>
-              <button type="button" className={`currency-btn ${subTab === 'ratios' ? 'active' : ''}`} onClick={() => setSubTab('ratios')}>
-                D. Cross-Asset ({ratios.length})
-              </button>
-            </div>
-            <button type="button" className="refresh-btn" onClick={handleRefresh} disabled={isRefreshing}>
-              <RefreshCw size={14} className={isRefreshing ? 'spin' : undefined} />
-              <span>{isRefreshing ? 'Refreshing…' : 'Refresh Live Feeds'}</span>
-            </button>
-          </div>
+          <button type="button" className="refresh-btn" onClick={handleRefresh} disabled={isRefreshing}>
+            <RefreshCw size={14} className={isRefreshing ? 'spin' : undefined} />
+            <span>{isRefreshing ? 'Refreshing…' : 'Refresh Live Feeds'}</span>
+          </button>
         </div>
 
         {refreshMsg && (
@@ -234,24 +202,20 @@ export const MacroFlowsDashboard: React.FC = () => {
           </div>
         )}
 
-        {subTab === 'liquidity' && (
-          <>
-            <div className="note-banner">{data.liquidityNote}</div>
-            <div className="macro-grid">
-              {liquidityItems.map((m) => (
-                <IndicatorCard key={m.id} item={m} />
-              ))}
-            </div>
-          </>
-        )}
+        {/* Top Strip: Only the 6 Core FII Drivers */}
+        <div className="macro-grid">
+          {coreDrivers.map((m) => (
+            <DriverCard key={m.id} item={m} />
+          ))}
+        </div>
 
-        {subTab === 'flows' && (
-          <div className="flows-stack">
-            {/* Cumulative Horizon Bar Comparison */}
+        {/* Hero Section: FII vs DII Flows + Fortnightly NSDL Sector Importer + Bulk/Block */}
+        <div className="flows-stack">
+          <div className="crisis-grid">
             <div className="flows-panel">
-              <h3>Indian Institutional Net Flows — Cumulative Horizons (INR Cr)</h3>
+              <h3>Cumulative NSE Institutional Cash Flows (INR Cr)</h3>
               <p className="terminal-subtitle" style={{ marginBottom: 10 }}>
-                Aggregated strictly across NSE trading days captured in local history (partial horizons clearly tagged until 5/21/63/126/252 days accumulate).
+                Summed strictly across collected NSE trading days (`daysCollected / targetDays`).
               </p>
               <div className="horizon-bars">
                 {flows.cumulativeHorizons.map((h) => {
@@ -297,17 +261,16 @@ export const MacroFlowsDashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Daily FII / DII Cash Flows */}
             <div className="flows-panel">
-              <h3>Daily NSE Institutional Cash Market Activity (Source: nseindia.com/api/fiidiiTradeReact)</h3>
+              <h3>Daily NSE FII / FPI &amp; DII Activity (`fiidiiTradeReact`)</h3>
               <table className="rrg-table">
                 <thead>
                   <tr>
                     <th>Date</th>
                     <th>Category</th>
-                    <th className="num-col">Buy (INR Cr)</th>
-                    <th className="num-col">Sell (INR Cr)</th>
-                    <th className="num-col">Net Flow (INR Cr)</th>
+                    <th className="num-col">Buy (Cr)</th>
+                    <th className="num-col">Sell (Cr)</th>
+                    <th className="num-col">Net Flow (Cr)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -325,227 +288,187 @@ export const MacroFlowsDashboard: React.FC = () => {
                 </tbody>
               </table>
             </div>
+          </div>
 
-            {/* Individual Stock Exchange Disclosures (Starter Watchlist — Zero Scraping of Sharpely/Trendlyne) */}
-            <div className="crisis-grid">
-              <div className="flows-panel">
-                <h3>Starter `.NS` Shareholding &amp; Insider PIT Disclosures</h3>
-                <p className="terminal-subtitle" style={{ marginBottom: 8 }}>
-                  Official NSE exchange disclosures (`top-corp-info` &amp; `corporates-pit`). MF scheme counts, Delivery % (`403`), and Earnings Revisions remain in Trendlyne/Sharpely.
-                </p>
-                <table className="rrg-table">
+          {/* Sector-wise FPI Fortnightly Importer + Bulk/Block Deals */}
+          <div className="crisis-grid">
+            <div className="flows-panel">
+              <div className="portfolio-bar">
+                <h3>Sector-Wise FPI Fortnightly Flows (NSDL Import)</h3>
+                <div className="portfolio-actions">
+                  <label className="refresh-btn" style={{ cursor: 'pointer' }}>
+                    <Upload size={14} />
+                    <span>Upload CSV</span>
+                    <input type="file" accept=".csv,.tsv,.txt" onChange={handleCsvUpload} style={{ display: 'none' }} />
+                  </label>
+                  {sectorFpi.length > 0 && (
+                    <button type="button" className="refresh-btn" onClick={clearSectorFpi}>
+                      <Trash2 size={14} />
+                      <span>Clear</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+              <p className="terminal-subtitle" style={{ marginBottom: 8 }}>
+                NSDL (`fpi.nsdl.co.in`) blocks automated fetches. Paste fortnightly `Sector, Net_Cr` lines below to track sector FPI flows &amp; unlock all 6 accumulation filters in India RRG:
+              </p>
+              <div className="nsdl-form">
+                <div className="nsdl-row">
+                  <input
+                    type="text"
+                    placeholder="Fortnight period (e.g. 16–30 Nov 2026)"
+                    value={periodInput}
+                    onChange={(e) => setPeriodInput(e.target.value)}
+                    className="sidebar-search-input"
+                  />
+                  <button
+                    type="button"
+                    className="animate-btn"
+                    disabled={!pasteInput.trim()}
+                    onClick={() => handleApplyNsdlText(pasteInput)}
+                  >
+                    Save Sector Flows
+                  </button>
+                </div>
+                <textarea
+                  rows={2}
+                  className="ai-textarea"
+                  placeholder="Paste lines e.g.:&#10;Financial Services, 4250&#10;Information Technology, -1890"
+                  value={pasteInput}
+                  onChange={(e) => setPasteInput(e.target.value)}
+                />
+              </div>
+              {parseErr && <div className="refresh-banner err" style={{ marginTop: 8 }}>{parseErr}</div>}
+
+              {sectorFpi.length > 0 ? (
+                <table className="rrg-table" style={{ marginTop: 10 }}>
                   <thead>
                     <tr>
-                      <th>Stock</th>
-                      <th>Quarter</th>
-                      <th className="num-col">Promoter %</th>
-                      <th className="num-col">QoQ Δ</th>
-                      <th className="num-col">Public %</th>
+                      <th>NSDL Sector</th>
+                      <th>Period</th>
+                      <th>Linked RRG Indices</th>
+                      <th className="num-col">Net FPI (INR Cr)</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {flows.stockDisclosures.shareholdingSummary.map((s) => (
-                      <tr key={s.symbol}>
-                        <td><strong>{s.symbol}</strong></td>
-                        <td>{s.latestQuarter}</td>
-                        <td className="num-col">{s.promoterPct != null ? `${s.promoterPct.toFixed(2)}%` : '—'}</td>
-                        <td className={`num-col ${s.promoterChangeQoq != null && s.promoterChangeQoq > 0 ? 'pos-text' : s.promoterChangeQoq != null && s.promoterChangeQoq < 0 ? 'neg-text' : ''}`}>
-                          {s.promoterChangeQoq != null ? `${s.promoterChangeQoq >= 0 ? '+' : ''}${s.promoterChangeQoq.toFixed(2)}%` : '—'}
-                        </td>
-                        <td className="num-col">{s.publicPct != null ? `${s.publicPct.toFixed(2)}%` : '—'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-
-                {flows.stockDisclosures.insiderPit.length > 0 && (
-                  <>
-                    <h4 style={{ margin: '12px 0 6px', fontSize: 13 }}>Recent Promoter / Insider PIT Filings</h4>
-                    <table className="rrg-table">
-                      <thead>
-                        <tr>
-                          <th>Stock</th>
-                          <th>Acquirer / Insider</th>
-                          <th>Type</th>
-                          <th className="num-col">Shares</th>
-                          <th>Date</th>
+                    {[...sectorFpi]
+                      .sort((a, b) => b.netInvestmentCr - a.netInvestmentCr)
+                      .map((row, idx) => (
+                        <tr key={`${row.sector}-${idx}`}>
+                          <td><strong>{row.sector}</strong></td>
+                          <td>{row.period}</td>
+                          <td>{row.matchedRrgIds.length > 0 ? `${row.matchedRrgIds.length} mapped` : '—'}</td>
+                          <td className={`num-col ${row.netInvestmentCr >= 0 ? 'pos-text' : 'neg-text'}`}>
+                            <strong>
+                              {row.netInvestmentCr >= 0 ? '+' : ''}
+                              ₹{row.netInvestmentCr.toLocaleString('en-IN')} Cr
+                            </strong>
+                          </td>
                         </tr>
-                      </thead>
-                      <tbody>
-                        {flows.stockDisclosures.insiderPit.slice(0, 6).map((p, idx) => (
-                          <tr key={idx}>
-                            <td><strong>{p.symbol}</strong></td>
-                            <td>{p.acqName.slice(0, 26)}</td>
-                            <td>{p.mode || 'Disclosure'}</td>
-                            <td className="num-col">{p.qty}</td>
-                            <td>{p.date}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </>
-                )}
-              </div>
-
-              <div className="flows-panel">
-                <h3>NSE Daily Bulk &amp; Block Deals ({flows.stockDisclosures.asOfDate ?? 'Latest'}) &amp; Rel-Volume</h3>
-                <p className="terminal-subtitle" style={{ marginBottom: 8 }}>
-                  Exchange-reported large deals (`snapshot-capital-market-largedeal`). Relative volume below is strictly trading intensity context — NOT proof of institutional buying.
-                </p>
-                <table className="rrg-table">
-                  <thead>
-                    <tr>
-                      <th>Symbol</th>
-                      <th>Side</th>
-                      <th>Client</th>
-                      <th className="num-col">Qty</th>
-                      <th className="num-col">WATP ₹</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {flows.stockDisclosures.bulkDeals.slice(0, 7).map((b, idx) => (
-                      <tr key={idx}>
-                        <td><strong>{b.symbol}</strong></td>
-                        <td className={b.buySell === 'BUY' ? 'pos-text' : 'neg-text'}><strong>{b.buySell}</strong></td>
-                        <td>{b.clientName.slice(0, 24)}</td>
-                        <td className="num-col">{b.qty}</td>
-                        <td className="num-col">{b.watp}</td>
-                      </tr>
-                    ))}
+                      ))}
                   </tbody>
                 </table>
-
-                <h4 style={{ margin: '12px 0 6px', fontSize: 13 }}>Starter Watchlist 20D/60D Relative Volume (Context Only ≠ Net Flows)</h4>
-                <div className="rvol-chips">
-                  {flows.stockDisclosures.relativeVolume.map((rv) => (
-                    <span key={rv.symbol} className="basis-pill">
-                      {rv.symbol}: <strong>{rv.relVol20v60.toFixed(2)}x</strong> ({rv.asOfDate})
-                    </span>
-                  ))}
+              ) : (
+                <div className="empty-state" style={{ marginTop: 10 }}>
+                  No NSDL fortnightly sector data imported yet. Daily market-wide FII/DII &amp; India RRG sector rotation remain active.
                 </div>
-              </div>
+              )}
             </div>
 
-            <div className="unavailable-box">
-              <h3>Explicitly Unavailable / Gated Institutional Flow Feeds (Not Inferred From Price or AUM)</h3>
+            <div className="flows-panel">
+              <h3>NSE Bulk &amp; Block Deals ({flows.stockDisclosures.asOfDate ?? 'Latest'})</h3>
+              <p className="terminal-subtitle" style={{ marginBottom: 8 }}>
+                Exchange-reported institutional &amp; large block transactions (`snapshot-capital-market-largedeal`).
+              </p>
               <table className="rrg-table">
                 <thead>
                   <tr>
-                    <th>Flow Dataset</th>
-                    <th>Status</th>
-                    <th>Integrity Reason / Action</th>
+                    <th>Symbol</th>
+                    <th>Side</th>
+                    <th>Client</th>
+                    <th className="num-col">Qty</th>
+                    <th className="num-col">WATP ₹</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {flows.unavailable.map((u, idx) => (
+                  {flows.stockDisclosures.bulkDeals.slice(0, 8).map((b, idx) => (
                     <tr key={idx}>
-                      <td><strong>{u.name}</strong></td>
-                      <td><span className="status-pill unavail">{u.status}</span></td>
-                      <td>{u.note}</td>
+                      <td><strong>{b.symbol}</strong></td>
+                      <td className={b.buySell === 'BUY' ? 'pos-text' : 'neg-text'}><strong>{b.buySell}</strong></td>
+                      <td>{b.clientName.slice(0, 24)}</td>
+                      <td className="num-col">{b.qty}</td>
+                      <td className="num-col">{b.watp}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           </div>
-        )}
 
-        {subTab === 'cycle' && (
-          <div className="flows-stack">
-            <div className="note-banner">
-              <strong>Cycle Reading:</strong> Global growth stays moderate (US Industrial Production positive YoY), India macro remains resilient in WDI benchmarks while private non-financial credit expands strongly; watch Brent Crude &amp; USD/INR closely for imported inflation pressure.
-            </div>
-            <div className="macro-grid">
-              {cycleItems.map((m) => (
-                <IndicatorCard key={m.id} item={m} />
-              ))}
-            </div>
-            <div className="unavailable-box">
-              <h3>Unavailable / Proprietary Economic Cycle Indicators</h3>
-              <table className="rrg-table">
-                <thead>
-                  <tr>
-                    <th>Indicator</th>
-                    <th>Status</th>
-                    <th>Notes</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.unavailableEconomicCycle.map((u, idx) => (
-                    <tr key={idx}>
-                      <td><strong>{u.name}</strong></td>
-                      <td><span className="status-pill unavail">{u.status}</span></td>
-                      <td>{u.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {subTab === 'ratios' && (
-          <div>
-            {selectedRatio && (
-              <div className="ratio-spotlight">
-                <div className="ratio-spotlight-head">
-                  <div>
-                    <div className="ratio-spotlight-title">
-                      {selectedRatio.title} <span className="basis-pill">{selectedRatio.currency}</span>
-                      <span className={`trend-pill ${selectedRatio.trend === 'Uptrend' ? 'up' : selectedRatio.trend === 'Downtrend' ? 'down' : 'neutral'}`}>
-                        {selectedRatio.trend}
-                      </span>
-                    </div>
-                    <p className="ratio-purpose"><strong>Purpose:</strong> {selectedRatio.purpose}</p>
-                    <p className="ratio-purpose"><strong>Context:</strong> {selectedRatio.interpretation} (Descriptive context only — not an automatic signal.)</p>
-                  </div>
-                  <div className="ratio-stats-box">
-                    <div><span className="stat-k">Latest</span><strong className="stat-v">{selectedRatio.currentValue >= 100 ? selectedRatio.currentValue.toFixed(2) : selectedRatio.currentValue.toFixed(4)}</strong></div>
-                    <div><span className="stat-k">10W / 40W SMA</span><strong className="stat-v">{selectedRatio.sma10.toFixed(2)} / {selectedRatio.sma40.toFixed(2)}</strong></div>
-                    <div><span className="stat-k">Historical Percentile</span><strong className="stat-v">{formatOrdinal(selectedRatio.percentile)}</strong></div>
-                    <div><span className="stat-k">Source · Date</span><strong className="stat-v">{selectedRatio.source} · {selectedRatio.lastUpdated}</strong></div>
-                  </div>
-                </div>
-                <RatioChart ratio={selectedRatio} />
+          {/* Secondary Macro Context & Stock Disclosures Collapsed by Default */}
+          <details className="flows-panel">
+            <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 14 }}>
+              Secondary Context: India Cycle Indicators, Starter Stock Disclosures &amp; Unavailable Feeds (Expand)
+            </summary>
+            <div style={{ marginTop: 14 }}>
+              <div className="macro-grid">
+                {secondaryContext.map((m) => (
+                  <DriverCard key={m.id} item={m} />
+                ))}
               </div>
-            )}
 
-            <div className="ratio-grid">
-              {ratios.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  className={`ratio-card ${selectedRatio?.id === r.id ? 'selected' : ''}`}
-                  onClick={() => setSelectedRatioId(r.id)}
-                >
-                  <div className="ratio-card-top">
-                    <span className="ratio-card-title">{r.title}</span>
-                    <span className="basis-pill">{r.currency}</span>
-                  </div>
-                  <div className="ratio-card-val-row">
-                    <span className="ratio-card-val">{r.currentValue >= 100 ? r.currentValue.toFixed(2) : r.currentValue.toFixed(4)}</span>
-                    <span className={`trend-pill ${r.trend === 'Uptrend' ? 'up' : r.trend === 'Downtrend' ? 'down' : 'neutral'}`}>{r.trend}</span>
-                  </div>
-                  <div className="ratio-card-returns">
-                    <span>1M: <b className={r.change1M != null && r.change1M >= 0 ? 'pos-text' : 'neg-text'}>{fmtPct(r.change1M)}</b></span>
-                    <span>3M: <b className={r.change3M != null && r.change3M >= 0 ? 'pos-text' : 'neg-text'}>{fmtPct(r.change3M)}</b></span>
-                    <span>6M: <b className={r.change6M != null && r.change6M >= 0 ? 'pos-text' : 'neg-text'}>{fmtPct(r.change6M)}</b></span>
-                    <span>12M: <b className={r.change12M != null && r.change12M >= 0 ? 'pos-text' : 'neg-text'}>{fmtPct(r.change12M)}</b></span>
-                  </div>
-                  <div className="percentile-bar-wrap">
-                    <div className="percentile-bar-label">
-                      <span>Percentile Rank</span>
-                      <span>{formatOrdinal(r.percentile)}</span>
-                    </div>
-                    <div className="percentile-track">
-                      <div className="percentile-fill" style={{ width: `${Math.min(100, Math.max(2, r.percentile))}%` }} />
-                    </div>
-                  </div>
-                </button>
-              ))}
+              <div className="crisis-grid" style={{ marginTop: 14 }}>
+                <div className="flows-panel" style={{ marginTop: 0 }}>
+                  <h3>Starter `.NS` Promoter / Public Shareholding</h3>
+                  <table className="rrg-table">
+                    <thead>
+                      <tr>
+                        <th>Stock</th>
+                        <th>Quarter</th>
+                        <th className="num-col">Promoter %</th>
+                        <th className="num-col">QoQ Δ</th>
+                        <th className="num-col">Public %</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {flows.stockDisclosures.shareholdingSummary.map((s) => (
+                        <tr key={s.symbol}>
+                          <td><strong>{s.symbol}</strong></td>
+                          <td>{s.latestQuarter}</td>
+                          <td className="num-col">{s.promoterPct != null ? `${s.promoterPct.toFixed(2)}%` : '—'}</td>
+                          <td className="num-col">{s.promoterChangeQoq != null ? `${s.promoterChangeQoq >= 0 ? '+' : ''}${s.promoterChangeQoq.toFixed(2)}%` : '—'}</td>
+                          <td className="num-col">{s.publicPct != null ? `${s.publicPct.toFixed(2)}%` : '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="flows-panel" style={{ marginTop: 0 }}>
+                  <h3>Unavailable Free / External Feeds (Trendlyne &amp; Sharpely)</h3>
+                  <table className="rrg-table">
+                    <thead>
+                      <tr>
+                        <th>Dataset</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...flows.unavailable, ...data.unavailableEconomicCycle].map((u, idx) => (
+                        <tr key={idx}>
+                          <td><strong>{u.name}</strong></td>
+                          <td><span className="status-pill unavail">{u.status}</span></td>
+                          <td>{u.note}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
-          </div>
-        )}
+          </details>
+        </div>
       </div>
     </div>
   );

@@ -14,7 +14,6 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from generate_multi_asset_and_ratios import main as refresh_ma_and_ratios  # noqa: E402
 from generate_rrg_data import build_bootstrap_payload, refresh_official_prices  # noqa: E402
 from generate_terminal_intelligence import main as refresh_terminal  # noqa: E402
 from generate_world_rrg_data import build_world_bootstrap_payload, refresh_world_prices  # noqa: E402
@@ -23,8 +22,6 @@ HOST = "127.0.0.1"
 PORT = 8787
 BOOTSTRAP_PATH = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
 WORLD_BOOTSTRAP_PATH = ROOT / "src" / "data" / "worldIndicesBootstrap.json"
-MULTI_ASSET_PATH = ROOT / "src" / "data" / "multiAssetBootstrap.json"
-RATIOS_PATH = ROOT / "src" / "data" / "crossAssetRatios.json"
 TERMINAL_PATH = ROOT / "src" / "data" / "terminalIntelligence.json"
 
 
@@ -95,10 +92,8 @@ class RrgApiHandler(BaseHTTPRequestHandler):
         if self.path == "/api/terminal/refresh":
             try:
                 refresh_terminal()
-                refresh_ma_and_ratios()
                 term = json.loads(TERMINAL_PATH.read_text(encoding="utf-8"))
-                ratios = json.loads(RATIOS_PATH.read_text(encoding="utf-8"))
-                self._send_json(200, {"ok": True, "terminal": term, "ratios": ratios})
+                self._send_json(200, {"ok": True, "terminal": term})
             except Exception as exc:
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return

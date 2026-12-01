@@ -13,7 +13,13 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from rrg_math import classify_quadrant, compute_rrg_style_series, convert_to_usd, distinct_pct_1d
+from rrg_math import (
+    classify_quadrant,
+    compute_rrg_style_series,
+    compute_stocks_above_dma_series,
+    convert_to_usd,
+    distinct_pct_1d,
+)
 
 
 def test_classify_quadrant_handles_boundaries_consistently():
@@ -89,14 +95,7 @@ def test_generated_bootstraps_have_real_metadata_and_no_nans():
                 assert math.isfinite(pt["rsRatio"]) and math.isfinite(pt["rsMomentum"]) and math.isfinite(pt["price"])
 
 
-def test_ratios_terminal_and_crisis_payloads():
-    ratios = json.loads((ROOT / "src" / "data" / "crossAssetRatios.json").read_text())
-    assert len(ratios["ratios"]) == 9
-    for r in ratios["ratios"]:
-        assert math.isfinite(r["currentValue"])
-        assert 0.0 <= r["percentile"] <= 100.0
-        assert r["trend"] in {"Uptrend", "Downtrend", "Neutral / Inflecting"}
-
+def test_terminal_and_crisis_payloads():
     intel = json.loads((ROOT / "src" / "data" / "terminalIntelligence.json").read_text())
     assert len(intel["indicators"]) >= 20
     assert len(intel["institutionalFlows"]["cumulativeHorizons"]) == 5
@@ -104,6 +103,10 @@ def test_ratios_terminal_and_crisis_payloads():
     assert len(mr["globalStress"]) >= 3 and len(mr["indianStress"]) >= 2
     assert len(mr["valuations"]) == 4
     assert mr["regimeLabel"].startswith(("1.", "2.", "3.", "4.", "5."))
+    nb = mr["breadth"].get("nifty500Above200Dma")
+    assert nb is not None and len(nb["series"]) >= 250
+    for pt in nb["series"]:
+        assert 0 <= pt["aboveCount"] <= pt["evaluatedCount"]
 
     crisis = json.loads((ROOT / "src" / "data" / "crisisReplay.json").read_text())
     assert len(crisis["crises"]) == 5
@@ -118,3 +121,24 @@ def test_distinct_pct_1d_ignores_trailing_ffill_repeats():
     idx = pd.date_range("2026-11-26", periods=4, freq="D")
     s = pd.Series([150.0, 151.5, 151.5, 151.5], index=idx)
     assert distinct_pct_1d(s) == 1.0
+
+
+def test_compute_stocks_above_dma_series_counts_correctly_and_handles_short_histories():
+    idx = pd.date_range("2026-01-01", periods=10, freq="B")
+    df = pd.DataFrame(
+        {
+            "UP.NS": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],      # always above 5-DMA from day 5
+            "DOWN.NS": [20, 19, 18, 17, 16, 15, 14, 13, 12, 11],    # always below 5-DMA from day 5
+            "LATE.NS": [np.nan, np.nan, np.nan, np.nan, 10, 10, 10, 10, 11, 12],  # 5-DMA valid only on last 2 days
+        },
+        index=idx,
+    )
+    res = compute_stocks_above_dma_series(df, window=5, min_coverage=2)
+    # First 4 days have <5 valid points for all stocks -> skipped (6 output rows)
+    assert len(res) == 6
+    # Early days evaluate 2 stocks (UP above, DOWN below)
+    assert res[0]["aboveCount"] == 1
+    assert res[0]["evaluatedCount"] == 2
+    # Last 2 days evaluate 3 stocks (UP + LATE above, DOWN below)
+    assert res[-1]["aboveCount"] == 2
+    assert res[-1]["evaluatedCount"] == 3

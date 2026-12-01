@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Eye, EyeOff, ShieldAlert } from 'lucide-react';
 import { getBootstrapData, getWorldBootstrapData } from '../data/rrgData';
-import { formatOrdinal, getCrisisReplay, getCrossAssetRatios, getTerminalIntelligence } from '../data/terminalData';
+import { getCrisisReplay, getTerminalIntelligence } from '../data/terminalData';
 import { getQuadrant } from '../types/rrg';
 import type { CrisisRrgSnapshot } from '../types/terminal';
+import { MarketBreadthChart } from './MarketBreadthChart';
 
 const STRESS_CLASS: Record<string, string> = {
   Normal: 'stress-normal',
@@ -82,7 +83,6 @@ const CrisisMiniRrg: React.FC<{ snapshots: CrisisRrgSnapshot[] }> = ({ snapshots
 export const MarketRiskView: React.FC = () => {
   const intel = useMemo(() => getTerminalIntelligence(), []);
   const { crises } = useMemo(() => getCrisisReplay(), []);
-  const { ratios } = useMemo(() => getCrossAssetRatios(), []);
   const indiaBoot = useMemo(() => getBootstrapData(), []);
   const worldBoot = useMemo(() => getWorldBootstrapData(), []);
 
@@ -97,11 +97,14 @@ export const MarketRiskView: React.FC = () => {
   const summaryQa = useMemo(() => {
     const liq = intel.indicators.find((i) => i.id === 'US_NET_LIQUIDITY');
     const usM2 = intel.indicators.find((i) => i.id === 'M2SL');
-    const ecbM2 = intel.indicators.find((i) => i.id === 'ECB_EUR_M2');
     const fii = intel.institutionalFlows.fiiDiiDaily.find((r) => r.category.includes('FII'));
     const dii = intel.institutionalFlows.fiiDiiDaily.find((r) => r.category.includes('DII'));
-    const gGold = ratios.find((r) => r.id === 'gold_nifty50');
-    const gSilver = ratios.find((r) => r.id === 'silver_nifty50');
+    const goldInst = indiaBoot.instruments.find((i) => i.id === 'GOLD_BEES');
+    const silverInst = indiaBoot.instruments.find((i) => i.id === 'SILVER_BEES');
+    const gW = goldInst?.seriesByBenchmark?.NIFTY_50?.weekly.slice(-1)[0] ?? goldInst?.series.weekly.slice(-1)[0];
+    const gM = goldInst?.seriesByBenchmark?.NIFTY_50?.monthly.slice(-1)[0] ?? goldInst?.series.monthly.slice(-1)[0];
+    const sW = silverInst?.seriesByBenchmark?.NIFTY_50?.weekly.slice(-1)[0] ?? silverInst?.series.weekly.slice(-1)[0];
+    const sM = silverInst?.seriesByBenchmark?.NIFTY_50?.monthly.slice(-1)[0] ?? silverInst?.series.monthly.slice(-1)[0];
     const niftyPe = mr.valuations.find((v) => v.index === 'NIFTY 50')?.pe;
     const midPe = mr.valuations.find((v) => v.index === 'NIFTY MIDCAP 150')?.pe;
     const smallPe = mr.valuations.find((v) => v.index === 'NIFTY SMALLCAP 250')?.pe;
@@ -121,7 +124,7 @@ export const MarketRiskView: React.FC = () => {
     return [
       {
         q: '1. Is global liquidity expanding or contracting?',
-        a: `US Net Liquidity stands at ${liq?.latestValue ?? 'N/A'} Bn USD (13W Δ: ${liq && liq.delta >= 0 ? '+' : ''}${liq?.delta ?? 0} Bn USD as of ${liq?.observationDate ?? 'N/A'}). US M2 is ${usM2?.latestValue ?? 'N/A'}% YoY (${usM2?.observationDate ?? ''}) and ECB Eurozone M2 is ${ecbM2?.latestValue ?? 'N/A'}% YoY (${ecbM2?.observationDate ?? ''}).`,
+        a: `US Net Liquidity stands at ${liq?.latestValue ?? 'N/A'} Bn USD (13W Δ: ${liq && liq.delta >= 0 ? '+' : ''}${liq?.delta ?? 0} Bn USD as of ${liq?.observationDate ?? 'N/A'}). US M2 is ${usM2?.latestValue ?? 'N/A'}% YoY (${usM2?.observationDate ?? ''}).`,
       },
       {
         q: '2. Where is global capital rotating (World RRG USD)?',
@@ -129,23 +132,23 @@ export const MarketRiskView: React.FC = () => {
       },
       {
         q: '3. Is India attracting or losing foreign capital?',
-        a: `${fii ? `Latest NSE FII/FPI cash (${fii.date}): ${fii.netValueCr >= 0 ? '+' : ''}₹${fii.netValueCr.toLocaleString('en-IN')} Cr vs DII ${dii && dii.netValueCr >= 0 ? '+' : ''}₹${dii?.netValueCr.toLocaleString('en-IN') ?? 'N/A'} Cr.` : 'Latest NSE FII cash flow unavailable.'} Multi-month cumulative windows depend on daily accumulated local history (check CDSL fortnightly portal for sustained confirmation).`,
+        a: `${fii ? `Latest NSE FII/FPI cash (${fii.date}): ${fii.netValueCr >= 0 ? '+' : ''}₹${fii.netValueCr.toLocaleString('en-IN')} Cr vs DII ${dii && dii.netValueCr >= 0 ? '+' : ''}₹${dii?.netValueCr.toLocaleString('en-IN') ?? 'N/A'} Cr.` : 'Latest NSE FII cash flow unavailable.'} Import fortnightly NSDL sector data in Macro & Flows for sector-level confirmation.`,
       },
       {
         q: '4–5. Which Indian sectors show improving/leading relative strength?',
-        a: `Weekly Leading sectors vs Nifty 50: ${leadingSec.join(', ') || 'None'}. Improving sectors entering early leadership: ${improvingSec.join(', ') || 'None'}. Note: sectoral FPI inflows remain unconfirmed until CDSL sectoral data is parsed.`,
+        a: `Weekly Leading sectors vs Nifty 50: ${leadingSec.join(', ') || 'None'}. Improving sectors entering early leadership: ${improvingSec.join(', ') || 'None'}.`,
       },
       {
         q: '6. Is positioning supported by valuations & earnings?',
-        a: `NSE P/E snapshot: Nifty 50 at ${niftyPe ?? 'N/A'}x, Midcap 150 at ${midPe ?? 'N/A'}x, Smallcap 250 at ${smallPe ?? 'N/A'}x. High mid/small-cap multiples flag valuation sensitivity rather than immediate stress; verify consensus EPS revisions inside Trendlyne / Sharpely.`,
+        a: `NSE P/E snapshot: Nifty 50 at ${niftyPe ?? 'N/A'}x, Midcap 150 at ${midPe ?? 'N/A'}x, Smallcap 250 at ${smallPe ?? 'N/A'}x. Verify consensus EPS revisions inside Trendlyne / Sharpely.`,
       },
       {
         q: '7. Is the market environment risk-on or risk-off?',
-        a: `Rule-based regime: ${mr.regimeLabel}. Nifty 500 live A/D stands at ${mr.breadth.liveIndicesAd.find((x) => x.index === 'NIFTY 500')?.advances ?? 'N/A'} adv / ${mr.breadth.liveIndicesAd.find((x) => x.index === 'NIFTY 500')?.declines ?? 'N/A'} dec; ${mr.breadth.sectorIndexBreadth.pctAbove50Dma ?? 'N/A'}% of NSE indices trade above 50DMA.`,
+        a: `Rule-based regime: ${mr.regimeLabel}. Nifty 500 live A/D stands at ${mr.breadth.liveIndicesAd.find((x) => x.index === 'NIFTY 500')?.advances ?? 'N/A'} adv / ${mr.breadth.liveIndicesAd.find((x) => x.index === 'NIFTY 500')?.declines ?? 'N/A'} dec; ${mr.breadth.nifty500Above200Dma ? `${mr.breadth.nifty500Above200Dma.latestAboveCount}/${mr.breadth.nifty500Above200Dma.latestEvaluatedCount} Nifty 500 stocks` : `${mr.breadth.sectorIndexBreadth.pctAbove50Dma ?? 'N/A'}% of NSE indices`} trade above ${mr.breadth.nifty500Above200Dma ? '200 DMA' : '50DMA'}.`,
       },
       {
-        q: '8. Are gold and silver strengthening vs Indian equities?',
-        a: `Gold/Nifty 50 ratio trend: ${gGold?.trend ?? 'N/A'} (${formatOrdinal(gGold?.percentile ?? 0)} pct); Silver/Nifty 50 trend: ${gSilver?.trend ?? 'N/A'} (${formatOrdinal(gSilver?.percentile ?? 0)} pct). Watch India RRG's Gold BeES & Silver BeES weekly vs monthly divergence.`,
+        q: '8. Are gold and silver strengthening vs Nifty 50 (India RRG)?',
+        a: `Gold BeES vs Nifty 50 sits in ${gW ? `${getQuadrant(gW.rsRatio, gW.rsMomentum)} (${gW.rsRatio}/${gW.rsMomentum})` : 'N/A'} weekly vs ${gM ? `${getQuadrant(gM.rsRatio, gM.rsMomentum)} (${gM.rsRatio}/${gM.rsMomentum})` : 'N/A'} monthly. Silver BeES sits in ${sW ? `${getQuadrant(sW.rsRatio, sW.rsMomentum)} (${sW.rsRatio}/${sW.rsMomentum})` : 'N/A'} weekly vs ${sM ? `${getQuadrant(sM.rsRatio, sM.rsMomentum)} (${sM.rsRatio}/${sM.rsMomentum})` : 'N/A'} monthly.`,
       },
       {
         q: '9. Where are potential crowding or distribution signs?',
@@ -156,7 +159,7 @@ export const MarketRiskView: React.FC = () => {
         a: 'Monitor Leading/Improving Indian sectors and starter large-cap disclosures further inside Sharpely & Trendlyne rather than reacting to single-day moves. Retaining cash preserves optionality, while deploying capital into Zenith Homes carries operating, occupancy, and illiquidity risk (not risk-free).',
       },
     ];
-  }, [intel, mr, ratios, indiaBoot.instruments, worldBoot.instruments]);
+  }, [intel, mr, indiaBoot.instruments, worldBoot.instruments]);
 
   return (
     <div className="terminal-page">
@@ -287,9 +290,11 @@ export const MarketRiskView: React.FC = () => {
               </div>
             </div>
 
+            <MarketBreadthChart breadth={mr.breadth.nifty500Above200Dma} />
+
             <div className="crisis-grid">
               <div className="flows-panel">
-                <h3>3. Market Breadth (Live NSE Indices + Index-Level DMA Proxy)</h3>
+                <h3>3B. Live NSE Indices A/D &amp; Index-Level DMA Proxy</h3>
                 <p className="terminal-subtitle" style={{ marginBottom: 8 }}>
                   {mr.breadth.sectorIndexBreadth.disclosure}
                 </p>

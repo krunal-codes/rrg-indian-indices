@@ -15,8 +15,6 @@
    ```
 
 ## Browser Smoke Checks (`http://localhost:5175/` + `127.0.0.1:8787`)
-- **4 Tabs Only**: Confirm `India RRG`, `World RRG`, `Macro & Flows`, `Market Risk`.
-- **India RRG**: `Gold BeES`, `Silver BeES` + Feb/Mar 2025 slider continuity + 6 non-signal Research Watchlists.
-- **World RRG**: `Global Macro Proxies` watchlist + `USD | Local` toggle.
-- **Macro & Flows**: Liquidity (`US Net Liq`, `ECB M2`, `DFII10`), Capital Tracker (`1W–1Y` bars, FII/DII, Bulk/Block/PIT/Shareholding), Cycle, and 9 Ratios.
-- **Market Risk**: `Moderate risk-on`, 5 pillars (Stress, Breadth, P/E Valuations), 10 Q&A assessment, and 5 Historical Crises (`2008–2022`).
+- **4 Tabs Only**: `India RRG`, `World RRG`, `Macro & Flows`, `Market Risk`.
+- **`Macro & Flows`**: Verify 6 core FII drivers, cumulative & daily NSE FII/DII flows, NSE Bulk Deals, collapsed Secondary Context accordion, and NSDL Sector FPI paste/CSV import + `India RRG` dynamic 2 ↔ 6 research filter unlock.
+- **`Market Risk`**: Verify 5 risk pillars, 5-level Regime Classifier, Q8 `Gold BeES`/`Silver BeES` RRG summary, and 5 Historical Crises (`2008–2022`).

@@ -9,6 +9,7 @@ import type {
   Timeframe,
 } from '../types/rrg';
 import { getQuadrant, pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
+import { loadSavedNsdlSectorFpi } from '../data/terminalData';
 import { IndiaFlag } from './IndiaFlag';
 
 interface RrgSidebarProps {
@@ -114,8 +115,23 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
     const sectors = allInstruments.filter(
       (i) => i.assetType === 'Index' && i.watchlist === 'Sectoral',
     );
+    const nsdlRows = loadSavedNsdlSectorFpi();
+    const inflowIds = new Set<string>();
+    const outflowIds = new Set<string>();
+    for (const row of nsdlRows) {
+      for (const id of row.matchedRrgIds) {
+        if (row.netInvestmentCr > 0) inflowIds.add(id);
+        else if (row.netInvestmentCr < 0) outflowIds.add(id);
+      }
+    }
+
+    const earlyAccum: string[] = [];
+    const sustainedLead: string[] = [];
+    const distrib: string[] = [];
     const improvingNoFlow: string[] = [];
+    const inflowNoRs: string[] = [];
     const crowdedLeading: string[] = [];
+
     for (const s of sectors) {
       const { endPoint: pt } = resolveSeriesWindow(
         s.series[timeframe],
@@ -124,16 +140,31 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
       );
       if (!pt) continue;
       const q = getQuadrant(pt.rsRatio, pt.rsMomentum);
-      if (q === 'Improving') improvingNoFlow.push(s.id);
+      const hasInflow = inflowIds.has(s.id);
+      const hasOutflow = outflowIds.has(s.id);
+
+      if (q === 'Improving' && hasInflow) earlyAccum.push(s.id);
+      else if (q === 'Improving') improvingNoFlow.push(s.id);
       if (q === 'Leading' && pt.rsRatio >= 103.5) crowdedLeading.push(s.id);
+      if (q === 'Leading' && hasInflow) sustainedLead.push(s.id);
+      if ((q === 'Weakening' || q === 'Lagging') && hasOutflow) distrib.push(s.id);
+      if ((q === 'Weakening' || q === 'Lagging') && hasInflow) inflowNoRs.push(s.id);
     }
+
+    if (nsdlRows.length === 0) {
+      return [
+        { label: 'Improving Sectors (Early RS)', ids: improvingNoFlow, note: 'Improving RS vs Nifty 50; import NSDL FPI in Macro & Flows for flow confirmation' },
+        { label: 'Stretched Leading Sectors (RS ≥ 103.5)', ids: crowdedLeading, note: 'Leading & stretched; check valuations/earnings in Sharpely/Trendlyne' },
+      ];
+    }
+
     return [
-      { label: 'Potential early accumulation', ids: [] as string[], note: 'Requires CDSL sector flows' },
-      { label: 'Sustained institutional leadership', ids: [] as string[], note: 'Requires CDSL sector flows' },
-      { label: 'Potential institutional distribution', ids: [] as string[], note: 'Requires CDSL sector flows' },
-      { label: 'Improving RS without confirmed inflows', ids: improvingNoFlow, note: 'Improving RS vs Nifty 50; flow pending CDSL' },
-      { label: 'Inflows without improving RS', ids: [] as string[], note: 'Requires CDSL sector flows' },
-      { label: 'Potentially crowded trades (RS ≥ 103.5)', ids: crowdedLeading, note: 'Leading & stretched; check Trendlyne/Sharpely' },
+      { label: 'Potential early accumulation', ids: earlyAccum, note: 'Improving RS + positive NSDL FPI inflow' },
+      { label: 'Sustained institutional leadership', ids: sustainedLead, note: 'Leading RS + positive NSDL FPI inflow' },
+      { label: 'Potential institutional distribution', ids: distrib, note: 'Weakening/Lagging RS + NSDL FPI outflow' },
+      { label: 'Improving RS without inflows', ids: improvingNoFlow, note: 'Improving RS without confirmed NSDL inflow' },
+      { label: 'Inflows without improving RS', ids: inflowNoRs, note: 'NSDL FPI inflow despite Weakening/Lagging RS' },
+      { label: 'Potentially crowded (RS ≥ 103.5)', ids: crowdedLeading, note: 'Stretched Leading; verify in Sharpely/Trendlyne' },
     ];
   }, [universe, activeTab, allInstruments, timeframe, windowEndIndex]);
 

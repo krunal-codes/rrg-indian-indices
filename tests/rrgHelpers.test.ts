@@ -34,7 +34,6 @@ import path from 'node:path';
 test('generated terminal JSON payloads pass structural & quadrant invariants', () => {
   const root = path.resolve(import.meta.dirname, '..');
   const world = JSON.parse(fs.readFileSync(path.join(root, 'src/data/worldIndicesBootstrap.json'), 'utf8'));
-  const ratios = JSON.parse(fs.readFileSync(path.join(root, 'src/data/crossAssetRatios.json'), 'utf8'));
   const intel = JSON.parse(fs.readFileSync(path.join(root, 'src/data/terminalIntelligence.json'), 'utf8'));
   const crisis = JSON.parse(fs.readFileSync(path.join(root, 'src/data/crisisReplay.json'), 'utf8'));
 
@@ -42,8 +41,11 @@ test('generated terminal JSON payloads pass structural & quadrant invariants', (
     i.categories?.includes('Global Macro Proxies'),
   );
   assert.ok(macroProxies.length >= 9);
-  assert.equal(ratios.ratios.length, 9);
   assert.equal(intel.marketRisk.valuations.length, 4);
+  assert.ok(intel.marketRisk.breadth.nifty500Above200Dma);
+  assert.ok(intel.marketRisk.breadth.nifty500Above200Dma.series.length >= 250);
+  const lastBreadth = intel.marketRisk.breadth.nifty500Above200Dma.series.at(-1);
+  assert.ok(lastBreadth && lastBreadth.aboveCount >= 0 && lastBreadth.aboveCount <= lastBreadth.evaluatedCount);
   assert.equal(crisis.crises.length, 5);
 
   for (const c of crisis.crises) {

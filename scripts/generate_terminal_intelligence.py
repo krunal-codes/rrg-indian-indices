@@ -14,14 +14,21 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 FII_DII_CACHE = ROOT / "data" / "nse_fii_dii_history.csv"
+NIFTY500_CONSTITUENTS_CACHE = ROOT / "data" / "nifty500_constituents.csv"
 INDIA_INDICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "official_daily_prices.csv.gz"
 STOCKS_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "india_stocks_daily.csv.gz"
+NIFTY500_PRICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
 OUT_TERMINAL = ROOT / "src" / "data" / "terminalIntelligence.json"
 OUT_CRISIS = ROOT / "src" / "data" / "crisisReplay.json"
 
 sys.path.insert(0, str(SCRIPTS))
 from generate_rrg_data import format_sharpely_date  # noqa: E402
-from rrg_math import classify_quadrant, compute_rrg_style_series, convert_to_usd  # noqa: E402
+from rrg_math import (  # noqa: E402
+    classify_quadrant,
+    compute_rrg_style_series,
+    compute_stocks_above_dma_series,
+    convert_to_usd,
+)
 
 NSE_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 
@@ -383,10 +390,148 @@ def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[li
             "pctAbove200Dma": round((above200 / valid_200) * 100.0, 1) if valid_200 else None,
             "near52WHighCount": near52hi,
             "near52WLowCount": near52lo,
-            "disclosure": "Index-level breadth across 103 NSE indices; stock-level historical Nifty 500 constituents omitted to prevent survivorship bias.",
+            "disclosure": "Index-level breadth across 103 NSE indices.",
         }
 
-    return valuations, {"liveIndicesAd": live_ad, "sectorIndexBreadth": index_breadth}
+    nifty500_breadth = _fetch_nifty500_200dma_breadth()
+    return valuations, {
+        "liveIndicesAd": live_ad,
+        "sectorIndexBreadth": index_breadth,
+        "nifty500Above200Dma": nifty500_breadth,
+    }
+
+
+def _fetch_nifty500_constituents() -> list[str]:
+    """Fetch official Nifty 500 symbols from niftyindices.com with local CSV cache fallback."""
+    url = "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv"
+    df_const: pd.DataFrame | None = None
+    try:
+        resp = requests.get(url, headers={"User-Agent": NSE_UA}, timeout=15)
+        if resp.status_code == 200 and "Symbol" in resp.text:
+            from io import StringIO
+            parsed = pd.read_csv(StringIO(resp.text))
+            if "Symbol" in parsed.columns and len(parsed) >= 400:
+                NIFTY500_CONSTITUENTS_CACHE.parent.mkdir(parents=True, exist_ok=True)
+                NIFTY500_CONSTITUENTS_CACHE.write_text(resp.text, encoding="utf-8")
+                df_const = parsed
+    except Exception:
+        pass
+
+    if df_const is None and NIFTY500_CONSTITUENTS_CACHE.exists():
+        df_const = pd.read_csv(NIFTY500_CONSTITUENTS_CACHE)
+
+    if df_const is None or "Symbol" not in df_const.columns:
+        return []
+
+    syms: list[str] = []
+    seen: set[str] = set()
+    for raw in df_const["Symbol"].dropna().astype(str):
+        sym = raw.strip().upper()
+        if not sym or "DUMMY" in sym or sym in seen:
+            continue
+        seen.add(sym)
+        syms.append(f"{sym}.NS")
+    return syms
+
+
+def _fetch_nifty500_200dma_breadth(max_history_days: int = 540) -> dict | None:
+    """Compute historical daily count of Nifty 500 constituents trading above 200 DMA."""
+    tickers = _fetch_nifty500_constituents()
+    cached_df: pd.DataFrame | None = None
+    if NIFTY500_PRICES_CACHE.exists():
+        try:
+            cached_df = pd.read_csv(NIFTY500_PRICES_CACHE, index_col=0, parse_dates=True).sort_index()
+        except Exception:
+            cached_df = None
+
+    if not tickers and cached_df is not None:
+        tickers = list(cached_df.columns)
+    if not tickers:
+        return None
+
+    need_full = (
+        cached_df is None
+        or cached_df.empty
+        or len(cached_df) < 650
+        or len(set(tickers) & set(cached_df.columns)) < 400
+    )
+    stale_days = (
+        999
+        if cached_df is None or cached_df.empty
+        else int((pd.Timestamp.today().normalize() - pd.Timestamp(cached_df.index.max()).normalize()).days)
+    )
+    period = "3y" if need_full or stale_days > 40 else "1mo"
+
+    try:
+        import yfinance as yf  # noqa: PLC0415
+
+        frames: list[pd.DataFrame] = []
+        for i in range(0, len(tickers), 125):
+            chunk = tickers[i : i + 125]
+            raw = yf.download(
+                chunk,
+                period=period,
+                interval="1d",
+                auto_adjust=True,
+                progress=False,
+                threads=True,
+            )
+            if raw is None or raw.empty:
+                continue
+            if isinstance(raw.columns, pd.MultiIndex):
+                close = raw["Close"] if "Close" in raw.columns.get_level_values(0) else pd.DataFrame()
+            else:
+                close = raw[["Close"]].rename(columns={"Close": chunk[0]}) if "Close" in raw.columns else pd.DataFrame()
+            if not close.empty:
+                frames.append(close)
+
+        if frames:
+            fresh = pd.concat(frames, axis=1)
+            fresh.index = pd.to_datetime(fresh.index).tz_localize(None)
+            fresh = fresh.loc[:, ~fresh.columns.duplicated()].dropna(how="all", axis=1)
+            if cached_df is not None and not cached_df.empty and period == "1mo":
+                cached_clean = cached_df.copy()
+                cached_clean.index = pd.to_datetime(cached_clean.index).tz_localize(None)
+                combined = fresh.combine_first(cached_clean).sort_index()
+            else:
+                combined = fresh.sort_index()
+            # Keep trailing ~3.3 years (~820 trading days) to sustain 2Y+ of 200-DMA points
+            combined = combined.iloc[-820:]
+            NIFTY500_PRICES_CACHE.parent.mkdir(parents=True, exist_ok=True)
+            combined.to_csv(NIFTY500_PRICES_CACHE, compression="gzip")
+            cached_df = combined
+    except Exception:
+        pass
+
+    if cached_df is None or cached_df.empty:
+        return None
+
+    eval_cols = [c for c in tickers if c in cached_df.columns]
+    if not eval_cols:
+        eval_cols = list(cached_df.columns)
+    series = compute_stocks_above_dma_series(cached_df[eval_cols], window=200)
+    if not series:
+        return None
+    if len(series) > max_history_days:
+        series = series[-max_history_days:]
+
+    latest = series[-1]
+    return {
+        "universe": "NIFTY 500",
+        "dmaWindow": 200,
+        "constituentCount": len(tickers),
+        "latestDate": latest["date"],
+        "latestAboveCount": latest["aboveCount"],
+        "latestEvaluatedCount": latest["evaluatedCount"],
+        "source": "niftyindices.com + Yahoo Finance",
+        "disclosure": (
+            "Daily count of current Nifty 500 constituents trading strictly above their 200 DMA. "
+            "Historical points reflect the current constituent basket (semi-annual index rebalances "
+            "are not retroactively adjusted), and stocks with fewer than 200 trading days on a "
+            "given date are excluded from that day's evaluated count."
+        ),
+        "series": series,
+    }
 
 
 def _stress_level(val: float, monitor: float, elevated: float, severe: float, inverted: bool = False) -> str:
@@ -628,6 +773,12 @@ def main() -> None:
     vix_v = float(mkt_hist["^VIX"].iloc[-1]) if "^VIX" in mkt_hist else 18.0
     liq_d = latest_map.get("US_NET_LIQUIDITY", {}).get("delta", 0.0)
     b50 = breadth.get("sectorIndexBreadth", {}).get("pctAbove50Dma")
+    n500_200 = breadth.get("nifty500Above200Dma")
+    n500_detail = (
+        f"Nifty 500 >200DMA: {n500_200['latestAboveCount']}/{n500_200['latestEvaluatedCount']} stocks; "
+        if n500_200
+        else ""
+    )
     nifty_pe = next((v["pe"] for v in valuations if v["index"] == "NIFTY 50" and v["pe"] is not None), None)
     latest_fii = next((x for x in reversed(fii_hist) if "FII" in x["category"]), None)
 
@@ -638,7 +789,7 @@ def main() -> None:
         {"pillar": "Global & US Liquidity", "status": "Expanding" if liq_d > 50 else ("Contracting" if liq_d < -50 else "Neutral / Steady"), "detail": f"US Net Liquidity 13W change: {liq_d:+.1f} Bn USD; US M2 & Euro M2 live."},
         {"pillar": "Global & Indian Stress", "status": "Elevated" if stress_elev > 0 else ("Mixed / Monitor" if mon_cnt > 0 else "Benign"), "detail": f"VIX {vix_v:.2f}, India VIX {indian_stress[0]['value'] if indian_stress else 'N/A'}, HY OAS {hy_v:.2f}%."},
         {"pillar": "Foreign & Domestic Capital Flows", "status": "FII Supportive" if (latest_fii and latest_fii["netValueCr"] > 0) else "Mixed / Outflow Caution", "detail": f"Latest NSE FII net ({latest_fii['date'] if latest_fii else 'N/A'}): {latest_fii['netValueCr'] if latest_fii else 'N/A'} Cr."},
-        {"pillar": "Market Breadth", "status": "Broad" if (b50 is not None and b50 >= 60) else ("Narrow" if (b50 is not None and b50 < 40) else "Selective / Mixed"), "detail": f"NSE Index Breadth >50DMA: {b50}% (proxy; stock breadth survivorship disclosed)."},
+        {"pillar": "Market Breadth", "status": "Broad" if (b50 is not None and b50 >= 60) else ("Narrow" if (b50 is not None and b50 < 40) else "Selective / Mixed"), "detail": f"{n500_detail}NSE Index Breadth >50DMA: {b50}%."},
         {"pillar": "Valuations & Earnings", "status": "Moderate-to-Elevated" if (nifty_pe and nifty_pe >= 22) else "Reasonable", "detail": f"Nifty 50 P/E: {nifty_pe or 'Unavailable'}. Consensus earnings revisions checked externally in Trendlyne/Sharpely."},
     ]
 

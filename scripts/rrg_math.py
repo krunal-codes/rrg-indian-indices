@@ -102,3 +102,60 @@ def distinct_pct_1d(series: pd.Series) -> float:
         return 0.0
     return round(((curr / prev) - 1.0) * 100.0, 2)
 
+
+def compute_stocks_above_dma_series(
+    close_df: pd.DataFrame,
+    window: int = 200,
+    min_coverage: int | None = None,
+) -> list[dict]:
+    """Compute daily count of stocks trading strictly above their N-day SMA.
+
+    Only stocks with at least ``window`` valid non-NaN closes on a given date
+    are included in that date's ``evaluatedCount`` denominator.
+    """
+    if close_df.empty or close_df.shape[1] == 0:
+        return []
+
+    df = close_df.copy()
+    df.index = pd.to_datetime(df.index)
+    df = df.sort_index()
+    df = df[~df.index.duplicated(keep="last")]
+
+    threshold = (
+        min_coverage
+        if min_coverage is not None
+        else max(1, min(100, df.shape[1] // 3))
+    )
+    row_valid = df.notna().sum(axis=1)
+    df = df.loc[row_valid >= threshold]
+    if df.empty:
+        return []
+
+    above_series: dict[str, pd.Series] = {}
+    for col in df.columns:
+        s = pd.to_numeric(df[col], errors="coerce").dropna()
+        if len(s) < window:
+            continue
+        sma = s.rolling(window=window, min_periods=window).mean()
+        above_series[col] = (s > sma).where(sma.notna())
+
+    if not above_series:
+        return []
+
+    above_df = pd.DataFrame(above_series, index=df.index)
+    eval_counts = above_df.notna().sum(axis=1)
+    above_counts = (above_df == True).sum(axis=1)  # noqa: E712
+
+    out: list[dict] = []
+    for dt in df.index:
+        ev = int(eval_counts.loc[dt])
+        if ev <= 0:
+            continue
+        out.append({
+            "date": str(pd.Timestamp(dt).date()),
+            "aboveCount": int(above_counts.loc[dt]),
+            "evaluatedCount": ev,
+        })
+    return out
+
+

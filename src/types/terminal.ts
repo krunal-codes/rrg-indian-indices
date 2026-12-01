@@ -6,35 +6,11 @@ export type TerminalModule =
   | 'macro-flows'
   | 'market-risk';
 
-export interface RatioPoint {
-  date: string;
-  value: number;
-  sma10: number | null;
-  sma40: number | null;
-}
-
-export interface CrossAssetRatio {
-  id: string;
-  title: string;
-  purpose: string;
-  interpretation: string;
-  currency: string;
-  source: string;
-  lastUpdated: string;
-  currentValue: number;
-  change1M: number | null;
-  change3M: number | null;
-  change6M: number | null;
-  change12M: number | null;
-  percentile: number;
-  sma10: number;
-  sma40: number;
-  trend: string;
-  series: RatioPoint[];
-}
-
-export interface CrossAssetRatiosPayload {
-  ratios: CrossAssetRatio[];
+export interface SectorFpiFlowRow {
+  sector: string;
+  netInvestmentCr: number;
+  period: string;
+  matchedRrgIds: string[];
 }
 
 export interface MacroSeriesPoint {
@@ -162,6 +138,24 @@ export interface SectorIndexBreadth {
   disclosure: string;
 }
 
+export interface StockBreadthPoint {
+  date: string;
+  aboveCount: number;
+  evaluatedCount: number;
+}
+
+export interface Nifty500Breadth200Dma {
+  universe: string;
+  dmaWindow: number;
+  constituentCount: number;
+  latestDate: string;
+  latestAboveCount: number;
+  latestEvaluatedCount: number;
+  source: string;
+  disclosure: string;
+  series: StockBreadthPoint[];
+}
+
 export interface PillarAssessment {
   pillar: string;
   status: string;
@@ -193,6 +187,7 @@ export interface TerminalIntelligencePayload {
     breadth: {
       liveIndicesAd: LiveAdRow[];
       sectorIndexBreadth: SectorIndexBreadth;
+      nifty500Above200Dma?: Nifty500Breadth200Dma | null;
     };
     valuations: ValuationRow[];
     earningsRiskNote: string;
