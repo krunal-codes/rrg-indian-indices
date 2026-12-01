@@ -23,14 +23,30 @@ interface RrgSidebarProps {
   onAddInstruments: (ids: string[]) => void;
   onRemoveInstrument: (id: string) => void;
   onAddWatchlist: (watchlistName: string) => void;
+  customWatchlists?: Array<{ name: string; ids: string[] }>;
+  onSaveCustomWatchlist?: (name: string) => void;
+  onDeleteCustomWatchlist?: (name: string) => void;
 }
 
 const INDIA_ASSET_TABS: AssetType[] = ['Index', 'Stock', 'ETF'];
 const WORLD_ASSET_TABS: AssetType[] = ['Index', 'ETF'];
 const INDEX_WATCHLIST_CHIPS = ['Broad Market', 'Sectoral', 'Thematic', 'Strategy'];
 const ETF_WATCHLIST_CHIPS = ['Alternative Assets'];
-const WORLD_INDEX_CHIPS = ['All Markets', 'Americas', 'Europe', 'Asia-Pacific'];
-const WORLD_ETF_CHIPS = ['Commodities'];
+const WORLD_CATEGORY_CHIPS = [
+  'All Markets',
+  'Americas',
+  'Europe',
+  'Asia-Pacific',
+  'Emerging Markets',
+  'Precious Metals',
+  'Industrial Commodities',
+  'Energy',
+  'Government Bonds',
+  'Corporate Bonds',
+  'Currencies',
+  'Risk Assets',
+  'Defensive Assets',
+];
 
 const QUADRANT_PILL_CLASS: Record<Quadrant, string> = {
   Leading: 'pill-leading',
@@ -51,16 +67,18 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
   onAddInstruments,
   onRemoveInstrument,
   onAddWatchlist,
+  customWatchlists = [],
+  onSaveCustomWatchlist,
+  onDeleteCustomWatchlist,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
+  const [newWatchlistName, setNewWatchlistName] = useState('');
 
   const assetTabs = universe === 'world' ? WORLD_ASSET_TABS : INDIA_ASSET_TABS;
   const chips =
     universe === 'world'
-      ? activeTab === 'Index'
-        ? WORLD_INDEX_CHIPS
-        : WORLD_ETF_CHIPS
+      ? WORLD_CATEGORY_CHIPS
       : activeTab === 'Index'
         ? INDEX_WATCHLIST_CHIPS
         : ETF_WATCHLIST_CHIPS;
@@ -73,7 +91,7 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return allInstruments.filter((inst) => {
-      if (inst.assetType !== activeTab) return false;
+      if (universe !== 'world' && inst.assetType !== activeTab) return false;
       if (selectedIds.has(inst.id)) return false;
       if (!q) return true;
       return (
@@ -146,8 +164,8 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         ) : (
           <div className="watchlist-section">
             <div className="watchlist-title">
-              {universe === 'world' && activeTab === 'Index'
-                ? 'Quickly load markets by region:'
+              {universe === 'world'
+                ? 'Quickly load by category:'
                 : 'Quickly add from your watchlists:'}
             </div>
             <div className="watchlist-chips">
@@ -162,6 +180,58 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 </button>
               ))}
             </div>
+            {onSaveCustomWatchlist && (
+              <div className="custom-wl-box">
+                <div className="custom-wl-row">
+                  <input
+                    type="text"
+                    className="custom-wl-input"
+                    placeholder="Save current selection..."
+                    value={newWatchlistName}
+                    onChange={(e) => setNewWatchlistName(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="custom-wl-save"
+                    disabled={!newWatchlistName.trim() || selectedInstruments.length === 0}
+                    onClick={() => {
+                      const trimmed = newWatchlistName.trim();
+                      if (!trimmed) return;
+                      onSaveCustomWatchlist(trimmed);
+                      setNewWatchlistName('');
+                    }}
+                  >
+                    Save
+                  </button>
+                </div>
+                {customWatchlists.length > 0 && (
+                  <div className="watchlist-chips" style={{ marginTop: 6 }}>
+                    {customWatchlists.map((wl) => (
+                      <span key={wl.name} className="custom-wl-chip">
+                        <button
+                          type="button"
+                          className="custom-wl-load"
+                          onClick={() => onAddInstruments(wl.ids)}
+                          title={`Load ${wl.ids.length} items`}
+                        >
+                          {wl.name}
+                        </button>
+                        {onDeleteCustomWatchlist && (
+                          <button
+                            type="button"
+                            className="custom-wl-del"
+                            aria-label={`Delete watchlist ${wl.name}`}
+                            onClick={() => onDeleteCustomWatchlist(wl.name)}
+                          >
+                            <X size={11} />
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         )}
 

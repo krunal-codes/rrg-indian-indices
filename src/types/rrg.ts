@@ -27,6 +27,7 @@ export interface RrgInstrument {
   yfTicker: string;
   assetType: AssetType;
   watchlist?: string;
+  categories?: string[];
   flag?: string;
   currency?: string;
   returnBasis?: ReturnBasis;

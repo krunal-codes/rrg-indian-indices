@@ -337,13 +337,62 @@ export function App() {
     });
   };
 
+  const [customWatchlistsByUniverse, setCustomWatchlistsByUniverse] = useState<
+    Record<RrgUniverse, Array<{ name: string; ids: string[] }>>
+  >(() => {
+    try {
+      const raw = window.localStorage.getItem('rrg_custom_watchlists_v1');
+      if (raw) return JSON.parse(raw);
+    } catch {
+      // ignore storage errors
+    }
+    return { india: [], world: [] };
+  });
+
+  const saveWatchlist = (name: string) => {
+    const ids = [...selectedIds];
+    setCustomWatchlistsByUniverse((prev) => {
+      const filtered = prev[universe].filter((w) => w.name !== name);
+      const next = {
+        ...prev,
+        [universe]: [...filtered, { name, ids }],
+      };
+      try {
+        window.localStorage.setItem('rrg_custom_watchlists_v1', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  const deleteWatchlist = (name: string) => {
+    setCustomWatchlistsByUniverse((prev) => {
+      const next = {
+        ...prev,
+        [universe]: prev[universe].filter((w) => w.name !== name),
+      };
+      try {
+        window.localStorage.setItem('rrg_custom_watchlists_v1', JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
   const handleAddWatchlist = (watchlistName: string) => {
     const matches = allInstruments
-      .filter(
-        (inst) =>
-          inst.assetType === activeTab &&
-          (watchlistName === 'All Markets' || inst.watchlist === watchlistName),
-      )
+      .filter((inst) => {
+        if (universe === 'world') {
+          return (
+            watchlistName === 'All Markets' ||
+            inst.watchlist === watchlistName ||
+            inst.categories?.includes(watchlistName)
+          );
+        }
+        return inst.assetType === activeTab && inst.watchlist === watchlistName;
+      })
       .map((inst) => inst.id);
     setSelectedByUniverse((prev) => ({
       ...prev,
@@ -776,6 +825,9 @@ export function App() {
           onAddInstruments={handleAddInstruments}
           onRemoveInstrument={handleRemoveInstrument}
           onAddWatchlist={handleAddWatchlist}
+          customWatchlists={customWatchlistsByUniverse[universe]}
+          onSaveCustomWatchlist={saveWatchlist}
+          onDeleteCustomWatchlist={deleteWatchlist}
         />
       </div>
     </div>

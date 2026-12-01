@@ -76,11 +76,11 @@ def test_generated_bootstraps_have_real_metadata_and_no_nans():
     ai_cat = next(i for i in india["instruments"] if i["id"] == "NIFTY_AI_CATALYSTS")
     assert ai_cat["dataStatus"] == "short_window"
 
-    assert len(world["instruments"]) == 20
+    assert len(world["instruments"]) == 51
     assert "benchmarksLocal" in world
     for inst in world["instruments"]:
         assert "localSeries" in inst
-        assert inst["returnBasis"] in {"PR", "TR", "ETF"}
+        assert inst["returnBasis"] in {"PR", "TR", "ETF", "FX", "FUT"}
         for tf in ("weekly", "monthly"):
             for pt in inst["series"][tf]:
                 assert math.isfinite(pt["rsRatio"]) and math.isfinite(pt["rsMomentum"]) and math.isfinite(pt["price"])
