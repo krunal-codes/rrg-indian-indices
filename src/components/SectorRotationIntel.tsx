@@ -39,23 +39,11 @@ function fmtInrCr(v: number | null): string {
   return v > 0 ? `+₹${absStr}` : v < 0 ? `-₹${absStr}` : '₹0';
 }
 
-function headingClass(deg: number, speed: number): string {
-  if (speed < 1e-4) return 'hd-flat';
-  if (deg >= 0 && deg <= 90) return 'hd-ne';
-  if (deg >= 150 && deg <= 300) return 'hd-sw';
-  return 'hd-flat';
-}
-
-function compassArrow(deg: number, speed: number): string {
-  if (speed < 1e-4) return '•';
-  if (deg < 22.5 || deg >= 337.5) return '↑';
-  if (deg < 67.5) return '↗';
-  if (deg < 112.5) return '→';
-  if (deg < 157.5) return '↘';
-  if (deg < 202.5) return '↓';
-  if (deg < 247.5) return '↙';
-  if (deg < 292.5) return '←';
-  return '↖';
+function headingColor(deg: number, speed: number): string {
+  if (speed < 1e-4) return '#64748b';
+  if (deg >= 0 && deg <= 90) return '#059669';
+  if (deg >= 150 && deg <= 300) return '#dc2626';
+  return '#475569';
 }
 
 function breadthColor(pct: number | null): string {
@@ -69,6 +57,22 @@ function patternClass(p: string): string {
   if (p.includes('Deteriorat') || p.includes('Failed')) return 'pat-warn';
   return 'pat-bull';
 }
+
+/** Crisp 22x22 SVG compass gauge rotated clockwise from North = 0° */
+const MiniCompass: React.FC<{ deg: number; speed: number }> = ({ deg, speed }) => {
+  const color = headingColor(deg, speed);
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" className="rot-compass-svg" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.2" />
+      <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#e2e8f0" strokeWidth="0.8" />
+      <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#e2e8f0" strokeWidth="0.8" />
+      <g transform={`rotate(${deg} 12 12)`}>
+        <line x1="12" y1="13" x2="12" y2="4.2" stroke={color} strokeWidth="2.1" strokeLinecap="round" />
+        <polygon points="12,2.6 9.5,6.8 14.5,6.8" fill={color} />
+      </g>
+    </svg>
+  );
+};
 
 export const SectorRotationIntel: React.FC<{
   onFocusInstrument: (id: string) => void;
@@ -106,16 +110,22 @@ export const SectorRotationIntel: React.FC<{
 
   if (!rot || rot.sectors.length === 0) return null;
   const mc = rot.macroConfirmation;
+  const rc = rot.rotationCharacter;
 
   return (
     <section className="rotation-intel-card" aria-label="Weekly rotation research shortlist">
+      {/* Header Row */}
       <div className="rotation-intel-head">
         <div>
-          <h2 className="rrg-title" style={{ fontSize: 18 }}>
-            Weekly Rotation Research Shortlist (vs {rot.benchmark})
-          </h2>
-          <p className="terminal-subtitle" style={{ marginTop: 3 }}>
-            {rot.methodology} Completed week ending <strong>{rot.asOfCompletedDate}</strong>.
+          <div className="rot-title-row">
+            <h2 className="rrg-title" style={{ fontSize: 18 }}>
+              Weekly Rotation Research Shortlist
+            </h2>
+            <span className="basis-pill">vs {rot.benchmark}</span>
+            <span className="basis-pill">Week ending {rot.asOfCompletedDate}</span>
+          </div>
+          <p className="terminal-subtitle" style={{ marginTop: 4 }}>
+            Independent RRG-style approximation (North = 0° clockwise · completed weekly bars only). Relative strength ≠ verified FPI flow.
           </p>
         </div>
 
@@ -123,8 +133,8 @@ export const SectorRotationIntel: React.FC<{
           {[
             { id: 'shortlist', label: 'Core Shortlist' },
             { id: 'bullish', label: 'Improving / Leading' },
-            { id: 'ne', label: 'NE Heading (0°–90°)' },
-            { id: 'caution', label: 'Deteriorating / Failed' },
+            { id: 'ne', label: 'NE (0°–90°)' },
+            { id: 'caution', label: 'Deteriorating' },
             { id: 'all', label: `All (${rot.sectors.length})` },
           ].map((opt) => (
             <button
@@ -139,60 +149,85 @@ export const SectorRotationIntel: React.FC<{
         </div>
       </div>
 
-      {/* Macro Risk, Liquidity & External Checks Strip */}
-      <div className="rotation-confirm-bar">
-        <span className="basis-pill">Regime: {mc.regimeLabel}</span>
-        <span className="basis-pill">Nifty 500: {mc.marketPhase}</span>
-        {mc.indiaVix !== null && <span className="basis-pill">India VIX: {mc.indiaVix}</span>}
-        {mc.usVix !== null && <span className="basis-pill">US VIX: {mc.usVix}</span>}
-        {mc.usdInr !== null && <span className="basis-pill">USD/INR: {mc.usdInr}</span>}
-        {mc.brentCrude !== null && <span className="basis-pill">Brent: ${mc.brentCrude}</span>}
-        {mc.nseFiiNetCr !== null && (
-          <span className="basis-pill">
-            NSE Cash FII: {fmtInrCr(mc.nseFiiNetCr)} Cr · DII: {fmtInrCr(mc.nseDiiNetCr)} Cr
-          </span>
+      {/* Unified Visual Context Grid: Rotation Character (Left) + Macro Tape (Right) */}
+      <div className="rot-overview-grid">
+        {rc && (
+          <div className="rot-verdict-card">
+            <div className="rot-verdict-top">
+              <span className="regime-kicker">Rotation Character (Risk-On vs Risk-Off Check)</span>
+              <span className="rot-verdict-badge">{rc.label}</span>
+            </div>
+            <div className="rot-pulse-split">
+              <div>
+                <span className="rot-pulse-lbl">Cyclical / Smallcap</span>
+                <p>{rc.cyclicalSummary}</p>
+              </div>
+              <div>
+                <span className="rot-pulse-lbl">Defensive / Safe-Haven</span>
+                <p>{rc.defensiveSummary}</p>
+              </div>
+            </div>
+          </div>
         )}
-        <span className="rotation-ext-note">
-          External checks (Sharpely / Trendlyne): {rot.externalChecks.join(' · ')}
-        </span>
-      </div>
 
-      {/* Live Risk-On vs Risk-Off Rotation Character Comparison */}
-      {rot.rotationCharacter && (
-        <div className="rot-char-grid">
-          <div className="rot-char-box">
-            <span className="regime-kicker">Cyclical Risk-On Pulse (Mid / Smallcap)</span>
-            <p>{rot.rotationCharacter.cyclicalSummary}</p>
+        <div className="rot-macro-mini-grid">
+          <div className="rot-macro-cell">
+            <span>Market Regime</span>
+            <strong>{mc.regimeLabel}</strong>
           </div>
-          <div className="rot-char-box">
-            <span className="regime-kicker">Defensive &amp; Safe-Haven Pulse (FMCG / Metals)</span>
-            <p>{rot.rotationCharacter.defensiveSummary}</p>
+          <div className="rot-macro-cell">
+            <span>Nifty 500 Phase</span>
+            <strong>{mc.marketPhase}</strong>
           </div>
-          <div className="rot-char-box verdict">
-            <span className="regime-kicker">Detected Rotation Character</span>
-            <strong>{rot.rotationCharacter.label}</strong>
-            <p style={{ marginTop: 3 }}>{rot.rotationCharacter.note}</p>
+          <div className="rot-macro-cell">
+            <span>India / US VIX</span>
+            <strong>
+              {mc.indiaVix ?? '—'} / {mc.usVix ?? '—'}
+            </strong>
+          </div>
+          <div className="rot-macro-cell">
+            <span>USD/INR · Brent</span>
+            <strong>
+              {mc.usdInr ?? '—'} · ${mc.brentCrude ?? '—'}
+            </strong>
+          </div>
+          <div className="rot-macro-cell">
+            <span>NSE Cash (FII / DII)</span>
+            <strong>
+              <span className={mc.nseFiiNetCr !== null && mc.nseFiiNetCr >= 0 ? 'pos-text' : 'neg-text'}>
+                {fmtInrCr(mc.nseFiiNetCr)}
+              </span>
+              {' / '}
+              <span className={mc.nseDiiNetCr !== null && mc.nseDiiNetCr >= 0 ? 'pos-text' : 'neg-text'}>
+                {fmtInrCr(mc.nseDiiNetCr)} Cr
+              </span>
+            </strong>
+          </div>
+          <div className="rot-macro-cell" title={rot.externalChecks.join(' · ')}>
+            <span>External Checks</span>
+            <strong style={{ fontSize: 11.5, color: '#475569' }}>Sharpely · Trendlyne</strong>
           </div>
         </div>
-      )}
+      </div>
 
+      {/* Main Scannable Research Shortlist */}
       {filteredRows.length === 0 ? (
-        <div className="empty-state" style={{ marginTop: 10 }}>
+        <div className="empty-state" style={{ marginTop: 12 }}>
           No sectors match this rotation filter on {rot.asOfCompletedDate}.
         </div>
       ) : (
-        <div className="table-scroll" style={{ marginTop: 10 }}>
+        <div className="table-scroll" style={{ marginTop: 12 }}>
           <table className="rrg-table rotation-table">
             <thead>
               <tr>
                 <th>Sector / Asset</th>
                 <th>Quadrant</th>
-                <th>Pattern Detection</th>
-                <th className="num-col" title="North = 0°, clockwise">Heading</th>
+                <th>Pattern</th>
+                <th title="North = 0°, increasing clockwise">Heading</th>
                 <th>Speed &amp; Persistence</th>
-                <th style={{ minWidth: 145 }}>Sector Breadth (50D / 200D)</th>
-                <th>Eq-Wt 4W vs Cap</th>
-                <th>Verified NSDL FPI (Delayed)</th>
+                <th style={{ minWidth: 165 }}>Breadth (&gt;50D / &gt;200D)</th>
+                <th>Eq-Wt 4W</th>
+                <th>Verified NSDL FPI</th>
               </tr>
             </thead>
             <tbody>
@@ -201,7 +236,6 @@ export const SectorRotationIntel: React.FC<{
                   key={row.id}
                   onClick={() => onFocusInstrument(row.id)}
                   title={`Click to add ${row.name} onto the RRG chart above`}
-                  style={{ cursor: 'pointer' }}
                 >
                   <td>
                     <div className="rot-sector-name">{row.name}</div>
@@ -210,12 +244,14 @@ export const SectorRotationIntel: React.FC<{
                       {row.constituentCount ? ` · ${row.constituentCount} stocks` : ''}
                     </div>
                   </td>
+
                   <td>
                     <span className={`quadrant-badge ${QUADRANT_BADGE[row.quadrant]}`}>
                       {row.quadrant}
                     </span>
                     <div className="rot-submeta">{row.transition}</div>
                   </td>
+
                   <td>
                     {row.patterns.length > 0 ? (
                       <div className="rot-pat-list">
@@ -229,30 +265,43 @@ export const SectorRotationIntel: React.FC<{
                       <span className="rot-submeta">—</span>
                     )}
                   </td>
-                  <td className="num-col">
-                    <span className={`rot-heading ${headingClass(row.headingDeg, row.speed)}`}>
-                      {compassArrow(row.headingDeg, row.speed)} {row.headingDeg.toFixed(0)}°
-                    </span>
-                    <div className="rot-submeta">{row.compass}</div>
-                  </td>
+
                   <td>
-                    <div style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600 }}>
-                      Spd {row.speed.toFixed(2)}{' '}
-                      <span className={row.speedAccel >= 0 ? 'pos-text' : 'neg-text'} style={{ fontSize: 11 }}>
-                        ({row.speedAccel >= 0 ? '+' : ''}{row.speedAccel.toFixed(2)})
+                    <div className="rot-heading-cell">
+                      <MiniCompass deg={row.headingDeg} speed={row.speed} />
+                      <div>
+                        <span
+                          className="rot-heading-deg"
+                          style={{ color: headingColor(row.headingDeg, row.speed) }}
+                        >
+                          {row.headingDeg.toFixed(0)}°
+                        </span>
+                        <span className="rot-submeta" style={{ marginLeft: 4 }}>
+                          {row.compass}
+                        </span>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <div className="rot-speed-main">
+                      <span>{row.speed.toFixed(2)}</span>
+                      <span className={row.speedAccel >= 0 ? 'pos-text' : 'neg-text'}>
+                        {row.speedAccel >= 0 ? '▲' : '▼'} {Math.abs(row.speedAccel).toFixed(2)}
                       </span>
                     </div>
                     <div className="rot-submeta">
-                      6W Tail {row.tailDistance6w.toFixed(2)} · {row.neStreakWeeks}w NE ({row.neShare6wPct.toFixed(0)}%)
+                      Tail {row.tailDistance6w.toFixed(2)} · {row.neStreakWeeks}w NE
                     </div>
                   </td>
+
                   <td>
                     {row.pctAbove50Dma !== null ? (
                       <div>
                         <div className="rot-breadth-nums">
-                          <strong>{row.pctAbove50Dma.toFixed(0)}%</strong>
+                          <span className="rot-breadth-pct">{row.pctAbove50Dma.toFixed(0)}%</span>
                           <span className="rot-submeta">
-                            &gt;50D · 200D: {row.pctAbove200Dma !== null ? `${row.pctAbove200Dma.toFixed(0)}%` : '—'}
+                            200D: <strong>{row.pctAbove200Dma !== null ? `${row.pctAbove200Dma.toFixed(0)}%` : '—'}</strong>
                           </span>
                         </div>
                         <div className="rot-breadth-track" aria-hidden="true">
@@ -269,34 +318,32 @@ export const SectorRotationIntel: React.FC<{
                       <span className="rot-submeta">Single-Asset ETF</span>
                     )}
                   </td>
-                  <td style={{ fontVariantNumeric: 'tabular-nums' }}>
+
+                  <td className="rot-num-cell">
                     {row.equalWeight4wPct !== null ? (
                       <>
-                        <div className={row.equalWeight4wPct >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 600 }}>
-                          Eq {fmtSigned(row.equalWeight4wPct)}
+                        <div className={row.equalWeight4wPct >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 700 }}>
+                          {fmtSigned(row.equalWeight4wPct)}
                         </div>
-                        <div className="rot-submeta">
-                          Cap {fmtSigned(row.capWeight4wPct)} ({fmtSigned(row.equalVsCap4wPct)})
-                        </div>
+                        <div className="rot-submeta">Cap {fmtSigned(row.capWeight4wPct)}</div>
                       </>
                     ) : (
-                      <div className={row.capWeight4wPct !== null && row.capWeight4wPct >= 0 ? 'pos-text' : 'neg-text'}>
-                        {fmtSigned(row.capWeight4wPct)} 4W
+                      <div className={row.capWeight4wPct !== null && row.capWeight4wPct >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 700 }}>
+                        {fmtSigned(row.capWeight4wPct)}
                       </div>
                     )}
                   </td>
-                  <td style={{ fontVariantNumeric: 'tabular-nums' }}>
+
+                  <td className="rot-num-cell" title={row.nsdlSector ? `NSDL Sector: ${row.nsdlSector} (${row.nsdlLatestPeriod ?? ''})` : undefined}>
                     {row.nsdlSector ? (
                       <>
-                        <div className={row.nsdlLatest1FCr !== null && row.nsdlLatest1FCr >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 600 }}>
-                          1F: {fmtInrCr(row.nsdlLatest1FCr)} Cr
+                        <div className={row.nsdlLatest1FCr !== null && row.nsdlLatest1FCr >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 700 }}>
+                          {fmtInrCr(row.nsdlLatest1FCr)} Cr
                         </div>
-                        <div className="rot-submeta">
-                          3M: {fmtInrCr(row.nsdlM3Cr)} Cr ({row.nsdlSector})
-                        </div>
+                        <div className="rot-submeta">3M: {fmtInrCr(row.nsdlM3Cr)} Cr</div>
                       </>
                     ) : (
-                      <span className="rot-submeta">Unmapped in NSDL</span>
+                      <span className="rot-submeta">Unmapped</span>
                     )}
                   </td>
                 </tr>
