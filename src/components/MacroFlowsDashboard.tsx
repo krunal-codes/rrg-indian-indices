@@ -413,9 +413,9 @@ export const MacroFlowsDashboard: React.FC = () => {
       <div className="terminal-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">FPI Flow Confirmation &amp; Macro Drivers</h1>
+            <h1 className="rrg-title">Net FPI Cash Flow Confirmation &amp; Macro Drivers</h1>
             <p className="terminal-subtitle">
-              Visual double-confirmation for India RRG sector moves — see where FPI money is flowing into and out of before riding Leading/Improving trends.
+              Tracks Net FPI / FII Cash Equity Flows only (Inflows minus Outflows; excludes Futures, Options &amp; Debt) as visual double-confirmation for India RRG.
             </p>
           </div>
           <button type="button" className="refresh-btn" onClick={handleRefresh} disabled={isRefreshing}>
@@ -433,13 +433,13 @@ export const MacroFlowsDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* 1. Market-Wide FPI Pulse (3 Visual Charts) */}
+        {/* 1. Market-Wide FPI Pulse (3 Visual Charts — Cash Equity Net Only) */}
         <div className="fpi-pulse-grid">
           <div className="flows-panel">
             <div className="fpi-pulse-head">
               <div>
-                <h3>Latest NSE FII vs DII Cash</h3>
-                <span className="macro-group">{latestFii?.date ?? 'Recent sessions'}</span>
+                <h3>Latest NSE FII vs DII Net Cash</h3>
+                <span className="macro-group">{latestFii?.date ?? 'Recent sessions'} · Cash Market only</span>
               </div>
               <div style={{ textAlign: 'right' }}>
                 <div className={`bar-val ${latestFii && latestFii.netValueCr >= 0 ? 'pos-text' : 'neg-text'}`} style={{ fontSize: 13.5, fontWeight: 700 }}>
@@ -456,27 +456,27 @@ export const MacroFlowsDashboard: React.FC = () => {
           <div className="flows-panel">
             <div className="fpi-pulse-head">
               <div>
-                <h3>NSDL Daily FPI Trend (MTD)</h3>
-                <span className="macro-group">Last {dailyChartPts.length} trading days</span>
+                <h3>NSDL Daily Net FPI Equity (MTD)</h3>
+                <span className="macro-group">Last {dailyChartPts.length} days · Excludes F&amp;O &amp; Debt</span>
               </div>
               <strong className={mtdSum >= 0 ? 'pos-text' : 'neg-text'} style={{ fontSize: 13.5 }}>
                 {fmtInrCr(mtdSum)} Cr
               </strong>
             </div>
-            <DivergingColumnSvg points={dailyChartPts} ariaLabel="NSDL daily FPI equity trend" />
+            <DivergingColumnSvg points={dailyChartPts} ariaLabel="NSDL daily net FPI cash equity trend" />
           </div>
 
           <div className="flows-panel">
             <div className="fpi-pulse-head">
               <div>
-                <h3>2026 Monthly FPI Trend</h3>
-                <span className="macro-group">Jan–{flows.nsdlMonthly2026.at(-1)?.month.slice(0, 3) ?? 'Now'} 2026</span>
+                <h3>2026 Monthly Net FPI Equity</h3>
+                <span className="macro-group">Jan–{flows.nsdlMonthly2026.at(-1)?.month.slice(0, 3) ?? 'Now'} 2026 · Cash Equity Net</span>
               </div>
               <strong className={ytdSum >= 0 ? 'pos-text' : 'neg-text'} style={{ fontSize: 13.5 }}>
                 {fmtInrCr(ytdSum)} Cr
               </strong>
             </div>
-            <DivergingColumnSvg points={monthlyChartPts} ariaLabel="2026 monthly FPI equity trend" />
+            <DivergingColumnSvg points={monthlyChartPts} ariaLabel="2026 monthly net FPI cash equity trend" />
           </div>
         </div>
 
@@ -485,10 +485,10 @@ export const MacroFlowsDashboard: React.FC = () => {
           <div className="portfolio-bar">
             <div>
               <h3>
-                Where Foreign Whales Are Buying vs Selling ({flows.nsdlSectorFpi.fortnightsCount}-Fortnight NSDL FPI Radar)
+                Where Foreign Whales Are Net Buying vs Selling ({flows.nsdlSectorFpi.fortnightsCount}-Fortnight Cash Equity FPI Radar)
               </h3>
               <p className="terminal-subtitle">
-                Latest NSDL report: <strong>{flows.nsdlSectorFpi.latestPeriod || 'Unavailable'}</strong>. Green bars = net inflow; red = outflow. Click any sector to inspect its 1-year rhythm &amp; India RRG match.
+                Latest NSDL report: <strong>{flows.nsdlSectorFpi.latestPeriod || 'Unavailable'}</strong>. Reflects Net Equity Cash flows (Inflows minus Outflows; excludes F&amp;O &amp; Debt). Click any sector to inspect its 1-year rhythm &amp; India RRG match.
               </p>
             </div>
             <div className="currency-toggle" role="group" aria-label="Sort NSDL sectors by horizon">
@@ -681,22 +681,18 @@ export const MacroFlowsDashboard: React.FC = () => {
                   </table>
                 </div>
                 <div>
-                  <h4 style={{ margin: '0 0 8px', fontSize: 13 }}>NSDL Confirmed Daily MTD FPI</h4>
+                  <h4 style={{ margin: '0 0 8px', fontSize: 13 }}>NSDL Confirmed Daily Net FPI Cash Equity (MTD)</h4>
                   <table className="rrg-table">
                     <thead>
                       <tr>
                         <th>Date</th>
-                        <th className="num-col">Buy (Cr)</th>
-                        <th className="num-col">Sell (Cr)</th>
-                        <th className="num-col">Net FPI (Cr)</th>
+                        <th className="num-col">Net FPI Cash (Cr)</th>
                       </tr>
                     </thead>
                     <tbody>
                       {[...flows.nsdlDailyMtd].reverse().slice(0, 10).map((d) => (
                         <tr key={d.date}>
                           <td>{d.date}</td>
-                          <td className="num-col">{d.buyCr.toLocaleString('en-IN')}</td>
-                          <td className="num-col">{d.sellCr.toLocaleString('en-IN')}</td>
                           <td className={`num-col ${d.netEquityCr >= 0 ? 'pos-text' : 'neg-text'}`}>{fmtInrCr(d.netEquityCr)}</td>
                         </tr>
                       ))}

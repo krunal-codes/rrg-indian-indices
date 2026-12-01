@@ -289,18 +289,21 @@ def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
         pass
 
     try:
+        # Table 0 = Cash Investments (Debt/Equity/Hybrid); Table 1 = Derivatives (F&O) — strictly skipped.
         r_m = creq.get("https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx", impersonate="chrome", timeout=15)
         if r_m.status_code == 200:
             soup = BeautifulSoup(r_m.text, "html.parser")
             tables = soup.find_all("table")
             if tables:
                 cur_date = None
+                is_equity_row = False
                 for tr in tables[0].find_all("tr"):
                     vals = [td.get_text(" ", strip=True) for td in tr.find_all(["th", "td"])]
                     if len(vals) >= 6 and re.match(r"\d{2}-[A-Za-z]{3}-\d{4}", vals[0]):
                         cur_date = vals[0]
-                    if cur_date and vals and vals[0] == "Sub-total":
-                        # Sub-total cols: ['Sub-total', gross_p, gross_s, net_inr_cr, net_usd_mn, ...]
+                        is_equity_row = vals[1].strip().lower() == "equity"
+                    if cur_date and is_equity_row and vals and vals[0] == "Sub-total":
+                        # Equity Cash Sub-total cols: ['Sub-total', gross_p, gross_s, net_inr_cr, ...]
                         if len(vals) >= 4:
                             try:
                                 daily_mtd.append({
@@ -310,8 +313,10 @@ def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
                                     "netEquityCr": round(float(vals[3].replace(",", "")), 2),
                                 })
                                 cur_date = None
+                                is_equity_row = False
                             except ValueError:
                                 cur_date = None
+                                is_equity_row = False
     except Exception:
         pass
 
