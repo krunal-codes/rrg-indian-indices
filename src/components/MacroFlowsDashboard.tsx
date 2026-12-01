@@ -16,22 +16,10 @@ import type {
 
 const CORE_FII_DRIVER_IDS = [
   'US_NET_LIQUIDITY',
-  'DGS10',
   'DFII10',
   'DX-Y.NYB',
   'INR=X',
-  'BZ=F',
 ];
-
-const SECONDARY_CONTEXT_IDS = new Set([
-  'M2SL',
-  'IRSTCI01INM156N',
-  'CRDQINAPABIS',
-  'CPIAUCSL',
-  'INDCPIALLMINMEI',
-  'WB_INDIA_GDP',
-  'WB_INDIA_CPI',
-]);
 
 const QUADRANT_BADGE_CLASS: Record<Quadrant, string> = {
   Leading: 'badge-leading',
@@ -343,11 +331,6 @@ export const MacroFlowsDashboard: React.FC = () => {
       CORE_FII_DRIVER_IDS.map((id) => data.indicators.find((i) => i.id === id)).filter(
         (x): x is MacroIndicator => Boolean(x),
       ),
-    [data.indicators],
-  );
-
-  const secondaryContext = useMemo(
-    () => data.indicators.filter((i) => SECONDARY_CONTEXT_IDS.has(i.id)),
     [data.indicators],
   );
 
@@ -699,40 +682,6 @@ export const MacroFlowsDashboard: React.FC = () => {
                     </tbody>
                   </table>
                 </div>
-              </div>
-            </div>
-          </details>
-
-          <details className="flows-panel">
-            <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 13.5 }}>
-              Secondary Context: India Economic Cycle &amp; Unavailable Feeds (Expand)
-            </summary>
-            <div style={{ marginTop: 14 }}>
-              <div className="macro-grid">
-                {secondaryContext.map((m) => (
-                  <DriverCard key={m.id} item={m} />
-                ))}
-              </div>
-              <div className="unavailable-box">
-                <h3>Unavailable Free / External Feeds (Trendlyne &amp; Sharpely)</h3>
-                <table className="rrg-table">
-                  <thead>
-                    <tr>
-                      <th>Dataset</th>
-                      <th>Status</th>
-                      <th>Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[...flows.unavailable, ...data.unavailableEconomicCycle].map((u, idx) => (
-                      <tr key={idx}>
-                        <td><strong>{u.name}</strong></td>
-                        <td><span className="status-pill unavail">{u.status}</span></td>
-                        <td>{u.note}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
               </div>
             </div>
           </details>

@@ -13,6 +13,10 @@ const STRESS_CLASS: Record<string, string> = {
 export const MarketRiskView: React.FC = () => {
   const intel = useMemo(() => getTerminalIntelligence(), []);
   const mr = intel.marketRisk;
+  const stressTriggers = useMemo(
+    () => [...mr.globalStress, ...mr.indianStress],
+    [mr.globalStress, mr.indianStress],
+  );
 
   return (
     <div className="terminal-page">
@@ -21,7 +25,7 @@ export const MarketRiskView: React.FC = () => {
           <div>
             <h1 className="rrg-title">Market Risk &amp; Regime Gatekeeper</h1>
             <p className="terminal-subtitle">
-              Verifies stress, market breadth, and valuations before riding FPI/NSDL sectoral trends.
+              Live stress triggers, 10-year 200-DMA breadth, and index valuations before riding FPI/NSDL trends.
             </p>
           </div>
         </div>
@@ -52,89 +56,41 @@ export const MarketRiskView: React.FC = () => {
             </div>
           </div>
 
-          {/* 2. Five Risk Pillar Gatekeeper */}
+          {/* 2. Unified Global & Indian Risk-Off Stress Triggers */}
           <div className="flows-panel">
-            <h3>Risk Pillar Gatekeeper</h3>
-            <table className="rrg-table">
-              <thead>
-                <tr>
-                  <th>Risk Pillar</th>
-                  <th>Status</th>
-                  <th>Observed Evidence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {mr.pillarAssessments.map((p) => (
-                  <tr key={p.pillar}>
-                    <td><strong>{p.pillar}</strong></td>
-                    <td><span className="basis-pill">{p.status}</span></td>
-                    <td>{p.detail}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* 3. Global & Indian Risk-Off Stress Gauges */}
-          <div className="crisis-grid">
-            <div className="flows-panel">
-              <h3>Global Risk-Off Stress</h3>
-              <div className="stress-grid">
-                {mr.globalStress.map((s) => (
-                  <div key={s.id} className="stress-card">
-                    <div className="stress-head">
-                      <span className="stress-name">{s.name}</span>
-                      <span className={`stress-badge ${STRESS_CLASS[s.status] ?? 'stress-normal'}`}>
-                        {s.status === 'Elevated Stress' || s.status === 'Severe Stress' ? (
-                          <ShieldAlert size={12} />
-                        ) : s.status === 'Monitor' ? (
-                          <AlertTriangle size={12} />
-                        ) : null}
-                        {s.status}
-                      </span>
-                    </div>
-                    <div className="stress-val-row">
-                      <span className="stress-val">{s.value}</span>
-                      <span className="macro-units"> {s.units}</span>
-                    </div>
-                    <div className="stress-meta">{s.source} · {s.observationDate}</div>
-                    <p className="stress-desc">{s.thresholds}</p>
+            <h3>Risk-Off Stress Triggers (Global &amp; India)</h3>
+            <div className="stress-grid">
+              {stressTriggers.map((s) => (
+                <div key={s.id} className="stress-card">
+                  <div className="stress-head">
+                    <span className="stress-name">{s.name}</span>
+                    <span className={`stress-badge ${STRESS_CLASS[s.status] ?? 'stress-normal'}`}>
+                      {s.status === 'Elevated Stress' || s.status === 'Severe Stress' ? (
+                        <ShieldAlert size={12} />
+                      ) : s.status === 'Monitor' ? (
+                        <AlertTriangle size={12} />
+                      ) : null}
+                      {s.status}
+                    </span>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flows-panel">
-              <h3>Indian Market Stress</h3>
-              <div className="stress-grid">
-                {mr.indianStress.map((s) => (
-                  <div key={s.id} className="stress-card">
-                    <div className="stress-head">
-                      <span className="stress-name">{s.name}</span>
-                      <span className={`stress-badge ${STRESS_CLASS[s.status] ?? 'stress-normal'}`}>
-                        {s.status === 'Monitor' ? <AlertTriangle size={12} /> : null}
-                        {s.status}
-                      </span>
-                    </div>
-                    <div className="stress-val-row">
-                      <span className="stress-val">{s.value}</span>
-                      <span className="macro-units"> {s.units}</span>
-                    </div>
-                    <div className="stress-meta">{s.source} · {s.observationDate}</div>
-                    <p className="stress-desc">{s.thresholds}</p>
+                  <div className="stress-val-row">
+                    <span className="stress-val">{s.value}</span>
+                    <span className="macro-units"> {s.units}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="stress-meta">{s.source} · {s.observationDate}</div>
+                  <p className="stress-desc">{s.thresholds}</p>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* 4. Multi-Index Market Breadth (Nifty 500, Nifty 50, Nifty Midcap 150, Nifty Smallcap 250) */}
+          {/* 3. Multi-Index 10-Year Market Breadth */}
           <MarketBreadthChart
             breadth={mr.breadth.nifty500Above200Dma}
             byIndex={mr.breadth.byIndex}
           />
 
-          {/* 5. NSE Index Valuations */}
+          {/* 4. NSE Index Valuations */}
           <div className="flows-panel">
             <h3>NSE Index Valuations</h3>
             <table className="rrg-table">
