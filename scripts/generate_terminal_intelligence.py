@@ -28,6 +28,7 @@ from generate_rrg_data import format_sharpely_date  # noqa: E402
 from rrg_math import (  # noqa: E402
     classify_quadrant,
     compute_nifty500_phase_series,
+    compute_rotation_analytics,
     compute_rrg_style_series,
     compute_stocks_above_dma_series,
     convert_to_usd,
@@ -35,6 +36,44 @@ from rrg_math import (  # noqa: E402
 
 STOCKS_500_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
 CONSTITUENTS_DIR = ROOT / "data"
+INDIA_BOOTSTRAP_JSON = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
+
+INDEX_TO_INDUSTRIES: dict[str, list[str]] = {
+    "NIFTY_FMCG": ["Fast Moving Consumer Goods"],
+    "NIFTY_BANK": ["Financial Services"],
+    "NIFTY_FINANCIAL_SERVICES": ["Financial Services"],
+    "NIFTY_PRIVATE_BANK": ["Financial Services"],
+    "NIFTY_PSU_BANK": ["Financial Services"],
+    "NIFTY_NBFC": ["Financial Services"],
+    "NIFTY_INSURANCE": ["Financial Services"],
+    "NIFTY_IT": ["Information Technology"],
+    "NIFTY_PHARMA": ["Healthcare"],
+    "NIFTY_HEALTHCARE": ["Healthcare"],
+    "NIFTY_AUTO": ["Automobile and Auto Components"],
+    "NIFTY_CAPITAL_GOODS": ["Capital Goods"],
+    "NIFTY_INDIA_MANUFACTURING": ["Capital Goods", "Automobile and Auto Components"],
+    "NIFTY_CHEMICALS": ["Chemicals"],
+    "NIFTY_METAL": ["Metals & Mining"],
+    "NIFTY_OIL_GAS": ["Oil Gas & Consumable Fuels"],
+    "NIFTY_ENERGY": ["Oil Gas & Consumable Fuels", "Power"],
+    "NIFTY_POWER": ["Power"],
+    "NIFTY_REALTY": ["Realty"],
+    "NIFTY_CONSUMER_DURABLES": ["Consumer Durables"],
+    "NIFTY_CONSUMER_SERVICES": ["Consumer Services"],
+    "NIFTY_INDIA_CONSUMPTION": ["Fast Moving Consumer Goods", "Consumer Services", "Consumer Durables"],
+    "NIFTY_TELECOMMUNICATIONS": ["Telecommunication"],
+    "NIFTY_CEMENT": ["Construction Materials"],
+    "NIFTY_CONSTRUCTION": ["Construction"],
+    "NIFTY_INFRASTRUCTURE": ["Construction", "Capital Goods", "Power"],
+    "NIFTY_MEDIA": ["Media Entertainment & Publication"],
+    "NIFTY_SERVICES_SECTOR": ["Services", "Financial Services", "Information Technology"],
+}
+
+MARKET_CAP_TO_LIST: dict[str, Path] = {
+    "NIFTY_500": CONSTITUENTS_DIR / "nifty500_constituents.csv",
+    "NIFTY_MIDCAP_150": CONSTITUENTS_DIR / "ind_niftymidcap150list.csv",
+    "NIFTY_SMALLCAP_250": CONSTITUENTS_DIR / "ind_niftysmallcap250list.csv",
+}
 
 NSE_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 
@@ -329,6 +368,26 @@ def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
     except Exception:
         pass
 
+    NSDL_DAILY_CACHE = ROOT / "data" / "nsdl_daily_fpi_history.csv"
+    existing_daily = pd.DataFrame()
+    if NSDL_DAILY_CACHE.exists():
+        try:
+            existing_daily = pd.read_csv(NSDL_DAILY_CACHE)
+        except Exception:
+            existing_daily = pd.DataFrame()
+
+    if daily_mtd:
+        new_daily = pd.DataFrame(daily_mtd)
+        merged_d = pd.concat([existing_daily, new_daily], ignore_index=True) if not existing_daily.empty else new_daily
+        merged_d = merged_d.drop_duplicates(subset=["date"], keep="last")
+        merged_d["_dt"] = pd.to_datetime(merged_d["date"], format="%d-%b-%Y", errors="coerce")
+        merged_d = merged_d.sort_values("_dt").drop(columns=["_dt"]).tail(30)
+        NSDL_DAILY_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        merged_d.to_csv(NSDL_DAILY_CACHE, index=False)
+        daily_mtd = merged_d.to_dict(orient="records")
+    elif not existing_daily.empty:
+        daily_mtd = existing_daily.tail(30).to_dict(orient="records")
+
     return monthly_2026, daily_mtd
 
 
@@ -527,6 +586,165 @@ def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[li
     if by_index_200:
         b_out["byIndex"] = by_index_200
     return valuations, b_out
+
+
+def _compute_rotation_intelligence(
+    nsdl_sector_fpi: dict,
+    regime_label: str,
+    nifty500_phase: dict | None,
+    india_vix: float | None,
+    us_vix: float | None,
+    usd_inr: float | None,
+    fii_net_cr: float | None,
+    dii_net_cr: float | None,
+) -> dict | None:
+    """Compute completed-bar Nifty 50 weekly rotation analytics + bottom-up sector breadth & NSDL FPI confirmation."""
+    if not INDIA_BOOTSTRAP_JSON.exists():
+        return None
+    try:
+        boot = json.loads(INDIA_BOOTSTRAP_JSON.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+    # Load constituent stocks & official index prices for real 50/200 DMA breadth + Equal-Wt 4W vs Cap-Wt 4W
+    df_stocks = pd.DataFrame()
+    industry_syms: dict[str, list[str]] = {}
+    if STOCKS_500_CACHE.exists() and (CONSTITUENTS_DIR / "nifty500_constituents.csv").exists():
+        df_stocks = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+        dfc = pd.read_csv(CONSTITUENTS_DIR / "nifty500_constituents.csv")
+        for ind_name, grp in dfc.groupby("Industry"):
+            syms = [f"{str(s).strip()}.NS" for s in grp["Symbol"].dropna().tolist() if f"{str(s).strip()}.NS" in df_stocks.columns]
+            if syms:
+                industry_syms[str(ind_name)] = syms
+
+    df_idx = pd.DataFrame()
+    if INDIA_INDICES_CACHE.exists():
+        df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
+
+    # Map NSDL sector flows by matched India RRG index id
+    nsdl_by_rrg: dict[str, dict] = {}
+    for row in nsdl_sector_fpi.get("sectors", []):
+        for rrg_id in row.get("matchedRrgIds", []):
+            if rrg_id not in nsdl_by_rrg:
+                nsdl_by_rrg[rrg_id] = row
+
+    def sector_metrics(syms: list[str], cap_col: str) -> tuple[int | None, float | None, float | None, float | None, float | None, float | None]:
+        if df_stocks.empty or not syms:
+            cap_4w = None
+            if cap_col in df_idx.columns:
+                sc = df_idx[cap_col].dropna()
+                if len(sc) > 20:
+                    cap_4w = round((float(sc.iloc[-1]) / float(sc.iloc[-21]) - 1.0) * 100.0, 2)
+            return None, None, None, None, cap_4w, None
+
+        sub = df_stocks[[c for c in syms if c in df_stocks.columns]]
+        above50, eval50, above200, eval200 = 0, 0, 0, 0
+        ew_rets: list[float] = []
+        for col in sub.columns:
+            s = sub[col].dropna()
+            if len(s) >= 50:
+                eval50 += 1
+                if float(s.iloc[-1]) > float(s.rolling(50).mean().iloc[-1]):
+                    above50 += 1
+            if len(s) >= 200:
+                eval200 += 1
+                if float(s.iloc[-1]) > float(s.rolling(200).mean().iloc[-1]):
+                    above200 += 1
+            if len(s) > 20:
+                ew_rets.append((float(s.iloc[-1]) / float(s.iloc[-21]) - 1.0) * 100.0)
+
+        p50 = round((above50 / eval50) * 100.0, 1) if eval50 else None
+        p200 = round((above200 / eval200) * 100.0, 1) if eval200 else None
+        ew_4w = round(float(np.mean(ew_rets)), 2) if ew_rets else None
+        cap_4w = None
+        if cap_col in df_idx.columns:
+            sc = df_idx[cap_col].dropna()
+            if len(sc) > 20:
+                cap_4w = round((float(sc.iloc[-1]) / float(sc.iloc[-21]) - 1.0) * 100.0, 2)
+        spread = round(ew_4w - cap_4w, 2) if (ew_4w is not None and cap_4w is not None) else None
+        return len(sub.columns), p50, p200, ew_4w, cap_4w, spread
+
+    featured_caps = {"NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250"}
+    featured_etfs = {"GOLD_BEES", "SILVER_BEES"}
+    rows: list[dict] = []
+    as_of_completed = ""
+
+    for inst in boot.get("instruments", []):
+        iid = inst.get("id", "")
+        wl = inst.get("watchlist", "")
+        is_sector = inst.get("assetType") == "Index" and wl == "Sectoral"
+        is_cap = iid in featured_caps
+        is_etf = iid in featured_etfs
+        if not (is_sector or is_cap or is_etf):
+            continue
+
+        w_pts = inst.get("seriesByBenchmark", {}).get("NIFTY_50", {}).get("weekly", [])
+        rot = compute_rotation_analytics(w_pts)
+        if not rot:
+            continue
+        as_of_completed = as_of_completed or rot["asOfCompletedDate"]
+
+        syms: list[str] = []
+        if iid in MARKET_CAP_TO_LIST and MARKET_CAP_TO_LIST[iid].exists():
+            dfc_cap = pd.read_csv(MARKET_CAP_TO_LIST[iid])
+            syms = [f"{str(s).strip()}.NS" for s in dfc_cap["Symbol"].dropna().tolist() if f"{str(s).strip()}.NS" in df_stocks.columns]
+        elif iid in INDEX_TO_INDUSTRIES:
+            for ind_nm in INDEX_TO_INDUSTRIES[iid]:
+                syms.extend(industry_syms.get(ind_nm, []))
+            syms = list(dict.fromkeys(syms))
+
+        cnt, p50, p200, ew4w, cap4w, spread4w = sector_metrics(syms, iid)
+        nsdl = nsdl_by_rrg.get(iid)
+        rows.append({
+            "id": iid,
+            "shortCode": inst.get("shortCode", iid),
+            "name": inst.get("name", iid),
+            "category": "Market Cap" if is_cap else ("Asset Class ETF" if is_etf else "Sector"),
+            **rot,
+            "constituentCount": cnt,
+            "pctAbove50Dma": p50,
+            "pctAbove200Dma": p200,
+            "equalWeight4wPct": ew4w,
+            "capWeight4wPct": cap4w,
+            "equalVsCap4wPct": spread4w,
+            "nsdlSector": nsdl.get("sector") if nsdl else None,
+            "nsdlLatest1FCr": nsdl.get("latestFortnightCr") if nsdl else None,
+            "nsdlM3Cr": nsdl.get("m3Cr") if nsdl else None,
+            "nsdlLatestPeriod": nsdl.get("latestPeriod") if nsdl else None,
+        })
+
+    # Rank constructively: Improving/Leading Northeast rotations & strong 50D breadth first
+    q_rank = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3}
+    rows.sort(
+        key=lambda r: (
+            0 if r["patterns"] and any("Transition" in p or "Leading" in p or "Turn" in p or "NE" in p for p in r["patterns"]) else 1,
+            q_rank.get(r["quadrant"], 9),
+            -(1 if 0.0 <= r["headingDeg"] <= 90.0 else 0),
+            -(r["pctAbove50Dma"] or -1.0),
+            -r["rsMomentum"],
+        )
+    )
+
+    return {
+        "benchmark": "NIFTY 50",
+        "methodology": "Independent RRG-style approximation (10/30 SMA RS-Ratio, 9 SMA RS-Momentum vs Nifty 50; completed weekly bars only; North = 0 deg clockwise). Relative strength ≠ verified institutional flow.",
+        "asOfCompletedDate": as_of_completed,
+        "externalChecks": [
+            "Earnings Revisions (Sharpely / Trendlyne)",
+            "Delivery Volume % (NSE quote / Trendlyne)",
+            "Quarterly FII/DII Shareholding Changes (Sharpely / Trendlyne)",
+        ],
+        "macroConfirmation": {
+            "regimeLabel": regime_label,
+            "marketPhase": nifty500_phase.get("currentPhase", "Unavailable") if nifty500_phase else "Unavailable",
+            "indiaVix": india_vix,
+            "usVix": us_vix,
+            "usdInr": usd_inr,
+            "nseFiiNetCr": fii_net_cr,
+            "nseDiiNetCr": dii_net_cr,
+        },
+        "sectors": rows,
+    }
 
 
 def _stress_level(val: float, monitor: float, elevated: float, severe: float, inverted: bool = False) -> str:
@@ -757,6 +975,18 @@ def main() -> None:
     if latest_fii and latest_fii["netValueCr"] > 0 and b50 is not None and b50 < 50:
         contradictions.append(f"FII cash buying on {latest_fii['date']} contrasts with narrower sector index breadth ({b50}% > 50DMA).")
 
+    latest_dii = next((x for x in reversed(fii_hist) if "DII" in x["category"]), None)
+    rotation_intel = _compute_rotation_intelligence(
+        nsdl_sector_fpi=nsdl_sector_fpi,
+        regime_label=regime_label,
+        nifty500_phase=nifty500_phase,
+        india_vix=indian_stress[0]["value"] if indian_stress and indian_stress[0]["id"] == "INDIAVIX" else None,
+        us_vix=round(vix_v, 2) if "^VIX" in mkt_hist else None,
+        usd_inr=round(float(mkt_hist["INR=X"].iloc[-1]), 2) if "INR=X" in mkt_hist else None,
+        fii_net_cr=latest_fii["netValueCr"] if latest_fii else None,
+        dii_net_cr=latest_dii["netValueCr"] if latest_dii else None,
+    )
+
     terminal_payload = {
         "asOfDate": format_sharpely_date(today_ts),
         "indicators": indicators,
@@ -792,6 +1022,7 @@ def main() -> None:
             ],
         },
         "nifty500Phase": nifty500_phase,
+        "rotationIntelligence": rotation_intel,
     }
     OUT_TERMINAL.write_text(json.dumps(terminal_payload, separators=(",", ":")), encoding="utf-8")
 

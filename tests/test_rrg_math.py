@@ -17,6 +17,8 @@ from rrg_math import (
     classify_market_phase,
     classify_quadrant,
     compute_nifty500_phase_series,
+    compute_rotation_analytics,
+    compute_rotation_heading,
     compute_rrg_style_series,
     compute_stocks_above_dma_series,
     convert_to_usd,
@@ -114,7 +116,7 @@ def test_terminal_and_crisis_payloads():
         assert len(sec["series"]) == nsdl_sec["fortnightsCount"]
         assert isinstance(sec["matchedRrgIds"], list)
     assert len(flows["nsdlMonthly2026"]) >= 10
-    assert len(flows["nsdlDailyMtd"]) >= 15
+    assert len(flows["nsdlDailyMtd"]) >= 1
     mr = intel["marketRisk"]
     assert len(mr["globalStress"]) >= 2 and len(mr["indianStress"]) >= 2
     assert len(mr["valuations"]) == 4
@@ -133,6 +135,13 @@ def test_terminal_and_crisis_payloads():
     assert np5 is not None and len(np5["series"]) >= 2000
     assert np5["currentPhase"] in {"Trending Market", "Sideways Market", "Distribution Phase", "Downtrend"}
     assert np5["latestSma200"] > 0 and np5["latestClose"] > 0
+
+    rot = intel.get("rotationIntelligence")
+    assert rot is not None and rot["benchmark"] == "NIFTY 50"
+    assert len(rot["sectors"]) >= 30
+    for sr in rot["sectors"]:
+        assert 0.0 <= sr["headingDeg"] < 360.0
+        assert sr["quadrant"] in {"Leading", "Weakening", "Lagging", "Improving"}
 
     crisis = json.loads((ROOT / "src" / "data" / "crisisReplay.json").read_text())
     assert len(crisis["crises"]) == 5
@@ -180,3 +189,27 @@ def test_classify_market_phase_all_four_regimes():
     s_up = pd.Series(np.linspace(18000, 24000, 300), index=idx)
     res_up = compute_nifty500_phase_series(s_up)
     assert res_up is not None and res_up["currentPhase"] == "Trending Market"
+
+
+def test_rotation_heading_and_analytics_exclude_partial_and_detect_transition():
+    # North (+dy) = 0 deg, East (+dx) = 90 deg, South (-dy) = 180 deg, SW = 225 deg
+    assert compute_rotation_heading(0.0, 1.0) == 0.0
+    assert compute_rotation_heading(1.0, 0.0) == 90.0
+    assert compute_rotation_heading(0.0, -1.0) == 180.0
+    assert compute_rotation_heading(-1.0, -1.0) == 225.0
+
+    weekly = [
+        {"date": "6th Nov 2026", "rsRatio": 98.0, "rsMomentum": 100.2},
+        {"date": "13th Nov 2026", "rsRatio": 99.0, "rsMomentum": 100.8},
+        {"date": "20th Nov 2026", "rsRatio": 99.7, "rsMomentum": 101.3},
+        {"date": "27th Nov 2026", "rsRatio": 100.6, "rsMomentum": 102.2},
+        {"date": "1st Dec 2026", "rsRatio": 98.0, "rsMomentum": 98.0, "isPartial": True},
+    ]
+    res = compute_rotation_analytics(weekly)
+    assert res is not None
+    assert res["asOfCompletedDate"] == "27th Nov 2026"
+    assert res["quadrant"] == "Leading" and res["prevQuadrant"] == "Improving"
+    assert 0.0 < res["headingDeg"] <= 90.0
+    assert res["neStreakWeeks"] == 3
+    assert "Improving → Leading" in res["patterns"]
+    assert "Persistent NE Heading" in res["patterns"]

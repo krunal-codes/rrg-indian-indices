@@ -41,6 +41,56 @@ export interface Nifty500PhasePayload {
   series: Nifty500PhasePoint[];
 }
 
+export interface SectorRotationRow {
+  id: string;
+  shortCode: string;
+  name: string;
+  category: 'Sector' | 'Market Cap' | 'Asset Class ETF';
+  asOfCompletedDate: string;
+  quadrant: Quadrant;
+  prevQuadrant: Quadrant;
+  transition: string;
+  quadrantStreakWeeks: number;
+  rsRatio: number;
+  rsMomentum: number;
+  headingDeg: number;
+  compass: 'NE' | 'SE' | 'SW' | 'NW' | 'Flat';
+  speed: number;
+  speedAccel: number;
+  tailDistance6w: number;
+  neStreakWeeks: number;
+  neShare6wPct: number;
+  momentumStreakWeeks: number;
+  patterns: string[];
+  constituentCount: number | null;
+  pctAbove50Dma: number | null;
+  pctAbove200Dma: number | null;
+  equalWeight4wPct: number | null;
+  capWeight4wPct: number | null;
+  equalVsCap4wPct: number | null;
+  nsdlSector: string | null;
+  nsdlLatest1FCr: number | null;
+  nsdlM3Cr: number | null;
+  nsdlLatestPeriod: string | null;
+}
+
+export interface RotationIntelligencePayload {
+  benchmark: string;
+  methodology: string;
+  asOfCompletedDate: string;
+  externalChecks: string[];
+  macroConfirmation: {
+    regimeLabel: string;
+    marketPhase: string;
+    indiaVix: number | null;
+    usVix: number | null;
+    usdInr: number | null;
+    nseFiiNetCr: number | null;
+    nseDiiNetCr: number | null;
+  };
+  sectors: SectorRotationRow[];
+}
+
 export interface MacroSeriesPoint {
   date: string;
   value: number;
@@ -231,6 +281,7 @@ export interface TerminalIntelligencePayload {
     uncertainties: string[];
   };
   nifty500Phase?: Nifty500PhasePayload | null;
+  rotationIntelligence?: RotationIntelligencePayload | null;
 }
 
 export interface CrisisRrgTailPoint {

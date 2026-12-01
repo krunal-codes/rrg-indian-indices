@@ -14,6 +14,7 @@ import { RrgTable } from './components/RrgTable';
 import { MacroFlowsDashboard } from './components/MacroFlowsDashboard';
 import { MarketRiskView } from './components/MarketRiskView';
 import { Nifty500PhaseView } from './components/Nifty500PhaseView';
+import { SectorRotationIntel } from './components/SectorRotationIntel';
 import {
   DEFAULT_IDS_BY_TYPE,
   WORLD_DEFAULT_IDS_BY_TYPE,
@@ -938,6 +939,11 @@ export function App() {
           onDeleteCustomWatchlist={deleteWatchlist}
         />
       </div>
+      )}
+      {activeModule === 'india' && (
+        <div className="rotation-intel-outer">
+          <SectorRotationIntel onFocusInstrument={handleAddInstrument} />
+        </div>
       )}
     </div>
   );

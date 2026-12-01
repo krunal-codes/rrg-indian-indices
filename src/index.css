@@ -2165,3 +2165,105 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Sector Rotation Intelligence Shortlist */
+.rotation-intel-outer {
+  max-width: 1280px;
+  margin: 16px auto 0;
+}
+.rotation-intel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.rotation-intel-card .table-scroll {
+  overflow-x: auto;
+  width: 100%;
+}
+.rotation-table {
+  min-width: 0;
+  width: 100%;
+  font-size: 12px;
+}
+.rotation-table thead th,
+.rotation-table tbody td {
+  padding: 8px 8px;
+}
+.rotation-intel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.rotation-confirm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.rotation-ext-note {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+.rotation-table tbody tr:hover {
+  background: #f8fafc;
+}
+.rot-sector-name {
+  font-weight: 700;
+  color: #0f172a;
+}
+.rot-submeta {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+.rot-heading {
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.rot-heading.hd-ne { color: #059669; }
+.rot-heading.hd-sw { color: #dc2626; }
+.rot-heading.hd-flat { color: #64748b; }
+.rot-pat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.rot-pat-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.rot-pat-pill.pat-bull { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.rot-pat-pill.pat-warn { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.rot-breadth-nums {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.rot-breadth-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.rot-breadth-fill {
+  height: 100%;
+  border-radius: 999px;
+}
