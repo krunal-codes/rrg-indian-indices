@@ -13,6 +13,7 @@ import { RrgSidebar } from './components/RrgSidebar';
 import { RrgTable } from './components/RrgTable';
 import { MacroFlowsDashboard } from './components/MacroFlowsDashboard';
 import { MarketRiskView } from './components/MarketRiskView';
+import { Nifty500PhaseView } from './components/Nifty500PhaseView';
 import {
   DEFAULT_IDS_BY_TYPE,
   WORLD_DEFAULT_IDS_BY_TYPE,
@@ -538,6 +539,13 @@ export function App() {
           >
             <span>Market Risk</span>
           </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
+            onClick={() => setActiveModule('nifty500-phase')}
+          >
+            <span>Nifty 500 Phase</span>
+          </button>
         </nav>
         <div className="topbar-meta">
           <span>
@@ -545,12 +553,15 @@ export function App() {
               ? 'Indian Equities, Indices, Gold & Silver BeES · INR · RRG-Style'
               : activeModule === 'world'
                 ? `Global Macro Proxies & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
-                : 'Ride the Whale · Liquidity, Institutional Flows & Market Risk'}
+                : activeModule === 'nifty500-phase'
+                  ? 'Nifty 500 Daily Price + 200-Day SMA · Automatic Market Phase Detector'
+                  : 'Ride the Whale · FPI Flows & Market Risk'}
           </span>
           <span className="topbar-dot">•</span>
           <span>Data through {bootstrap.asOfDate}</span>
         </div>
       </header>
+      {activeModule === 'nifty500-phase' && <Nifty500PhaseView />}
       {activeModule === 'macro-flows' && <MacroFlowsDashboard />}
       {activeModule === 'market-risk' && <MarketRiskView />}
       {(activeModule === 'india' || activeModule === 'world') && (

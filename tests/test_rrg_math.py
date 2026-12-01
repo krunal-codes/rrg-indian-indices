@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from rrg_math import (
+    classify_market_phase,
     classify_quadrant,
+    compute_nifty500_phase_series,
     compute_rrg_style_series,
     compute_stocks_above_dma_series,
     convert_to_usd,
@@ -123,6 +125,11 @@ def test_terminal_and_crisis_payloads():
     for pt in nb["series"]:
         assert 0 <= pt["aboveCount"] <= pt["evaluatedCount"]
 
+    np5 = intel.get("nifty500Phase")
+    assert np5 is not None and len(np5["series"]) >= 2000
+    assert np5["currentPhase"] in {"Trending Market", "Sideways Market", "Distribution Phase", "Downtrend"}
+    assert np5["latestSma200"] > 0 and np5["latestClose"] > 0
+
     crisis = json.loads((ROOT / "src" / "data" / "crisisReplay.json").read_text())
     assert len(crisis["crises"]) == 5
     for c in crisis["crises"]:
@@ -157,3 +164,15 @@ def test_compute_stocks_above_dma_series_counts_correctly_and_handles_short_hist
     # Last 2 days evaluate 3 stocks (UP + LATE above, DOWN below)
     assert res[-1]["aboveCount"] == 2
     assert res[-1]["evaluatedCount"] == 3
+
+
+def test_classify_market_phase_all_four_regimes():
+    assert classify_market_phase(10.0, 2.0, 2.5, 4.0, 22000, 20000, -1.0, 10.0) == "Trending Market"
+    assert classify_market_phase(1.0, 0.2, -1.0, -2.0, 22500, 22000, -6.0, -3.5) == "Distribution Phase"
+    assert classify_market_phase(-8.0, -0.5, -1.5, -4.0, 21000, 22500, -14.0, -10.0) == "Downtrend"
+    assert classify_market_phase(1.5, 0.05, 0.1, 0.5, 22050, 22000, -2.0, 0.5) == "Sideways Market"
+
+    idx = pd.date_range("2024-01-01", periods=300, freq="B")
+    s_up = pd.Series(np.linspace(18000, 24000, 300), index=idx)
+    res_up = compute_nifty500_phase_series(s_up)
+    assert res_up is not None and res_up["currentPhase"] == "Trending Market"

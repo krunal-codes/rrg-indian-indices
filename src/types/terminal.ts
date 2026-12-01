@@ -3,8 +3,43 @@ import type { Quadrant } from './rrg';
 export type TerminalModule =
   | 'india'
   | 'world'
+  | 'nifty500-phase'
   | 'macro-flows'
   | 'market-risk';
+
+export type MarketPhaseName =
+  | 'Trending Market'
+  | 'Sideways Market'
+  | 'Distribution Phase'
+  | 'Downtrend';
+
+export interface Nifty500PhasePoint {
+  date: string;
+  close: number;
+  sma200: number;
+  sma50: number;
+  dist200Pct: number;
+  slope200Pct: number;
+  dd52Pct: number;
+  ret63Pct: number;
+  phase: MarketPhaseName;
+}
+
+export interface Nifty500PhasePayload {
+  index: string;
+  source: string;
+  currentPhase: MarketPhaseName;
+  phaseStreakDays: number;
+  latestDate: string;
+  latestClose: number;
+  latestSma200: number;
+  latestSma50: number;
+  latestDist200Pct: number;
+  latestSlope200Pct: number;
+  latestDd52Pct: number;
+  latestRet63Pct: number;
+  series: Nifty500PhasePoint[];
+}
 
 export interface MacroSeriesPoint {
   date: string;
@@ -195,6 +230,7 @@ export interface TerminalIntelligencePayload {
     contradictions: string[];
     uncertainties: string[];
   };
+  nifty500Phase?: Nifty500PhasePayload | null;
 }
 
 export interface CrisisRrgTailPoint {

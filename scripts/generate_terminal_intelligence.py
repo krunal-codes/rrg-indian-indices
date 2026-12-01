@@ -27,6 +27,7 @@ sys.path.insert(0, str(SCRIPTS))
 from generate_rrg_data import format_sharpely_date  # noqa: E402
 from rrg_math import (  # noqa: E402
     classify_quadrant,
+    compute_nifty500_phase_series,
     compute_rrg_style_series,
     compute_stocks_above_dma_series,
     convert_to_usd,
@@ -646,15 +647,29 @@ def main() -> None:
             pass
 
     mkt_hist: dict[str, pd.Series] = {}
-    for sym in ["^VIX", "^INDIAVIX", "BZ=F", "DX-Y.NYB", "INR=X", "^NSEI"]:
+    for sym in ["^VIX", "^INDIAVIX", "BZ=F", "DX-Y.NYB", "INR=X", "^NSEI", "^CRSLDX"]:
         try:
-            h = yf.Ticker(sym).history(period="2y", auto_adjust=True)
+            h = yf.Ticker(sym).history(period="11y" if sym == "^CRSLDX" else "2y", auto_adjust=True)
             if not h.empty:
                 s = h["Close"].copy()
                 s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
                 mkt_hist[sym] = s.dropna()
         except Exception:
             pass
+
+    n500_daily = mkt_hist.get("^CRSLDX", pd.Series(dtype=float)).copy()
+    if INDIA_INDICES_CACHE.exists():
+        try:
+            df_ind = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
+            if "NIFTY_500" in df_ind.columns:
+                off_n500 = df_ind["NIFTY_500"].dropna()
+                if not off_n500.empty:
+                    n500_daily = n500_daily.combine_first(off_n500)
+                    n500_daily.loc[off_n500.index] = off_n500
+                    n500_daily = n500_daily.sort_index().dropna()
+        except Exception:
+            pass
+    nifty500_phase = compute_nifty500_phase_series(n500_daily) if not n500_daily.empty else None
 
     for sym, name, sec, unit in [
         ("DX-Y.NYB", "US Dollar Index (DXY)", "liquidity", "Index"),
@@ -776,6 +791,7 @@ def main() -> None:
                 "Capital allocation trade-offs include retaining cash or reinvesting in Zenith Homes — business reinvestment carries operating, occupancy, and illiquidity risk (not risk-free).",
             ],
         },
+        "nifty500Phase": nifty500_phase,
     }
     OUT_TERMINAL.write_text(json.dumps(terminal_payload, separators=(",", ":")), encoding="utf-8")
 
