@@ -1,7 +1,15 @@
 import React, { useMemo, useState } from 'react';
-import type { Nifty500Breadth200Dma, StockBreadthPoint } from '../types/terminal';
+import type { Nifty500Breadth200Dma, StockBreadthPoint, TerminalIntelligencePayload } from '../types/terminal';
 
 type BreadthRange = '6M' | '1Y' | '2Y';
+type BreadthIndexKey = 'NIFTY_500' | 'NIFTY_50' | 'NIFTY_MIDCAP_150' | 'NIFTY_SMALLCAP_250';
+
+const INDEX_OPTIONS: Array<{ key: BreadthIndexKey; label: string }> = [
+  { key: 'NIFTY_500', label: 'Nifty 500' },
+  { key: 'NIFTY_50', label: 'Nifty 50' },
+  { key: 'NIFTY_MIDCAP_150', label: 'Nifty Midcap 150' },
+  { key: 'NIFTY_SMALLCAP_250', label: 'Nifty Smallcap 250' },
+];
 
 const RANGE_DAYS: Record<BreadthRange, number> = {
   '6M': 126,
@@ -43,27 +51,41 @@ function buildMonthTicks(pts: StockBreadthPoint[], range: BreadthRange): Array<{
   return ticks;
 }
 
-export const MarketBreadthChart: React.FC<{ breadth?: Nifty500Breadth200Dma | null }> = ({ breadth }) => {
+function computeYAxis(targetTotal: number): { yMax: number; yTicks: number[] } {
+  if (targetTotal <= 50) return { yMax: 50, yTicks: [0, 10, 20, 30, 40, 50] };
+  if (targetTotal <= 150) return { yMax: 150, yTicks: [0, 30, 60, 90, 120, 150] };
+  if (targetTotal <= 250) return { yMax: 250, yTicks: [0, 50, 100, 150, 200, 250] };
+  return { yMax: 500, yTicks: [0, 100, 200, 300, 400, 500] };
+}
+
+export const MarketBreadthChart: React.FC<{
+  breadth?: Nifty500Breadth200Dma | null;
+  byIndex?: TerminalIntelligencePayload['marketRisk']['breadth']['byIndex'];
+}> = ({ breadth, byIndex }) => {
+  const [selectedIndex, setSelectedIndex] = useState<BreadthIndexKey>('NIFTY_500');
   const [range, setRange] = useState<BreadthRange>('1Y');
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
-  const visiblePoints = useMemo(() => {
-    if (!breadth || breadth.series.length === 0) return [];
-    const n = RANGE_DAYS[range];
-    return breadth.series.slice(-n);
-  }, [breadth, range]);
+  const availableOptions = INDEX_OPTIONS.filter((opt) =>
+    byIndex ? Boolean(byIndex[opt.key]) : opt.key === 'NIFTY_500' && Boolean(breadth),
+  );
 
-  if (!breadth || visiblePoints.length < 2) {
+  const activeBreadth =
+    byIndex?.[selectedIndex] ?? (selectedIndex === 'NIFTY_500' ? breadth : null) ?? breadth;
+
+  const visiblePoints = useMemo(() => {
+    if (!activeBreadth || activeBreadth.series.length === 0) return [];
+    const n = RANGE_DAYS[range];
+    return activeBreadth.series.slice(-n);
+  }, [activeBreadth, range]);
+
+  if (!activeBreadth || visiblePoints.length < 2) {
     return (
       <div className="flows-panel">
         <div className="breadth-header-bar">
           <h3>Market Breadth</h3>
-          <div className="breadth-pills">
-            <span className="breadth-tag">NIFTY 500</span>
-            <span className="breadth-tag">200 DMA Trend</span>
-          </div>
         </div>
-        <div className="empty-state">Nifty 500 200-DMA stock breadth data is currently unavailable.</div>
+        <div className="empty-state">200-DMA stock breadth data is currently unavailable.</div>
       </div>
     );
   }
@@ -74,12 +96,8 @@ export const MarketBreadthChart: React.FC<{ breadth?: Nifty500Breadth200Dma | nu
   const pw = w - pad.left - pad.right;
   const ph = h - pad.top - pad.bottom;
 
-  const maxObserved = Math.max(
-    ...visiblePoints.map((p) => p.evaluatedCount),
-    ...visiblePoints.map((p) => p.aboveCount),
-  );
-  const yMax = maxObserved <= 500 ? 500 : Math.ceil(maxObserved / 100) * 100;
-  const yTicks = Array.from({ length: Math.floor(yMax / 100) + 1 }, (_, i) => i * 100);
+  const universeTotal = activeBreadth.constituentCount || 500;
+  const { yMax, yTicks } = computeYAxis(universeTotal);
 
   const toX = (i: number) => pad.left + (i / (visiblePoints.length - 1)) * pw;
   const toY = (v: number) => pad.top + ((yMax - v) / yMax) * ph;
@@ -91,11 +109,12 @@ export const MarketBreadthChart: React.FC<{ breadth?: Nifty500Breadth200Dma | nu
   const xTicks = buildMonthTicks(visiblePoints, range);
   const latest = visiblePoints[visiblePoints.length - 1];
   const latestPct = latest.evaluatedCount > 0 ? ((latest.aboveCount / latest.evaluatedCount) * 100).toFixed(1) : '0.0';
+  const isFullCoverage = latest.evaluatedCount >= universeTotal;
 
   const activePt = hoverIdx !== null && visiblePoints[hoverIdx] ? visiblePoints[hoverIdx] : null;
   const activeX = hoverIdx !== null ? toX(hoverIdx) : 0;
   const activeY = activePt ? toY(activePt.aboveCount) : 0;
-  const tooltipW = 205;
+  const tooltipW = 215;
   const tooltipH = 56;
   const tooltipX =
     activeX + 12 + tooltipW > w - pad.right ? Math.max(pad.left, activeX - tooltipW - 12) : activeX + 12;
@@ -107,10 +126,28 @@ export const MarketBreadthChart: React.FC<{ breadth?: Nifty500Breadth200Dma | nu
         <div className="breadth-title-group">
           <h3>Market Breadth</h3>
           <span className="breadth-stat-summary">
-            <strong>{latest.aboveCount}</strong> / {latest.evaluatedCount} stocks above 200 DMA ({latestPct}%)
+            <strong>{latest.aboveCount}</strong> / {universeTotal} stocks above 200 DMA ({latestPct}%
+            {!isFullCoverage ? ` of ${latest.evaluatedCount} eligible` : ''})
           </span>
         </div>
         <div className="breadth-controls">
+          {availableOptions.length > 1 && (
+            <div className="currency-toggle" role="group" aria-label="Market breadth universe">
+              {availableOptions.map((opt) => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  className={`currency-btn ${selectedIndex === opt.key ? 'active' : ''}`}
+                  onClick={() => {
+                    setSelectedIndex(opt.key);
+                    setHoverIdx(null);
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="currency-toggle" role="group" aria-label="Market breadth timeframe">
             {(['6M', '1Y', '2Y'] as BreadthRange[]).map((r) => (
               <button
@@ -127,19 +164,21 @@ export const MarketBreadthChart: React.FC<{ breadth?: Nifty500Breadth200Dma | nu
             ))}
           </div>
           <div className="breadth-pills">
-            <span className="breadth-tag">{breadth.universe}</span>
+            <span className="breadth-tag">{activeBreadth.universe}</span>
             <span className="breadth-tag">200 DMA Trend</span>
           </div>
         </div>
       </div>
 
-      <div className="breadth-chart-subtitle">200 DMA Trend (Number of Stocks)</div>
+      <div className="breadth-chart-subtitle">
+        {activeBreadth.universe} — 200 DMA Trend (Number of Stocks)
+      </div>
 
       <svg
         viewBox={`0 0 ${w} ${h}`}
         className="breadth-svg"
         role="img"
-        aria-label="Nifty 500 number of stocks above 200 DMA"
+        aria-label={`${activeBreadth.universe} number of stocks above 200 DMA`}
         onMouseLeave={() => setHoverIdx(null)}
       >
         {yTicks.map((tick) => (
@@ -200,10 +239,10 @@ export const MarketBreadthChart: React.FC<{ breadth?: Nifty500Breadth200Dma | nu
               {formatFullDate(activePt.date)}
             </text>
             <text x={tooltipX + 10} y={tooltipY + 35} fontSize="11.5" fontWeight="600" fill="#60a5fa">
-              Above 200 DMA: {activePt.aboveCount} stocks
+              Above 200 DMA: {activePt.aboveCount} / {universeTotal}
             </text>
             <text x={tooltipX + 10} y={tooltipY + 49} fontSize="10.5" fill="#cbd5e1">
-              Evaluated: {activePt.evaluatedCount} ({((activePt.aboveCount / Math.max(1, activePt.evaluatedCount)) * 100).toFixed(1)}%)
+              Eligible (&ge;200d): {activePt.evaluatedCount} ({((activePt.aboveCount / Math.max(1, activePt.evaluatedCount)) * 100).toFixed(1)}%)
             </text>
           </g>
         )}
@@ -232,7 +271,7 @@ export const MarketBreadthChart: React.FC<{ breadth?: Nifty500Breadth200Dma | nu
       </div>
 
       <p className="breadth-footnote">
-        {breadth.disclosure} Source: {breadth.source} · As of {formatFullDate(latest.date)}.
+        {activeBreadth.disclosure} Source: {activeBreadth.source} · As of {formatFullDate(latest.date)}.
       </p>
     </div>
   );

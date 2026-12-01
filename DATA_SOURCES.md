@@ -1,7 +1,7 @@
 # DATA_SOURCES.md
 
 ## Active Free Data Sources (\$0 / month)
-- **NSE Indices (`niftyindices.com`)**: `103` Indian equity index daily closes (`PR`, INR, `2019-01-01+`) + `ind_nifty500list.csv` (`501` current Nifty 500 constituents).
+- **NSE Indices (`niftyindices.com`)**: `103` Indian equity index daily closes (`PR`, INR, `2019-01-01+`) + official constituent lists (`ind_nifty500list.csv`, `ind_nifty50list.csv`, `ind_niftymidcap150list.csv`, `ind_niftysmallcap250list.csv`).
 - **NSDL FPI Portal (`fpi.nsdl.co.in`, `curl-cffi` + `BeautifulSoup`)**:
   - `Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_{Mon}{Day}{Year}.html` (`200 OK`): Automated 1-year archive (`23` fortnights, `24` NSDL equity sectors) with Equity Net Flow (`INR Cr`) and AUC (`INR Cr`), cached incrementally in `data/nsdl_sector_fpi_history.csv`.
   - `Reports/Yearwise.aspx?RptType=6` & `Reports/Monthly.aspx` (`200 OK`): Confirmed 2026 monthly FPI Equity net flows and current-month daily FPI custodian flows.

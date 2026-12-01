@@ -21,7 +21,7 @@ export const MarketRiskView: React.FC = () => {
           <div>
             <h1 className="rrg-title">Market Risk &amp; Regime Gatekeeper</h1>
             <p className="terminal-subtitle">
-              Verifies liquidity, stress, market breadth, and valuations before riding FPI/DII and NSDL sectoral flows.
+              Verifies stress, market breadth, and valuations before riding FPI/NSDL sectoral trends.
             </p>
           </div>
         </div>
@@ -46,13 +46,13 @@ export const MarketRiskView: React.FC = () => {
                 </ul>
               ) : (
                 <p style={{ margin: '6px 0 0', fontSize: 12.5, lineHeight: 1.5 }}>
-                  No active quantitative stress or breadth contradictions — regime, credit spreads, and breadth align.
+                  No active stress or breadth contradictions — regime, credit spreads, and breadth align.
                 </p>
               )}
             </div>
           </div>
 
-          {/* 2. Five Risk Pillar Assessments */}
+          {/* 2. Five Risk Pillar Gatekeeper */}
           <div className="flows-panel">
             <h3>Risk Pillar Gatekeeper</h3>
             <table className="rrg-table">
@@ -75,7 +75,7 @@ export const MarketRiskView: React.FC = () => {
             </table>
           </div>
 
-          {/* 3. Global & Indian Stress Gauges */}
+          {/* 3. Global & Indian Risk-Off Stress Gauges */}
           <div className="crisis-grid">
             <div className="flows-panel">
               <h3>Global Risk-Off Stress</h3>
@@ -128,62 +128,39 @@ export const MarketRiskView: React.FC = () => {
             </div>
           </div>
 
-          {/* 4. Nifty 500 Participation (Stocks Above 200-DMA) */}
-          <MarketBreadthChart breadth={mr.breadth.nifty500Above200Dma} />
+          {/* 4. Multi-Index Market Breadth (Nifty 500, Nifty 50, Nifty Midcap 150, Nifty Smallcap 250) */}
+          <MarketBreadthChart
+            breadth={mr.breadth.nifty500Above200Dma}
+            byIndex={mr.breadth.byIndex}
+          />
 
-          {/* 5. Live Index Breadth & Valuations */}
-          <div className="crisis-grid">
-            <div className="flows-panel">
-              <h3>Live NSE Index Advance / Decline</h3>
-              <table className="rrg-table">
-                <thead>
-                  <tr>
-                    <th>Index</th>
-                    <th className="num-col">Advances</th>
-                    <th className="num-col">Declines</th>
-                    <th className="num-col">A/D Ratio</th>
+          {/* 5. NSE Index Valuations */}
+          <div className="flows-panel">
+            <h3>NSE Index Valuations</h3>
+            <table className="rrg-table">
+              <thead>
+                <tr>
+                  <th>Index</th>
+                  <th className="num-col">Last</th>
+                  <th className="num-col">P/E</th>
+                  <th className="num-col">P/B</th>
+                  <th className="num-col">vs 52W Hi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mr.valuations.map((v) => (
+                  <tr key={v.index}>
+                    <td><strong>{v.index}</strong></td>
+                    <td className="num-col">{v.last?.toLocaleString('en-IN') ?? '—'}</td>
+                    <td className="num-col"><strong>{v.pe?.toFixed(2) ?? '—'}</strong></td>
+                    <td className="num-col">{v.pb?.toFixed(2) ?? '—'}</td>
+                    <td className={`num-col ${v.pctFrom52WHigh != null && v.pctFrom52WHigh < -5 ? 'neg-text' : ''}`}>
+                      {v.pctFrom52WHigh != null ? `${v.pctFrom52WHigh.toFixed(2)}%` : '—'}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {mr.breadth.liveIndicesAd.map((a) => (
-                    <tr key={a.index}>
-                      <td><strong>{a.index}</strong></td>
-                      <td className="num-col pos-text">{a.advances}</td>
-                      <td className="num-col neg-text">{a.declines}</td>
-                      <td className="num-col">{a.adRatio.toFixed(2)}x</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="flows-panel">
-              <h3>NSE Index Valuations</h3>
-              <table className="rrg-table">
-                <thead>
-                  <tr>
-                    <th>Index</th>
-                    <th className="num-col">Last</th>
-                    <th className="num-col">P/E</th>
-                    <th className="num-col">P/B</th>
-                    <th className="num-col">vs 52W Hi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {mr.valuations.map((v) => (
-                    <tr key={v.index}>
-                      <td><strong>{v.index}</strong></td>
-                      <td className="num-col">{v.last?.toLocaleString('en-IN') ?? '—'}</td>
-                      <td className="num-col"><strong>{v.pe?.toFixed(2) ?? '—'}</strong></td>
-                      <td className="num-col">{v.pb?.toFixed(2) ?? '—'}</td>
-                      <td className={`num-col ${v.pctFrom52WHigh != null && v.pctFrom52WHigh < -5 ? 'neg-text' : ''}`}>
-                        {v.pctFrom52WHigh != null ? `${v.pctFrom52WHigh.toFixed(2)}%` : '—'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

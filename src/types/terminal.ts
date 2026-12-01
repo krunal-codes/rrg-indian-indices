@@ -181,6 +181,12 @@ export interface TerminalIntelligencePayload {
       liveIndicesAd: LiveAdRow[];
       sectorIndexBreadth: SectorIndexBreadth;
       nifty500Above200Dma?: Nifty500Breadth200Dma;
+      byIndex?: Partial<
+        Record<
+          'NIFTY_500' | 'NIFTY_50' | 'NIFTY_MIDCAP_150' | 'NIFTY_SMALLCAP_250',
+          Nifty500Breadth200Dma
+        >
+      >;
     };
     valuations: ValuationRow[];
     earningsRiskNote: string;

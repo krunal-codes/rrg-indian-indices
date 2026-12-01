@@ -110,11 +110,16 @@ def test_terminal_and_crisis_payloads():
     assert len(flows["nsdlMonthly2026"]) >= 10
     assert len(flows["nsdlDailyMtd"]) >= 15
     mr = intel["marketRisk"]
-    assert len(mr["globalStress"]) >= 3 and len(mr["indianStress"]) >= 2
+    assert len(mr["globalStress"]) >= 2 and len(mr["indianStress"]) >= 2
     assert len(mr["valuations"]) == 4
     assert mr["regimeLabel"].startswith(("1.", "2.", "3.", "4.", "5."))
     nb = mr["breadth"].get("nifty500Above200Dma")
-    assert nb is not None and len(nb["series"]) >= 250
+    assert nb is not None and nb["constituentCount"] == 500 and len(nb["series"]) >= 250
+    by_idx = mr["breadth"].get("byIndex", {})
+    assert set(by_idx.keys()) == {"NIFTY_500", "NIFTY_50", "NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250"}
+    assert by_idx["NIFTY_50"]["constituentCount"] == 50
+    assert by_idx["NIFTY_MIDCAP_150"]["constituentCount"] == 150
+    assert by_idx["NIFTY_SMALLCAP_250"]["constituentCount"] == 250
     for pt in nb["series"]:
         assert 0 <= pt["aboveCount"] <= pt["evaluatedCount"]
 

@@ -25,7 +25,15 @@ OUT_CRISIS = ROOT / "src" / "data" / "crisisReplay.json"
 
 sys.path.insert(0, str(SCRIPTS))
 from generate_rrg_data import format_sharpely_date  # noqa: E402
-from rrg_math import classify_quadrant, compute_rrg_style_series, convert_to_usd  # noqa: E402
+from rrg_math import (  # noqa: E402
+    classify_quadrant,
+    compute_rrg_style_series,
+    compute_stocks_above_dma_series,
+    convert_to_usd,
+)
+
+STOCKS_500_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
+CONSTITUENTS_DIR = ROOT / "data"
 
 NSE_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 
@@ -377,6 +385,66 @@ def _fetch_nse_fii_dii(sess: requests.Session | None) -> tuple[list[dict], list[
     return hist_rows[-60:], horizons
 
 
+def _compute_universe_breadths() -> tuple[dict | None, dict[str, dict]]:
+    """Compute 200-DMA stock breadth across Nifty 500, Nifty 50, Nifty Midcap 150, and Nifty Smallcap 250."""
+    if not STOCKS_500_CACHE.exists():
+        return None, {}
+
+    df = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index()
+    # Forward-fill up to 3 trading days so 1-day-delayed REIT/BE tickers stay aligned on latest date
+    df = df.ffill(limit=3)
+
+    specs = [
+        ("NIFTY_500", "NIFTY 500", 500, CONSTITUENTS_DIR / "nifty500_constituents.csv", "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv"),
+        ("NIFTY_50", "NIFTY 50", 50, CONSTITUENTS_DIR / "ind_nifty50list.csv", "https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv"),
+        ("NIFTY_MIDCAP_150", "NIFTY MIDCAP 150", 150, CONSTITUENTS_DIR / "ind_niftymidcap150list.csv", "https://www.niftyindices.com/IndexConstituent/ind_niftymidcap150list.csv"),
+        ("NIFTY_SMALLCAP_250", "NIFTY SMALLCAP 250", 250, CONSTITUENTS_DIR / "ind_niftysmallcap250list.csv", "https://www.niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"),
+    ]
+
+    by_index: dict[str, dict] = {}
+    for key, label, target_cnt, cache_path, url in specs:
+        try:
+            if not cache_path.exists():
+                r = requests.get(url, headers={"User-Agent": NSE_UA}, timeout=12)
+                if r.status_code == 200 and "Symbol" in r.text:
+                    cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    cache_path.write_text(r.text, encoding="utf-8")
+            if not cache_path.exists():
+                continue
+            dfc = pd.read_csv(cache_path)
+            syms = [f"{str(s).strip()}.NS" for s in dfc["Symbol"].dropna().tolist() if str(s).strip() and "DUMMY" not in str(s).upper()]
+            cols = [c for c in syms if c in df.columns]
+            if not cols:
+                continue
+            min_cov = max(1, min(25, len(cols) // 3))
+            series = compute_stocks_above_dma_series(df[cols], window=200, min_coverage=min_cov)
+            if not series:
+                continue
+            trimmed = series[-520:]
+            last = trimmed[-1]
+            uneligible = max(0, target_cnt - int(last["evaluatedCount"]))
+            disclosure = (
+                f"Daily count of current {label} constituents trading strictly above their 200 DMA "
+                f"(non-retroactive basket; {int(last['evaluatedCount'])} of {target_cnt} have >=200 trading days"
+                + (f", {uneligible} recent 2026 listings/REITs <200d excluded from 200-DMA ratio)." if uneligible > 0 else ").")
+            )
+            by_index[key] = {
+                "universe": label,
+                "dmaWindow": 200,
+                "constituentCount": target_cnt,
+                "latestDate": last["date"],
+                "latestAboveCount": last["aboveCount"],
+                "latestEvaluatedCount": last["evaluatedCount"],
+                "source": "niftyindices.com + Yahoo Finance",
+                "disclosure": disclosure,
+                "series": trimmed,
+            }
+        except Exception:
+            continue
+
+    return by_index.get("NIFTY_500"), by_index
+
+
 def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[list[dict], dict]:
     valuations: list[dict] = []
     live_ad: list[dict] = []
@@ -450,18 +518,13 @@ def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[li
             "disclosure": "Index-level breadth across 103 NSE indices; stock-level historical Nifty 500 constituents omitted to prevent survivorship bias.",
         }
 
-    # Preserve existing nifty500Above200Dma breadth block if previously built cleanly on disk
-    nifty500_200 = None
-    if OUT_TERMINAL.exists():
-        try:
-            prev_t = json.loads(OUT_TERMINAL.read_text(encoding="utf-8"))
-            nifty500_200 = prev_t.get("marketRisk", {}).get("breadth", {}).get("nifty500Above200Dma")
-        except Exception:
-            nifty500_200 = None
+    nifty500_200, by_index_200 = _compute_universe_breadths()
 
-    b_out: dict = {"liveIndicesAd": live_ad, "sectorIndexBreadth": index_breadth}
+    b_out: dict = {"liveIndicesAd": [], "sectorIndexBreadth": index_breadth}
     if nifty500_200:
         b_out["nifty500Above200Dma"] = nifty500_200
+    if by_index_200:
+        b_out["byIndex"] = by_index_200
     return valuations, b_out
 
 
@@ -617,7 +680,7 @@ def main() -> None:
     nsdl_monthly_2026, nsdl_daily_mtd = _fetch_nsdl_monthly_fpi_summary()
     fii_hist, fii_horizons = _fetch_nse_fii_dii(sess)
 
-    # Global & Indian Stress + Valuations + Breadth
+    # Global & Indian Risk-Off Triggers + Valuations + Breadth
     global_stress = []
     if "^VIX" in mkt_hist:
         v = round(float(mkt_hist["^VIX"].iloc[-1]), 2)
@@ -625,12 +688,6 @@ def main() -> None:
     if "BAMLH0A0HYM2" in latest_map:
         hy = latest_map["BAMLH0A0HYM2"]
         global_stress.append({"id": "HY_OAS", "name": "US High-Yield Credit Spread", "value": hy["latestValue"], "units": "%", "status": _stress_level(hy["latestValue"], 4.0, 5.5, 7.5), "observationDate": hy["observationDate"], "thresholds": "Normal <4% | Monitor 4–5.5% | Elevated 5.5–7.5% | Severe >7.5%", "source": "FRED"})
-    if "T10Y2Y" in latest_map:
-        yc = latest_map["T10Y2Y"]
-        global_stress.append({"id": "YIELD_CURVE", "name": "US Yield Curve (10Y-2Y)", "value": yc["latestValue"], "units": "%", "status": _stress_level(yc["latestValue"], 0.0, -0.5, -1.0, inverted=True), "observationDate": yc["observationDate"], "thresholds": "Steepening due to rate cuts may signal recession rather than bullish easing.", "source": "FRED"})
-    if "NFCI" in latest_map:
-        nf = latest_map["NFCI"]
-        global_stress.append({"id": "NFCI", "name": "Chicago Fed NFCI", "value": nf["latestValue"], "units": "Index", "status": _stress_level(nf["latestValue"], 0.0, 0.5, 1.0), "observationDate": nf["observationDate"], "thresholds": "Normal <0 | Monitor 0–0.5 | Elevated >0.5", "source": "FRED"})
 
     indian_stress = []
     if "^INDIAVIX" in mkt_hist:
@@ -657,13 +714,15 @@ def main() -> None:
     stress_elev = sum(1 for x in global_stress + indian_stress if x["status"] in ("Elevated Stress", "Severe Stress"))
     mon_cnt = sum(1 for x in global_stress + indian_stress if x["status"] == "Monitor")
 
+    n500_b = breadth.get("nifty500Above200Dma")
+    b_pct = round((n500_b["latestAboveCount"] / n500_b["latestEvaluatedCount"]) * 100.0, 1) if n500_b else b50
     top_nsdl_in = [f"{s['sector']} ({s['latestFortnightCr']:+,} Cr)" for s in nsdl_sector_fpi.get("sectors", [])[:2]]
     pillar_assessments = [
         {"pillar": "Global & US Liquidity", "status": "Expanding" if liq_d > 50 else ("Contracting" if liq_d < -50 else "Neutral / Steady"), "detail": f"US Net Liquidity 13W Δ: {liq_d:+.1f} Bn USD."},
         {"pillar": "Global & Indian Stress", "status": "Elevated" if stress_elev > 0 else ("Mixed / Monitor" if mon_cnt > 0 else "Benign"), "detail": f"VIX {vix_v:.2f}, India VIX {indian_stress[0]['value'] if indian_stress else 'N/A'}, HY OAS {hy_v:.2f}%."},
         {"pillar": "Foreign & Sector Capital Flows", "status": "FII Supportive" if (latest_fii and latest_fii["netValueCr"] > 0) else "Mixed / Outflow Caution", "detail": f"NSE FII ({latest_fii['date'] if latest_fii else 'N/A'}): {latest_fii['netValueCr'] if latest_fii else 'N/A'} Cr · Top NSDL Sector FPI ({nsdl_sector_fpi.get('latestPeriod','')}): {', '.join(top_nsdl_in) or 'N/A'}."},
-        {"pillar": "Market Breadth", "status": "Broad" if (b50 is not None and b50 >= 60) else ("Narrow" if (b50 is not None and b50 < 40) else "Selective / Mixed"), "detail": f"NSE Index Breadth >50DMA: {b50}%."},
-        {"pillar": "Valuations & Earnings", "status": "Moderate-to-Elevated" if (nifty_pe and nifty_pe >= 22) else "Reasonable", "detail": f"Nifty 50 P/E: {nifty_pe or 'Unavailable'}. Verify earnings in Sharpely/Trendlyne."},
+        {"pillar": "Market Breadth (Nifty 500 > 200 DMA)", "status": "Broad" if (b_pct is not None and b_pct >= 55) else ("Narrow" if (b_pct is not None and b_pct < 35) else "Selective / Mixed"), "detail": f"{n500_b['latestAboveCount']}/{n500_b['constituentCount']} stocks ({b_pct}%) above 200 DMA." if n500_b else f"NSE Index Breadth >50DMA: {b50}%."},
+        {"pillar": "Valuations", "status": "Moderate-to-Elevated" if (nifty_pe and nifty_pe >= 22) else "Reasonable", "detail": f"Nifty 50 P/E: {nifty_pe or 'Unavailable'}."},
     ]
 
     if stress_elev >= 2 or vix_v >= 28 or hy_v >= 5.5:
