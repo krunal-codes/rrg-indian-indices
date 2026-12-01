@@ -42,6 +42,11 @@ test('generated terminal JSON payloads pass structural & quadrant invariants', (
   );
   assert.ok(macroProxies.length >= 9);
   assert.equal(intel.marketRisk.valuations.length, 4);
+  assert.ok(!('nseStockDisclosures' in intel.institutionalFlows));
+  assert.ok(intel.institutionalFlows.nsdlSectorFpi.fortnightsCount >= 20);
+  assert.ok(intel.institutionalFlows.nsdlSectorFpi.sectors.length >= 20);
+  assert.ok(intel.institutionalFlows.nsdlMonthly2026.length >= 10);
+  assert.ok(intel.institutionalFlows.nsdlDailyMtd.length >= 15);
   assert.ok(intel.marketRisk.breadth.nifty500Above200Dma);
   assert.ok(intel.marketRisk.breadth.nifty500Above200Dma.series.length >= 250);
   const lastBreadth = intel.marketRisk.breadth.nifty500Above200Dma.series.at(-1);

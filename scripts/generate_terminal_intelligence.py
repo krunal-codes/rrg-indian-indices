@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Generate Ride-the-Whale Terminal Intelligence (Liquidity, Institutional Tracker, Economic Cycle, Market Risk, Crisis Replay)."""
+"""Generate Ride-the-Whale Terminal Intelligence with automated 1-year NSDL Sector & FPI flows."""
 
 from __future__ import annotations
 
+import calendar
 import json
+import re
 import sys
 from pathlib import Path
 
+from bs4 import BeautifulSoup
+from curl_cffi import requests as creq
 import numpy as np
 import pandas as pd
 import requests
@@ -14,51 +18,60 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 FII_DII_CACHE = ROOT / "data" / "nse_fii_dii_history.csv"
-NIFTY500_CONSTITUENTS_CACHE = ROOT / "data" / "nifty500_constituents.csv"
+NSDL_SECTOR_CACHE = ROOT / "data" / "nsdl_sector_fpi_history.csv"
 INDIA_INDICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "official_daily_prices.csv.gz"
-STOCKS_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "india_stocks_daily.csv.gz"
-NIFTY500_PRICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
 OUT_TERMINAL = ROOT / "src" / "data" / "terminalIntelligence.json"
 OUT_CRISIS = ROOT / "src" / "data" / "crisisReplay.json"
 
 sys.path.insert(0, str(SCRIPTS))
 from generate_rrg_data import format_sharpely_date  # noqa: E402
-from rrg_math import (  # noqa: E402
-    classify_quadrant,
-    compute_rrg_style_series,
-    compute_stocks_above_dma_series,
-    convert_to_usd,
-)
+from rrg_math import classify_quadrant, compute_rrg_style_series, convert_to_usd  # noqa: E402
 
 NSE_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 
 FRED_SPECS: list[dict] = [
-    # Liquidity
-    {"id": "WALCL", "name": "Federal Reserve Balance Sheet", "section": "liquidity", "freq": "Weekly", "units": "Mn USD", "transform": "level", "delay": "2d lag (Wed release)"},
-    {"id": "ECBASSETSW", "name": "ECB Total Assets", "section": "liquidity", "freq": "Weekly", "units": "Mn EUR", "transform": "level", "delay": "4d lag"},
-    {"id": "JPNASSETS", "name": "Bank of Japan Total Assets", "section": "liquidity", "freq": "Monthly", "units": "100 Mn JPY", "transform": "level", "delay": "Monthly"},
-    {"id": "M2SL", "name": "US M2 Money Supply", "section": "liquidity", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~3w lag"},
+    {"id": "WALCL", "name": "Federal Reserve Balance Sheet", "section": "liquidity", "freq": "Weekly", "units": "Mn USD", "transform": "level", "delay": "2d lag"},
     {"id": "WTREGEN", "name": "US Treasury General Account (TGA)", "section": "liquidity", "freq": "Weekly", "units": "Mn USD", "transform": "level", "delay": "Weekly"},
     {"id": "RRPONTSYD", "name": "Fed Overnight Reverse Repo (RRP)", "section": "liquidity", "freq": "Daily", "units": "Bn USD", "transform": "level", "delay": "1d lag"},
-    {"id": "FEDFUNDS", "name": "US Fed Policy Rate (EFFR)", "section": "liquidity", "freq": "Monthly", "units": "%", "transform": "level", "delay": "Monthly avg"},
+    {"id": "M2SL", "name": "US M2 Money Supply", "section": "liquidity", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~3w lag"},
     {"id": "DGS10", "name": "US 10-Year Treasury Yield", "section": "liquidity", "freq": "Daily", "units": "%", "transform": "level", "delay": "1d lag"},
     {"id": "DFII10", "name": "US 10-Year TIPS Real Yield", "section": "liquidity", "freq": "Daily", "units": "%", "transform": "level", "delay": "1d lag"},
     {"id": "IRSTCI01INM156N", "name": "India Call Money / Policy Proxy Rate", "section": "liquidity", "freq": "Monthly", "units": "%", "transform": "level", "delay": "~1m lag (OECD/FRED)"},
     {"id": "CRDQINAPABIS", "name": "India Private Non-Financial Credit Growth", "section": "liquidity", "freq": "Quarterly", "units": "% YoY", "transform": "yoy_q", "delay": "Quarterly (BIS)"},
-    # Economic Cycle & Stress
     {"id": "INDCPIALLMINMEI", "name": "India CPI All Items (OECD/FRED)", "section": "cycle", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "Lagged OECD series"},
     {"id": "CPIAUCSL", "name": "US Headline CPI Inflation", "section": "cycle", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~2w lag"},
-    {"id": "CPILFESL", "name": "US Core CPI Inflation", "section": "cycle", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~2w lag"},
-    {"id": "INDPRO", "name": "US Industrial Production", "section": "cycle", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~2w lag"},
     {"id": "T10Y2Y", "name": "US 10Y - 2Y Yield Curve Spread", "section": "stress", "freq": "Daily", "units": "%", "transform": "level", "delay": "1d lag"},
     {"id": "BAMLH0A0HYM2", "name": "US High-Yield Credit Spread (OAS)", "section": "stress", "freq": "Daily", "units": "%", "transform": "level", "delay": "1–2d lag"},
     {"id": "NFCI", "name": "Chicago Fed Financial Conditions (NFCI)", "section": "stress", "freq": "Weekly", "units": "Index", "transform": "level", "delay": "Weekly (Fri)"},
 ]
 
-STARTER_NSE_SYMBOLS = [
-    "RELIANCE", "HDFCBANK", "ICICIBANK", "BHARTIARTL", "TCS",
-    "INFY", "SBIN", "AXISBANK", "LT", "ITC",
+NSDL_SECTOR_TO_RRG: list[tuple[re.Pattern[str], list[str]]] = [
+    (re.compile(r"financial|bank", re.I), ["NIFTY_FINANCIAL_SERVICES", "NIFTY_BANK", "NIFTY_PSU_BANK", "NIFTY_PRIVATE_BANK"]),
+    (re.compile(r"information technology", re.I), ["NIFTY_IT"]),
+    (re.compile(r"automobile", re.I), ["NIFTY_AUTO"]),
+    (re.compile(r"oil.*gas", re.I), ["NIFTY_OIL_GAS", "NIFTY_ENERGY"]),
+    (re.compile(r"healthcare", re.I), ["NIFTY_PHARMA", "NIFTY_HEALTHCARE"]),
+    (re.compile(r"fast moving consumer", re.I), ["NIFTY_FMCG"]),
+    (re.compile(r"consumer durables", re.I), ["NIFTY_CONSUMER_DURABLES"]),
+    (re.compile(r"consumer services", re.I), ["NIFTY_INDIA_CONSUMPTION", "NIFTY_SERVICES_SECTOR"]),
+    (re.compile(r"metals", re.I), ["NIFTY_METAL"]),
+    (re.compile(r"realty", re.I), ["NIFTY_REALTY"]),
+    (re.compile(r"capital goods", re.I), ["NIFTY_CAPITAL_GOODS", "NIFTY_INDIA_MANUFACTURING"]),
+    (re.compile(r"construction|infrastructure", re.I), ["NIFTY_CONSTRUCTION", "NIFTY_INFRASTRUCTURE"]),
+    (re.compile(r"chemicals", re.I), ["NIFTY_CHEMICALS"]),
+    (re.compile(r"media", re.I), ["NIFTY_MEDIA"]),
+    (re.compile(r"power|utilities", re.I), ["NIFTY_POWER"]),
+    (re.compile(r"telecommunication", re.I), ["NIFTY_TELECOMMUNICATIONS"]),
+    (re.compile(r"services$", re.I), ["NIFTY_SERVICES_SECTOR"]),
 ]
+
+
+def _map_sector_rrg(sector_name: str) -> list[str]:
+    matched: set[str] = set()
+    for rx, ids in NSDL_SECTOR_TO_RRG:
+        if rx.search(sector_name):
+            matched.update(ids)
+    return sorted(matched)
 
 
 def _fetch_fred_series(series_id: str) -> pd.Series:
@@ -90,31 +103,6 @@ def _transform_series(raw: pd.Series, transform: str) -> pd.Series:
     return raw
 
 
-def _fetch_ecb_euro_m2() -> pd.Series:
-    """Fetch official Eurozone M2 monthly YoY % from ECB Data Portal CSV API."""
-    url = "https://data-api.ecb.europa.eu/service/data/BSI/M.U2.N.V.M20.X.1.U2.2300.Z01.E?format=csvdata&lastNObservations=36"
-    resp = requests.get(url, timeout=18)
-    resp.raise_for_status()
-    lines = resp.text.strip().splitlines()
-    if len(lines) < 2:
-        return pd.Series(dtype=float)
-    hdr = lines[0].split(",")
-    idx_tp = hdr.index("TIME_PERIOD")
-    idx_val = hdr.index("OBS_VALUE")
-    recs = {}
-    for line in lines[1:]:
-        cols = line.split(",")
-        if len(cols) <= max(idx_tp, idx_val):
-            continue
-        try:
-            dt = pd.to_datetime(cols[idx_tp] + "-01")
-            recs[dt] = float(cols[idx_val])
-        except ValueError:
-            continue
-    s = pd.Series(recs, name="ECB_EUR_M2", dtype=float).sort_index()
-    return (s.pct_change(12).dropna() * 100.0) if len(s) >= 13 else pd.Series(dtype=float)
-
-
 def _fetch_world_bank_indicator(ind_id: str) -> list[dict]:
     url = f"https://api.worldbank.org/v2/country/IND/indicator/{ind_id}?format=json&per_page=10"
     resp = requests.get(url, timeout=15)
@@ -129,14 +117,205 @@ def _fetch_world_bank_indicator(ind_id: str) -> list[dict]:
     return sorted(out, key=lambda x: x["year"])
 
 
-def _nse_session() -> requests.Session:
-    s = requests.Session()
-    s.headers.update({
-        "User-Agent": NSE_UA,
-        "Accept": "application/json",
-    })
-    s.get("https://www.nseindia.com", timeout=12)
-    return s
+def _nse_session() -> requests.Session | None:
+    try:
+        s = requests.Session()
+        s.headers.update({"User-Agent": NSE_UA, "Accept": "application/json"})
+        s.get("https://www.nseindia.com", timeout=12)
+        return s
+    except Exception:
+        return None
+
+
+def _parse_num(raw: str) -> int:
+    s = raw.replace(",", "").strip()
+    if not s or s == "-":
+        return 0
+    return int(round(float(s)))
+
+
+def _fetch_nsdl_sector_fpi_1y(today_ts: pd.Timestamp) -> dict:
+    """Incrementally fetch official NSDL Fortnightly Sector-wise FPI Equity flows across the past 1 year."""
+    cached_df = pd.DataFrame()
+    if NSDL_SECTOR_CACHE.exists():
+        try:
+            cached_df = pd.read_csv(NSDL_SECTOR_CACHE)
+        except Exception:
+            cached_df = pd.DataFrame()
+
+    cached_dates = set(cached_df["fortnightEnd"].astype(str)) if not cached_df.empty else set()
+
+    # Build candidate fortnight end dates covering the last 13 months (~26 fortnights)
+    candidates: list[tuple[pd.Timestamp, str]] = []
+    cur_m_start = today_ts.replace(day=1)
+    months_abbrev = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    for back in range(0, 14):
+        dt_m = cur_m_start - pd.DateOffset(months=back)
+        yr = dt_m.year
+        mo = dt_m.month
+        mname = months_abbrev[mo - 1]
+        last_d = calendar.monthrange(yr, mo)[1]
+        for day in (last_d, 15):
+            cand_dt = pd.Timestamp(yr, mo, day)
+            if cand_dt <= today_ts:
+                slug = f"FIIInvestSector_{mname}{day:02d}{yr}.html"
+                candidates.append((cand_dt, slug))
+
+    new_rows: list[dict] = []
+    for cand_dt, slug in candidates:
+        iso_end = cand_dt.strftime("%Y-%m-%d")
+        # Fetch if missing or if within last 35 days (allows capturing late publication)
+        if iso_end in cached_dates and (today_ts - cand_dt).days > 35:
+            continue
+        url = f"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/{slug}"
+        try:
+            r = creq.get(url, impersonate="chrome", timeout=12)
+            if r.status_code != 200 or "Net Investment" not in r.text:
+                continue
+            soup = BeautifulSoup(r.text, "html.parser")
+            trs = soup.find_all("tr")
+            if len(trs) < 28:
+                continue
+            hdr0 = [td.get_text(" ", strip=True) for td in trs[0].find_all(["th", "td"])]
+            cur_label = hdr0[4].replace("Net Investment ", "").strip() if len(hdr0) > 4 else iso_end
+            for tr in trs[4:]:
+                vals = [td.get_text(" ", strip=True) for td in tr.find_all(["th", "td"])]
+                if len(vals) == 98 and vals[0].isdigit():
+                    new_rows.append({
+                        "fortnightEnd": iso_end,
+                        "periodLabel": cur_label,
+                        "sector": vals[1].strip(),
+                        "netEquityCr": _parse_num(vals[50]),
+                        "prevNetEquityCr": _parse_num(vals[26]),
+                        "aucEquityCr": _parse_num(vals[74]),
+                    })
+        except Exception:
+            continue
+
+    if new_rows:
+        fresh_df = pd.DataFrame(new_rows)
+        combined = pd.concat([cached_df, fresh_df], ignore_index=True) if not cached_df.empty else fresh_df
+        combined = combined.drop_duplicates(subset=["fortnightEnd", "sector"], keep="last")
+        NSDL_SECTOR_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        combined.to_csv(NSDL_SECTOR_CACHE, index=False)
+    else:
+        combined = cached_df
+
+    if combined.empty:
+        return {"fortnightsCount": 0, "periods": [], "sectors": []}
+
+    combined = combined.sort_values(["fortnightEnd", "sector"])
+    unique_dates = sorted(combined["fortnightEnd"].unique())[-24:]
+    sub = combined[combined["fortnightEnd"].isin(unique_dates)].copy()
+
+    period_labels = (
+        sub[["fortnightEnd", "periodLabel"]]
+        .drop_duplicates()
+        .sort_values("fortnightEnd")
+        .to_dict(orient="records")
+    )
+
+    sectors_out = []
+    for sec_name, grp in sub.groupby("sector"):
+        grp_s = grp.sort_values("fortnightEnd")
+        vals = grp_s["netEquityCr"].tolist()
+        aucs = grp_s["aucEquityCr"].tolist()
+        latest_val = int(vals[-1])
+        prev_val = int(vals[-2]) if len(vals) >= 2 else 0
+        latest_auc = int(aucs[-1])
+        m1 = int(sum(vals[-2:]))
+        m3 = int(sum(vals[-6:]))
+        m6 = int(sum(vals[-12:]))
+        y1 = int(sum(vals[-24:]))
+        pct_auc_1m = round((m1 / latest_auc) * 100.0, 2) if latest_auc > 0 else None
+        pct_auc_3m = round((m3 / latest_auc) * 100.0, 2) if latest_auc > 0 else None
+        sectors_out.append({
+            "sector": str(sec_name),
+            "matchedRrgIds": _map_sector_rrg(str(sec_name)),
+            "latestPeriod": str(grp_s["periodLabel"].iloc[-1]),
+            "latestFortnightEnd": str(grp_s["fortnightEnd"].iloc[-1]),
+            "latestFortnightCr": latest_val,
+            "prevFortnightCr": prev_val,
+            "m1Cr": m1,
+            "m3Cr": m3,
+            "m6Cr": m6,
+            "y1Cr": y1,
+            "latestAucCr": latest_auc,
+            "flowPctAuc1M": pct_auc_1m,
+            "flowPctAuc3M": pct_auc_3m,
+            "series": [
+                {
+                    "date": str(r["fortnightEnd"]),
+                    "label": str(r["periodLabel"]),
+                    "netCr": int(r["netEquityCr"]),
+                    "aucCr": int(r["aucEquityCr"]),
+                }
+                for _, r in grp_s.iterrows()
+            ],
+        })
+
+    sectors_out.sort(key=lambda x: x["latestFortnightCr"], reverse=True)
+    return {
+        "source": "NSDL Fortnightly Sector-wise FPI Reports",
+        "fortnightsCount": len(unique_dates),
+        "latestPeriod": period_labels[-1]["periodLabel"] if period_labels else "",
+        "periods": period_labels,
+        "sectors": sectors_out,
+    }
+
+
+def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
+    """Fetch confirmed monthly calendar-year Equity FPI net flows & current-month daily Equity FPI flows from NSDL."""
+    monthly_2026: list[dict] = []
+    daily_mtd: list[dict] = []
+
+    try:
+        r_yr = creq.get("https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6", impersonate="chrome", timeout=15)
+        if r_yr.status_code == 200:
+            soup = BeautifulSoup(r_yr.text, "html.parser")
+            tables = soup.find_all("table")
+            if len(tables) >= 2:
+                for tr in tables[1].find_all("tr"):
+                    vals = [td.get_text(" ", strip=True) for td in tr.find_all(["th", "td"])]
+                    if vals and vals[0] in (
+                        "January", "February", "March", "April", "May", "June",
+                        "July", "August", "September", "October", "November", "December"
+                    ):
+                        monthly_2026.append({
+                            "month": f"{vals[0]} 2026",
+                            "netEquityCr": _parse_num(vals[1]),
+                        })
+    except Exception:
+        pass
+
+    try:
+        r_m = creq.get("https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx", impersonate="chrome", timeout=15)
+        if r_m.status_code == 200:
+            soup = BeautifulSoup(r_m.text, "html.parser")
+            tables = soup.find_all("table")
+            if tables:
+                cur_date = None
+                for tr in tables[0].find_all("tr"):
+                    vals = [td.get_text(" ", strip=True) for td in tr.find_all(["th", "td"])]
+                    if len(vals) >= 6 and re.match(r"\d{2}-[A-Za-z]{3}-\d{4}", vals[0]):
+                        cur_date = vals[0]
+                    if cur_date and vals and vals[0] == "Sub-total":
+                        # Sub-total cols: ['Sub-total', gross_p, gross_s, net_inr_cr, net_usd_mn, ...]
+                        if len(vals) >= 4:
+                            try:
+                                daily_mtd.append({
+                                    "date": cur_date,
+                                    "buyCr": round(float(vals[1].replace(",", "")), 2),
+                                    "sellCr": round(float(vals[2].replace(",", "")), 2),
+                                    "netEquityCr": round(float(vals[3].replace(",", "")), 2),
+                                })
+                                cur_date = None
+                            except ValueError:
+                                cur_date = None
+    except Exception:
+        pass
+
+    return monthly_2026, daily_mtd
 
 
 def _fetch_nse_fii_dii(sess: requests.Session | None) -> tuple[list[dict], list[dict]]:
@@ -179,7 +358,6 @@ def _fetch_nse_fii_dii(sess: requests.Session | None) -> tuple[list[dict], list[
     combined["_dt"] = pd.to_datetime(combined["date"], format="%d-%b-%Y", errors="coerce")
     combined = combined.sort_values(["_dt", "category"])
 
-    # Compute honest cumulative windows strictly over observed days
     horizons = []
     for label, target_days in [("1W", 5), ("1M", 21), ("3M", 63), ("6M", 126), ("1Y", 252)]:
         row_out: dict = {"horizon": label, "expectedDays": target_days}
@@ -192,130 +370,6 @@ def _fetch_nse_fii_dii(sess: requests.Session | None) -> tuple[list[dict], list[
 
     hist_rows = combined.drop(columns=["_dt"]).to_dict(orient="records")
     return hist_rows[-60:], horizons
-
-
-def _fetch_nse_stock_disclosures(sess: requests.Session | None) -> dict:
-    bulk_deals: list[dict] = []
-    block_deals: list[dict] = []
-    largedeal_date = None
-    insider_pit: list[dict] = []
-    shareholding_summary: list[dict] = []
-
-    if sess is not None:
-        try:
-            r_ld = sess.get("https://www.nseindia.com/api/snapshot-capital-market-largedeal", timeout=12)
-            if r_ld.status_code == 200:
-                ld = r_ld.json()
-                largedeal_date = ld.get("as_on_date")
-                starter_set = set(STARTER_NSE_SYMBOLS)
-                all_bulk = ld.get("BULK_DEALS_DATA", [])
-                all_block = ld.get("BLOCK_DEALS_DATA", [])
-                # Prioritize starter watchlist symbols first, then largest value deals
-                for d in sorted(all_bulk, key=lambda x: (0 if x.get("symbol") in starter_set else 1, -float(str(x.get("qty", 0)).replace(",", "") or 0))):
-                    bulk_deals.append({
-                        "date": d.get("date", largedeal_date),
-                        "symbol": d.get("symbol", ""),
-                        "name": d.get("name", ""),
-                        "clientName": d.get("clientName", ""),
-                        "buySell": d.get("buySell", ""),
-                        "qty": d.get("qty", ""),
-                        "watp": d.get("watp", ""),
-                        "isStarter": d.get("symbol") in starter_set,
-                    })
-                    if len(bulk_deals) >= 12:
-                        break
-                for d in all_block[:10]:
-                    block_deals.append({
-                        "date": d.get("date", largedeal_date),
-                        "symbol": d.get("symbol", ""),
-                        "name": d.get("name", ""),
-                        "clientName": d.get("clientName", ""),
-                        "buySell": d.get("buySell", ""),
-                        "qty": d.get("qty", ""),
-                        "watp": d.get("watp", ""),
-                        "isStarter": d.get("symbol") in starter_set,
-                    })
-        except Exception:
-            pass
-
-        for sym in STARTER_NSE_SYMBOLS[:6]:
-            try:
-                r_sh = sess.get(f"https://www.nseindia.com/api/top-corp-info?symbol={sym}&market=equities", timeout=10)
-                if r_sh.status_code == 200:
-                    data = r_sh.json().get("shareholdings_patterns", {}).get("data", {})
-                    q_keys = list(data.keys())
-                    if q_keys:
-                        def extract_pct(q_rows, substr):
-                            for r in q_rows:
-                                for k, v in r.items():
-                                    if substr.lower() in k.lower():
-                                        try:
-                                            return round(float(str(v).strip()), 2)
-                                        except ValueError:
-                                            pass
-                            return None
-                        latest_q = q_keys[-1]
-                        prev_q = q_keys[-2] if len(q_keys) >= 2 else None
-                        prom_now = extract_pct(data[latest_q], "Promoter")
-                        prom_prev = extract_pct(data[prev_q], "Promoter") if prev_q else None
-                        pub_now = extract_pct(data[latest_q], "Public")
-                        shareholding_summary.append({
-                            "symbol": f"{sym}.NS",
-                            "latestQuarter": latest_q,
-                            "promoterPct": prom_now,
-                            "promoterChangeQoq": round(prom_now - prom_prev, 2) if prom_now is not None and prom_prev is not None else None,
-                            "publicPct": pub_now,
-                            "source": "NSE top-corp-info",
-                            "note": "Exchange Promoter vs Public split; sub-splits (FII/MF counts) live in Sharpely/Trendlyne.",
-                        })
-            except Exception:
-                pass
-
-            try:
-                r_pit = sess.get(f"https://www.nseindia.com/api/corporates-pit?index=equities&symbol={sym}", timeout=10)
-                if r_pit.status_code == 200:
-                    for row in (r_pit.json().get("data") or [])[:2]:
-                        insider_pit.append({
-                            "symbol": f"{sym}.NS",
-                            "acqName": row.get("acqName", ""),
-                            "category": row.get("personCategory", ""),
-                            "mode": row.get("tdpTransactionType", ""),
-                            "qty": row.get("secAcq", ""),
-                            "date": row.get("date", ""),
-                        })
-            except Exception:
-                pass
-
-    # Relative volume context (explicitly NOT net inflows)
-    rel_volume = []
-    if STOCKS_CACHE.exists():
-        import yfinance as yf  # type: ignore
-        yf.set_tz_cache_location(str(ROOT / "rrg-indian-indices" / ".yf-cache"))
-        for sym in STARTER_NSE_SYMBOLS[:6]:
-            tkr = f"{sym}.NS"
-            try:
-                h = yf.Ticker(tkr).history(period="4mo", auto_adjust=True)
-                if len(h) >= 60:
-                    v20 = float(h["Volume"].iloc[-20:].mean())
-                    v60 = float(h["Volume"].iloc[-60:].mean())
-                    if v60 > 0:
-                        rel_volume.append({
-                            "symbol": tkr,
-                            "relVol20v60": round(v20 / v60, 2),
-                            "asOfDate": str(pd.Timestamp(h.index[-1]).date()),
-                            "note": "20D/60D Volume Ratio (Context only — NOT proof of institutional buying).",
-                        })
-            except Exception:
-                pass
-
-    return {
-        "asOfDate": largedeal_date,
-        "bulkDeals": bulk_deals,
-        "blockDeals": block_deals,
-        "insiderPit": insider_pit[:12],
-        "shareholdingSummary": shareholding_summary,
-        "relativeVolume": rel_volume,
-    }
 
 
 def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[list[dict], dict]:
@@ -335,7 +389,6 @@ def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[li
                         dy = pd.to_numeric(row.get("dy"), errors="coerce")
                         last_px = pd.to_numeric(row.get("last"), errors="coerce")
                         y_hi = pd.to_numeric(row.get("yearHigh"), errors="coerce")
-                        y_lo = pd.to_numeric(row.get("yearLow"), errors="coerce")
                         valuations.append({
                             "index": nm,
                             "last": round(float(last_px), 2) if pd.notna(last_px) else None,
@@ -344,7 +397,7 @@ def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[li
                             "dy": round(float(dy), 2) if pd.notna(dy) else None,
                             "pctFrom52WHigh": round((float(last_px) / float(y_hi) - 1.0) * 100.0, 2) if pd.notna(last_px) and pd.notna(y_hi) and y_hi > 0 else None,
                             "source": "NSE allIndices",
-                            "percentileNote": "Long-horizon historical P/E percentiles require multi-year NSE archive / Trendlyne-Sharpely reference.",
+                            "percentileNote": "Long-horizon historical P/E percentiles live in Sharpely / Trendlyne.",
                         })
                         adv = pd.to_numeric(row.get("advances"), errors="coerce")
                         dec = pd.to_numeric(row.get("declines"), errors="coerce")
@@ -360,7 +413,6 @@ def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[li
         except Exception:
             pass
 
-    # Sector & Index proxy breadth from cached 103 NSE indices (avoids survivorship bias)
     index_breadth = {}
     if INDIA_INDICES_CACHE.exists():
         df = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
@@ -390,148 +442,22 @@ def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[li
             "pctAbove200Dma": round((above200 / valid_200) * 100.0, 1) if valid_200 else None,
             "near52WHighCount": near52hi,
             "near52WLowCount": near52lo,
-            "disclosure": "Index-level breadth across 103 NSE indices.",
+            "disclosure": "Index-level breadth across 103 NSE indices; stock-level historical Nifty 500 constituents omitted to prevent survivorship bias.",
         }
 
-    nifty500_breadth = _fetch_nifty500_200dma_breadth()
-    return valuations, {
-        "liveIndicesAd": live_ad,
-        "sectorIndexBreadth": index_breadth,
-        "nifty500Above200Dma": nifty500_breadth,
-    }
-
-
-def _fetch_nifty500_constituents() -> list[str]:
-    """Fetch official Nifty 500 symbols from niftyindices.com with local CSV cache fallback."""
-    url = "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv"
-    df_const: pd.DataFrame | None = None
-    try:
-        resp = requests.get(url, headers={"User-Agent": NSE_UA}, timeout=15)
-        if resp.status_code == 200 and "Symbol" in resp.text:
-            from io import StringIO
-            parsed = pd.read_csv(StringIO(resp.text))
-            if "Symbol" in parsed.columns and len(parsed) >= 400:
-                NIFTY500_CONSTITUENTS_CACHE.parent.mkdir(parents=True, exist_ok=True)
-                NIFTY500_CONSTITUENTS_CACHE.write_text(resp.text, encoding="utf-8")
-                df_const = parsed
-    except Exception:
-        pass
-
-    if df_const is None and NIFTY500_CONSTITUENTS_CACHE.exists():
-        df_const = pd.read_csv(NIFTY500_CONSTITUENTS_CACHE)
-
-    if df_const is None or "Symbol" not in df_const.columns:
-        return []
-
-    syms: list[str] = []
-    seen: set[str] = set()
-    for raw in df_const["Symbol"].dropna().astype(str):
-        sym = raw.strip().upper()
-        if not sym or "DUMMY" in sym or sym in seen:
-            continue
-        seen.add(sym)
-        syms.append(f"{sym}.NS")
-    return syms
-
-
-def _fetch_nifty500_200dma_breadth(max_history_days: int = 540) -> dict | None:
-    """Compute historical daily count of Nifty 500 constituents trading above 200 DMA."""
-    tickers = _fetch_nifty500_constituents()
-    cached_df: pd.DataFrame | None = None
-    if NIFTY500_PRICES_CACHE.exists():
+    # Preserve existing nifty500Above200Dma breadth block if previously built cleanly on disk
+    nifty500_200 = None
+    if OUT_TERMINAL.exists():
         try:
-            cached_df = pd.read_csv(NIFTY500_PRICES_CACHE, index_col=0, parse_dates=True).sort_index()
+            prev_t = json.loads(OUT_TERMINAL.read_text(encoding="utf-8"))
+            nifty500_200 = prev_t.get("marketRisk", {}).get("breadth", {}).get("nifty500Above200Dma")
         except Exception:
-            cached_df = None
+            nifty500_200 = None
 
-    if not tickers and cached_df is not None:
-        tickers = list(cached_df.columns)
-    if not tickers:
-        return None
-
-    need_full = (
-        cached_df is None
-        or cached_df.empty
-        or len(cached_df) < 650
-        or len(set(tickers) & set(cached_df.columns)) < 400
-    )
-    stale_days = (
-        999
-        if cached_df is None or cached_df.empty
-        else int((pd.Timestamp.today().normalize() - pd.Timestamp(cached_df.index.max()).normalize()).days)
-    )
-    period = "3y" if need_full or stale_days > 40 else "1mo"
-
-    try:
-        import yfinance as yf  # noqa: PLC0415
-
-        frames: list[pd.DataFrame] = []
-        for i in range(0, len(tickers), 125):
-            chunk = tickers[i : i + 125]
-            raw = yf.download(
-                chunk,
-                period=period,
-                interval="1d",
-                auto_adjust=True,
-                progress=False,
-                threads=True,
-            )
-            if raw is None or raw.empty:
-                continue
-            if isinstance(raw.columns, pd.MultiIndex):
-                close = raw["Close"] if "Close" in raw.columns.get_level_values(0) else pd.DataFrame()
-            else:
-                close = raw[["Close"]].rename(columns={"Close": chunk[0]}) if "Close" in raw.columns else pd.DataFrame()
-            if not close.empty:
-                frames.append(close)
-
-        if frames:
-            fresh = pd.concat(frames, axis=1)
-            fresh.index = pd.to_datetime(fresh.index).tz_localize(None)
-            fresh = fresh.loc[:, ~fresh.columns.duplicated()].dropna(how="all", axis=1)
-            if cached_df is not None and not cached_df.empty and period == "1mo":
-                cached_clean = cached_df.copy()
-                cached_clean.index = pd.to_datetime(cached_clean.index).tz_localize(None)
-                combined = fresh.combine_first(cached_clean).sort_index()
-            else:
-                combined = fresh.sort_index()
-            # Keep trailing ~3.3 years (~820 trading days) to sustain 2Y+ of 200-DMA points
-            combined = combined.iloc[-820:]
-            NIFTY500_PRICES_CACHE.parent.mkdir(parents=True, exist_ok=True)
-            combined.to_csv(NIFTY500_PRICES_CACHE, compression="gzip")
-            cached_df = combined
-    except Exception:
-        pass
-
-    if cached_df is None or cached_df.empty:
-        return None
-
-    eval_cols = [c for c in tickers if c in cached_df.columns]
-    if not eval_cols:
-        eval_cols = list(cached_df.columns)
-    series = compute_stocks_above_dma_series(cached_df[eval_cols], window=200)
-    if not series:
-        return None
-    if len(series) > max_history_days:
-        series = series[-max_history_days:]
-
-    latest = series[-1]
-    return {
-        "universe": "NIFTY 500",
-        "dmaWindow": 200,
-        "constituentCount": len(tickers),
-        "latestDate": latest["date"],
-        "latestAboveCount": latest["aboveCount"],
-        "latestEvaluatedCount": latest["evaluatedCount"],
-        "source": "niftyindices.com + Yahoo Finance",
-        "disclosure": (
-            "Daily count of current Nifty 500 constituents trading strictly above their 200 DMA. "
-            "Historical points reflect the current constituent basket (semi-annual index rebalances "
-            "are not retroactively adjusted), and stocks with fewer than 200 trading days on a "
-            "given date are excluded from that day's evaluated count."
-        ),
-        "series": series,
-    }
+    b_out: dict = {"liveIndicesAd": live_ad, "sectorIndexBreadth": index_breadth}
+    if nifty500_200:
+        b_out["nifty500Above200Dma"] = nifty500_200
+    return valuations, b_out
 
 
 def _stress_level(val: float, monitor: float, elevated: float, severe: float, inverted: bool = False) -> str:
@@ -557,19 +483,19 @@ def main() -> None:
 
     yf.set_tz_cache_location(str(ROOT / "world-rrg" / ".yf-cache"))
     today_ts = pd.Timestamp.today().normalize()
-    sess = None
-    try:
-        sess = _nse_session()
-    except Exception:
-        sess = None
+    sess = _nse_session()
 
-    # 1. Fetch FRED + ECB + World Bank + Yahoo Macro
     raw_fred: dict[str, pd.Series] = {}
     for spec in FRED_SPECS:
         try:
             raw_fred[spec["id"]] = _fetch_fred_series(spec["id"])
         except Exception:
             raw_fred[spec["id"]] = pd.Series(dtype=float, name=spec["id"])
+    # Fetch FEDFUNDS strictly for Crisis Replay historical snapshots
+    try:
+        raw_fred["FEDFUNDS"] = _fetch_fred_series("FEDFUNDS")
+    except Exception:
+        raw_fred["FEDFUNDS"] = pd.Series(dtype=float, name="FEDFUNDS")
 
     indicators: list[dict] = []
     latest_map: dict[str, dict] = {}
@@ -596,7 +522,7 @@ def main() -> None:
             "observationDate": obs_dt.strftime("%Y-%m-%d"),
             "delay": spec["delay"],
             "freshness": "Delayed" if is_delayed else "Live",
-            "limitations": "OECD FRED India CPI lagged; quarterly BIS credit lagged ~2Q." if "IN" in sid else "Official FRED CSV archive.",
+            "limitations": "Official FRED archive.",
             "latestValue": val,
             "priorValue": prev,
             "delta": round(val - prev, 3),
@@ -605,97 +531,54 @@ def main() -> None:
         indicators.append(entry)
         latest_map[sid] = entry
 
-    # Derived US Net Liquidity
-    net_liq_series = pd.Series(dtype=float)
     if not raw_fred["WALCL"].empty and not raw_fred["WTREGEN"].empty and not raw_fred["RRPONTSYD"].empty:
-        df_liq = pd.concat([raw_fred["WALCL"] / 1000.0, raw_fred["WTREGEN"] / 1000.0, raw_fred["RRPONTSYD"]], axis=1).ffill().dropna()
-        net_liq_series = (df_liq.iloc[:, 0] - df_liq.iloc[:, 1] - df_liq.iloc[:, 2]).rename("NET_LIQ")
-        v_liq = round(float(net_liq_series.iloc[-1]), 1)
-        p_liq = round(float(net_liq_series.iloc[-14]), 1) if len(net_liq_series) > 14 else v_liq
-        obs_l = pd.Timestamp(net_liq_series.index[-1]).strftime("%Y-%m-%d")
+        df_liq = pd.concat([raw_fred["WALCL"] / 1000.0, raw_fred["WTREGEN"] / 1000.0, raw_fred["RRPONTSYD"]], axis=1, sort=True).ffill().dropna()
+        net_liq = (df_liq.iloc[:, 0] - df_liq.iloc[:, 1] - df_liq.iloc[:, 2]).rename("NET_LIQ")
+        v_liq = round(float(net_liq.iloc[-1]), 1)
+        p_liq = round(float(net_liq.iloc[-14]), 1) if len(net_liq) > 14 else v_liq
+        obs_l = pd.Timestamp(net_liq.index[-1]).strftime("%Y-%m-%d")
         liq_entry = {
             "id": "US_NET_LIQUIDITY",
-            "name": "US Net Liquidity (Fed Assets − TGA − RRP)",
+            "name": "US Net Liquidity (13W Δ Tide)",
             "section": "liquidity",
-            "freq": "Weekly (Derived)",
+            "freq": "Weekly",
             "units": "Bn USD",
-            "source": "Derived (FRED WALCL/WTREGEN/RRPONTSYD)",
+            "source": "Derived (Fed − TGA − RRP)",
             "reportingPeriod": obs_l,
             "publicationDate": obs_l,
             "observationDate": obs_l,
             "delay": "2–5d weekly release",
             "freshness": "Live (Derived)",
-            "limitations": "Measures USD reserve drainage/injection proxy; excludes non-US central banks.",
+            "limitations": "USD reserve liquidity tide across Fed/TGA/RRP.",
             "latestValue": v_liq,
             "priorValue": p_liq,
             "delta": round(v_liq - p_liq, 1),
-            "series": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "value": round(float(v), 1)} for d, v in net_liq_series.iloc[-60:].items()],
+            "series": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "value": round(float(v), 1)} for d, v in net_liq.iloc[-60:].items()],
         }
         indicators.insert(0, liq_entry)
         latest_map["US_NET_LIQUIDITY"] = liq_entry
 
-    # Live ECB Eurozone M2 YoY
-    try:
-        ecb_m2 = _fetch_ecb_euro_m2()
-        if not ecb_m2.empty:
-            obs_e = pd.Timestamp(ecb_m2.index[-1])
-            v_e = round(float(ecb_m2.iloc[-1]), 2)
-            p_e = round(float(ecb_m2.iloc[-2]), 2) if len(ecb_m2) > 1 else v_e
-            indicators.append({
-                "id": "ECB_EUR_M2",
-                "name": "Eurozone M2 Money Supply",
-                "section": "liquidity",
-                "freq": "Monthly",
-                "units": "% YoY",
-                "source": "ECB Data Portal (BSI.M20)",
-                "reportingPeriod": obs_e.strftime("%Y-%m"),
-                "publicationDate": obs_e.strftime("%Y-%m-%d"),
-                "observationDate": obs_e.strftime("%Y-%m-%d"),
-                "delay": "~1m lag",
-                "freshness": "Live",
-                "limitations": "Official ECB EUR-denominated M2; Global M2 aggregate omitted due to discontinued FRED JP/CN/IN series.",
-                "latestValue": v_e,
-                "priorValue": p_e,
-                "delta": round(v_e - p_e, 2),
-                "series": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "value": round(float(v), 2)} for d, v in ecb_m2.items()],
-            })
-    except Exception:
-        pass
-
-    # World Bank Annual India GDP Growth & CPI
-    for wb_id, local_id, name, unit in [
-        ("NY.GDP.MKTP.KD.ZG", "WB_INDIA_GDP", "India Real GDP Growth (Annual)", "% YoY"),
-        ("FP.CPI.TOTL.ZG", "WB_INDIA_CPI", "India CPI Inflation (Annual)", "% YoY"),
+    for wb_id, local_id, name in [
+        ("NY.GDP.MKTP.KD.ZG", "WB_INDIA_GDP", "India Real GDP Growth (Annual)"),
+        ("FP.CPI.TOTL.ZG", "WB_INDIA_CPI", "India CPI Inflation (Annual)"),
     ]:
         try:
             pts = _fetch_world_bank_indicator(wb_id)
             if pts:
-                last_p = pts[-1]
-                prev_p = pts[-2] if len(pts) > 1 else last_p
+                last_p, prev_p = pts[-1], pts[-2] if len(pts) > 1 else pts[-1]
                 indicators.append({
-                    "id": local_id,
-                    "name": name,
-                    "section": "cycle",
-                    "freq": "Annual",
-                    "units": unit,
-                    "source": "World Bank WDI",
-                    "reportingPeriod": last_p["year"],
-                    "publicationDate": last_p["date"],
-                    "observationDate": last_p["date"],
-                    "delay": "Annual release",
-                    "freshness": "Delayed (Annual)",
-                    "limitations": "Annual WDI benchmark; quarterly MoSPI GDP requires official press PDF parse.",
-                    "latestValue": last_p["value"],
-                    "priorValue": prev_p["value"],
+                    "id": local_id, "name": name, "section": "cycle", "freq": "Annual", "units": "% YoY",
+                    "source": "World Bank WDI", "reportingPeriod": last_p["year"], "publicationDate": last_p["date"],
+                    "observationDate": last_p["date"], "delay": "Annual release", "freshness": "Delayed (Annual)",
+                    "limitations": "Annual WDI benchmark.", "latestValue": last_p["value"], "priorValue": prev_p["value"],
                     "delta": round(last_p["value"] - prev_p["value"], 2),
                     "series": [{"date": p["date"], "value": p["value"]} for p in pts],
                 })
         except Exception:
             pass
 
-    # Market quotes via Yahoo Finance
     mkt_hist: dict[str, pd.Series] = {}
-    for sym in ["^VIX", "^INDIAVIX", "BZ=F", "DX-Y.NYB", "INR=X", "^NSEI", "TLT"]:
+    for sym in ["^VIX", "^INDIAVIX", "BZ=F", "DX-Y.NYB", "INR=X", "^NSEI"]:
         try:
             h = yf.Ticker(sym).history(period="2y", auto_adjust=True)
             if not h.empty:
@@ -707,8 +590,8 @@ def main() -> None:
 
     for sym, name, sec, unit in [
         ("DX-Y.NYB", "US Dollar Index (DXY)", "liquidity", "Index"),
-        ("BZ=F", "Brent Crude Oil Futures", "cycle", "USD/bbl"),
-        ("INR=X", "USD / INR Exchange Rate", "cycle", "INR per USD"),
+        ("INR=X", "USD / INR Exchange Rate", "liquidity", "INR per USD"),
+        ("BZ=F", "Brent Crude Oil Futures", "liquidity", "USD/bbl"),
     ]:
         s = mkt_hist.get(sym, pd.Series(dtype=float))
         if not s.empty:
@@ -716,29 +599,20 @@ def main() -> None:
             prev = round(float(s.iloc[-22]), 2) if len(s) > 22 else val
             obs_s = pd.Timestamp(s.index[-1]).strftime("%Y-%m-%d")
             indicators.append({
-                "id": sym,
-                "name": name,
-                "section": sec,
-                "freq": "Daily",
-                "units": unit,
-                "source": "Yahoo Finance",
-                "reportingPeriod": obs_s,
-                "publicationDate": obs_s,
-                "observationDate": obs_s,
-                "delay": "Real-time / EOD",
-                "freshness": "Live",
-                "limitations": "Price/FX level; Futures reflect front-month roll.",
-                "latestValue": val,
-                "priorValue": prev,
-                "delta": round(val - prev, 2),
+                "id": sym, "name": name, "section": sec, "freq": "Daily", "units": unit,
+                "source": "Yahoo Finance", "reportingPeriod": obs_s, "publicationDate": obs_s,
+                "observationDate": obs_s, "delay": "Real-time / EOD", "freshness": "Live",
+                "limitations": "Futures reflect front-month roll." if "=" in sym else "Spot market FX quote.",
+                "latestValue": val, "priorValue": prev, "delta": round(val - prev, 2),
                 "series": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "value": round(float(v), 2)} for d, v in s.iloc[-60:].items()],
             })
 
-    # 2. Institutional Capital Flows & Disclosures
+    # Automated NSDL 1-Year Sector-Wise FPI + Monthly/Daily FPI + NSE Daily FII/DII
+    nsdl_sector_fpi = _fetch_nsdl_sector_fpi_1y(today_ts)
+    nsdl_monthly_2026, nsdl_daily_mtd = _fetch_nsdl_monthly_fpi_summary()
     fii_hist, fii_horizons = _fetch_nse_fii_dii(sess)
-    stock_disclosures = _fetch_nse_stock_disclosures(sess)
 
-    # 3. Market Risk: Global & Indian Stress + Valuations + Breadth
+    # Global & Indian Stress + Valuations + Breadth
     global_stress = []
     if "^VIX" in mkt_hist:
         v = round(float(mkt_hist["^VIX"].iloc[-1]), 2)
@@ -768,29 +642,23 @@ def main() -> None:
 
     valuations, breadth = _fetch_nse_valuations_and_breadth(sess)
 
-    # 4. Transparent 5-Level Market Regime Classifier
     hy_v = latest_map.get("BAMLH0A0HYM2", {}).get("latestValue", 3.5)
     vix_v = float(mkt_hist["^VIX"].iloc[-1]) if "^VIX" in mkt_hist else 18.0
     liq_d = latest_map.get("US_NET_LIQUIDITY", {}).get("delta", 0.0)
     b50 = breadth.get("sectorIndexBreadth", {}).get("pctAbove50Dma")
-    n500_200 = breadth.get("nifty500Above200Dma")
-    n500_detail = (
-        f"Nifty 500 >200DMA: {n500_200['latestAboveCount']}/{n500_200['latestEvaluatedCount']} stocks; "
-        if n500_200
-        else ""
-    )
     nifty_pe = next((v["pe"] for v in valuations if v["index"] == "NIFTY 50" and v["pe"] is not None), None)
     latest_fii = next((x for x in reversed(fii_hist) if "FII" in x["category"]), None)
 
     stress_elev = sum(1 for x in global_stress + indian_stress if x["status"] in ("Elevated Stress", "Severe Stress"))
     mon_cnt = sum(1 for x in global_stress + indian_stress if x["status"] == "Monitor")
 
+    top_nsdl_in = [f"{s['sector']} ({s['latestFortnightCr']:+,} Cr)" for s in nsdl_sector_fpi.get("sectors", [])[:2]]
     pillar_assessments = [
-        {"pillar": "Global & US Liquidity", "status": "Expanding" if liq_d > 50 else ("Contracting" if liq_d < -50 else "Neutral / Steady"), "detail": f"US Net Liquidity 13W change: {liq_d:+.1f} Bn USD; US M2 & Euro M2 live."},
+        {"pillar": "Global & US Liquidity", "status": "Expanding" if liq_d > 50 else ("Contracting" if liq_d < -50 else "Neutral / Steady"), "detail": f"US Net Liquidity 13W Δ: {liq_d:+.1f} Bn USD."},
         {"pillar": "Global & Indian Stress", "status": "Elevated" if stress_elev > 0 else ("Mixed / Monitor" if mon_cnt > 0 else "Benign"), "detail": f"VIX {vix_v:.2f}, India VIX {indian_stress[0]['value'] if indian_stress else 'N/A'}, HY OAS {hy_v:.2f}%."},
-        {"pillar": "Foreign & Domestic Capital Flows", "status": "FII Supportive" if (latest_fii and latest_fii["netValueCr"] > 0) else "Mixed / Outflow Caution", "detail": f"Latest NSE FII net ({latest_fii['date'] if latest_fii else 'N/A'}): {latest_fii['netValueCr'] if latest_fii else 'N/A'} Cr."},
-        {"pillar": "Market Breadth", "status": "Broad" if (b50 is not None and b50 >= 60) else ("Narrow" if (b50 is not None and b50 < 40) else "Selective / Mixed"), "detail": f"{n500_detail}NSE Index Breadth >50DMA: {b50}%."},
-        {"pillar": "Valuations & Earnings", "status": "Moderate-to-Elevated" if (nifty_pe and nifty_pe >= 22) else "Reasonable", "detail": f"Nifty 50 P/E: {nifty_pe or 'Unavailable'}. Consensus earnings revisions checked externally in Trendlyne/Sharpely."},
+        {"pillar": "Foreign & Sector Capital Flows", "status": "FII Supportive" if (latest_fii and latest_fii["netValueCr"] > 0) else "Mixed / Outflow Caution", "detail": f"NSE FII ({latest_fii['date'] if latest_fii else 'N/A'}): {latest_fii['netValueCr'] if latest_fii else 'N/A'} Cr · Top NSDL Sector FPI ({nsdl_sector_fpi.get('latestPeriod','')}): {', '.join(top_nsdl_in) or 'N/A'}."},
+        {"pillar": "Market Breadth", "status": "Broad" if (b50 is not None and b50 >= 60) else ("Narrow" if (b50 is not None and b50 < 40) else "Selective / Mixed"), "detail": f"NSE Index Breadth >50DMA: {b50}%."},
+        {"pillar": "Valuations & Earnings", "status": "Moderate-to-Elevated" if (nifty_pe and nifty_pe >= 22) else "Reasonable", "detail": f"Nifty 50 P/E: {nifty_pe or 'Unavailable'}. Verify earnings in Sharpely/Trendlyne."},
     ]
 
     if stress_elev >= 2 or vix_v >= 28 or hy_v >= 5.5:
@@ -812,23 +680,22 @@ def main() -> None:
 
     terminal_payload = {
         "asOfDate": format_sharpely_date(today_ts),
-        "liquidityNote": "US M2 (FRED) + Eurozone M2 (ECB BSI) are live monthly; JP/CN/IN M2 discontinued on FRED (2017–2019), so no synthetic Global M2 sum is fabricated.",
         "indicators": indicators,
         "unavailableEconomicCycle": [
             {"name": "Indian Manufacturing & Services PMI", "status": "Unavailable Free", "note": "Proprietary S&P Global / HSBC releases."},
-            {"name": "RBI Repo Rate & Daily LAF / Banking Liquidity", "status": "Unavailable Auto-API", "note": "RBI DBIE portal requires manual/table extraction; FRED call-money proxy shown instead."},
-            {"name": "India Monthly GST Collections & Consensus Earnings Growth", "status": "Unavailable Free", "note": "PIB monthly GST notes / Trendlyne & Sharpely institutional earnings tools."},
+            {"name": "RBI Repo Rate & Daily LAF / Banking Liquidity", "status": "Unavailable Auto-API", "note": "RBI DBIE portal requires manual export; FRED call-money proxy shown."},
+            {"name": "India Monthly GST Collections & Consensus Earnings Growth", "status": "Unavailable Free", "note": "PIB monthly GST notes / Trendlyne & Sharpely tools."},
         ],
         "institutionalFlows": {
             "fiiDiiDaily": fii_hist[-10:],
-            "fiiDiiHistory": fii_hist,
             "cumulativeHorizons": fii_horizons,
-            "stockDisclosures": stock_disclosures,
+            "nsdlSectorFpi": nsdl_sector_fpi,
+            "nsdlMonthly2026": nsdl_monthly_2026,
+            "nsdlDailyMtd": nsdl_daily_mtd,
             "unavailable": [
-                {"name": "Global Equity Fund Flows (DM / EM) & India Offshore ETFs", "status": "Unavailable Free", "note": "EPFR commercial database; global ETF RRG/volume does NOT equal net creations."},
-                {"name": "International & Indian Gold/Silver ETF Net Flows & WGC Central Bank Purchases", "status": "Unavailable Free", "note": "SPDR CSV / WGC quarterly reports / AMFI monthly PDFs lack stable free live JSON APIs."},
-                {"name": "Fortnightly Sector-wise FPI Flows (CDSL) & AMFI Monthly Category/SIP Flows", "status": "HTML Portal Only", "note": "Published periodically on CDSL/AMFI portals; sectors mark Flow Pending until parsed cleanly."},
-                {"name": "NSE Delivery % / # of Mutual Fund Holders / Earnings Revisions", "status": "External / 403", "note": "NSE quote-equity returns HTTP 403; review directly in your Trendlyne / Sharpely subscriptions."},
+                {"name": "Global Equity Fund Flows (DM / EM) & India Offshore ETFs", "status": "Unavailable Free", "note": "EPFR commercial database; World RRG reflects relative return rotation, not fund creations."},
+                {"name": "AMFI Monthly Category/SIP Flows & Gold/Silver ETF Net Flows", "status": "PDF Only", "note": "AMFI publishes monthly category summaries without a structured JSON API."},
+                {"name": "WGC Central Bank Gold Purchases & Earnings Revisions", "status": "External / Paid", "note": "Track earnings upgrades/downgrades directly inside Sharpely & Trendlyne."},
             ],
         },
         "marketRisk": {
@@ -836,20 +703,19 @@ def main() -> None:
             "indianStress": indian_stress,
             "breadth": breadth,
             "valuations": valuations,
-            "earningsRiskNote": "Corporate EPS revisions & upgrades/downgrades are NOT duplicated free here — review inside Trendlyne / Sharpely before confirming fundamental support.",
+            "earningsRiskNote": "Corporate EPS revisions & upgrades/downgrades live externally inside Trendlyne / Sharpely.",
             "regimeLabel": regime_label,
             "pillarAssessments": pillar_assessments,
             "contradictions": contradictions,
             "uncertainties": [
-                "FRED India CPI lags at 2025-03; RBI daily LAF liquidity & sectoral FPI are unavailable via automated free JSON.",
-                "Nifty 50/Midcap/Smallcap P/E snapshots reflect current NSE levels; multi-year percentile context should be cross-checked in Sharpely/Trendlyne.",
-                "Capital allocation trade-offs include retaining cash or reinvesting in Zenith Homes — business reinvestment also carries operating, occupancy, and illiquidity risk (not risk-free).",
+                "NSDL Fortnightly Sectoral FPI captures custodian-reported equity flows twice a month (~3–5d publication lag).",
+                "Capital allocation trade-offs include retaining cash or reinvesting in Zenith Homes — business reinvestment carries operating, occupancy, and illiquidity risk (not risk-free).",
             ],
         },
     }
     OUT_TERMINAL.write_text(json.dumps(terminal_payload, separators=(",", ":")), encoding="utf-8")
 
-    # 5. Historical Crisis Replay (strict <= dt, USD-normalized vs S&P 500)
+    # 5 Historical Crises (strict <= dt, USD-normalized vs S&P 500)
     crises_def = [
         ("2008_gfc", "2008 Global Financial Crisis", "2008-09-30", "Lehman collapse, global credit freeze, and USD funding crunch."),
         ("2013_taper", "2013 Taper Tantrum", "2013-08-30", "Fed taper signal triggered Fragile Five / INR selloff and FPI outflows."),
@@ -868,7 +734,7 @@ def main() -> None:
         except Exception:
             pass
     long_df = pd.DataFrame(long_px).sort_index()
-    long_df = long_df.loc[long_df.index.dayofweek < 5].ffill(limit=5)
+    long_df = long_df.loc[long_df.index.day_of_week < 5].ffill(limit=5)
     if "^BSESN" in long_df and "INR=X" in long_df:
         long_df["BSESN_USD"] = convert_to_usd(long_df["^BSESN"], long_df["INR=X"], "LOCAL_PER_USD")
     if "^NSEI" in long_df and "INR=X" in long_df:
@@ -905,7 +771,7 @@ def main() -> None:
         pit_macro = {}
         for sid, label in [("FEDFUNDS", "US Fed Funds %"), ("DGS10", "US 10Y Yield %"), ("DFII10", "US 10Y Real Yield %"), ("T10Y2Y", "US 10Y-2Y %"), ("BAMLH0A0HYM2", "HY Credit Spread %"), ("CPIAUCSL", "US CPI YoY %")]:
             tr = _transform_series(raw_fred.get(sid, pd.Series(dtype=float)), "yoy" if sid == "CPIAUCSL" else "level")
-            sub = tr.loc[tr.index <= dt].dropna()
+            sub = tr.loc[tr.index <= dt].dropna() if not tr.empty else pd.Series(dtype=float)
             pit_macro[label] = round(float(sub.iloc[-1]), 2) if not sub.empty else None
         if "^VIX" in long_df:
             vs = long_df["^VIX"].loc[long_df.index <= dt].dropna()
@@ -922,7 +788,7 @@ def main() -> None:
         crises_out.append({"id": cid, "title": title, "date": dt_str, "summary": summary, "pitMacro": pit_macro, "rrgSnapshot": rrg_points, "subsequentOutcomes": outcomes})
 
     OUT_CRISIS.write_text(json.dumps({"crises": crises_out}, separators=(",", ":")), encoding="utf-8")
-    print(f"Generated terminalIntelligence ({len(indicators)} indicators, {len(valuations)} valuations) & crisisReplay ({len(crises_out)} crises)")
+    print(f"Generated terminalIntelligence: NSDL sectors={len(nsdl_sector_fpi.get('sectors', []))}, fortnights={nsdl_sector_fpi.get('fortnightsCount', 0)}, monthly2026={len(nsdl_monthly_2026)}, dailyMtd={len(nsdl_daily_mtd)}")
 
 
 if __name__ == "__main__":

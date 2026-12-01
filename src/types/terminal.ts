@@ -6,13 +6,6 @@ export type TerminalModule =
   | 'macro-flows'
   | 'market-risk';
 
-export interface SectorFpiFlowRow {
-  sector: string;
-  netInvestmentCr: number;
-  period: string;
-  matchedRrgIds: string[];
-}
-
 export interface MacroSeriesPoint {
   date: string;
   value: number;
@@ -60,41 +53,48 @@ export interface FlowHorizon {
   isPartial: boolean;
 }
 
-export interface StockDealRow {
+export interface NsdlFortnightPoint {
   date: string;
-  symbol: string;
-  name: string;
-  clientName: string;
-  buySell: string;
-  qty: string | number;
-  watp: string | number;
-  isStarter: boolean;
+  label: string;
+  netCr: number;
+  aucCr: number;
 }
 
-export interface InsiderPitRow {
-  symbol: string;
-  acqName: string;
-  category: string;
-  mode: string;
-  qty: string | number;
-  date: string;
+export interface NsdlSectorFpiRow {
+  sector: string;
+  matchedRrgIds: string[];
+  latestPeriod: string;
+  latestFortnightEnd: string;
+  latestFortnightCr: number;
+  prevFortnightCr: number;
+  m1Cr: number;
+  m3Cr: number;
+  m6Cr: number;
+  y1Cr: number;
+  latestAucCr: number;
+  flowPctAuc1M: number | null;
+  flowPctAuc3M: number | null;
+  series: NsdlFortnightPoint[];
 }
 
-export interface ShareholdingRow {
-  symbol: string;
-  latestQuarter: string;
-  promoterPct: number | null;
-  promoterChangeQoq: number | null;
-  publicPct: number | null;
+export interface NsdlSectorFpiSummary {
   source: string;
-  note: string;
+  fortnightsCount: number;
+  latestPeriod: string;
+  periods: Array<{ fortnightEnd: string; periodLabel: string }>;
+  sectors: NsdlSectorFpiRow[];
 }
 
-export interface RelVolRow {
-  symbol: string;
-  relVol20v60: number;
-  asOfDate: string;
-  note: string;
+export interface NsdlMonthlyRow {
+  month: string;
+  netEquityCr: number;
+}
+
+export interface NsdlDailyMtdRow {
+  date: string;
+  buyCr: number;
+  sellCr: number;
+  netEquityCr: number;
 }
 
 export interface StressItem {
@@ -164,21 +164,14 @@ export interface PillarAssessment {
 
 export interface TerminalIntelligencePayload {
   asOfDate: string;
-  liquidityNote: string;
   indicators: MacroIndicator[];
   unavailableEconomicCycle: UnavailableItem[];
   institutionalFlows: {
     fiiDiiDaily: IndiaFiiDiiRow[];
-    fiiDiiHistory: IndiaFiiDiiRow[];
     cumulativeHorizons: FlowHorizon[];
-    stockDisclosures: {
-      asOfDate: string | null;
-      bulkDeals: StockDealRow[];
-      blockDeals: StockDealRow[];
-      insiderPit: InsiderPitRow[];
-      shareholdingSummary: ShareholdingRow[];
-      relativeVolume: RelVolRow[];
-    };
+    nsdlSectorFpi: NsdlSectorFpiSummary;
+    nsdlMonthly2026: NsdlMonthlyRow[];
+    nsdlDailyMtd: NsdlDailyMtdRow[];
     unavailable: UnavailableItem[];
   };
   marketRisk: {
@@ -187,7 +180,7 @@ export interface TerminalIntelligencePayload {
     breadth: {
       liveIndicesAd: LiveAdRow[];
       sectorIndexBreadth: SectorIndexBreadth;
-      nifty500Above200Dma?: Nifty500Breadth200Dma | null;
+      nifty500Above200Dma?: Nifty500Breadth200Dma;
     };
     valuations: ValuationRow[];
     earningsRiskNote: string;

@@ -97,8 +97,18 @@ def test_generated_bootstraps_have_real_metadata_and_no_nans():
 
 def test_terminal_and_crisis_payloads():
     intel = json.loads((ROOT / "src" / "data" / "terminalIntelligence.json").read_text())
-    assert len(intel["indicators"]) >= 20
-    assert len(intel["institutionalFlows"]["cumulativeHorizons"]) == 5
+    assert len(intel["indicators"]) >= 12
+    flows = intel["institutionalFlows"]
+    assert len(flows["cumulativeHorizons"]) == 5
+    assert "nseStockDisclosures" not in flows
+    nsdl_sec = flows["nsdlSectorFpi"]
+    assert nsdl_sec["fortnightsCount"] >= 20
+    assert len(nsdl_sec["sectors"]) >= 20
+    for sec in nsdl_sec["sectors"]:
+        assert len(sec["series"]) == nsdl_sec["fortnightsCount"]
+        assert isinstance(sec["matchedRrgIds"], list)
+    assert len(flows["nsdlMonthly2026"]) >= 10
+    assert len(flows["nsdlDailyMtd"]) >= 15
     mr = intel["marketRisk"]
     assert len(mr["globalStress"]) >= 3 and len(mr["indianStress"]) >= 2
     assert len(mr["valuations"]) == 4

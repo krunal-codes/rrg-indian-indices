@@ -132,7 +132,7 @@ export const MarketRiskView: React.FC = () => {
       },
       {
         q: '3. Is India attracting or losing foreign capital?',
-        a: `${fii ? `Latest NSE FII/FPI cash (${fii.date}): ${fii.netValueCr >= 0 ? '+' : ''}₹${fii.netValueCr.toLocaleString('en-IN')} Cr vs DII ${dii && dii.netValueCr >= 0 ? '+' : ''}₹${dii?.netValueCr.toLocaleString('en-IN') ?? 'N/A'} Cr.` : 'Latest NSE FII cash flow unavailable.'} Import fortnightly NSDL sector data in Macro & Flows for sector-level confirmation.`,
+        a: `${fii ? `Latest NSE FII/FPI cash (${fii.date}): ${fii.netValueCr >= 0 ? '+' : ''}₹${fii.netValueCr.toLocaleString('en-IN')} Cr vs DII ${dii && dii.netValueCr >= 0 ? '+' : ''}₹${dii?.netValueCr.toLocaleString('en-IN') ?? 'N/A'} Cr.` : 'Latest NSE FII cash flow unavailable.'} Automated 1-year NSDL fortnightly sector flows are tracked in Macro & Flows.`,
       },
       {
         q: '4–5. Which Indian sectors show improving/leading relative strength?',
@@ -152,11 +152,11 @@ export const MarketRiskView: React.FC = () => {
       },
       {
         q: '9. Where are potential crowding or distribution signs?',
-        a: mr.contradictions.length > 0 ? mr.contradictions.join(' ') : 'No major quantitative contradictions flagged; verify bulk/block deals and promoter sales on NSE.',
+        a: mr.contradictions.length > 0 ? mr.contradictions.join(' ') : 'No major quantitative contradictions flagged; verify institutional crowding and distribution directly inside Sharpely & Trendlyne.',
       },
       {
         q: '10. Research & capital allocation framing (India Equities, Gold/Silver, Cash vs Zenith Homes)',
-        a: 'Monitor Leading/Improving Indian sectors and starter large-cap disclosures further inside Sharpely & Trendlyne rather than reacting to single-day moves. Retaining cash preserves optionality, while deploying capital into Zenith Homes carries operating, occupancy, and illiquidity risk (not risk-free).',
+        a: 'Monitor Leading/Improving Indian sectors aligned with sustained NSDL FPI inflows and validate individual stocks inside Sharpely & Trendlyne rather than reacting to single-day moves. Retaining cash preserves optionality, while deploying capital into Zenith Homes carries operating, occupancy, and illiquidity risk (not risk-free).',
       },
     ];
   }, [intel, mr, indiaBoot.instruments, worldBoot.instruments]);

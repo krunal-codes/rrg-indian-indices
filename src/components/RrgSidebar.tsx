@@ -9,7 +9,7 @@ import type {
   Timeframe,
 } from '../types/rrg';
 import { getQuadrant, pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
-import { loadSavedNsdlSectorFpi } from '../data/terminalData';
+import { getTerminalIntelligence } from '../data/terminalData';
 import { IndiaFlag } from './IndiaFlag';
 
 interface RrgSidebarProps {
@@ -115,13 +115,15 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
     const sectors = allInstruments.filter(
       (i) => i.assetType === 'Index' && i.watchlist === 'Sectoral',
     );
-    const nsdlRows = loadSavedNsdlSectorFpi();
+    const nsdlSectors = getTerminalIntelligence().institutionalFlows.nsdlSectorFpi.sectors;
     const inflowIds = new Set<string>();
+    const sustainedInflowIds = new Set<string>();
     const outflowIds = new Set<string>();
-    for (const row of nsdlRows) {
+    for (const row of nsdlSectors) {
       for (const id of row.matchedRrgIds) {
-        if (row.netInvestmentCr > 0) inflowIds.add(id);
-        else if (row.netInvestmentCr < 0) outflowIds.add(id);
+        if (row.latestFortnightCr > 0) inflowIds.add(id);
+        if (row.latestFortnightCr > 0 && row.m3Cr > 0) sustainedInflowIds.add(id);
+        if (row.latestFortnightCr < 0 && row.m3Cr < 0) outflowIds.add(id);
       }
     }
 
@@ -141,30 +143,24 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
       if (!pt) continue;
       const q = getQuadrant(pt.rsRatio, pt.rsMomentum);
       const hasInflow = inflowIds.has(s.id);
+      const hasSustained = sustainedInflowIds.has(s.id);
       const hasOutflow = outflowIds.has(s.id);
 
       if (q === 'Improving' && hasInflow) earlyAccum.push(s.id);
       else if (q === 'Improving') improvingNoFlow.push(s.id);
       if (q === 'Leading' && pt.rsRatio >= 103.5) crowdedLeading.push(s.id);
-      if (q === 'Leading' && hasInflow) sustainedLead.push(s.id);
+      if (q === 'Leading' && hasSustained) sustainedLead.push(s.id);
       if ((q === 'Weakening' || q === 'Lagging') && hasOutflow) distrib.push(s.id);
       if ((q === 'Weakening' || q === 'Lagging') && hasInflow) inflowNoRs.push(s.id);
     }
 
-    if (nsdlRows.length === 0) {
-      return [
-        { label: 'Improving Sectors (Early RS)', ids: improvingNoFlow, note: 'Improving RS vs Nifty 50; import NSDL FPI in Macro & Flows for flow confirmation' },
-        { label: 'Stretched Leading Sectors (RS ≥ 103.5)', ids: crowdedLeading, note: 'Leading & stretched; check valuations/earnings in Sharpely/Trendlyne' },
-      ];
-    }
-
     return [
-      { label: 'Potential early accumulation', ids: earlyAccum, note: 'Improving RS + positive NSDL FPI inflow' },
-      { label: 'Sustained institutional leadership', ids: sustainedLead, note: 'Leading RS + positive NSDL FPI inflow' },
-      { label: 'Potential institutional distribution', ids: distrib, note: 'Weakening/Lagging RS + NSDL FPI outflow' },
-      { label: 'Improving RS without inflows', ids: improvingNoFlow, note: 'Improving RS without confirmed NSDL inflow' },
-      { label: 'Inflows without improving RS', ids: inflowNoRs, note: 'NSDL FPI inflow despite Weakening/Lagging RS' },
-      { label: 'Potentially crowded (RS ≥ 103.5)', ids: crowdedLeading, note: 'Stretched Leading; verify in Sharpely/Trendlyne' },
+      { label: 'Potential early accumulation', ids: earlyAccum, note: 'Improving RS + positive latest NSDL fortnight FPI inflow' },
+      { label: 'Sustained institutional leadership', ids: sustainedLead, note: 'Leading RS + positive 1F & 3M NSDL FPI inflows' },
+      { label: 'Potential institutional distribution', ids: distrib, note: 'Weakening/Lagging RS + 1F & 3M NSDL FPI outflows' },
+      { label: 'Improving RS without inflows', ids: improvingNoFlow, note: 'Improving RS without positive latest NSDL inflow' },
+      { label: 'Inflows without improving RS', ids: inflowNoRs, note: 'Positive latest NSDL FPI inflow despite Weakening/Lagging RS' },
+      { label: 'Potentially crowded (RS ≥ 103.5)', ids: crowdedLeading, note: 'Stretched Leading; verify valuations/earnings in Sharpely/Trendlyne' },
     ];
   }, [universe, activeTab, allInstruments, timeframe, windowEndIndex]);
 
