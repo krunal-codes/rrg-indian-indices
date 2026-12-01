@@ -20,7 +20,7 @@ OUT_CRISIS = ROOT / "src" / "data" / "crisisReplay.json"
 
 sys.path.insert(0, str(SCRIPTS))
 from generate_rrg_data import format_sharpely_date  # noqa: E402
-from rrg_math import classify_quadrant, compute_rrg_style_series  # noqa: E402
+from rrg_math import classify_quadrant, compute_rrg_style_series, convert_to_usd  # noqa: E402
 
 FRED_SERIES: list[dict] = [
     # Global Liquidity
@@ -499,7 +499,12 @@ def main() -> None:
                 long_px[sym] = s.dropna()
         except Exception:
             pass
-    long_df = pd.DataFrame(long_px).sort_index().ffill(limit=5)
+    long_df = pd.DataFrame(long_px).sort_index()
+    long_df = long_df.loc[long_df.index.dayofweek < 5].ffill(limit=5)
+    if "^BSESN" in long_df.columns and "INR=X" in long_df.columns:
+        long_df["BSESN_USD"] = convert_to_usd(long_df["^BSESN"], long_df["INR=X"], "LOCAL_PER_USD")
+    if "^NSEI" in long_df.columns and "INR=X" in long_df.columns:
+        long_df["NSEI_USD"] = convert_to_usd(long_df["^NSEI"], long_df["INR=X"], "LOCAL_PER_USD")
     long_monthly = long_df.resample("ME").last().dropna(how="all")
 
     def pct_ret_at(s: pd.Series, dt: pd.Timestamp, months_fwd: int) -> float | None:
@@ -518,7 +523,7 @@ def main() -> None:
         rrg_points = []
         bench_col = "^GSPC" if "^GSPC" in m_pit.columns else None
         if bench_col:
-            for col, label in [("^BSESN", "India (Sensex PR)"), ("^NSEI", "India (Nifty 50 PR)"), ("EEM", "Emerging Markets"), ("GLD", "Gold (GLD)"), ("TLT", "US 20Y UST (TLT)"), ("HYG", "HY Credit (HYG)")]:
+            for col, label in [("BSESN_USD", "India Sensex (USD)"), ("NSEI_USD", "India Nifty 50 (USD)"), ("EEM", "Emerging Markets"), ("GLD", "Gold (GLD)"), ("TLT", "US 20Y UST (TLT)"), ("HYG", "HY Credit (HYG)")]:
                 if col not in m_pit.columns or m_pit[col].dropna().shape[0] < 12:
                     continue
                 r_s, mom_s, is_short = compute_rrg_style_series(m_pit[col], m_pit[bench_col])
@@ -549,7 +554,7 @@ def main() -> None:
 
         # Subsequent outcomes (explicitly isolated for separate reveal in UI)
         outcomes = {}
-        for col, label in [("^GSPC", "S&P 500"), ("^BSESN", "Sensex (INR)"), ("GLD", "Gold (GLD)"), ("TLT", "US 20Y UST (TLT)"), ("HYG", "HY Bonds (HYG)")]:
+        for col, label in [("^GSPC", "S&P 500"), ("BSESN_USD", "Sensex (USD)"), ("^BSESN", "Sensex (INR)"), ("GLD", "Gold (GLD)"), ("TLT", "US 20Y UST (TLT)"), ("HYG", "HY Bonds (HYG)")]:
             if col in long_df.columns:
                 outcomes[label] = {
                     "m3": pct_ret_at(long_df[col], dt, 3),

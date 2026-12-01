@@ -735,6 +735,17 @@ export function App() {
               <div className="historic-label">
                 Showing data for <strong>{tailLength + 1} {unitLabel}</strong> ending{' '}
                 <strong>{currentEndDate}</strong>
+                {zoneFilteredInstruments.some(
+                  (inst) =>
+                    resolveSeriesWindow(
+                      inst.series[timeframe],
+                      effectiveWindowEndIndex,
+                      tailLength,
+                      currentEndDate,
+                    ).endPoint?.isPartial,
+                ) && (
+                  <span className="basis-pill">Partial thru {bootstrap.asOfDate}</span>
+                )}
               </div>
               <div className="historic-slider-track">
                 <div

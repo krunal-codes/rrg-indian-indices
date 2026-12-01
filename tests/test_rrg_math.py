@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from rrg_math import classify_quadrant, compute_rrg_style_series, convert_to_usd
+from rrg_math import classify_quadrant, compute_rrg_style_series, convert_to_usd, distinct_pct_1d
 
 
 def test_classify_quadrant_handles_boundaries_consistently():
@@ -115,3 +115,9 @@ def test_multi_asset_ratios_terminal_and_crisis_payloads():
         for snap in c["rrgSnapshot"]:
             assert math.isfinite(snap["rsRatio"]) and math.isfinite(snap["rsMomentum"])
             assert snap["quadrant"] in {"Leading", "Weakening", "Lagging", "Improving"}
+
+
+def test_distinct_pct_1d_ignores_trailing_ffill_repeats():
+    idx = pd.date_range("2026-11-26", periods=4, freq="D")
+    s = pd.Series([150.0, 151.5, 151.5, 151.5], index=idx)
+    assert distinct_pct_1d(s) == 1.0

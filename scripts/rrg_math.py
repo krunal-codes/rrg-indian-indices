@@ -80,3 +80,25 @@ def convert_to_usd(
     if fx_quote == "LOCAL_PER_USD":
         return (px / fx).dropna()
     raise ValueError(f"Unsupported fx_quote: {fx_quote}")
+
+
+def distinct_pct_1d(series: pd.Series) -> float:
+    """Compute 1-day percentage change across the last two distinct observations.
+
+    Avoids artificial 0.0% changes when multi-timezone or weekend calendars are
+    forward-filled across non-trading days for a given asset.
+    """
+    s = series.dropna()
+    if len(s) < 2:
+        return 0.0
+    distinct = s.loc[s.ne(s.shift())]
+    if len(distinct) >= 2:
+        prev = float(distinct.iloc[-2])
+        curr = float(distinct.iloc[-1])
+    else:
+        prev = float(s.iloc[-2])
+        curr = float(s.iloc[-1])
+    if prev == 0.0:
+        return 0.0
+    return round(((curr / prev) - 1.0) * 100.0, 2)
+

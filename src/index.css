@@ -1429,6 +1429,26 @@ body {
   color: var(--text-secondary);
 }
 
+.terminal-page .rrg-table {
+  min-width: 0;
+  width: 100%;
+  font-size: 12.5px;
+}
+
+.terminal-page .rrg-table thead th,
+.terminal-page .rrg-table tbody th,
+.terminal-page .rrg-table tbody td {
+  padding: 8px 10px;
+}
+
+.crisis-rrg-svg {
+  width: 100%;
+  max-height: 300px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
 .unavailable-box,
 .flows-panel {
   border: 1px solid #e2e8f0;

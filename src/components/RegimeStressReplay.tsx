@@ -2,6 +2,93 @@ import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Eye, EyeOff, ShieldAlert } from 'lucide-react';
 import { getCrisisReplay, getTerminalIntelligence } from '../data/terminalData';
 import type { Quadrant } from '../types/rrg';
+import type { CrisisRrgSnapshot } from '../types/terminal';
+
+const CRISIS_COLORS = ['#1677ff', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
+
+const CrisisMiniRrg: React.FC<{ snapshots: CrisisRrgSnapshot[] }> = ({ snapshots }) => {
+  if (snapshots.length === 0) return null;
+  const w = 520;
+  const h = 300;
+  const pad = { top: 18, right: 20, bottom: 32, left: 42 };
+  const pw = w - pad.left - pad.right;
+  const ph = h - pad.top - pad.bottom;
+
+  const allPts = snapshots.flatMap((s) => (s.tail.length > 0 ? s.tail : [{ rsRatio: s.rsRatio, rsMomentum: s.rsMomentum }]));
+  const xs = allPts.map((p) => p.rsRatio);
+  const ys = allPts.map((p) => p.rsMomentum);
+  const halfSpan = Math.max(
+    8,
+    Math.ceil(Math.max(...xs.map((x) => Math.abs(x - 100)), ...ys.map((y) => Math.abs(y - 100))) + 2),
+  );
+  const minX = 100 - halfSpan;
+  const maxX = 100 + halfSpan;
+  const minY = 100 - halfSpan;
+  const maxY = 100 + halfSpan;
+
+  const sx = (v: number) => pad.left + ((v - minX) / (maxX - minX)) * pw;
+  const sy = (v: number) => pad.top + ((maxY - v) / (maxY - minY)) * ph;
+  const midX = sx(100);
+  const midY = sy(100);
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="crisis-rrg-svg" role="img" aria-label="Crisis Point-in-Time RRG">
+      <rect x={pad.left} y={pad.top} width={midX - pad.left} height={midY - pad.top} fill="#eef2ff" />
+      <rect x={midX} y={pad.top} width={pad.left + pw - midX} height={midY - pad.top} fill="#ecfdf5" />
+      <rect x={pad.left} y={midY} width={midX - pad.left} height={pad.top + ph - midY} fill="#fef2f2" />
+      <rect x={midX} y={midY} width={pad.left + pw - midX} height={pad.top + ph - midY} fill="#fefce8" />
+      <line x1={midX} x2={midX} y1={pad.top} y2={pad.top + ph} stroke="#94a3b8" strokeDasharray="3 3" />
+      <line x1={pad.left} x2={pad.left + pw} y1={midY} y2={midY} stroke="#94a3b8" strokeDasharray="3 3" />
+      <text x={pad.left + 6} y={pad.top + 13} fontSize="10" fill="#4338ca" fontWeight="600">Improving</text>
+      <text x={pad.left + pw - 6} y={pad.top + 13} textAnchor="end" fontSize="10" fill="#15803d" fontWeight="600">Leading</text>
+      <text x={pad.left + 6} y={pad.top + ph - 6} fontSize="10" fill="#b91c1c" fontWeight="600">Lagging</text>
+      <text x={pad.left + pw - 6} y={pad.top + ph - 6} textAnchor="end" fontSize="10" fill="#a16207" fontWeight="600">Weakening</text>
+
+      {snapshots.map((snap, i) => {
+        const col = CRISIS_COLORS[i % CRISIS_COLORS.length];
+        const pts = snap.tail.length > 0 ? snap.tail : [{ date: '', rsRatio: snap.rsRatio, rsMomentum: snap.rsMomentum }];
+        const coords = pts.map((p) => ({ x: sx(p.rsRatio), y: sy(p.rsMomentum) }));
+        const head = coords[coords.length - 1];
+        const prev = coords.length > 1 ? coords[coords.length - 2] : null;
+        const d = coords.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const ang = prev ? (Math.atan2(head.y - prev.y, head.x - prev.x) * 180) / Math.PI : 0;
+        return (
+          <g key={snap.id}>
+            <path d={d} fill="none" stroke={col} strokeWidth={1.8} />
+            {coords.slice(0, -1).map((p, j) => (
+              <circle key={j} cx={p.x} cy={p.y} r={2.2} fill={col} />
+            ))}
+            {prev ? (
+              <polygon
+                points="6,0 -4,-3.8 -2,0 -4,3.8"
+                transform={`translate(${head.x}, ${head.y}) rotate(${ang})`}
+                fill={col}
+              />
+            ) : (
+              <circle cx={head.x} cy={head.y} r={4} fill={col} />
+            )}
+            <text
+              x={head.x}
+              y={head.y - 7}
+              textAnchor="middle"
+              fontSize="9.5"
+              fontWeight="600"
+              fill={col}
+              paintOrder="stroke"
+              stroke="#ffffff"
+              strokeWidth={3}
+            >
+              {snap.label.replace(' (USD)', '').replace(' (GLD)', '').replace(' (TLT)', '').replace(' (HYG)', '')}
+            </text>
+          </g>
+        );
+      })}
+      <text x={pad.left + pw / 2} y={h - 6} textAnchor="middle" fontSize="10.5" fill="#475569">
+        RS-Ratio (10/30 SMA) vs S&amp;P 500 ({minX}..{maxX})
+      </text>
+    </svg>
+  );
+};
 
 const QUADRANT_BADGE_CLASS: Record<Quadrant, string> = {
   Leading: 'badge-leading',
@@ -181,35 +268,38 @@ export const RegimeStressReplay: React.FC = () => {
               <div className="flows-panel">
                 <h3>Point-in-Time RRG State (Strictly &lt;= {selectedCrisis.date})</h3>
                 {selectedCrisis.rrgSnapshot.length > 0 ? (
-                  <table className="rrg-table">
-                    <thead>
-                      <tr>
-                        <th>Asset</th>
-                        <th>Quadrant</th>
-                        <th className="num-col">RS-Ratio</th>
-                        <th className="num-col">RS-Momentum</th>
-                        <th>Tail Points</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {selectedCrisis.rrgSnapshot.map((row) => (
-                        <tr key={row.id}>
-                          <td>
-                            <strong>{row.label}</strong>
-                            {row.shortWindow && <span className="basis-pill"> &lt;39p</span>}
-                          </td>
-                          <td>
-                            <span className={`quadrant-badge ${QUADRANT_BADGE_CLASS[row.quadrant]}`}>
-                              {row.quadrant}
-                            </span>
-                          </td>
-                          <td className="num-col">{row.rsRatio.toFixed(2)}</td>
-                          <td className="num-col">{row.rsMomentum.toFixed(2)}</td>
-                          <td>{row.tail.length}M</td>
+                  <>
+                    <CrisisMiniRrg snapshots={selectedCrisis.rrgSnapshot} />
+                    <table className="rrg-table" style={{ marginTop: 10 }}>
+                      <thead>
+                        <tr>
+                          <th>Asset</th>
+                          <th>Quadrant</th>
+                          <th className="num-col">RS-Ratio</th>
+                          <th className="num-col">RS-Mom</th>
+                          <th className="num-col">Tail</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {selectedCrisis.rrgSnapshot.map((row) => (
+                          <tr key={row.id}>
+                            <td>
+                              <strong>{row.label}</strong>
+                              {row.shortWindow && <span className="basis-pill"> &lt;39p</span>}
+                            </td>
+                            <td>
+                              <span className={`quadrant-badge ${QUADRANT_BADGE_CLASS[row.quadrant]}`}>
+                                {row.quadrant}
+                              </span>
+                            </td>
+                            <td className="num-col">{row.rsRatio.toFixed(2)}</td>
+                            <td className="num-col">{row.rsMomentum.toFixed(2)}</td>
+                            <td className="num-col">{row.tail.length}M</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </>
                 ) : (
                   <div className="empty-state">
                     Point-in-time RRG series unavailable for {selectedCrisis.date} (predates ETF price history).

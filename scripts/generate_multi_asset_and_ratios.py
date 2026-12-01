@@ -24,7 +24,7 @@ OUT_RATIOS = ROOT / "src" / "data" / "crossAssetRatios.json"
 sys.path.insert(0, str(SCRIPTS))
 from generate_rrg_data import PALETTE, format_sharpely_date, resample_for_timeframe  # noqa: E402
 from registry import WORLD_SPECS, fetch_yfinance_incremental  # noqa: E402
-from rrg_math import compute_rrg_style_series, convert_to_usd  # noqa: E402
+from rrg_math import compute_rrg_style_series, convert_to_usd, distinct_pct_1d  # noqa: E402
 
 AMFI_SCHEMES = {
     "AMFI_LIQUID_143269": (143269, "Parag Parikh Liquid Fund (Direct Growth)", "LIQUID MF", "Cash & Liquid"),
@@ -65,7 +65,8 @@ def refresh_india_multi_asset() -> pd.DataFrame:
                 prev = pd.read_csv(INDIA_MA_CACHE, parse_dates=["date"], index_col="date")
                 if col in prev.columns:
                     amfi_cols[col] = prev[col].dropna()
-    combined = yf_df.join(pd.DataFrame(amfi_cols), how="outer").sort_index().ffill(limit=5)
+    combined = yf_df.join(pd.DataFrame(amfi_cols), how="outer").sort_index()
+    combined = combined.loc[combined.index.dayofweek < 5].ffill(limit=5)
     combined.columns = [c.replace(".", "_") for c in combined.columns]
     combined.index.name = "date"
     tmp = INDIA_MA_CACHE.with_suffix(".tmp.gz")
@@ -117,10 +118,7 @@ def _build_rrg_universe(
     resampled = {tf: resample_for_timeframe(daily, tf) for tf in ("weekly", "monthly")}
 
     def pct_1d(col: str) -> float:
-        s = daily[col].dropna()
-        if len(s) < 2:
-            return 0.0
-        return round(float((s.iloc[-1] / s.iloc[-2] - 1.0) * 100.0), 2)
+        return distinct_pct_1d(daily[col])
 
     def bench_series(col: str) -> dict[str, list[dict]]:
         out: dict[str, list[dict]] = {}
@@ -310,6 +308,7 @@ def _compute_ratio_entry(
 def main() -> None:
     india_daily = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
     world_daily = pd.read_csv(WORLD_CACHE, parse_dates=["date"], index_col="date").sort_index()
+    world_daily = world_daily.loc[world_daily.index.dayofweek < 5]
     india_ma_daily = refresh_india_multi_asset()
     extra_df, _ = fetch_yfinance_incremental(
         EXTRA_RATIO_YF_TICKERS,

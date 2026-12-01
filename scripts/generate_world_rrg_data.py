@@ -26,7 +26,7 @@ from registry import (  # noqa: E402
     InstrumentSpec,
     fetch_yfinance_incremental,
 )
-from rrg_math import compute_rrg_style_series, convert_to_usd  # noqa: E402
+from rrg_math import compute_rrg_style_series, convert_to_usd, distinct_pct_1d  # noqa: E402
 
 
 def refresh_world_prices() -> tuple[pd.DataFrame, list[str]]:
@@ -66,6 +66,7 @@ def build_world_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
             daily, _ = refresh_world_prices()
 
     available_specs = tuple(s for s in WORLD_SPECS if s.ticker in daily.columns)
+    daily = daily.loc[daily.index.dayofweek < 5]
     usd_daily = _build_usd_frame(daily, available_specs)
     latest_date = pd.Timestamp(daily.index[-1])
     as_of_date = format_sharpely_date(latest_date)
@@ -87,10 +88,7 @@ def build_world_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
     usd_resampled = {tf: resample_for_timeframe(usd_daily, tf) for tf in ("weekly", "monthly")}
 
     def pct_change_1d(frame: pd.DataFrame, col: str) -> float:
-        s = frame[col].dropna()
-        if len(s) < 2:
-            return 0.0
-        return round(float((s.iloc[-1] / s.iloc[-2] - 1.0) * 100.0), 2)
+        return distinct_pct_1d(frame[col])
 
     def build_bench_series(resampled: dict[str, pd.DataFrame], col: str) -> dict[str, list[dict]]:
         out: dict[str, list[dict]] = {}

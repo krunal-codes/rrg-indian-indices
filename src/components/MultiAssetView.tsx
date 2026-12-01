@@ -375,6 +375,7 @@ export const MultiAssetView: React.FC = () => {
               type="button"
               role="switch"
               aria-checked={includePartial}
+              aria-label="Include partial candles"
               disabled={isAnimating}
               className={`toggle-switch ${includePartial ? 'on' : ''}`}
               onClick={() => setIncludePartial((v) => !v)}
@@ -388,6 +389,17 @@ export const MultiAssetView: React.FC = () => {
           <div className="historic-block">
             <div className="historic-label">
               Showing <strong>{tailLength + 1} {unitLabel}</strong> ending <strong>{referenceEndDate}</strong>
+              {zoneFilteredInstruments.some(
+                (inst) =>
+                  resolveSeriesWindow(
+                    inst.series[timeframe],
+                    effectiveEnd,
+                    tailLength,
+                    referenceEndDate,
+                  ).endPoint?.isPartial,
+              ) && (
+                <span className="basis-pill">Partial thru {activeBootstrap.asOfDate}</span>
+              )}
             </div>
             <div className="historic-slider-track">
               <div

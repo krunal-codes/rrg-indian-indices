@@ -430,6 +430,11 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                   const isHoveredPt =
                     hovered?.instrument.id === instrument.id &&
                     hovered?.point.date === pt.raw.date;
+                  const prevPt = idx > 0 ? coords[idx - 1] : null;
+                  const dx = prevPt ? pt.x - prevPt.x : 0;
+                  const dy = prevPt ? pt.y - prevPt.y : 0;
+                  const hasArrow = isHead && prevPt && Math.hypot(dx, dy) > 1.5;
+                  const angleDeg = hasArrow ? (Math.atan2(dy, dx) * 180) / Math.PI : 0;
 
                   return (
                     <g key={`${instrument.id}-${pt.raw.date}-${idx}`}>
@@ -437,29 +442,53 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                         <circle
                           cx={pt.x}
                           cy={pt.y}
-                          r={isHead ? 10 : 8}
+                          r={isHead ? 11 : 8}
                           fill={instrument.color}
                           fillOpacity={0.22}
                         />
                       )}
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r={isHead ? 5.2 : 3}
-                        fill={instrument.color}
-                        stroke="#ffffff"
-                        strokeWidth={isHead ? 1.2 : 0.6}
-                        style={{ cursor: 'pointer' }}
-                        onMouseEnter={() =>
-                          setHovered({
-                            instrument,
-                            point: pt.raw,
-                            cx: pt.x,
-                            cy: pt.y,
-                          })
-                        }
-                        onMouseLeave={() => setHovered(null)}
-                      />
+                      {hasArrow ? (
+                        <g
+                          transform={`translate(${pt.x}, ${pt.y}) rotate(${angleDeg})`}
+                          style={{ cursor: 'pointer' }}
+                          onMouseEnter={() =>
+                            setHovered({
+                              instrument,
+                              point: pt.raw,
+                              cx: pt.x,
+                              cy: pt.y,
+                            })
+                          }
+                          onMouseLeave={() => setHovered(null)}
+                        >
+                          <polygon
+                            points="7,0 -5,-4.6 -2.6,0 -5,4.6"
+                            fill={instrument.color}
+                            stroke="#ffffff"
+                            strokeWidth={1}
+                            strokeLinejoin="round"
+                          />
+                        </g>
+                      ) : (
+                        <circle
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={isHead ? 5.2 : 3}
+                          fill={instrument.color}
+                          stroke="#ffffff"
+                          strokeWidth={isHead ? 1.2 : 0.6}
+                          style={{ cursor: 'pointer' }}
+                          onMouseEnter={() =>
+                            setHovered({
+                              instrument,
+                              point: pt.raw,
+                              cx: pt.x,
+                              cy: pt.y,
+                            })
+                          }
+                          onMouseLeave={() => setHovered(null)}
+                        />
+                      )}
                     </g>
                   );
                 })}
@@ -577,7 +606,10 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             borderColor: hovered.instrument.color,
           }}
         >
-          <div className="rrg-tooltip-date">{hovered.point.date}</div>
+          <div className="rrg-tooltip-date">
+            {hovered.instrument.shortCode} · {hovered.point.date}
+            {hovered.point.isPartial ? ' (Partial)' : ''}
+          </div>
           <div className="rrg-tooltip-row">
             <span>RS-Ratio:</span>
             <strong>{hovered.point.rsRatio.toFixed(2)}</strong>
