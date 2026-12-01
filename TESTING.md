@@ -1,25 +1,22 @@
 # TESTING.md
 
 ## Automated Tests
-1. **Python RRG Math, Multi-Asset, Ratios, Macro/Stress/Regime & Crisis Payloads**:
+1. **Python Engine & Payloads**:
    ```bash
    uv run --with pytest --with pandas --with numpy pytest -q tests/test_rrg_math.py
    ```
-2. **TypeScript Helpers & Structural Invariants**:
+2. **TypeScript Helpers & Invariants**:
    ```bash
    node --experimental-strip-types --test tests/rrgHelpers.test.ts
    ```
-3. **Production Type-Check & Singlefile Vite Build**:
+3. **Production Type-Check & Build**:
    ```bash
    npm run build
    ```
 
-## Browser Smoke Verification
-With Vite (`http://localhost:5175/`) and `scripts/api_server.py` (`127.0.0.1:8787`) running:
-- **India RRG**: Verify `Nifty 50` weekly chart, CSV export & PNG snapshot buttons, `Transition` & direction arrows in table.
-- **World RRG**: Verify `MSCI ACWI` monthly chart, **USD | Local** currency toggle, and 13 category watchlists.
-- **Multi-Asset**: Verify **Global Multi-Asset (USD)** (including `Global 60:40`) and **Indian Multi-Asset (INR)** modes.
-- **Ratios**: Verify all 14 cross-asset ratio cards and interactive SVG SMA spotlight chart.
-- **Macro & Flows**: Verify macro sparklines + explicit Unavailable table, NSE FII/DII cash table, and ETF turnover table.
-- **Regime & Crisis**: Verify Market Regime evidence, 8 Stress Monitor gauges, and 10 Crisis Replays with gated `Reveal Subsequent Outcomes` toggle.
-- **Portfolio & AI**: Verify holdings ledger, drift, correlations, 9 stress scenarios, Deterministic Weekly CIO Brief, and `0` console/network errors.
+## Browser Smoke Checks (`http://localhost:5175/` + `127.0.0.1:8787`)
+- **4 Tabs Only**: Confirm `India RRG`, `World RRG`, `Macro & Flows`, `Market Risk`.
+- **India RRG**: `Gold BeES`, `Silver BeES` + Feb/Mar 2025 slider continuity + 6 non-signal Research Watchlists.
+- **World RRG**: `Global Macro Proxies` watchlist + `USD | Local` toggle.
+- **Macro & Flows**: Liquidity (`US Net Liq`, `ECB M2`, `DFII10`), Capital Tracker (`1W–1Y` bars, FII/DII, Bulk/Block/PIT/Shareholding), Cycle, and 9 Ratios.
+- **Market Risk**: `Moderate risk-on`, 5 pillars (Stress, Breadth, P/E Valuations), 10 Q&A assessment, and 5 Historical Crises (`2008–2022`).

@@ -34,6 +34,7 @@ const INDEX_WATCHLIST_CHIPS = ['Broad Market', 'Sectoral', 'Thematic', 'Strategy
 const ETF_WATCHLIST_CHIPS = ['Alternative Assets'];
 const WORLD_CATEGORY_CHIPS = [
   'All Markets',
+  'Global Macro Proxies',
   'Americas',
   'Europe',
   'Asia-Pacific',
@@ -108,6 +109,34 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         ? 'Search and add stocks'
         : 'Search and add ETFs';
 
+  const whaleResearchWatchlists = useMemo(() => {
+    if (universe !== 'india' || activeTab !== 'Index') return [];
+    const sectors = allInstruments.filter(
+      (i) => i.assetType === 'Index' && i.watchlist === 'Sectoral',
+    );
+    const improvingNoFlow: string[] = [];
+    const crowdedLeading: string[] = [];
+    for (const s of sectors) {
+      const { endPoint: pt } = resolveSeriesWindow(
+        s.series[timeframe],
+        windowEndIndex,
+        0,
+      );
+      if (!pt) continue;
+      const q = getQuadrant(pt.rsRatio, pt.rsMomentum);
+      if (q === 'Improving') improvingNoFlow.push(s.id);
+      if (q === 'Leading' && pt.rsRatio >= 103.5) crowdedLeading.push(s.id);
+    }
+    return [
+      { label: 'Potential early accumulation', ids: [] as string[], note: 'Requires CDSL sector flows' },
+      { label: 'Sustained institutional leadership', ids: [] as string[], note: 'Requires CDSL sector flows' },
+      { label: 'Potential institutional distribution', ids: [] as string[], note: 'Requires CDSL sector flows' },
+      { label: 'Improving RS without confirmed inflows', ids: improvingNoFlow, note: 'Improving RS vs Nifty 50; flow pending CDSL' },
+      { label: 'Inflows without improving RS', ids: [] as string[], note: 'Requires CDSL sector flows' },
+      { label: 'Potentially crowded trades (RS ≥ 103.5)', ids: crowdedLeading, note: 'Leading & stretched; check Trendlyne/Sharpely' },
+    ];
+  }, [universe, activeTab, allInstruments, timeframe, windowEndIndex]);
+
   return (
     <aside className="rrg-sidebar">
       {/* Instrument Selector Card */}
@@ -180,6 +209,27 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 </button>
               ))}
             </div>
+            {whaleResearchWatchlists.length > 0 && (
+              <div className="research-lens-box">
+                <div className="watchlist-title" style={{ marginBottom: 6 }}>
+                  Research Classifications (Non-Signal):
+                </div>
+                <div className="watchlist-chips">
+                  {whaleResearchWatchlists.map((w) => (
+                    <button
+                      key={w.label}
+                      type="button"
+                      className="watchlist-chip"
+                      disabled={w.ids.length === 0}
+                      title={`${w.note} (${w.ids.length} matched)`}
+                      onClick={() => onAddInstruments(w.ids)}
+                    >
+                      {w.label} ({w.ids.length})
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             {onSaveCustomWatchlist && (
               <div className="custom-wl-box">
                 <div className="custom-wl-row">

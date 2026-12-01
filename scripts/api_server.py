@@ -92,74 +92,13 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return
 
-        if self.path == "/api/multi-asset/refresh":
-            try:
-                refresh_ma_and_ratios()
-                ma = json.loads(MULTI_ASSET_PATH.read_text(encoding="utf-8"))
-                ratios = json.loads(RATIOS_PATH.read_text(encoding="utf-8"))
-                self._send_json(200, {"ok": True, "multiAsset": ma, "ratios": ratios})
-            except Exception as exc:
-                self._send_json(500, {"ok": False, "error": str(exc)})
-            return
-
         if self.path == "/api/terminal/refresh":
             try:
                 refresh_terminal()
+                refresh_ma_and_ratios()
                 term = json.loads(TERMINAL_PATH.read_text(encoding="utf-8"))
-                self._send_json(200, {"ok": True, "terminal": term})
-            except Exception as exc:
-                self._send_json(500, {"ok": False, "error": str(exc)})
-            return
-
-        if self.path == "/api/ai/analyze":
-            try:
-                body = self._read_json_body()
-                provider = body.get("provider", "openai_compat")
-                api_key = (body.get("apiKey") or os.environ.get("OPENAI_API_KEY") or os.environ.get("GEMINI_API_KEY") or "").strip()
-                if not api_key:
-                    self._send_json(400, {"ok": False, "error": "No API key provided. Use the built-in deterministic brief or enter a provider key."})
-                    return
-                question = str(body.get("question", "")).strip()
-                digest = body.get("digest", {})
-                sys_prompt = (
-                    "You are an objective Global CIO & India Investment Research Assistant. "
-                    "Analyze ONLY the observed structured JSON digest provided. "
-                    "Cite exact observation dates, distinguish facts from interpretations, "
-                    "highlight uncertainties and invalidating evidence, and never give automatic buy/sell commands."
-                )
-                user_prompt = f"Question: {question}\n\nObserved Terminal Digest:\n{json.dumps(digest)}"
-
-                if provider == "gemini":
-                    model = body.get("model") or "gemini-2.5-flash"
-                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-                    resp = requests.post(
-                        url,
-                        json={"contents": [{"parts": [{"text": f"{sys_prompt}\n\n{user_prompt}"}]}]},
-                        timeout=30,
-                    )
-                    resp.raise_for_status()
-                    text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                    self._send_json(200, {"ok": True, "answer": text})
-                    return
-
-                base_url = (body.get("baseUrl") or "https://api.openai.com/v1").rstrip("/")
-                model = body.get("model") or "gpt-4o-mini"
-                resp = requests.post(
-                    f"{base_url}/chat/completions",
-                    headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-                    json={
-                        "model": model,
-                        "messages": [
-                            {"role": "system", "content": sys_prompt},
-                            {"role": "user", "content": user_prompt},
-                        ],
-                        "temperature": 0.2,
-                    },
-                    timeout=30,
-                )
-                resp.raise_for_status()
-                text = resp.json()["choices"][0]["message"]["content"]
-                self._send_json(200, {"ok": True, "answer": text})
+                ratios = json.loads(RATIOS_PATH.read_text(encoding="utf-8"))
+                self._send_json(200, {"ok": True, "terminal": term, "ratios": ratios})
             except Exception as exc:
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return

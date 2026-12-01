@@ -12,7 +12,7 @@ import { RrgChart } from './components/RrgChart';
 import { RrgSidebar } from './components/RrgSidebar';
 import { RrgTable } from './components/RrgTable';
 import { MacroFlowsDashboard } from './components/MacroFlowsDashboard';
-import { RegimeStressReplay } from './components/RegimeStressReplay';
+import { MarketRiskView } from './components/MarketRiskView';
 import {
   DEFAULT_IDS_BY_TYPE,
   WORLD_DEFAULT_IDS_BY_TYPE,
@@ -552,7 +552,7 @@ export function App() {
         </div>
       </header>
       {activeModule === 'macro-flows' && <MacroFlowsDashboard />}
-      {activeModule === 'market-risk' && <RegimeStressReplay />}
+      {activeModule === 'market-risk' && <MarketRiskView />}
       {(activeModule === 'india' || activeModule === 'world') && (
       <div className="rrg-layout">
         {/* Left Main Card */}
@@ -576,6 +576,15 @@ export function App() {
                     (RS-Ratio) against 9-period ratio momentum (RS-Momentum),
                     centered at 100 across Leading, Weakening, Lagging, and
                     Improving quadrants.
+                    {universe === 'world' && (
+                      <>
+                        {' '}
+                        Global comparisons default to USD-normalized series (toggle
+                        Local for domestic returns). PR = Price Return, TR = Total
+                        Return, FUT = Futures Roll. Relative performance reflects
+                        return rotation, not actual net fund flows.
+                      </>
+                    )}
                   </div>
                 )}
               </div>

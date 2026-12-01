@@ -391,22 +391,17 @@ def main() -> None:
     }
     OUT_MULTI_ASSET.write_text(json.dumps(ma_payload, separators=(",", ":")), encoding="utf-8")
 
-    # Build Phase 4 Cross-Asset Ratios
+    # Build Cross-Asset Intelligence (exact 9 core ratios in consistent currencies)
     ratio_specs = [
         ("gold_silver", "Gold / Silver", "Defensive vs. industrial precious-metal sentiment", "Rising favors monetary/defensive gold; falling reflects stronger industrial silver demand.", "USD", "Yahoo Finance (GLD / SLV)", usd_world["GLD"], usd_world["SLV"]),
         ("copper_gold", "Copper / Gold", "Industrial growth expectations vs. safe-haven demand", "Rising suggests global reflation/cyclical growth; falling signals defensive risk aversion.", "USD", "Yahoo Finance (HG=F / GLD)", usd_world["HG=F"], usd_world["GLD"]),
-        ("gold_sp500", "Gold / S&P 500", "Defensive store-of-value vs. US large-cap equities", "Rising indicates equity fragility or monetary hedging outperforming US stocks.", "USD", "Yahoo Finance (GLD / ^GSPC)", usd_world["GLD"], usd_world["^GSPC"]),
         ("gold_nifty50", "Gold / Nifty 50 (INR)", "Indian gold vs. domestic large-cap equities", "Rising favors INR gold allocation as a hedge over Nifty 50; falling favors Indian equities.", "INR", "Yahoo Finance & NSE (GOLDBEES / NIFTY 50)", india_combined["GOLD_BEES"], india_combined["NIFTY_50"]),
-        ("silver_nifty50", "Silver / Nifty 50 (INR)", "Indian silver vs. domestic large-cap equities", "Tracks Indian silver's combined precious + industrial outperformance vs. Nifty 50.", "INR", "Yahoo Finance & NSE (SILVERBEES / NIFTY 50)", india_combined["SILVERBEES_NS"], india_combined["NIFTY_50"]),
-        ("nifty_acwi", "Nifty 50 (USD) / MSCI ACWI", "India's relative global equity performance", "Rising shows Indian equities outperforming global equities in USD terms.", "USD", "Yahoo Finance FX-adjusted (^NSEI_USD / ACWI)", usd_world["^NSEI"], usd_world["ACWI"]),
-        ("nifty_eem", "Nifty 50 (USD) / Emerging Markets", "India's relative emerging-market leadership", "Rising indicates India capturing leadership within the EM equity basket.", "USD", "Yahoo Finance FX-adjusted (^NSEI_USD / EEM)", usd_world["^NSEI"], usd_world["EEM"]),
-        ("eem_spy", "Emerging Markets / S&P 500", "EM vs. US developed-market rotation", "Rising supports non-US / EM capital rotation; falling reflects US exceptionalism or strong USD.", "USD", "Yahoo Finance (EEM / ^GSPC)", usd_world["EEM"], usd_world["^GSPC"]),
-        ("small_large_india", "Small Cap / Large Cap (India)", "Indian domestic risk appetite", "Rising signals strong domestic risk-on breadth in Smallcap 250 vs. Nifty 50.", "INR", "NSE Indices (SMALLCAP 250 / NIFTY 50)", india_combined["NIFTY_SMALLCAP_250"], india_combined["NIFTY_50"]),
+        ("silver_nifty50", "Silver / Nifty 50 (INR)", "Indian silver vs. domestic large-cap equities", "Tracks Indian silver's combined precious + industrial relative move vs. Nifty 50.", "INR", "Yahoo Finance & NSE (SILVERBEES / NIFTY 50)", india_combined["SILVERBEES_NS"], india_combined["NIFTY_50"]),
         ("mid_large_india", "Mid Cap / Large Cap (India)", "Indian market breadth & mid-cap leadership", "Rising signals broadening participation in Midcap 150 over Nifty 50.", "INR", "NSE Indices (MIDCAP 150 / NIFTY 50)", india_combined["NIFTY_MIDCAP_150"], india_combined["NIFTY_50"]),
+        ("small_large_india", "Small Cap / Large Cap (India)", "Indian domestic risk appetite", "Rising signals strong domestic risk-on breadth in Smallcap 250 vs. Nifty 50.", "INR", "NSE Indices (SMALLCAP 250 / NIFTY 50)", india_combined["NIFTY_SMALLCAP_250"], india_combined["NIFTY_50"]),
+        ("nifty_acwi", "Nifty 50 (USD) / MSCI ACWI", "India's relative global equity performance", "Rising shows Indian equities outperforming global equities in USD terms.", "USD", "Yahoo Finance FX-adjusted (^NSEI_USD / ACWI)", usd_world["^NSEI"], usd_world["ACWI"]),
+        ("nifty_eem", "Nifty 50 (USD) / MSCI Emerging Markets", "India's relative emerging-market leadership", "Rising indicates India capturing relative leadership within the EM equity basket.", "USD", "Yahoo Finance FX-adjusted (^NSEI_USD / EEM)", usd_world["^NSEI"], usd_world["EEM"]),
         ("hy_treasury", "High-Yield Bonds / US Treasuries", "Credit risk appetite vs. sovereign safety", "Rising indicates tightening credit spreads and risk-on appetite; falling warns of credit stress.", "USD", "Yahoo Finance (HYG / IEF)", usd_world["HYG"], usd_world["IEF"]),
-        ("disc_staples_us", "Consumer Discretionary / Staples (US)", "Global consumer & cyclical sentiment", "Rising signals confident discretionary spending (XLY > XLP); falling reflects defensive positioning.", "USD", "Yahoo Finance (XLY / XLP)", extra_df["XLY"], extra_df["XLP"]),
-        ("auto_fmcg_india", "Nifty Auto / Nifty FMCG (India)", "Indian discretionary vs. defensive consumption", "Rising indicates domestic cyclical consumer strength over defensive staples.", "INR", "NSE Indices (NIFTY AUTO / NIFTY FMCG)", india_combined["NIFTY_AUTO"], india_combined["NIFTY_FMCG"]),
-        ("bank_nifty", "Indian Bank / Nifty 50", "Financial-sector leadership in India", "Rising shows domestic credit/banking leadership; falling warns of rate/asset-quality headwinds.", "INR", "NSE Indices (NIFTY BANK / NIFTY 50)", india_combined["NIFTY_BANK"], india_combined["NIFTY_50"]),
     ]
 
     ratios = [

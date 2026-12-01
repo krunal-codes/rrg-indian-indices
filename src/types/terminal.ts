@@ -1,17 +1,10 @@
-import type { Quadrant, RrgBootstrapPayload } from './rrg';
+import type { Quadrant } from './rrg';
 
 export type TerminalModule =
   | 'india'
   | 'world'
   | 'macro-flows'
   | 'market-risk';
-
-export type MultiAssetMode = 'global' | 'india';
-
-export interface MultiAssetBootstrap {
-  global: RrgBootstrapPayload;
-  india: RrgBootstrapPayload;
-}
 
 export interface RatioPoint {
   date: string;
@@ -52,22 +45,24 @@ export interface MacroSeriesPoint {
 export interface MacroIndicator {
   id: string;
   name: string;
-  group: string;
+  section: 'liquidity' | 'cycle' | 'stress';
   freq: string;
   units: string;
-  transform: string;
   source: string;
-  status: string;
-  latestValue: number | null;
-  priorValue: number | null;
-  delta?: number | null;
-  observationDate: string | null;
+  reportingPeriod: string;
+  publicationDate: string;
+  observationDate: string;
+  delay: string;
+  freshness: string;
+  limitations: string;
+  latestValue: number;
+  priorValue: number;
+  delta: number;
   series: MacroSeriesPoint[];
 }
 
 export interface UnavailableItem {
   name: string;
-  group?: string;
   status: string;
   note: string;
 }
@@ -80,29 +75,53 @@ export interface IndiaFiiDiiRow {
   netValueCr: number;
 }
 
-export interface EtfTurnoverRow {
+export interface FlowHorizon {
+  horizon: string;
+  expectedDays: number;
+  daysCollected: number;
+  fiiNetCr: number | null;
+  diiNetCr: number | null;
+  isPartial: boolean;
+}
+
+export interface StockDealRow {
+  date: string;
   symbol: string;
-  label: string;
-  market: string;
-  currency: string;
-  avg20dTurnover: number;
-  turnoverRatio20v60: number;
-  priceReturn20d: number;
+  name: string;
+  clientName: string;
+  buySell: string;
+  qty: string | number;
+  watp: string | number;
+  isStarter: boolean;
+}
+
+export interface InsiderPitRow {
+  symbol: string;
+  acqName: string;
+  category: string;
+  mode: string;
+  qty: string | number;
+  date: string;
+}
+
+export interface ShareholdingRow {
+  symbol: string;
+  latestQuarter: string;
+  promoterPct: number | null;
+  promoterChangeQoq: number | null;
+  publicPct: number | null;
+  source: string;
+  note: string;
+}
+
+export interface RelVolRow {
+  symbol: string;
+  relVol20v60: number;
   asOfDate: string;
   note: string;
 }
 
-export interface RegimeSummary {
-  currentRegime: string;
-  previousRegime: string;
-  asOfDate: string;
-  supportingEvidence: string[];
-  contradictoryEvidence: string[];
-  dataLimitations: string[];
-  indiaImplications: string;
-}
-
-export interface StressMonitorItem {
+export interface StressItem {
   id: string;
   name: string;
   value: number;
@@ -110,21 +129,78 @@ export interface StressMonitorItem {
   status: 'Normal' | 'Monitor' | 'Elevated Stress' | 'Severe Stress';
   observationDate: string;
   thresholds: string;
-  why: string;
-  indiaImpact: string;
+  source: string;
+}
+
+export interface ValuationRow {
+  index: string;
+  last: number | null;
+  pe: number | null;
+  pb: number | null;
+  dy: number | null;
+  pctFrom52WHigh: number | null;
+  source: string;
+  percentileNote: string;
+}
+
+export interface LiveAdRow {
+  index: string;
+  advances: number;
+  declines: number;
+  unchanged: number;
+  adRatio: number;
+}
+
+export interface SectorIndexBreadth {
+  asOfDate: string;
+  indicesEvaluated50: number;
+  pctAbove50Dma: number | null;
+  indicesEvaluated200: number;
+  pctAbove200Dma: number | null;
+  near52WHighCount: number;
+  near52WLowCount: number;
+  disclosure: string;
+}
+
+export interface PillarAssessment {
+  pillar: string;
+  status: string;
+  detail: string;
 }
 
 export interface TerminalIntelligencePayload {
   asOfDate: string;
-  macro: MacroIndicator[];
-  unavailableMacro: UnavailableItem[];
-  capitalFlows: {
-    indiaFiiDii: IndiaFiiDiiRow[];
-    etfTurnover: EtfTurnoverRow[];
+  liquidityNote: string;
+  indicators: MacroIndicator[];
+  unavailableEconomicCycle: UnavailableItem[];
+  institutionalFlows: {
+    fiiDiiDaily: IndiaFiiDiiRow[];
+    fiiDiiHistory: IndiaFiiDiiRow[];
+    cumulativeHorizons: FlowHorizon[];
+    stockDisclosures: {
+      asOfDate: string | null;
+      bulkDeals: StockDealRow[];
+      blockDeals: StockDealRow[];
+      insiderPit: InsiderPitRow[];
+      shareholdingSummary: ShareholdingRow[];
+      relativeVolume: RelVolRow[];
+    };
     unavailable: UnavailableItem[];
   };
-  regime: RegimeSummary;
-  stressMonitor: StressMonitorItem[];
+  marketRisk: {
+    globalStress: StressItem[];
+    indianStress: StressItem[];
+    breadth: {
+      liveIndicesAd: LiveAdRow[];
+      sectorIndexBreadth: SectorIndexBreadth;
+    };
+    valuations: ValuationRow[];
+    earningsRiskNote: string;
+    regimeLabel: string;
+    pillarAssessments: PillarAssessment[];
+    contradictions: string[];
+    uncertainties: string[];
+  };
 }
 
 export interface CrisisRrgTailPoint {
@@ -161,31 +237,4 @@ export interface CrisisEvent {
 
 export interface CrisisReplayPayload {
   crises: CrisisEvent[];
-}
-
-export type HoldingAssetClass =
-  | 'Large Cap Equity'
-  | 'Mid Cap Equity'
-  | 'Small Cap Equity'
-  | 'Gold'
-  | 'Silver'
-  | 'Debt / Bonds'
-  | 'REIT / InvIT'
-  | 'Cash / Liquid';
-
-export interface PortfolioHolding {
-  id: string;
-  instrumentId: string;
-  label: string;
-  assetClass: HoldingAssetClass;
-  sector: string;
-  amountInr: number;
-  targetPct: number;
-}
-
-export interface StressScenarioDef {
-  id: string;
-  name: string;
-  description: string;
-  shocks: Record<HoldingAssetClass, number>;
 }

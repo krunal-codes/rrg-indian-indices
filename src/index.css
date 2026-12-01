@@ -1697,3 +1697,86 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.note-banner {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0c4a6e;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.card-details {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.card-details summary {
+  cursor: pointer;
+  color: var(--accent-blue);
+}
+.card-details p {
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+.horizon-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.horizon-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.horizon-lbl {
+  display: flex;
+  flex-direction: column;
+}
+.horizon-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bar-line {
+  display: grid;
+  grid-template-columns: 56px 1fr 120px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+.bar-tag {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.bar-track {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.pos-bar { background: #10b981; }
+.neg-bar { background: #ef4444; }
+.rvol-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.research-lens-box {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2e8f0;
+}

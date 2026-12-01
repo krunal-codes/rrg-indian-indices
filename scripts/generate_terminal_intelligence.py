@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Phase 5 Macro, Phase 6 Capital Flows, Phase 7 Regime, Phase 8 Stress, and Phase 9 Crisis Replay."""
+"""Generate Ride-the-Whale Terminal Intelligence (Liquidity, Institutional Tracker, Economic Cycle, Market Risk, Crisis Replay)."""
 
 from __future__ import annotations
 
@@ -13,8 +13,9 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
-MACRO_CACHE = ROOT / "data" / "macro_cache.json"
 FII_DII_CACHE = ROOT / "data" / "nse_fii_dii_history.csv"
+INDIA_INDICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "official_daily_prices.csv.gz"
+STOCKS_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "india_stocks_daily.csv.gz"
 OUT_TERMINAL = ROOT / "src" / "data" / "terminalIntelligence.json"
 OUT_CRISIS = ROOT / "src" / "data" / "crisisReplay.json"
 
@@ -22,47 +23,34 @@ sys.path.insert(0, str(SCRIPTS))
 from generate_rrg_data import format_sharpely_date  # noqa: E402
 from rrg_math import classify_quadrant, compute_rrg_style_series, convert_to_usd  # noqa: E402
 
-FRED_SERIES: list[dict] = [
-    # Global Liquidity
-    {"id": "WALCL", "name": "Federal Reserve Balance Sheet", "group": "Global Liquidity", "freq": "Weekly", "units": "Mn USD", "transform": "level"},
-    {"id": "ECBASSETSW", "name": "ECB Total Assets", "group": "Global Liquidity", "freq": "Weekly", "units": "Mn EUR", "transform": "level"},
-    {"id": "JPNASSETS", "name": "Bank of Japan Total Assets", "group": "Global Liquidity", "freq": "Monthly", "units": "100 Mn JPY", "transform": "level"},
-    {"id": "M2SL", "name": "US M2 Money Supply", "group": "Global Liquidity", "freq": "Monthly", "units": "Bn USD", "transform": "yoy"},
-    {"id": "RRPONTSYD", "name": "Fed Overnight Reverse Repo (RRP)", "group": "Global Liquidity", "freq": "Daily", "units": "Bn USD", "transform": "level"},
-    {"id": "WTREGEN", "name": "US Treasury General Account (TGA)", "group": "Global Liquidity", "freq": "Weekly", "units": "Mn USD", "transform": "level"},
-    # Interest Rates & Yield Curves
-    {"id": "FEDFUNDS", "name": "US Federal Funds Effective Rate", "group": "Interest Rates", "freq": "Monthly", "units": "%", "transform": "level"},
-    {"id": "DGS2", "name": "US 2-Year Treasury Yield", "group": "Interest Rates", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "DGS10", "name": "US 10-Year Treasury Yield", "group": "Interest Rates", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "DGS30", "name": "US 30-Year Treasury Yield", "group": "Interest Rates", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "DFII10", "name": "US 10-Year TIPS Real Yield", "group": "Interest Rates", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "T10Y2Y", "name": "US 10Y - 2Y Treasury Spread", "group": "Interest Rates", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "T10Y3M", "name": "US 10Y - 3M Treasury Spread", "group": "Interest Rates", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "INDIRLTLT01STM", "name": "India 10-Year G-Sec Yield (OECD/FRED)", "group": "Interest Rates", "freq": "Monthly", "units": "%", "transform": "level"},
-    # Inflation
-    {"id": "CPIAUCSL", "name": "US Headline CPI (YoY %)", "group": "Inflation", "freq": "Monthly", "units": "% YoY", "transform": "yoy"},
-    {"id": "CPILFESL", "name": "US Core CPI (YoY %)", "group": "Inflation", "freq": "Monthly", "units": "% YoY", "transform": "yoy"},
-    {"id": "PCEPI", "name": "US PCE Price Index (YoY %)", "group": "Inflation", "freq": "Monthly", "units": "% YoY", "transform": "yoy"},
-    {"id": "T10YIE", "name": "US 10-Year Breakeven Inflation", "group": "Inflation", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "INDCPIALLMINMEI", "name": "India CPI All Items (OECD/FRED, Lagged)", "group": "Inflation", "freq": "Monthly", "units": "% YoY", "transform": "yoy"},
-    # Economic Growth
-    {"id": "GDPC1", "name": "US Real GDP (QoQ Annualized / YoY %)", "group": "Economic Growth", "freq": "Quarterly", "units": "% YoY", "transform": "yoy_q"},
-    {"id": "INDPRO", "name": "US Industrial Production (YoY %)", "group": "Economic Growth", "freq": "Monthly", "units": "% YoY", "transform": "yoy"},
-    {"id": "UNRATE", "name": "US Unemployment Rate", "group": "Economic Growth", "freq": "Monthly", "units": "%", "transform": "level"},
-    {"id": "RSAFS", "name": "US Advance Retail Sales (YoY %)", "group": "Economic Growth", "freq": "Monthly", "units": "% YoY", "transform": "yoy"},
-    # Credit & Financial Conditions
-    {"id": "BAMLH0A0HYM2", "name": "US High-Yield OAS Credit Spread", "group": "Credit & Conditions", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "BAMLC0A0CM", "name": "US Investment-Grade OAS Spread", "group": "Credit & Conditions", "freq": "Daily", "units": "%", "transform": "level"},
-    {"id": "NFCI", "name": "Chicago Fed National Financial Conditions", "group": "Credit & Conditions", "freq": "Weekly", "units": "Index", "transform": "level"},
+NSE_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
+
+FRED_SPECS: list[dict] = [
+    # Liquidity
+    {"id": "WALCL", "name": "Federal Reserve Balance Sheet", "section": "liquidity", "freq": "Weekly", "units": "Mn USD", "transform": "level", "delay": "2d lag (Wed release)"},
+    {"id": "ECBASSETSW", "name": "ECB Total Assets", "section": "liquidity", "freq": "Weekly", "units": "Mn EUR", "transform": "level", "delay": "4d lag"},
+    {"id": "JPNASSETS", "name": "Bank of Japan Total Assets", "section": "liquidity", "freq": "Monthly", "units": "100 Mn JPY", "transform": "level", "delay": "Monthly"},
+    {"id": "M2SL", "name": "US M2 Money Supply", "section": "liquidity", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~3w lag"},
+    {"id": "WTREGEN", "name": "US Treasury General Account (TGA)", "section": "liquidity", "freq": "Weekly", "units": "Mn USD", "transform": "level", "delay": "Weekly"},
+    {"id": "RRPONTSYD", "name": "Fed Overnight Reverse Repo (RRP)", "section": "liquidity", "freq": "Daily", "units": "Bn USD", "transform": "level", "delay": "1d lag"},
+    {"id": "FEDFUNDS", "name": "US Fed Policy Rate (EFFR)", "section": "liquidity", "freq": "Monthly", "units": "%", "transform": "level", "delay": "Monthly avg"},
+    {"id": "DGS10", "name": "US 10-Year Treasury Yield", "section": "liquidity", "freq": "Daily", "units": "%", "transform": "level", "delay": "1d lag"},
+    {"id": "DFII10", "name": "US 10-Year TIPS Real Yield", "section": "liquidity", "freq": "Daily", "units": "%", "transform": "level", "delay": "1d lag"},
+    {"id": "IRSTCI01INM156N", "name": "India Call Money / Policy Proxy Rate", "section": "liquidity", "freq": "Monthly", "units": "%", "transform": "level", "delay": "~1m lag (OECD/FRED)"},
+    {"id": "CRDQINAPABIS", "name": "India Private Non-Financial Credit Growth", "section": "liquidity", "freq": "Quarterly", "units": "% YoY", "transform": "yoy_q", "delay": "Quarterly (BIS)"},
+    # Economic Cycle & Stress
+    {"id": "INDCPIALLMINMEI", "name": "India CPI All Items (OECD/FRED)", "section": "cycle", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "Lagged OECD series"},
+    {"id": "CPIAUCSL", "name": "US Headline CPI Inflation", "section": "cycle", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~2w lag"},
+    {"id": "CPILFESL", "name": "US Core CPI Inflation", "section": "cycle", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~2w lag"},
+    {"id": "INDPRO", "name": "US Industrial Production", "section": "cycle", "freq": "Monthly", "units": "% YoY", "transform": "yoy", "delay": "~2w lag"},
+    {"id": "T10Y2Y", "name": "US 10Y - 2Y Yield Curve Spread", "section": "stress", "freq": "Daily", "units": "%", "transform": "level", "delay": "1d lag"},
+    {"id": "BAMLH0A0HYM2", "name": "US High-Yield Credit Spread (OAS)", "section": "stress", "freq": "Daily", "units": "%", "transform": "level", "delay": "1–2d lag"},
+    {"id": "NFCI", "name": "Chicago Fed Financial Conditions (NFCI)", "section": "stress", "freq": "Weekly", "units": "Index", "transform": "level", "delay": "Weekly (Fri)"},
 ]
 
-UNAVAILABLE_MACRO = [
-    {"name": "PBOC Balance Sheet", "group": "Global Liquidity", "status": "Unavailable", "note": "No clean automated free CSV/API feed; track via PBOC monthly release."},
-    {"name": "RBI Repo Rate & Daily LAF / FX Reserves", "group": "Interest Rates", "status": "Unavailable", "note": "RBI DBIE requires interactive portal export (no free REST CSV endpoint)."},
-    {"name": "India CPI / Core / WPI (Current Month)", "group": "Inflation", "status": "Delayed / Unavailable", "note": "FRED OECD India CPI lags; live MOSPI/RBI release requires manual/HTML ingestion."},
-    {"name": "Manufacturing & Services PMI (India/Global)", "group": "Economic Growth", "status": "Unavailable", "note": "S&P Global / HSBC PMI series are proprietary/licensed."},
-    {"name": "India GST Collections, Power Demand, Auto Sales, Credit Growth", "group": "Economic Growth", "status": "Unavailable", "note": "Monthly PIB/CEA/FADA/RBI tables have no unified free historical API yet."},
-    {"name": "India Current Account Balance & Trade Deficit", "group": "Currency & External", "status": "Unavailable", "note": "Quarterly RBI BoP / Ministry of Commerce data pending Phase 5+ parser."},
+STARTER_NSE_SYMBOLS = [
+    "RELIANCE", "HDFCBANK", "ICICIBANK", "BHARTIARTL", "TCS",
+    "INFY", "SBIN", "AXISBANK", "LT", "ITC",
 ]
 
 
@@ -79,14 +67,13 @@ def _fetch_fred_series(series_id: str) -> pd.Series:
         if len(parts) != 2 or parts[1] in ("", "."):
             continue
         try:
-            dt = pd.to_datetime(parts[0])
-            records[dt] = float(parts[1])
+            records[pd.to_datetime(parts[0])] = float(parts[1])
         except ValueError:
             continue
     return pd.Series(records, name=series_id, dtype=float).sort_index()
 
 
-def _transform_fred(raw: pd.Series, transform: str) -> pd.Series:
+def _transform_series(raw: pd.Series, transform: str) -> pd.Series:
     if raw.empty:
         return raw
     if transform == "yoy":
@@ -96,27 +83,71 @@ def _transform_fred(raw: pd.Series, transform: str) -> pd.Series:
     return raw
 
 
-def _fetch_nse_fii_dii() -> list[dict]:
+def _fetch_ecb_euro_m2() -> pd.Series:
+    """Fetch official Eurozone M2 monthly YoY % from ECB Data Portal CSV API."""
+    url = "https://data-api.ecb.europa.eu/service/data/BSI/M.U2.N.V.M20.X.1.U2.2300.Z01.E?format=csvdata&lastNObservations=36"
+    resp = requests.get(url, timeout=18)
+    resp.raise_for_status()
+    lines = resp.text.strip().splitlines()
+    if len(lines) < 2:
+        return pd.Series(dtype=float)
+    hdr = lines[0].split(",")
+    idx_tp = hdr.index("TIME_PERIOD")
+    idx_val = hdr.index("OBS_VALUE")
+    recs = {}
+    for line in lines[1:]:
+        cols = line.split(",")
+        if len(cols) <= max(idx_tp, idx_val):
+            continue
+        try:
+            dt = pd.to_datetime(cols[idx_tp] + "-01")
+            recs[dt] = float(cols[idx_val])
+        except ValueError:
+            continue
+    s = pd.Series(recs, name="ECB_EUR_M2", dtype=float).sort_index()
+    return (s.pct_change(12).dropna() * 100.0) if len(s) >= 13 else pd.Series(dtype=float)
+
+
+def _fetch_world_bank_indicator(ind_id: str) -> list[dict]:
+    url = f"https://api.worldbank.org/v2/country/IND/indicator/{ind_id}?format=json&per_page=10"
+    resp = requests.get(url, timeout=15)
+    resp.raise_for_status()
+    payload = resp.json()
+    if not isinstance(payload, list) or len(payload) < 2:
+        return []
+    out = []
+    for row in payload[1]:
+        if row.get("value") is not None:
+            out.append({"date": f"{row['date']}-12-31", "year": str(row["date"]), "value": round(float(row["value"]), 2)})
+    return sorted(out, key=lambda x: x["year"])
+
+
+def _nse_session() -> requests.Session:
+    s = requests.Session()
+    s.headers.update({
+        "User-Agent": NSE_UA,
+        "Accept": "application/json",
+    })
+    s.get("https://www.nseindia.com", timeout=12)
+    return s
+
+
+def _fetch_nse_fii_dii(sess: requests.Session | None) -> tuple[list[dict], list[dict]]:
     records: list[dict] = []
-    try:
-        s = requests.Session()
-        s.headers.update({
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-            "Accept": "application/json",
-        })
-        s.get("https://www.nseindia.com", timeout=10)
-        r = s.get("https://www.nseindia.com/api/fiidiiTradeReact", timeout=10)
-        if r.status_code == 200:
-            for item in r.json():
-                records.append({
-                    "date": item["date"],
-                    "category": item["category"],
-                    "buyValueCr": float(str(item["buyValue"]).replace(",", "")),
-                    "sellValueCr": float(str(item["sellValue"]).replace(",", "")),
-                    "netValueCr": float(str(item["netValue"]).replace(",", "")),
-                })
-    except Exception:
-        pass
+    if sess is not None:
+        try:
+            r = sess.get("https://www.nseindia.com/api/fiidiiTradeReact", timeout=12)
+            if r.status_code == 200:
+                for item in r.json():
+                    records.append({
+                        "date": item["date"],
+                        "category": item["category"],
+                        "buyValueCr": float(str(item["buyValue"]).replace(",", "")),
+                        "sellValueCr": float(str(item["sellValue"]).replace(",", "")),
+                        "netValueCr": float(str(item["netValue"]).replace(",", "")),
+                    })
+        except Exception:
+            pass
 
     FII_DII_CACHE.parent.mkdir(parents=True, exist_ok=True)
     existing = pd.DataFrame()
@@ -125,54 +156,237 @@ def _fetch_nse_fii_dii() -> list[dict]:
             existing = pd.read_csv(FII_DII_CACHE)
         except Exception:
             existing = pd.DataFrame()
+
     if records:
         new_df = pd.DataFrame(records)
         combined = pd.concat([existing, new_df], ignore_index=True) if not existing.empty else new_df
         combined = combined.drop_duplicates(subset=["date", "category"], keep="last")
         combined.to_csv(FII_DII_CACHE, index=False)
-        return combined.to_dict(orient="records")
-    if not existing.empty:
-        return existing.to_dict(orient="records")
-    return []
+    else:
+        combined = existing
+
+    if combined.empty:
+        return [], []
+
+    combined = combined.copy()
+    combined["_dt"] = pd.to_datetime(combined["date"], format="%d-%b-%Y", errors="coerce")
+    combined = combined.sort_values(["_dt", "category"])
+
+    # Compute honest cumulative windows strictly over observed days
+    horizons = []
+    for label, target_days in [("1W", 5), ("1M", 21), ("3M", 63), ("6M", 126), ("1Y", 252)]:
+        row_out: dict = {"horizon": label, "expectedDays": target_days}
+        for key, cat_substr in [("fiiNetCr", "FII"), ("diiNetCr", "DII")]:
+            sub = combined[combined["category"].str.contains(cat_substr, na=False)].tail(target_days)
+            row_out[key] = round(float(sub["netValueCr"].sum()), 2) if not sub.empty else None
+            row_out["daysCollected"] = int(len(sub))
+        row_out["isPartial"] = row_out.get("daysCollected", 0) < target_days
+        horizons.append(row_out)
+
+    hist_rows = combined.drop(columns=["_dt"]).to_dict(orient="records")
+    return hist_rows[-60:], horizons
 
 
-def _build_etf_turnover(tickers: list[str]) -> list[dict]:
-    import yfinance as yf  # type: ignore
+def _fetch_nse_stock_disclosures(sess: requests.Session | None) -> dict:
+    bulk_deals: list[dict] = []
+    block_deals: list[dict] = []
+    largedeal_date = None
+    insider_pit: list[dict] = []
+    shareholding_summary: list[dict] = []
 
-    yf.set_tz_cache_location(str(ROOT / "world-rrg" / ".yf-cache"))
-    out = []
-    for sym, label, market in [
-        ("SPY", "US Equity ETF (SPY)", "Global"),
-        ("EEM", "Emerging Markets ETF (EEM)", "Global"),
-        ("GLD", "Global Gold ETF (GLD)", "Global"),
-        ("SLV", "Global Silver ETF (SLV)", "Global"),
-        ("HYG", "High-Yield Bond ETF (HYG)", "Global"),
-        ("TLT", "20+Y Treasury ETF (TLT)", "Global"),
-        ("GOLDBEES.NS", "India Gold ETF (GOLDBEES.NS)", "India"),
-    ]:
+    if sess is not None:
         try:
-            h = yf.Ticker(sym).history(period="6mo", auto_adjust=True)
-            if len(h) < 25:
-                continue
-            dollar_vol = h["Close"] * h["Volume"]
-            avg20 = float(dollar_vol.iloc[-20:].mean())
-            avg60 = float(dollar_vol.iloc[-60:].mean()) if len(dollar_vol) >= 60 else float(dollar_vol.mean())
-            ratio = round(avg20 / avg60, 2) if avg60 > 0 else 1.0
-            ret20 = round(float((h["Close"].iloc[-1] / h["Close"].iloc[-21] - 1.0) * 100.0), 2)
-            out.append({
-                "symbol": sym,
-                "label": label,
-                "market": market,
-                "currency": "INR" if sym.endswith(".NS") else "USD",
-                "avg20dTurnover": round(avg20 / 1e6, 2),
-                "turnoverRatio20v60": ratio,
-                "priceReturn20d": ret20,
-                "asOfDate": str(pd.Timestamp(h.index[-1]).date()),
-                "note": "Trading turnover (Price × Volume), not net fund inflows.",
-            })
+            r_ld = sess.get("https://www.nseindia.com/api/snapshot-capital-market-largedeal", timeout=12)
+            if r_ld.status_code == 200:
+                ld = r_ld.json()
+                largedeal_date = ld.get("as_on_date")
+                starter_set = set(STARTER_NSE_SYMBOLS)
+                all_bulk = ld.get("BULK_DEALS_DATA", [])
+                all_block = ld.get("BLOCK_DEALS_DATA", [])
+                # Prioritize starter watchlist symbols first, then largest value deals
+                for d in sorted(all_bulk, key=lambda x: (0 if x.get("symbol") in starter_set else 1, -float(str(x.get("qty", 0)).replace(",", "") or 0))):
+                    bulk_deals.append({
+                        "date": d.get("date", largedeal_date),
+                        "symbol": d.get("symbol", ""),
+                        "name": d.get("name", ""),
+                        "clientName": d.get("clientName", ""),
+                        "buySell": d.get("buySell", ""),
+                        "qty": d.get("qty", ""),
+                        "watp": d.get("watp", ""),
+                        "isStarter": d.get("symbol") in starter_set,
+                    })
+                    if len(bulk_deals) >= 12:
+                        break
+                for d in all_block[:10]:
+                    block_deals.append({
+                        "date": d.get("date", largedeal_date),
+                        "symbol": d.get("symbol", ""),
+                        "name": d.get("name", ""),
+                        "clientName": d.get("clientName", ""),
+                        "buySell": d.get("buySell", ""),
+                        "qty": d.get("qty", ""),
+                        "watp": d.get("watp", ""),
+                        "isStarter": d.get("symbol") in starter_set,
+                    })
         except Exception:
-            continue
-    return out
+            pass
+
+        for sym in STARTER_NSE_SYMBOLS[:6]:
+            try:
+                r_sh = sess.get(f"https://www.nseindia.com/api/top-corp-info?symbol={sym}&market=equities", timeout=10)
+                if r_sh.status_code == 200:
+                    data = r_sh.json().get("shareholdings_patterns", {}).get("data", {})
+                    q_keys = list(data.keys())
+                    if q_keys:
+                        def extract_pct(q_rows, substr):
+                            for r in q_rows:
+                                for k, v in r.items():
+                                    if substr.lower() in k.lower():
+                                        try:
+                                            return round(float(str(v).strip()), 2)
+                                        except ValueError:
+                                            pass
+                            return None
+                        latest_q = q_keys[-1]
+                        prev_q = q_keys[-2] if len(q_keys) >= 2 else None
+                        prom_now = extract_pct(data[latest_q], "Promoter")
+                        prom_prev = extract_pct(data[prev_q], "Promoter") if prev_q else None
+                        pub_now = extract_pct(data[latest_q], "Public")
+                        shareholding_summary.append({
+                            "symbol": f"{sym}.NS",
+                            "latestQuarter": latest_q,
+                            "promoterPct": prom_now,
+                            "promoterChangeQoq": round(prom_now - prom_prev, 2) if prom_now is not None and prom_prev is not None else None,
+                            "publicPct": pub_now,
+                            "source": "NSE top-corp-info",
+                            "note": "Exchange Promoter vs Public split; sub-splits (FII/MF counts) live in Sharpely/Trendlyne.",
+                        })
+            except Exception:
+                pass
+
+            try:
+                r_pit = sess.get(f"https://www.nseindia.com/api/corporates-pit?index=equities&symbol={sym}", timeout=10)
+                if r_pit.status_code == 200:
+                    for row in (r_pit.json().get("data") or [])[:2]:
+                        insider_pit.append({
+                            "symbol": f"{sym}.NS",
+                            "acqName": row.get("acqName", ""),
+                            "category": row.get("personCategory", ""),
+                            "mode": row.get("tdpTransactionType", ""),
+                            "qty": row.get("secAcq", ""),
+                            "date": row.get("date", ""),
+                        })
+            except Exception:
+                pass
+
+    # Relative volume context (explicitly NOT net inflows)
+    rel_volume = []
+    if STOCKS_CACHE.exists():
+        import yfinance as yf  # type: ignore
+        yf.set_tz_cache_location(str(ROOT / "rrg-indian-indices" / ".yf-cache"))
+        for sym in STARTER_NSE_SYMBOLS[:6]:
+            tkr = f"{sym}.NS"
+            try:
+                h = yf.Ticker(tkr).history(period="4mo", auto_adjust=True)
+                if len(h) >= 60:
+                    v20 = float(h["Volume"].iloc[-20:].mean())
+                    v60 = float(h["Volume"].iloc[-60:].mean())
+                    if v60 > 0:
+                        rel_volume.append({
+                            "symbol": tkr,
+                            "relVol20v60": round(v20 / v60, 2),
+                            "asOfDate": str(pd.Timestamp(h.index[-1]).date()),
+                            "note": "20D/60D Volume Ratio (Context only — NOT proof of institutional buying).",
+                        })
+            except Exception:
+                pass
+
+    return {
+        "asOfDate": largedeal_date,
+        "bulkDeals": bulk_deals,
+        "blockDeals": block_deals,
+        "insiderPit": insider_pit[:12],
+        "shareholdingSummary": shareholding_summary,
+        "relativeVolume": rel_volume,
+    }
+
+
+def _fetch_nse_valuations_and_breadth(sess: requests.Session | None) -> tuple[list[dict], dict]:
+    valuations: list[dict] = []
+    live_ad: list[dict] = []
+    if sess is not None:
+        try:
+            r = sess.get("https://www.nseindia.com/api/allIndices", timeout=12)
+            if r.status_code == 200:
+                rows = r.json().get("data", [])
+                targets = ("NIFTY 50", "NIFTY MIDCAP 150", "NIFTY SMALLCAP 250", "NIFTY 500")
+                for row in rows:
+                    nm = row.get("index")
+                    if nm in targets:
+                        pe = pd.to_numeric(row.get("pe"), errors="coerce")
+                        pb = pd.to_numeric(row.get("pb"), errors="coerce")
+                        dy = pd.to_numeric(row.get("dy"), errors="coerce")
+                        last_px = pd.to_numeric(row.get("last"), errors="coerce")
+                        y_hi = pd.to_numeric(row.get("yearHigh"), errors="coerce")
+                        y_lo = pd.to_numeric(row.get("yearLow"), errors="coerce")
+                        valuations.append({
+                            "index": nm,
+                            "last": round(float(last_px), 2) if pd.notna(last_px) else None,
+                            "pe": round(float(pe), 2) if pd.notna(pe) else None,
+                            "pb": round(float(pb), 2) if pd.notna(pb) else None,
+                            "dy": round(float(dy), 2) if pd.notna(dy) else None,
+                            "pctFrom52WHigh": round((float(last_px) / float(y_hi) - 1.0) * 100.0, 2) if pd.notna(last_px) and pd.notna(y_hi) and y_hi > 0 else None,
+                            "source": "NSE allIndices",
+                            "percentileNote": "Long-horizon historical P/E percentiles require multi-year NSE archive / Trendlyne-Sharpely reference.",
+                        })
+                        adv = pd.to_numeric(row.get("advances"), errors="coerce")
+                        dec = pd.to_numeric(row.get("declines"), errors="coerce")
+                        unch = pd.to_numeric(row.get("unchanged"), errors="coerce")
+                        if pd.notna(adv) and pd.notna(dec):
+                            live_ad.append({
+                                "index": nm,
+                                "advances": int(adv),
+                                "declines": int(dec),
+                                "unchanged": int(unch) if pd.notna(unch) else 0,
+                                "adRatio": round(float(adv) / max(1.0, float(dec)), 2),
+                            })
+        except Exception:
+            pass
+
+    # Sector & Index proxy breadth from cached 103 NSE indices (avoids survivorship bias)
+    index_breadth = {}
+    if INDIA_INDICES_CACHE.exists():
+        df = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
+        idx_cols = [c for c in df.columns if c.startswith("NIFTY_")]
+        above50, above200, near52hi, near52lo, valid_50, valid_200 = 0, 0, 0, 0, 0, 0
+        for c in idx_cols:
+            s = df[c].dropna()
+            if len(s) >= 50:
+                valid_50 += 1
+                if s.iloc[-1] > s.rolling(50).mean().iloc[-1]:
+                    above50 += 1
+            if len(s) >= 252:
+                valid_200 += 1
+                if s.iloc[-1] > s.rolling(200).mean().iloc[-1]:
+                    above200 += 1
+                hi52 = float(s.iloc[-252:].max())
+                lo52 = float(s.iloc[-252:].min())
+                if s.iloc[-1] >= hi52 * 0.95:
+                    near52hi += 1
+                if s.iloc[-1] <= lo52 * 1.05:
+                    near52lo += 1
+        index_breadth = {
+            "asOfDate": str(pd.Timestamp(df.index[-1]).date()),
+            "indicesEvaluated50": valid_50,
+            "pctAbove50Dma": round((above50 / valid_50) * 100.0, 1) if valid_50 else None,
+            "indicesEvaluated200": valid_200,
+            "pctAbove200Dma": round((above200 / valid_200) * 100.0, 1) if valid_200 else None,
+            "near52WHighCount": near52hi,
+            "near52WLowCount": near52lo,
+            "disclosure": "Index-level breadth across 103 NSE indices; stock-level historical Nifty 500 constituents omitted to prevent survivorship bias.",
+        }
+
+    return valuations, {"liveIndicesAd": live_ad, "sectorIndexBreadth": index_breadth}
 
 
 def _stress_level(val: float, monitor: float, elevated: float, severe: float, inverted: bool = False) -> str:
@@ -197,84 +411,146 @@ def main() -> None:
     import yfinance as yf  # type: ignore
 
     yf.set_tz_cache_location(str(ROOT / "world-rrg" / ".yf-cache"))
+    today_ts = pd.Timestamp.today().normalize()
+    sess = None
+    try:
+        sess = _nse_session()
+    except Exception:
+        sess = None
 
-    # 1. Fetch FRED macro series
+    # 1. Fetch FRED + ECB + World Bank + Yahoo Macro
     raw_fred: dict[str, pd.Series] = {}
-    for spec in FRED_SERIES:
+    for spec in FRED_SPECS:
         try:
             raw_fred[spec["id"]] = _fetch_fred_series(spec["id"])
         except Exception:
             raw_fred[spec["id"]] = pd.Series(dtype=float, name=spec["id"])
 
-    macro_indicators = []
-    fred_latest: dict[str, dict] = {}
-    today_ts = pd.Timestamp.today().normalize()
-
-    for spec in FRED_SERIES:
+    indicators: list[dict] = []
+    latest_map: dict[str, dict] = {}
+    for spec in FRED_SPECS:
         sid = spec["id"]
-        raw = raw_fred.get(sid, pd.Series(dtype=float))
-        trans = _transform_fred(raw, spec["transform"])
+        trans = _transform_series(raw_fred.get(sid, pd.Series(dtype=float)), spec["transform"])
         if trans.empty:
-            macro_indicators.append({
-                **spec,
-                "source": "FRED",
-                "status": "Unavailable",
-                "latestValue": None,
-                "priorValue": None,
-                "observationDate": None,
-                "series": [],
-            })
             continue
         obs_dt = pd.Timestamp(trans.index[-1])
         age_days = int((today_ts - obs_dt.normalize()).days)
-        is_stale = age_days > (120 if spec["freq"] in ("Monthly", "Quarterly") else 21)
+        is_delayed = age_days > (140 if spec["freq"] in ("Monthly", "Quarterly") else 21)
         val = round(float(trans.iloc[-1]), 3)
         prev = round(float(trans.iloc[-2]), 3) if len(trans) > 1 else val
         tail = trans.iloc[-60:]
         entry = {
-            **spec,
+            "id": sid,
+            "name": spec["name"],
+            "section": spec["section"],
+            "freq": spec["freq"],
+            "units": spec["units"],
             "source": "FRED",
-            "status": "Delayed" if is_stale else "Live",
+            "reportingPeriod": obs_dt.strftime("%Y-%m") if spec["freq"] in ("Monthly", "Quarterly") else obs_dt.strftime("%Y-%m-%d"),
+            "publicationDate": obs_dt.strftime("%Y-%m-%d"),
+            "observationDate": obs_dt.strftime("%Y-%m-%d"),
+            "delay": spec["delay"],
+            "freshness": "Delayed" if is_delayed else "Live",
+            "limitations": "OECD FRED India CPI lagged; quarterly BIS credit lagged ~2Q." if "IN" in sid else "Official FRED CSV archive.",
             "latestValue": val,
             "priorValue": prev,
             "delta": round(val - prev, 3),
-            "observationDate": obs_dt.strftime("%Y-%m-%d"),
             "series": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "value": round(float(v), 3)} for d, v in tail.items()],
         }
-        macro_indicators.append(entry)
-        fred_latest[sid] = entry
+        indicators.append(entry)
+        latest_map[sid] = entry
 
-    # Derived US Net Liquidity = WALCL/1000 - WTREGEN/1000 - RRPONTSYD (Bn USD)
+    # Derived US Net Liquidity
     net_liq_series = pd.Series(dtype=float)
     if not raw_fred["WALCL"].empty and not raw_fred["WTREGEN"].empty and not raw_fred["RRPONTSYD"].empty:
-        df_liq = pd.concat([
-            raw_fred["WALCL"] / 1000.0,
-            raw_fred["WTREGEN"] / 1000.0,
-            raw_fred["RRPONTSYD"],
-        ], axis=1).ffill().dropna()
+        df_liq = pd.concat([raw_fred["WALCL"] / 1000.0, raw_fred["WTREGEN"] / 1000.0, raw_fred["RRPONTSYD"]], axis=1).ffill().dropna()
         net_liq_series = (df_liq.iloc[:, 0] - df_liq.iloc[:, 1] - df_liq.iloc[:, 2]).rename("NET_LIQ")
-        val_liq = round(float(net_liq_series.iloc[-1]), 1)
-        prev_liq = round(float(net_liq_series.iloc[-14]), 1) if len(net_liq_series) > 14 else val_liq
-        macro_indicators.insert(0, {
+        v_liq = round(float(net_liq_series.iloc[-1]), 1)
+        p_liq = round(float(net_liq_series.iloc[-14]), 1) if len(net_liq_series) > 14 else v_liq
+        obs_l = pd.Timestamp(net_liq_series.index[-1]).strftime("%Y-%m-%d")
+        liq_entry = {
             "id": "US_NET_LIQUIDITY",
-            "name": "US Net Liquidity (Derived: Fed Assets - TGA - RRP)",
-            "group": "Global Liquidity",
+            "name": "US Net Liquidity (Fed Assets − TGA − RRP)",
+            "section": "liquidity",
             "freq": "Weekly (Derived)",
             "units": "Bn USD",
-            "transform": "level",
-            "source": "Derived from FRED (WALCL, WTREGEN, RRPONTSYD)",
-            "status": "Live (Derived)",
-            "latestValue": val_liq,
-            "priorValue": prev_liq,
-            "delta": round(val_liq - prev_liq, 1),
-            "observationDate": pd.Timestamp(net_liq_series.index[-1]).strftime("%Y-%m-%d"),
+            "source": "Derived (FRED WALCL/WTREGEN/RRPONTSYD)",
+            "reportingPeriod": obs_l,
+            "publicationDate": obs_l,
+            "observationDate": obs_l,
+            "delay": "2–5d weekly release",
+            "freshness": "Live (Derived)",
+            "limitations": "Measures USD reserve drainage/injection proxy; excludes non-US central banks.",
+            "latestValue": v_liq,
+            "priorValue": p_liq,
+            "delta": round(v_liq - p_liq, 1),
             "series": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "value": round(float(v), 1)} for d, v in net_liq_series.iloc[-60:].items()],
-        })
+        }
+        indicators.insert(0, liq_entry)
+        latest_map["US_NET_LIQUIDITY"] = liq_entry
 
-    # Market prices for Macro + Stress (VIX, India VIX, Brent, DXY, USD/INR, Nifty 50, Smallcap 250, TLT)
-    mkt_tickers = ["^VIX", "^INDIAVIX", "BZ=F", "DX-Y.NYB", "INR=X", "^NSEI", "TLT"]
+    # Live ECB Eurozone M2 YoY
+    try:
+        ecb_m2 = _fetch_ecb_euro_m2()
+        if not ecb_m2.empty:
+            obs_e = pd.Timestamp(ecb_m2.index[-1])
+            v_e = round(float(ecb_m2.iloc[-1]), 2)
+            p_e = round(float(ecb_m2.iloc[-2]), 2) if len(ecb_m2) > 1 else v_e
+            indicators.append({
+                "id": "ECB_EUR_M2",
+                "name": "Eurozone M2 Money Supply",
+                "section": "liquidity",
+                "freq": "Monthly",
+                "units": "% YoY",
+                "source": "ECB Data Portal (BSI.M20)",
+                "reportingPeriod": obs_e.strftime("%Y-%m"),
+                "publicationDate": obs_e.strftime("%Y-%m-%d"),
+                "observationDate": obs_e.strftime("%Y-%m-%d"),
+                "delay": "~1m lag",
+                "freshness": "Live",
+                "limitations": "Official ECB EUR-denominated M2; Global M2 aggregate omitted due to discontinued FRED JP/CN/IN series.",
+                "latestValue": v_e,
+                "priorValue": p_e,
+                "delta": round(v_e - p_e, 2),
+                "series": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "value": round(float(v), 2)} for d, v in ecb_m2.items()],
+            })
+    except Exception:
+        pass
+
+    # World Bank Annual India GDP Growth & CPI
+    for wb_id, local_id, name, unit in [
+        ("NY.GDP.MKTP.KD.ZG", "WB_INDIA_GDP", "India Real GDP Growth (Annual)", "% YoY"),
+        ("FP.CPI.TOTL.ZG", "WB_INDIA_CPI", "India CPI Inflation (Annual)", "% YoY"),
+    ]:
+        try:
+            pts = _fetch_world_bank_indicator(wb_id)
+            if pts:
+                last_p = pts[-1]
+                prev_p = pts[-2] if len(pts) > 1 else last_p
+                indicators.append({
+                    "id": local_id,
+                    "name": name,
+                    "section": "cycle",
+                    "freq": "Annual",
+                    "units": unit,
+                    "source": "World Bank WDI",
+                    "reportingPeriod": last_p["year"],
+                    "publicationDate": last_p["date"],
+                    "observationDate": last_p["date"],
+                    "delay": "Annual release",
+                    "freshness": "Delayed (Annual)",
+                    "limitations": "Annual WDI benchmark; quarterly MoSPI GDP requires official press PDF parse.",
+                    "latestValue": last_p["value"],
+                    "priorValue": prev_p["value"],
+                    "delta": round(last_p["value"] - prev_p["value"], 2),
+                    "series": [{"date": p["date"], "value": p["value"]} for p in pts],
+                })
+        except Exception:
+            pass
+
+    # Market quotes via Yahoo Finance
     mkt_hist: dict[str, pd.Series] = {}
-    for sym in mkt_tickers:
+    for sym in ["^VIX", "^INDIAVIX", "BZ=F", "DX-Y.NYB", "INR=X", "^NSEI", "TLT"]:
         try:
             h = yf.Ticker(sym).history(period="2y", auto_adjust=True)
             if not h.empty:
@@ -284,213 +560,154 @@ def main() -> None:
         except Exception:
             pass
 
-    for sym, name, grp, unit in [
-        ("BZ=F", "Brent Crude Oil", "Inflation", "USD/bbl"),
-        ("DX-Y.NYB", "US Dollar Index (DXY)", "Currency & External", "Index"),
-        ("INR=X", "USD / INR Exchange Rate", "Currency & External", "INR per USD"),
+    for sym, name, sec, unit in [
+        ("DX-Y.NYB", "US Dollar Index (DXY)", "liquidity", "Index"),
+        ("BZ=F", "Brent Crude Oil Futures", "cycle", "USD/bbl"),
+        ("INR=X", "USD / INR Exchange Rate", "cycle", "INR per USD"),
     ]:
         s = mkt_hist.get(sym, pd.Series(dtype=float))
         if not s.empty:
             val = round(float(s.iloc[-1]), 2)
             prev = round(float(s.iloc[-22]), 2) if len(s) > 22 else val
-            macro_indicators.append({
+            obs_s = pd.Timestamp(s.index[-1]).strftime("%Y-%m-%d")
+            indicators.append({
                 "id": sym,
                 "name": name,
-                "group": grp,
+                "section": sec,
                 "freq": "Daily",
                 "units": unit,
-                "transform": "level",
                 "source": "Yahoo Finance",
-                "status": "Live",
+                "reportingPeriod": obs_s,
+                "publicationDate": obs_s,
+                "observationDate": obs_s,
+                "delay": "Real-time / EOD",
+                "freshness": "Live",
+                "limitations": "Price/FX level; Futures reflect front-month roll.",
                 "latestValue": val,
                 "priorValue": prev,
                 "delta": round(val - prev, 2),
-                "observationDate": pd.Timestamp(s.index[-1]).strftime("%Y-%m-%d"),
                 "series": [{"date": pd.Timestamp(d).strftime("%Y-%m-%d"), "value": round(float(v), 2)} for d, v in s.iloc[-60:].items()],
             })
 
-    # 2. Capital Flows (Phase 6)
-    fii_dii = _fetch_nse_fii_dii()
-    etf_turnover = _build_etf_turnover(["SPY", "EEM", "GLD", "SLV", "HYG", "TLT", "GOLDBEES.NS"])
+    # 2. Institutional Capital Flows & Disclosures
+    fii_hist, fii_horizons = _fetch_nse_fii_dii(sess)
+    stock_disclosures = _fetch_nse_stock_disclosures(sess)
 
-    # 3. Financial Stress Monitor (Phase 8)
-    stress_items = []
+    # 3. Market Risk: Global & Indian Stress + Valuations + Breadth
+    global_stress = []
     if "^VIX" in mkt_hist:
         v = round(float(mkt_hist["^VIX"].iloc[-1]), 2)
-        stress_items.append({
-            "id": "VIX", "name": "CBOE VIX (US Equity Vol)", "value": v, "units": "pts",
-            "status": _stress_level(v, 18, 25, 35),
-            "observationDate": str(mkt_hist["^VIX"].index[-1].date()),
-            "thresholds": "Normal <18 | Monitor 18-25 | Elevated 25-35 | Severe >35",
-            "why": "Elevated equity implied volatility signals global de-risking and tighter risk budgets for EM/India FPIs.",
-            "indiaImpact": "High VIX typically triggers foreign outflows from Indian mid/small caps and supports INR gold.",
-        })
+        global_stress.append({"id": "VIX", "name": "US CBOE VIX", "value": v, "units": "pts", "status": _stress_level(v, 18, 25, 35), "observationDate": str(mkt_hist["^VIX"].index[-1].date()), "thresholds": "Normal <18 | Monitor 18–25 | Elevated 25–35 | Severe >35", "source": "Yahoo Finance"})
+    if "BAMLH0A0HYM2" in latest_map:
+        hy = latest_map["BAMLH0A0HYM2"]
+        global_stress.append({"id": "HY_OAS", "name": "US High-Yield Credit Spread", "value": hy["latestValue"], "units": "%", "status": _stress_level(hy["latestValue"], 4.0, 5.5, 7.5), "observationDate": hy["observationDate"], "thresholds": "Normal <4% | Monitor 4–5.5% | Elevated 5.5–7.5% | Severe >7.5%", "source": "FRED"})
+    if "T10Y2Y" in latest_map:
+        yc = latest_map["T10Y2Y"]
+        global_stress.append({"id": "YIELD_CURVE", "name": "US Yield Curve (10Y-2Y)", "value": yc["latestValue"], "units": "%", "status": _stress_level(yc["latestValue"], 0.0, -0.5, -1.0, inverted=True), "observationDate": yc["observationDate"], "thresholds": "Steepening due to rate cuts may signal recession rather than bullish easing.", "source": "FRED"})
+    if "NFCI" in latest_map:
+        nf = latest_map["NFCI"]
+        global_stress.append({"id": "NFCI", "name": "Chicago Fed NFCI", "value": nf["latestValue"], "units": "Index", "status": _stress_level(nf["latestValue"], 0.0, 0.5, 1.0), "observationDate": nf["observationDate"], "thresholds": "Normal <0 | Monitor 0–0.5 | Elevated >0.5", "source": "FRED"})
+
+    indian_stress = []
     if "^INDIAVIX" in mkt_hist:
         iv = round(float(mkt_hist["^INDIAVIX"].iloc[-1]), 2)
-        stress_items.append({
-            "id": "INDIAVIX", "name": "India VIX", "value": iv, "units": "pts",
-            "status": _stress_level(iv, 16, 22, 30),
-            "observationDate": str(mkt_hist["^INDIAVIX"].index[-1].date()),
-            "thresholds": "Normal <16 | Monitor 16-22 | Elevated 22-30 | Severe >30",
-            "why": "Measures 30-day expected volatility in Nifty 50 options.",
-            "indiaImpact": "Spikes indicate domestic hedging demand and higher equity drawdown risk.",
-        })
-    if "TLT" in mkt_hist and len(mkt_hist["TLT"]) > 22:
-        tlt_ret = mkt_hist["TLT"].pct_change().dropna()
-        tlt_vol = round(float(tlt_ret.iloc[-20:].std() * np.sqrt(252) * 100.0), 2)
-        stress_items.append({
-            "id": "BOND_VOL", "name": "US Long-Bond Realized Vol (TLT 20D Ann.)", "value": tlt_vol, "units": "%",
-            "status": _stress_level(tlt_vol, 15, 20, 28),
-            "observationDate": str(mkt_hist["TLT"].index[-1].date()),
-            "thresholds": "Normal <15% | Monitor 15-20% | Elevated 20-28% | Severe >28%",
-            "why": "Proxy for MOVE index; bond volatility destabilizes global collateral and equity valuations.",
-            "indiaImpact": "High US rate volatility pressures Indian G-Sec yields and USD/INR stability.",
-        })
-    if "BAMLH0A0HYM2" in fred_latest:
-        hy = fred_latest["BAMLH0A0HYM2"]["latestValue"]
-        stress_items.append({
-            "id": "HY_OAS", "name": "US High-Yield Credit Spread (OAS)", "value": hy, "units": "%",
-            "status": _stress_level(hy, 4.0, 5.5, 7.5),
-            "observationDate": fred_latest["BAMLH0A0HYM2"]["observationDate"],
-            "thresholds": "Normal <4.0% | Monitor 4.0-5.5% | Elevated 5.5-7.5% | Severe >7.5%",
-            "why": "Widening corporate high-yield spreads signal tightening credit availability and default stress.",
-            "indiaImpact": "Widening global credit spreads raise external borrowing costs for Indian corporates and NBFCs.",
-        })
-    if "T10Y2Y" in fred_latest:
-        yc = fred_latest["T10Y2Y"]["latestValue"]
-        stress_items.append({
-            "id": "YIELD_CURVE", "name": "US 10Y - 2Y Yield Curve", "value": yc, "units": "%",
-            "status": _stress_level(yc, 0.15, 0.0, -0.5, inverted=True),
-            "observationDate": fred_latest["T10Y2Y"]["observationDate"],
-            "thresholds": "Normal >0.15% | Monitor 0-0.15% | Elevated <0% | Severe <-0.5%",
-            "why": "Flat or inverted curves compress bank net interest margins and historically precede slowdowns.",
-            "indiaImpact": "US curve re-steepening after inversion often coincides with global recessionary risk-off.",
-        })
-    if "NFCI" in fred_latest:
-        nf = fred_latest["NFCI"]["latestValue"]
-        stress_items.append({
-            "id": "NFCI", "name": "Chicago Fed Financial Conditions (NFCI)", "value": nf, "units": "Index",
-            "status": _stress_level(nf, -0.2, 0.0, 0.5),
-            "observationDate": fred_latest["NFCI"]["observationDate"],
-            "thresholds": "Normal <-0.2 | Monitor -0.2-0.0 | Elevated 0.0-0.5 | Severe >0.5",
-            "why": "Positive NFCI values mean tighter-than-average US money, debt, and equity conditions.",
-            "indiaImpact": "Tighter US financial conditions reduce global dollar liquidity flowing to EM.",
-        })
+        indian_stress.append({"id": "INDIAVIX", "name": "India VIX", "value": iv, "units": "pts", "status": _stress_level(iv, 16, 22, 30), "observationDate": str(mkt_hist["^INDIAVIX"].index[-1].date()), "thresholds": "Normal <16 | Monitor 16–22 | Elevated 22–30", "source": "Yahoo Finance"})
     if "^NSEI" in mkt_hist:
-        nsei = mkt_hist["^NSEI"]
-        peak = float(nsei.iloc[-252:].max())
-        dd = round((float(nsei.iloc[-1]) / peak - 1.0) * 100.0, 2)
-        stress_items.append({
-            "id": "NIFTY_DD", "name": "Nifty 50 Drawdown from 52W High", "value": dd, "units": "%",
-            "status": _stress_level(dd, -7.0, -12.0, -20.0, inverted=True),
-            "observationDate": str(nsei.index[-1].date()),
-            "thresholds": "Normal >-7% | Monitor -7 to -12% | Elevated -12 to -20% | Severe <-20%",
-            "why": "Measures active equity stress and technical drawdown depth in Indian large caps.",
-            "indiaImpact": "Deeper drawdowns hurt retail sentiment and margin capacity in mid/small caps.",
-        })
-    if "INR=X" in mkt_hist and len(mkt_hist["INR=X"]) > 65:
-        inr = mkt_hist["INR=X"]
-        inr_3m = round((float(inr.iloc[-1]) / float(inr.iloc[-64]) - 1.0) * 100.0, 2)
-        stress_items.append({
-            "id": "INR_STRESS", "name": "USD/INR 3-Month Depreciation", "value": inr_3m, "units": "%",
-            "status": _stress_level(inr_3m, 2.0, 4.0, 6.5),
-            "observationDate": str(inr.index[-1].date()),
-            "thresholds": "Normal <2% | Monitor 2-4% | Elevated 4-6.5% | Severe >6.5%",
-            "why": "Rapid INR depreciation signals external balance or capital-outflow pressure.",
-            "indiaImpact": "Weak INR boosts IT/Pharma export translation and INR Gold, while pressuring import-heavy sectors.",
-        })
+        ns = mkt_hist["^NSEI"].iloc[-252:]
+        dd = round((float(ns.iloc[-1]) / float(ns.max()) - 1.0) * 100.0, 2)
+        indian_stress.append({"id": "NIFTY_DD", "name": "Nifty 50 Drawdown (52W)", "value": dd, "units": "%", "status": _stress_level(abs(dd), 5.0, 12.0, 20.0), "observationDate": str(ns.index[-1].date()), "thresholds": "Normal <5% | Monitor 5–12% | Elevated 12–20% | Severe >20%", "source": "Yahoo Finance"})
+    if "INR=X" in mkt_hist and len(mkt_hist["INR=X"]) > 63:
+        inrs = mkt_hist["INR=X"]
+        chg3m = round((float(inrs.iloc[-1]) / float(inrs.iloc[-63]) - 1.0) * 100.0, 2)
+        indian_stress.append({"id": "INR_3M", "name": "USD/INR 3M Change (+ = INR Weak)", "value": chg3m, "units": "%", "status": _stress_level(chg3m, 2.0, 4.0, 6.0), "observationDate": str(inrs.index[-1].date()), "thresholds": "Normal <+2% | Monitor 2–4% | Elevated >4%", "source": "Yahoo Finance"})
 
-    # 4. Market Regime Classification (Phase 7)
-    supporting, contradictory = [], []
-    hy_val = fred_latest.get("BAMLH0A0HYM2", {}).get("latestValue", 3.5)
-    cpi_val = fred_latest.get("CPILFESL", {}).get("latestValue", 3.0)
-    indpro_val = fred_latest.get("INDPRO", {}).get("latestValue", 1.0)
-    vix_val = float(mkt_hist["^VIX"].iloc[-1]) if "^VIX" in mkt_hist else 18.0
-    liq_delta = round(float(net_liq_series.iloc[-1] - net_liq_series.iloc[-14]), 1) if len(net_liq_series) > 14 else 0.0
+    valuations, breadth = _fetch_nse_valuations_and_breadth(sess)
 
-    severe_count = sum(1 for x in stress_items if x["status"] in ("Elevated Stress", "Severe Stress"))
-    if severe_count >= 3 or vix_val >= 28 or (hy_val is not None and hy_val >= 5.5):
-        regime = "Financial Stress / Risk-Off"
-    elif cpi_val is not None and cpi_val > 3.2 and indpro_val is not None and indpro_val < 0.5:
-        regime = "Stagflation Pressure"
-    elif liq_delta > 75 and (hy_val is not None and hy_val < 4.5):
-        regime = "Liquidity Expansion / Risk-On"
-    elif liq_delta < -75 and (cpi_val is not None and cpi_val > 2.8):
-        regime = "Liquidity Contraction / Late-Cycle"
-    elif indpro_val is not None and indpro_val > 0 and (cpi_val is not None and cpi_val <= 3.2):
-        regime = "Economic Expansion"
+    # 4. Transparent 5-Level Market Regime Classifier
+    hy_v = latest_map.get("BAMLH0A0HYM2", {}).get("latestValue", 3.5)
+    vix_v = float(mkt_hist["^VIX"].iloc[-1]) if "^VIX" in mkt_hist else 18.0
+    liq_d = latest_map.get("US_NET_LIQUIDITY", {}).get("delta", 0.0)
+    b50 = breadth.get("sectorIndexBreadth", {}).get("pctAbove50Dma")
+    nifty_pe = next((v["pe"] for v in valuations if v["index"] == "NIFTY 50" and v["pe"] is not None), None)
+    latest_fii = next((x for x in reversed(fii_hist) if "FII" in x["category"]), None)
+
+    stress_elev = sum(1 for x in global_stress + indian_stress if x["status"] in ("Elevated Stress", "Severe Stress"))
+    mon_cnt = sum(1 for x in global_stress + indian_stress if x["status"] == "Monitor")
+
+    pillar_assessments = [
+        {"pillar": "Global & US Liquidity", "status": "Expanding" if liq_d > 50 else ("Contracting" if liq_d < -50 else "Neutral / Steady"), "detail": f"US Net Liquidity 13W change: {liq_d:+.1f} Bn USD; US M2 & Euro M2 live."},
+        {"pillar": "Global & Indian Stress", "status": "Elevated" if stress_elev > 0 else ("Mixed / Monitor" if mon_cnt > 0 else "Benign"), "detail": f"VIX {vix_v:.2f}, India VIX {indian_stress[0]['value'] if indian_stress else 'N/A'}, HY OAS {hy_v:.2f}%."},
+        {"pillar": "Foreign & Domestic Capital Flows", "status": "FII Supportive" if (latest_fii and latest_fii["netValueCr"] > 0) else "Mixed / Outflow Caution", "detail": f"Latest NSE FII net ({latest_fii['date'] if latest_fii else 'N/A'}): {latest_fii['netValueCr'] if latest_fii else 'N/A'} Cr."},
+        {"pillar": "Market Breadth", "status": "Broad" if (b50 is not None and b50 >= 60) else ("Narrow" if (b50 is not None and b50 < 40) else "Selective / Mixed"), "detail": f"NSE Index Breadth >50DMA: {b50}% (proxy; stock breadth survivorship disclosed)."},
+        {"pillar": "Valuations & Earnings", "status": "Moderate-to-Elevated" if (nifty_pe and nifty_pe >= 22) else "Reasonable", "detail": f"Nifty 50 P/E: {nifty_pe or 'Unavailable'}. Consensus earnings revisions checked externally in Trendlyne/Sharpely."},
+    ]
+
+    if stress_elev >= 2 or vix_v >= 28 or hy_v >= 5.5:
+        regime_label = "5. Risk-off or elevated financial stress"
+    elif stress_elev == 1 or (liq_d < -75 and hy_v > 4.2):
+        regime_label = "4. Increasingly defensive"
+    elif liq_d > 75 and hy_v < 4.0 and vix_v < 18 and (b50 is None or b50 >= 60) and (latest_fii is None or latest_fii["netValueCr"] >= 0):
+        regime_label = "1. Strong risk-on"
+    elif hy_v < 4.5 and mon_cnt <= 2 and (b50 is None or b50 >= 45):
+        regime_label = "2. Moderate risk-on"
     else:
-        regime = "Late-Cycle Expansion / Mixed Rotation"
+        regime_label = "3. Neutral or mixed"
 
-    if hy_val is not None:
-        (supporting if hy_val < 4.5 else contradictory).append(f"US HY OAS spread at {hy_val:.2f}% ({'benign credit' if hy_val < 4.5 else 'widening stress'})")
-    if cpi_val is not None:
-        (supporting if cpi_val <= 3.3 else contradictory).append(f"US Core CPI at {cpi_val:.2f}% YoY ({fred_latest['CPILFESL']['observationDate']})")
-    if indpro_val is not None:
-        (supporting if indpro_val >= 0 else contradictory).append(f"US Industrial Production at {indpro_val:.2f}% YoY")
-    if len(net_liq_series) > 14:
-        (supporting if liq_delta >= 0 else contradictory).append(f"US Net Liquidity 13W change: {liq_delta:+.1f} Bn USD")
-    (supporting if vix_val < 20 else contradictory).append(f"CBOE VIX at {vix_val:.2f}")
-
-    # Check India Nifty drawdown & FII flow
-    if fii_dii:
-        latest_fii = next((x for x in reversed(fii_dii) if "FII" in x["category"]), None)
-        if latest_fii:
-            (supporting if latest_fii["netValueCr"] >= 0 else contradictory).append(
-                f"Latest NSE FII/FPI cash flow ({latest_fii['date']}): ₹{latest_fii['netValueCr']:+,.2f} Cr"
-            )
-
-    regime_summary = {
-        "currentRegime": regime,
-        "previousRegime": "Late-Cycle Tightening (Baseline)",
-        "asOfDate": format_sharpely_date(today_ts),
-        "supportingEvidence": supporting,
-        "contradictoryEvidence": contradictory if contradictory else ["No major contradicting macro stress triggers at current thresholds."],
-        "dataLimitations": [
-            "India CPI on FRED is lagged; RBI DBIE, S&P Global PMI, and EPFR global flow feeds are unavailable without paid/manual pipelines.",
-            "Rule-based classification uses transparent thresholds; no uncalibrated confidence percentages are generated.",
-        ],
-        "indiaImplications": (
-            "Benign global credit spreads and steady liquidity support Indian equities and selective mid/small-cap breadth; "
-            "monitor US 10Y yields, Brent crude, and INR trajectory for FPI flow reversals and keep INR Gold as a macro hedge."
-        ),
-    }
+    contradictions = []
+    if vix_v >= 18:
+        contradictions.append(f"CBOE VIX sits in Monitor zone ({vix_v:.2f}) despite calm HY credit spreads ({hy_v:.2f}%).")
+    if latest_fii and latest_fii["netValueCr"] > 0 and b50 is not None and b50 < 50:
+        contradictions.append(f"FII cash buying on {latest_fii['date']} contrasts with narrower sector index breadth ({b50}% > 50DMA).")
 
     terminal_payload = {
         "asOfDate": format_sharpely_date(today_ts),
-        "macro": macro_indicators,
-        "unavailableMacro": UNAVAILABLE_MACRO,
-        "capitalFlows": {
-            "indiaFiiDii": fii_dii,
-            "etfTurnover": etf_turnover,
+        "liquidityNote": "US M2 (FRED) + Eurozone M2 (ECB BSI) are live monthly; JP/CN/IN M2 discontinued on FRED (2017–2019), so no synthetic Global M2 sum is fabricated.",
+        "indicators": indicators,
+        "unavailableEconomicCycle": [
+            {"name": "Indian Manufacturing & Services PMI", "status": "Unavailable Free", "note": "Proprietary S&P Global / HSBC releases."},
+            {"name": "RBI Repo Rate & Daily LAF / Banking Liquidity", "status": "Unavailable Auto-API", "note": "RBI DBIE portal requires manual/table extraction; FRED call-money proxy shown instead."},
+            {"name": "India Monthly GST Collections & Consensus Earnings Growth", "status": "Unavailable Free", "note": "PIB monthly GST notes / Trendlyne & Sharpely institutional earnings tools."},
+        ],
+        "institutionalFlows": {
+            "fiiDiiDaily": fii_hist[-10:],
+            "fiiDiiHistory": fii_hist,
+            "cumulativeHorizons": fii_horizons,
+            "stockDisclosures": stock_disclosures,
             "unavailable": [
-                {"name": "Global Equity & Bond Mutual Fund Net Flows (EPFR)", "status": "Unavailable", "note": "Requires commercial EPFR/Morningstar subscription."},
-                {"name": "AMFI Monthly SIP & Equity Inflow Breakdown", "status": "Unavailable", "note": "Published as monthly PDF/table releases; not yet parsed automatically."},
-                {"name": "NSDL Fortnightly Sectoral FPI Holdings", "status": "Unavailable", "note": "Published bi-weekly on NSDL portal without stable CSV API."},
-                {"name": "Central Bank Gold Purchases (WGC)", "status": "Unavailable", "note": "Quarterly World Gold Council report; not available via free live API."},
+                {"name": "Global Equity Fund Flows (DM / EM) & India Offshore ETFs", "status": "Unavailable Free", "note": "EPFR commercial database; global ETF RRG/volume does NOT equal net creations."},
+                {"name": "International & Indian Gold/Silver ETF Net Flows & WGC Central Bank Purchases", "status": "Unavailable Free", "note": "SPDR CSV / WGC quarterly reports / AMFI monthly PDFs lack stable free live JSON APIs."},
+                {"name": "Fortnightly Sector-wise FPI Flows (CDSL) & AMFI Monthly Category/SIP Flows", "status": "HTML Portal Only", "note": "Published periodically on CDSL/AMFI portals; sectors mark Flow Pending until parsed cleanly."},
+                {"name": "NSE Delivery % / # of Mutual Fund Holders / Earnings Revisions", "status": "External / 403", "note": "NSE quote-equity returns HTTP 403; review directly in your Trendlyne / Sharpely subscriptions."},
             ],
         },
-        "regime": regime_summary,
-        "stressMonitor": stress_items,
+        "marketRisk": {
+            "globalStress": global_stress,
+            "indianStress": indian_stress,
+            "breadth": breadth,
+            "valuations": valuations,
+            "earningsRiskNote": "Corporate EPS revisions & upgrades/downgrades are NOT duplicated free here — review inside Trendlyne / Sharpely before confirming fundamental support.",
+            "regimeLabel": regime_label,
+            "pillarAssessments": pillar_assessments,
+            "contradictions": contradictions,
+            "uncertainties": [
+                "FRED India CPI lags at 2025-03; RBI daily LAF liquidity & sectoral FPI are unavailable via automated free JSON.",
+                "Nifty 50/Midcap/Smallcap P/E snapshots reflect current NSE levels; multi-year percentile context should be cross-checked in Sharpely/Trendlyne.",
+                "Capital allocation trade-offs include retaining cash or reinvesting in Zenith Homes — business reinvestment also carries operating, occupancy, and illiquidity risk (not risk-free).",
+            ],
+        },
     }
     OUT_TERMINAL.write_text(json.dumps(terminal_payload, separators=(",", ":")), encoding="utf-8")
 
-    # 5. Historical Crisis Replay (Phase 9) — Long History 1997-2023 (No Look-Ahead)
+    # 5. Historical Crisis Replay (strict <= dt, USD-normalized vs S&P 500)
     crises_def = [
-        ("1997_asian_crisis", "1997 Asian Financial Crisis", "1997-10-27", "EM currency devaluations and Asian credit contagion."),
-        ("2000_dotcom", "2000 Dot-Com Crash", "2000-09-29", "Unwinding of tech equity bubble and slowing US capex."),
-        ("2008_gfc", "2008 Global Financial Crisis", "2008-09-30", "Lehman collapse, interbank freeze, and global deleveraging."),
-        ("2011_euro_debt", "2011 European Sovereign Debt Crisis", "2011-08-31", "Eurozone peripheral bond stress and US downgrade."),
-        ("2013_taper", "2013 Taper Tantrum", "2013-08-30", "Fed taper signal triggered EM/INR selloff and Fragile Five stress."),
-        ("2015_china", "2015–2016 China Slowdown", "2016-01-29", "CNY devaluation, commodity deflation, and global industrial slowdown."),
-        ("2018_nbfc", "2018 Indian NBFC Liquidity Crisis", "2018-09-28", "IL&FS default sparked domestic Indian credit squeeze alongside Fed tightening."),
-        ("2020_covid", "2020 COVID Market Crash", "2020-03-31", "Sudden global lockdowns, dollar funding dash, and rapid policy easing."),
-        ("2022_tightening", "2022 Global Monetary Tightening", "2022-06-30", "Multi-decade high inflation and aggressive global central bank hikes."),
-        ("2023_banking", "2023 Global Banking Stress", "2023-03-31", "SVB/Signature failures and Credit Suisse takeover."),
+        ("2008_gfc", "2008 Global Financial Crisis", "2008-09-30", "Lehman collapse, global credit freeze, and USD funding crunch."),
+        ("2013_taper", "2013 Taper Tantrum", "2013-08-30", "Fed taper signal triggered Fragile Five / INR selloff and FPI outflows."),
+        ("2018_nbfc", "2018 Indian NBFC Liquidity Crisis", "2018-09-28", "IL&FS default tightened domestic Indian credit alongside Fed hikes."),
+        ("2020_covid", "2020 COVID Market Crash", "2020-03-31", "Global lockdowns, VIX >50 spike, followed by unprecedented Fed/RBI liquidity."),
+        ("2022_tightening", "2022 Global Monetary Tightening", "2022-06-30", "40-year high inflation and rapid synchronized central bank tightening."),
     ]
-    replay_tickers = ["^GSPC", "^BSESN", "^NSEI", "EEM", "GLD", "TLT", "HYG", "^VIX", "INR=X"]
     long_px: dict[str, pd.Series] = {}
-    for sym in replay_tickers:
+    for sym in ["^GSPC", "^BSESN", "^NSEI", "EEM", "GLD", "TLT", "HYG", "^VIX", "INR=X"]:
         try:
             h = yf.Ticker(sym).history(period="max", auto_adjust=True)
             if not h.empty:
@@ -501,74 +718,60 @@ def main() -> None:
             pass
     long_df = pd.DataFrame(long_px).sort_index()
     long_df = long_df.loc[long_df.index.dayofweek < 5].ffill(limit=5)
-    if "^BSESN" in long_df.columns and "INR=X" in long_df.columns:
+    if "^BSESN" in long_df and "INR=X" in long_df:
         long_df["BSESN_USD"] = convert_to_usd(long_df["^BSESN"], long_df["INR=X"], "LOCAL_PER_USD")
-    if "^NSEI" in long_df.columns and "INR=X" in long_df.columns:
+    if "^NSEI" in long_df and "INR=X" in long_df:
         long_df["NSEI_USD"] = convert_to_usd(long_df["^NSEI"], long_df["INR=X"], "LOCAL_PER_USD")
     long_monthly = long_df.resample("ME").last().dropna(how="all")
 
-    def pct_ret_at(s: pd.Series, dt: pd.Timestamp, months_fwd: int) -> float | None:
-        base_s = s.loc[s.index <= dt].dropna()
-        fwd_dt = dt + pd.DateOffset(months=months_fwd)
-        fwd_s = s.loc[s.index <= fwd_dt].dropna()
-        if base_s.empty or fwd_s.empty or fwd_s.index[-1] <= dt:
+    def pct_fwd(s: pd.Series, dt: pd.Timestamp, m: int) -> float | None:
+        b = s.loc[s.index <= dt].dropna()
+        f = s.loc[s.index <= dt + pd.DateOffset(months=m)].dropna()
+        if b.empty or f.empty or f.index[-1] <= dt:
             return None
-        return round((float(fwd_s.iloc[-1]) / float(base_s.iloc[-1]) - 1.0) * 100.0, 2)
+        return round((float(f.iloc[-1]) / float(b.iloc[-1]) - 1.0) * 100.0, 2)
 
     crises_out = []
     for cid, title, dt_str, summary in crises_def:
         dt = pd.Timestamp(dt_str)
-        # Strict point-in-time slice <= dt (NO look-ahead)
         m_pit = long_monthly.loc[long_monthly.index <= dt]
         rrg_points = []
-        bench_col = "^GSPC" if "^GSPC" in m_pit.columns else None
-        if bench_col:
+        if "^GSPC" in m_pit:
             for col, label in [("BSESN_USD", "India Sensex (USD)"), ("NSEI_USD", "India Nifty 50 (USD)"), ("EEM", "Emerging Markets"), ("GLD", "Gold (GLD)"), ("TLT", "US 20Y UST (TLT)"), ("HYG", "HY Credit (HYG)")]:
-                if col not in m_pit.columns or m_pit[col].dropna().shape[0] < 12:
+                if col not in m_pit or m_pit[col].dropna().shape[0] < 12:
                     continue
-                r_s, mom_s, is_short = compute_rrg_style_series(m_pit[col], m_pit[bench_col])
-                df_r = pd.DataFrame({"r": r_s, "m": mom_s, "px": m_pit[col]}).dropna()
+                r_s, mom_s, is_short = compute_rrg_style_series(m_pit[col], m_pit["^GSPC"])
+                df_r = pd.DataFrame({"r": r_s, "m": mom_s}).dropna()
                 if df_r.empty:
                     continue
                 tail = df_r.iloc[-7:]
-                last_r, last_m = round(float(tail["r"].iloc[-1]), 2), round(float(tail["m"].iloc[-1]), 2)
+                lr, lm = round(float(tail["r"].iloc[-1]), 2), round(float(tail["m"].iloc[-1]), 2)
                 rrg_points.append({
-                    "id": col, "label": label, "rsRatio": last_r, "rsMomentum": last_m,
-                    "quadrant": classify_quadrant(last_r, last_m), "shortWindow": is_short,
+                    "id": col, "label": label, "rsRatio": lr, "rsMomentum": lm,
+                    "quadrant": classify_quadrant(lr, lm), "shortWindow": is_short,
                     "tail": [{"date": str(pd.Timestamp(d).date()), "rsRatio": round(float(rw.r), 2), "rsMomentum": round(float(rw.m), 2)} for d, rw in tail.iterrows()],
                 })
-
-        # Point-in-time macro values <= dt
         pit_macro = {}
-        for sid, label in [("FEDFUNDS", "US Fed Funds %"), ("DGS10", "US 10Y Yield %"), ("T10Y2Y", "US 10Y-2Y %"), ("BAMLH0A0HYM2", "HY Credit Spread %"), ("CPIAUCSL", "US CPI YoY %")]:
-            raw = raw_fred.get(sid, pd.Series(dtype=float))
-            trans = _transform_fred(raw, "yoy" if sid == "CPIAUCSL" else "level")
-            sub = trans.loc[trans.index <= dt].dropna()
+        for sid, label in [("FEDFUNDS", "US Fed Funds %"), ("DGS10", "US 10Y Yield %"), ("DFII10", "US 10Y Real Yield %"), ("T10Y2Y", "US 10Y-2Y %"), ("BAMLH0A0HYM2", "HY Credit Spread %"), ("CPIAUCSL", "US CPI YoY %")]:
+            tr = _transform_series(raw_fred.get(sid, pd.Series(dtype=float)), "yoy" if sid == "CPIAUCSL" else "level")
+            sub = tr.loc[tr.index <= dt].dropna()
             pit_macro[label] = round(float(sub.iloc[-1]), 2) if not sub.empty else None
-        if "^VIX" in long_df.columns:
-            vsub = long_df["^VIX"].loc[long_df.index <= dt].dropna()
-            pit_macro["CBOE VIX"] = round(float(vsub.iloc[-1]), 2) if not vsub.empty else None
-        if "INR=X" in long_df.columns:
-            isub = long_df["INR=X"].loc[long_df.index <= dt].dropna()
-            pit_macro["USD/INR"] = round(float(isub.iloc[-1]), 2) if not isub.empty else None
+        if "^VIX" in long_df:
+            vs = long_df["^VIX"].loc[long_df.index <= dt].dropna()
+            pit_macro["CBOE VIX"] = round(float(vs.iloc[-1]), 2) if not vs.empty else None
+        if "INR=X" in long_df:
+            is_ = long_df["INR=X"].loc[long_df.index <= dt].dropna()
+            pit_macro["USD/INR"] = round(float(is_.iloc[-1]), 2) if not is_.empty else None
 
-        # Subsequent outcomes (explicitly isolated for separate reveal in UI)
         outcomes = {}
         for col, label in [("^GSPC", "S&P 500"), ("BSESN_USD", "Sensex (USD)"), ("^BSESN", "Sensex (INR)"), ("GLD", "Gold (GLD)"), ("TLT", "US 20Y UST (TLT)"), ("HYG", "HY Bonds (HYG)")]:
-            if col in long_df.columns:
-                outcomes[label] = {
-                    "m3": pct_ret_at(long_df[col], dt, 3),
-                    "m6": pct_ret_at(long_df[col], dt, 6),
-                    "m12": pct_ret_at(long_df[col], dt, 12),
-                }
+            if col in long_df:
+                outcomes[label] = {"m3": pct_fwd(long_df[col], dt, 3), "m6": pct_fwd(long_df[col], dt, 6), "m12": pct_fwd(long_df[col], dt, 12)}
 
-        crises_out.append({
-            "id": cid, "title": title, "date": dt_str, "summary": summary,
-            "pitMacro": pit_macro, "rrgSnapshot": rrg_points, "subsequentOutcomes": outcomes,
-        })
+        crises_out.append({"id": cid, "title": title, "date": dt_str, "summary": summary, "pitMacro": pit_macro, "rrgSnapshot": rrg_points, "subsequentOutcomes": outcomes})
 
     OUT_CRISIS.write_text(json.dumps({"crises": crises_out}, separators=(",", ":")), encoding="utf-8")
-    print(f"Generated terminalIntelligence ({len(macro_indicators)} macro, {len(stress_items)} stress, regime={regime}) & crisisReplay ({len(crises_out)} crises)")
+    print(f"Generated terminalIntelligence ({len(indicators)} indicators, {len(valuations)} valuations) & crisisReplay ({len(crises_out)} crises)")
 
 
 if __name__ == "__main__":

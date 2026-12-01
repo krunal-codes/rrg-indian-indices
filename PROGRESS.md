@@ -1,11 +1,7 @@
 # PROGRESS.md
 
-## Completed
-- **India RRG + Silver BeES + Slider Fix (`be0160f`)**: `115` INR instruments (`103` NSE indices, `Gold BeES`, `Silver BeES`, `10` `.NS` stocks) with canonical `10/30 SMA` & `9 SMA`, chronological `resolveSeriesWindow()`, directional arrowheads, and PNG/CSV exports.
-- **World RRG**: `51` instruments in USD & Local FX modes, `PR`/`TR`/`FUT`/`FX` tags, 13 category watchlists.
-- **New Terminal Phase 1 — Strict 4-Tab Refactor & Adapter Verification**:
-  - Refactored [App.tsx](file:///Users/krunal/Downloads/RRG/src/App.tsx) & [terminal.ts](file:///Users/krunal/Downloads/RRG/src/types/terminal.ts) strictly to **4 main tabs**: `India RRG`, `World RRG`, `Macro & Flows`, `Market Risk` (removing Multi-Asset, standalone Ratios, and Portfolio/AI tabs).
-  - Live-verified free endpoints for Phases 2–6: ECB Data Portal Euro M2 (`200 OK`), NSE `allIndices` live P/E & Nifty 500 A/D (`200 OK`), NSE `top-corp-info` (`200 OK`), `snapshot-capital-market-largedeal` Bulk/Block (`200 OK`), `corporates-pit` Insider PIT (`200 OK`), World Bank India GDP/CPI (`200 OK`), while flagging `quote-equity` (`403`), FRED OECD M2 cutoffs, and EPFR/WGC/consensus earnings as unavailable free.
-
-## Next
-- Awaiting user approval to begin **Phase 2: World RRG Macro Benchmarks Cleanup**.
+## Completed ("Ride the Whale" — 4-Tab Terminal)
+- **Phase 1 (`45670a5`)**: Refactored navigation strictly to **4 main tabs** (`India RRG`, `World RRG`, `Macro & Flows`, `Market Risk`) and verified free public APIs.
+- **Phase 2 (World RRG Macro Proxies)**: Tagged all `9` global macro proxies (`GLD`, `SLV`, `HG=F`, `BZ=F`, `DX-Y.NYB`, `IEF`/`TLT`, `HYG`, `EEM`, `ASHR`/`000001.SS`) under `"Global Macro Proxies"`, with USD normalization and non-flow disclosures.
+- **Phases 3–4 (`Macro & Flows`)**: Built Subsections **A (Global & Indian Liquidity)** with FRED + live ECB Eurozone M2 (`BSI.M20`) + `DFII10` + honest Global M2 caveat; **B (Institutional Capital Tracker)** with `nseindia.com` daily FII/DII, `1W/1M/3M/6M/1Y` cumulative horizons, official Bulk/Block/PIT/Shareholding disclosures for starter `.NS` stocks, separate Relative Volume context, and explicit unavailable tables; **C (Economic Cycle)**; and **D (Cross-Asset Intelligence)** with the **9 requested ratios**.
+- **Phases 5–6 (`Market Risk` & `India RRG` Research Watchlists)**: Built separate 5-pillar evaluations (`Global Stress`, `Indian Stress`, `NSE allIndices` A/D + 103 Index Breadth with survivorship disclosure, live `Nifty 50/500/Midcap/Smallcap` P/E, explicit Sharpely/Trendlyne earnings caveat), transparent **5-level Regime Classifier**, **10-Question Ride-the-Whale CIO Assessment** (including **Zenith Homes** business/illiquidity risk context), **5 Historical Crises (`2008, 2013, 2018, 2020, 2022`)** with point-in-time Mini RRG & gated outcomes, and **6 non-signal Research Watchlists** inside `India RRG`.
