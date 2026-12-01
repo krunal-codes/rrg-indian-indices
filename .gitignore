@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.yf-cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+rrg-indian-indices/
+world-rrg/

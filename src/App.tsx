@@ -1,0 +1,751 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Download,
+  Filter,
+  Info,
+  RefreshCw,
+  Wand2,
+  X,
+} from 'lucide-react';
+import { RrgChart } from './components/RrgChart';
+import { RrgSidebar } from './components/RrgSidebar';
+import { RrgTable } from './components/RrgTable';
+import {
+  DEFAULT_IDS_BY_TYPE,
+  WORLD_DEFAULT_IDS_BY_TYPE,
+  getBootstrapData,
+  getWorldBootstrapData,
+} from './data/rrgData';
+import type {
+  AssetType,
+  RrgBootstrapPayload,
+  RrgUniverse,
+  Timeframe,
+  ZoneFilter,
+} from './types/rrg';
+import { getQuadrant } from './types/rrg';
+
+const DISTINCT_PALETTE = [
+  '#1677ff', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
+  '#06b6d4', '#ec4899', '#f97316', '#6366f1', '#14b8a6',
+  '#84cc16', '#0ea5e9', '#d946ef', '#e11d48', '#059669',
+];
+
+const ZONE_OPTIONS: ZoneFilter[] = [
+  'All',
+  'Leading',
+  'Improving',
+  'Weakening',
+  'Lagging',
+];
+
+export function App() {
+  const [universe, setUniverse] = useState<RrgUniverse>('india');
+  const [dataByUniverse, setDataByUniverse] = useState<
+    Record<RrgUniverse, RrgBootstrapPayload>
+  >(() => ({
+    india: getBootstrapData(),
+    world: getWorldBootstrapData(),
+  }));
+
+  const bootstrap = dataByUniverse[universe];
+  const allInstruments = bootstrap.instruments;
+  const benchmarks = bootstrap.benchmarks;
+
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [refreshFeedback, setRefreshFeedback] = useState<{
+    kind: 'success' | 'error';
+    text: string;
+  } | null>(null);
+
+  const [timeframeByUniverse, setTimeframeByUniverse] = useState<
+    Record<RrgUniverse, Timeframe>
+  >({
+    india: 'weekly',
+    world: 'monthly',
+  });
+  const timeframe = timeframeByUniverse[universe];
+  const setTimeframe = (nextTf: Timeframe) => {
+    setTimeframeByUniverse((prev) => ({ ...prev, [universe]: nextTf }));
+  };
+
+  const [benchmarkByUniverse, setBenchmarkByUniverse] = useState<
+    Record<RrgUniverse, string>
+  >(() => ({
+    india:
+      dataByUniverse.india.benchmarks.find((b) => b.id === 'NIFTY_50')?.id ??
+      dataByUniverse.india.benchmarks[0]?.id ??
+      'NIFTY_50',
+    world: dataByUniverse.world.benchmarks[0]?.id ?? 'ACWI',
+  }));
+  const benchmarkId = benchmarkByUniverse[universe];
+  const setBenchmarkId = (nextId: string) => {
+    setBenchmarkByUniverse((prev) => ({ ...prev, [universe]: nextId }));
+  };
+
+  const [tailLengthByUniverse, setTailLengthByUniverse] = useState<
+    Record<RrgUniverse, number>
+  >({
+    india: 6,
+    world: 12,
+  });
+  const tailLength = tailLengthByUniverse[universe];
+  const setTailLength = (nextLen: number) => {
+    setTailLengthByUniverse((prev) => ({ ...prev, [universe]: nextLen }));
+  };
+
+  const [includePartial, setIncludePartial] = useState<boolean>(false);
+  const [windowEndIndex, setWindowEndIndex] = useState<number>(99);
+  const [zoneFilter, setZoneFilter] = useState<ZoneFilter>('All');
+  const [zoneMenuOpen, setZoneMenuOpen] = useState<boolean>(false);
+  const [showInfo, setShowInfo] = useState<boolean>(false);
+  const [isAnimating, setIsAnimating] = useState<boolean>(false);
+
+  const [tabByUniverse, setTabByUniverse] = useState<
+    Record<RrgUniverse, AssetType>
+  >({
+    india: 'Index',
+    world: 'Index',
+  });
+  const activeTab = tabByUniverse[universe];
+  const setActiveTab = (nextTab: AssetType) => {
+    setTabByUniverse((prev) => ({ ...prev, [universe]: nextTab }));
+  };
+
+  const [selectedByUniverse, setSelectedByUniverse] = useState<
+    Record<RrgUniverse, Record<AssetType, string[]>>
+  >(() => ({
+    india: {
+      Index: [...DEFAULT_IDS_BY_TYPE.Index],
+      Stock: [...DEFAULT_IDS_BY_TYPE.Stock],
+      ETF: [...DEFAULT_IDS_BY_TYPE.ETF],
+    },
+    world: {
+      Index: [...WORLD_DEFAULT_IDS_BY_TYPE.Index],
+      Stock: [...WORLD_DEFAULT_IDS_BY_TYPE.Stock],
+      ETF: [...WORLD_DEFAULT_IDS_BY_TYPE.ETF],
+    },
+  }));
+  const selectedIdsByType = selectedByUniverse[universe];
+
+  const [checkedByUniverse, setCheckedByUniverse] = useState<
+    Record<RrgUniverse, Set<string>>
+  >(() => ({
+    india: new Set([
+      ...DEFAULT_IDS_BY_TYPE.Index,
+      ...DEFAULT_IDS_BY_TYPE.Stock,
+      ...DEFAULT_IDS_BY_TYPE.ETF,
+    ]),
+    world: new Set([
+      ...WORLD_DEFAULT_IDS_BY_TYPE.Index,
+      ...WORLD_DEFAULT_IDS_BY_TYPE.ETF,
+    ]),
+  }));
+  const checkedIds = checkedByUniverse[universe];
+
+  const selectedIds = selectedIdsByType[activeTab];
+
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
+  const benchmark = useMemo(
+    () => benchmarks.find((b) => b.id === benchmarkId) ?? benchmarks[0],
+    [benchmarks, benchmarkId],
+  );
+
+  const activeBenchmark = useMemo(() => {
+    if (!benchmark.series) return benchmark;
+    const filterPts = (pts: NonNullable<typeof benchmark.series>['weekly']) =>
+      includePartial ? pts : pts.filter((pt) => !pt.isPartial);
+    return {
+      ...benchmark,
+      series: {
+        weekly: filterPts(benchmark.series.weekly),
+        monthly: filterPts(benchmark.series.monthly),
+      },
+    };
+  }, [benchmark, includePartial]);
+
+  const activeInstruments = useMemo(() => {
+    const filterPts = (pts: (typeof allInstruments)[number]['series']['weekly']) =>
+      includePartial ? pts : pts.filter((pt) => !pt.isPartial);
+    return allInstruments.map((inst) => {
+      const baseSeries = inst.seriesByBenchmark?.[benchmarkId] ?? inst.series;
+      return {
+        ...inst,
+        series: {
+          weekly: filterPts(baseSeries.weekly),
+          monthly: filterPts(baseSeries.monthly),
+        },
+      };
+    });
+  }, [allInstruments, benchmarkId, includePartial]);
+
+  const selectedInstruments = useMemo(() => {
+    const usedColors = new Set<string>();
+    return selectedIds
+      .map((id) => activeInstruments.find((inst) => inst.id === id))
+      .filter((inst): inst is NonNullable<typeof inst> => Boolean(inst))
+      .map((inst) => {
+        let color = inst.color;
+        if (usedColors.has(color)) {
+          const available = DISTINCT_PALETTE.find((c) => !usedColors.has(c));
+          if (available) color = available;
+        }
+        usedColors.add(color);
+        return color === inst.color ? inst : { ...inst, color };
+      });
+  }, [activeInstruments, selectedIds]);
+
+  const maxWindowIndex = useMemo(() => {
+    const refInst = selectedInstruments[0] ?? activeInstruments[0];
+    const len = refInst?.series[timeframe]?.length ?? 100;
+    return Math.max(1, len - 1);
+  }, [selectedInstruments, activeInstruments, timeframe]);
+
+  useEffect(() => {
+    setWindowEndIndex(maxWindowIndex);
+  }, [universe, timeframe, includePartial, benchmarkId, maxWindowIndex]);
+
+  const effectiveWindowEndIndex = Math.min(windowEndIndex, maxWindowIndex);
+
+  const zoneFilteredInstruments = useMemo(() => {
+    if (zoneFilter === 'All') return selectedInstruments;
+    return selectedInstruments.filter((inst) => {
+      const s = inst.series[timeframe];
+      const pt = s[Math.min(effectiveWindowEndIndex, s.length - 1)];
+      return getQuadrant(pt.rsRatio, pt.rsMomentum) === zoneFilter;
+    });
+  }, [selectedInstruments, zoneFilter, timeframe, effectiveWindowEndIndex]);
+
+  const visibleIds = useMemo(() => {
+    const allowed = new Set(zoneFilteredInstruments.map((i) => i.id));
+    return new Set([...checkedIds].filter((id) => allowed.has(id)));
+  }, [zoneFilteredInstruments, checkedIds]);
+
+  const currentEndDate = useMemo(() => {
+    const refInst = selectedInstruments[0] ?? activeInstruments[0];
+    const s = refInst.series[timeframe];
+    return s[Math.min(effectiveWindowEndIndex, s.length - 1)]?.date ?? bootstrap.asOfDate;
+  }, [selectedInstruments, activeInstruments, timeframe, effectiveWindowEndIndex, bootstrap.asOfDate]);
+
+  // Historic animation playback
+  useEffect(() => {
+    if (!isAnimating) return;
+    const timer = window.setInterval(() => {
+      setWindowEndIndex((prev) => {
+        if (prev >= maxWindowIndex) {
+          setIsAnimating(false);
+          return maxWindowIndex;
+        }
+        return prev + 1;
+      });
+    }, 180);
+    return () => window.clearInterval(timer);
+  }, [isAnimating, maxWindowIndex]);
+
+  const handleAnimateClick = () => {
+    if (isAnimating) {
+      setIsAnimating(false);
+      return;
+    }
+    setWindowEndIndex(Math.min(maxWindowIndex, Math.max(tailLength + 1, 10)));
+    setIsAnimating(true);
+  };
+
+  const handleToggleOne = (id: string) => {
+    setCheckedByUniverse((prev) => {
+      const next = new Set(prev[universe]);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return { ...prev, [universe]: next };
+    });
+  };
+
+  const handleToggleAll = (checked: boolean) => {
+    setCheckedByUniverse((prev) => ({
+      ...prev,
+      [universe]: checked ? new Set(selectedIds) : new Set<string>(),
+    }));
+  };
+
+  const handleAddInstrument = (id: string) => {
+    setSelectedByUniverse((prev) => {
+      const list = prev[universe][activeTab];
+      if (list.includes(id)) return prev;
+      return {
+        ...prev,
+        [universe]: { ...prev[universe], [activeTab]: [...list, id] },
+      };
+    });
+    setCheckedByUniverse((prev) => ({
+      ...prev,
+      [universe]: new Set([...prev[universe], id]),
+    }));
+  };
+
+  const handleAddInstruments = (ids: string[]) => {
+    setSelectedByUniverse((prev) => {
+      const set = new Set(prev[universe][activeTab]);
+      ids.forEach((id) => set.add(id));
+      return {
+        ...prev,
+        [universe]: { ...prev[universe], [activeTab]: Array.from(set) },
+      };
+    });
+    setCheckedByUniverse((prev) => {
+      const next = new Set(prev[universe]);
+      ids.forEach((id) => next.add(id));
+      return { ...prev, [universe]: next };
+    });
+  };
+
+  const handleRemoveInstrument = (id: string) => {
+    setSelectedByUniverse((prev) => ({
+      ...prev,
+      [universe]: {
+        ...prev[universe],
+        [activeTab]: prev[universe][activeTab].filter((x) => x !== id),
+      },
+    }));
+    setCheckedByUniverse((prev) => {
+      const next = new Set(prev[universe]);
+      next.delete(id);
+      return { ...prev, [universe]: next };
+    });
+  };
+
+  const handleAddWatchlist = (watchlistName: string) => {
+    const matches = allInstruments
+      .filter(
+        (inst) =>
+          inst.assetType === activeTab &&
+          (watchlistName === 'All Markets' || inst.watchlist === watchlistName),
+      )
+      .map((inst) => inst.id);
+    setSelectedByUniverse((prev) => ({
+      ...prev,
+      [universe]: { ...prev[universe], [activeTab]: matches },
+    }));
+    setCheckedByUniverse((prev) => {
+      const next = new Set(prev[universe]);
+      matches.forEach((id) => next.add(id));
+      return { ...prev, [universe]: next };
+    });
+  };
+
+  const handleRefreshData = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    setRefreshFeedback(null);
+    const endpoint = universe === 'world' ? '/api/world/refresh' : '/api/refresh';
+    try {
+      const resp = await fetch(endpoint, { method: 'POST' });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok || !data.payload) {
+        throw new Error(data.error || `Refresh failed (HTTP ${resp.status})`);
+      }
+      let nextPayload: RrgBootstrapPayload = data.payload;
+      if (universe === 'india') {
+        const stockSnapshot = dataByUniverse.india.instruments.filter(
+          (inst) => inst.assetType === 'Stock',
+        );
+        nextPayload = {
+          ...data.payload,
+          instruments: [...data.payload.instruments, ...stockSnapshot],
+        };
+      }
+      setDataByUniverse((prev) => ({ ...prev, [universe]: nextPayload }));
+      const warnText =
+        Array.isArray(data.warnings) && data.warnings.length > 0
+          ? ` (${data.warnings.length} partial warnings)`
+          : '';
+      setRefreshFeedback({
+        kind: 'success',
+        text: `${universe === 'world' ? 'World' : 'India'} RRG refreshed through ${nextPayload.asOfDate}${warnText}`,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Refresh failed';
+      setRefreshFeedback({
+        kind: 'error',
+        text: `${msg}. Make sure the local refresh server is running.`,
+      });
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
+  const handleDownloadSnapshot = () => {
+    const svgEl = svgRef.current;
+    if (!svgEl) return;
+
+    const serializer = new XMLSerializer();
+    const svgString = serializer.serializeToString(svgEl);
+    const svgBlob = new Blob([svgString], {
+      type: 'image/svg+xml;charset=utf-8',
+    });
+    const url = URL.createObjectURL(svgBlob);
+
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1720;
+      canvas.height = 1120;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const pngUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = pngUrl;
+        link.download = `rrg-snapshot-${timeframe}.png`;
+        link.click();
+      }
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  };
+
+  const unitLabel = timeframe === 'weekly' ? 'weeks' : 'months';
+
+  const windowLeftPct = Math.max(
+    0,
+    ((effectiveWindowEndIndex - tailLength) / maxWindowIndex) * 100,
+  );
+  const windowWidthPct = Math.max(
+    4,
+    ((tailLength + 1) / (maxWindowIndex + 1)) * 100,
+  );
+
+  return (
+    <div className="rrg-page">
+      <header className="rrg-topbar">
+        <nav className="rrg-page-nav" aria-label="RRG Markets">
+          <button
+            type="button"
+            className={`page-nav-btn ${universe === 'india' ? 'active' : ''}`}
+            onClick={() => {
+              setIsAnimating(false);
+              setZoneFilter('All');
+              setRefreshFeedback(null);
+              setUniverse('india');
+            }}
+          >
+            <span aria-hidden="true">🇮🇳</span>
+            <span>India RRG</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${universe === 'world' ? 'active' : ''}`}
+            onClick={() => {
+              setIsAnimating(false);
+              setZoneFilter('All');
+              setRefreshFeedback(null);
+              setUniverse('world');
+            }}
+          >
+            <span aria-hidden="true">🌐</span>
+            <span>World RRG</span>
+          </button>
+        </nav>
+        <div className="topbar-meta">
+          <span>
+            {universe === 'india'
+              ? 'Indian Indices & Gold BeES · JdK Style'
+              : 'Global Equity Markets & Gold · JdK Style'}
+          </span>
+          <span className="topbar-dot">•</span>
+          <span>Data through {bootstrap.asOfDate}</span>
+        </div>
+      </header>
+      <div className="rrg-layout">
+        {/* Left Main Card */}
+        <main className="rrg-main-card">
+          {/* Header Row */}
+          <div className="rrg-header-row">
+            <div className="rrg-title-group">
+              <h1 className="rrg-title">Relative Rotation Graph ®</h1>
+              <div className="info-wrap">
+                <button
+                  type="button"
+                  className="info-btn"
+                  aria-label="About Relative Rotation Graph"
+                  onClick={() => setShowInfo((v) => !v)}
+                >
+                  <Info size={16} />
+                </button>
+                {showInfo && (
+                  <div className="info-popover" role="tooltip">
+                    Relative Rotation Graphs (RRG®) visualize JdK RS-Ratio
+                    (10/30 relative-strength trend) and JdK RS-Momentum
+                    (9-period ratio momentum) against a benchmark across four
+                    quadrants: Leading, Weakening, Lagging, and Improving.
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="timeframe-group">
+              <button
+                type="button"
+                className="refresh-btn"
+                onClick={handleRefreshData}
+                disabled={isRefreshing}
+                title={`Data through ${bootstrap.asOfDate}. Click to fetch latest NSE Indices + Gold BeES closes.`}
+              >
+                <RefreshCw
+                  size={14}
+                  className={isRefreshing ? 'spin' : undefined}
+                  aria-hidden="true"
+                />
+                <span>{isRefreshing ? 'Refreshing…' : 'Refresh data'}</span>
+              </button>
+              <label htmlFor="candle-timeframe" className="control-label-inline">
+                Candle timeframe
+              </label>
+              <div className="select-wrap">
+                <select
+                  id="candle-timeframe"
+                  className="sharp-select"
+                  value={timeframe}
+                  onChange={(e) => setTimeframe(e.target.value as Timeframe)}
+                >
+                  <option value="weekly">Weekly candle</option>
+                  <option value="monthly">Monthly candle</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Controls Row 1: Benchmark, Tail length, Include partial candles */}
+          {refreshFeedback && (
+            <div
+              className={`refresh-banner ${refreshFeedback.kind}`}
+              role="status"
+            >
+              <span>{refreshFeedback.text}</span>
+              <button
+                type="button"
+                className="refresh-banner-close"
+                aria-label="Dismiss refresh status"
+                onClick={() => setRefreshFeedback(null)}
+              >
+                <X size={13} />
+              </button>
+            </div>
+          )}
+          <div className="controls-row-1">
+            <div className="control-block benchmark-block">
+              <label htmlFor="benchmark-select" className="control-label">
+                Benchmark:
+              </label>
+              <div className="select-wrap full-w">
+                <select
+                  id="benchmark-select"
+                  className="sharp-select full-w"
+                  value={benchmarkId}
+                  onChange={(e) => setBenchmarkId(e.target.value)}
+                >
+                  {benchmarks.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="control-block tail-block">
+              <label htmlFor="tail-slider" className="control-label">
+                Tail length: <strong>{tailLength} {unitLabel}</strong>
+              </label>
+              <input
+                id="tail-slider"
+                type="range"
+                min={0}
+                max={30}
+                disabled={isAnimating}
+                value={tailLength}
+                onChange={(e) => setTailLength(Number(e.target.value))}
+                className="tail-range"
+                style={{
+                  background: `linear-gradient(to right, #1677ff ${(tailLength / 30) * 100}%, #e5e7eb ${(tailLength / 30) * 100}%)`,
+                }}
+              />
+            </div>
+
+            <div className="partial-block">
+              <span className="partial-label">Include partial candles</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={includePartial}
+                aria-label="Include partial candles"
+                disabled={isAnimating}
+                className={`toggle-switch ${includePartial ? 'on' : ''}`}
+                onClick={() => setIncludePartial((v) => !v)}
+              >
+                <span className="toggle-thumb" />
+              </button>
+            </div>
+          </div>
+
+          {/* Controls Row 2: Historic Window Slider + Animate / Download / Zone */}
+          <div className="controls-row-2">
+            <div className="historic-block">
+              <div className="historic-label">
+                Showing data for <strong>{tailLength + 1} {unitLabel}</strong> ending{' '}
+                <strong>{currentEndDate}</strong>
+              </div>
+              <div className="historic-slider-track">
+                <div
+                  className="historic-window-fill"
+                  style={{
+                    left: `${Math.min(windowLeftPct, 100 - windowWidthPct)}%`,
+                    width: `${Math.min(windowWidthPct, 100)}%`,
+                  }}
+                />
+                <input
+                  type="range"
+                  aria-label="Historic data window"
+                  min={Math.min(Math.max(1, tailLength), maxWindowIndex)}
+                  max={maxWindowIndex}
+                  value={effectiveWindowEndIndex}
+                  onChange={(e) => {
+                    setIsAnimating(false);
+                    setWindowEndIndex(Number(e.target.value));
+                  }}
+                  className="historic-range-input"
+                />
+              </div>
+              <div className="historic-note">
+                Note: Drag window to see historic data
+              </div>
+            </div>
+
+            <div className="action-buttons">
+              <button
+                type="button"
+                className="animate-btn"
+                onClick={handleAnimateClick}
+              >
+                <span>{isAnimating ? 'Cancel' : 'Animate'}</span>
+                {isAnimating ? <X size={14} /> : <Wand2 size={14} />}
+              </button>
+
+              <button
+                type="button"
+                className="icon-action-btn"
+                title="Download Snapshot"
+                aria-label="Download Snapshot"
+                onClick={handleDownloadSnapshot}
+              >
+                <Download size={16} />
+              </button>
+
+              <div className="zone-wrap">
+                <button
+                  type="button"
+                  className={`zone-btn ${zoneFilter !== 'All' ? 'filtered' : ''}`}
+                  onClick={() => setZoneMenuOpen((v) => !v)}
+                  aria-expanded={zoneMenuOpen}
+                >
+                  <Filter size={13} fill="currentColor" />
+                  <span>{zoneFilter === 'All' ? 'Zone' : zoneFilter}</span>
+                </button>
+                {zoneMenuOpen && (
+                  <div className="zone-menu" role="menu">
+                    {ZONE_OPTIONS.map((z) => (
+                      <button
+                        key={z}
+                        type="button"
+                        role="menuitem"
+                        className={`zone-option ${zoneFilter === z ? 'active' : ''}`}
+                        onClick={() => {
+                          setZoneFilter(z);
+                          setZoneMenuOpen(false);
+                        }}
+                      >
+                        {z}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* RRG Chart */}
+          <RrgChart
+            instruments={zoneFilteredInstruments}
+            visibleIds={visibleIds}
+            timeframe={timeframe}
+            windowEndIndex={effectiveWindowEndIndex}
+            tailLength={tailLength}
+            svgRef={svgRef}
+          />
+
+          {/* Interactive Legend */}
+          <div className="rrg-legend" aria-label="Series legend">
+            {zoneFilteredInstruments.map((inst) => {
+              const isVisible = checkedIds.has(inst.id);
+              return (
+                <button
+                  key={inst.id}
+                  type="button"
+                  className={`legend-item ${isVisible ? '' : 'hidden'}`}
+                  onClick={() => handleToggleOne(inst.id)}
+                >
+                  <span className="legend-swatch" aria-hidden="true">
+                    <span
+                      className="legend-line"
+                      style={{ backgroundColor: isVisible ? inst.color : '#cbd5e1' }}
+                    />
+                    <span
+                      className="legend-dot"
+                      style={{ backgroundColor: isVisible ? inst.color : '#cbd5e1' }}
+                    />
+                  </span>
+                  <span className="legend-code">{inst.shortCode}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Data Table */}
+          <RrgTable
+            instruments={zoneFilteredInstruments}
+            checkedIds={checkedIds}
+            onToggleOne={handleToggleOne}
+            onToggleAll={handleToggleAll}
+            timeframe={timeframe}
+            windowEndIndex={effectiveWindowEndIndex}
+            tailLength={tailLength}
+            benchmark={activeBenchmark}
+            universe={universe}
+          />
+        </main>
+
+        {/* Right Sidebar */}
+        <RrgSidebar
+          universe={universe}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          allInstruments={activeInstruments}
+          selectedInstruments={selectedInstruments}
+          timeframe={timeframe}
+          windowEndIndex={effectiveWindowEndIndex}
+          onAddInstrument={handleAddInstrument}
+          onAddInstruments={handleAddInstruments}
+          onRemoveInstrument={handleRemoveInstrument}
+          onAddWatchlist={handleAddWatchlist}
+        />
+      </div>
+    </div>
+  );
+}
+
+export default App;

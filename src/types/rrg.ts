@@ -1,0 +1,67 @@
+export type RrgUniverse = 'india' | 'world';
+
+export type AssetType = 'Index' | 'Stock' | 'ETF';
+
+export type Timeframe = 'weekly' | 'monthly';
+
+export type Quadrant = 'Leading' | 'Weakening' | 'Lagging' | 'Improving';
+
+export type ZoneFilter = 'All' | Quadrant;
+
+export interface RrgPoint {
+  date: string;
+  rsRatio: number;
+  rsMomentum: number;
+  price: number;
+  isPartial?: boolean;
+}
+
+export interface RrgInstrument {
+  id: string;
+  shortCode: string;
+  name: string;
+  yfTicker: string;
+  assetType: AssetType;
+  watchlist?: string;
+  flag?: string;
+  color: string;
+  changePct: number;
+  series: Record<Timeframe, RrgPoint[]>;
+  seriesByBenchmark?: Record<string, Record<Timeframe, RrgPoint[]>>;
+}
+
+export interface BenchmarkPricePoint {
+  date: string;
+  price: number;
+  isPartial?: boolean;
+}
+
+export interface BenchmarkInfo {
+  id: string;
+  name: string;
+  yfTicker: string;
+  flag?: string;
+  price: number;
+  changePct: number;
+  series?: Record<Timeframe, BenchmarkPricePoint[]>;
+}
+
+export interface RrgBootstrapPayload {
+  source: 'yfinance' | 'snapshot';
+  asOfDate: string;
+  benchmarks: BenchmarkInfo[];
+  instruments: RrgInstrument[];
+}
+
+declare global {
+  interface Window {
+    __RRG_BOOTSTRAP_DATA__?: RrgBootstrapPayload;
+  }
+}
+
+export function getQuadrant(rsRatio: number, rsMomentum: number): Quadrant {
+  if (rsRatio >= 100 && rsMomentum >= 100) return 'Leading';
+  if (rsRatio >= 100 && rsMomentum < 100) return 'Weakening';
+  if (rsRatio < 100 && rsMomentum < 100) return 'Lagging';
+  return 'Improving';
+}
