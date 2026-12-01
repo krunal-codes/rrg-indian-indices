@@ -1232,6 +1232,7 @@ body {
   background: #f1f5f9;
   color: #475569;
   margin-left: 4px;
+  white-space: nowrap;
 }
 
 .trend-pill,

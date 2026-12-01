@@ -1,18 +1,10 @@
 import terminalIntelligenceRaw from './terminalIntelligence.json';
-import crisisReplayRaw from './crisisReplay.json';
 import type { RrgInstrument, Timeframe } from '../types/rrg';
 import { getQuadrant, resolveSeriesWindow } from '../types/rrg';
-import type {
-  CrisisReplayPayload,
-  TerminalIntelligencePayload,
-} from '../types/terminal';
+import type { TerminalIntelligencePayload } from '../types/terminal';
 
 export function getTerminalIntelligence(): TerminalIntelligencePayload {
   return terminalIntelligenceRaw as unknown as TerminalIntelligencePayload;
-}
-
-export function getCrisisReplay(): CrisisReplayPayload {
-  return crisisReplayRaw as unknown as CrisisReplayPayload;
 }
 
 export function exportRrgTableCsv(
