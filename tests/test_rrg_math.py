@@ -114,7 +114,7 @@ def test_terminal_and_crisis_payloads():
     assert len(mr["valuations"]) == 4
     assert mr["regimeLabel"].startswith(("1.", "2.", "3.", "4.", "5."))
     nb = mr["breadth"].get("nifty500Above200Dma")
-    assert nb is not None and nb["constituentCount"] == 500 and len(nb["series"]) >= 250
+    assert nb is not None and nb["constituentCount"] == 500 and len(nb["series"]) >= 2000
     by_idx = mr["breadth"].get("byIndex", {})
     assert set(by_idx.keys()) == {"NIFTY_500", "NIFTY_50", "NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250"}
     assert by_idx["NIFTY_50"]["constituentCount"] == 50

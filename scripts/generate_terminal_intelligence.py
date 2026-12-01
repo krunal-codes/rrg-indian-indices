@@ -420,13 +420,13 @@ def _compute_universe_breadths() -> tuple[dict | None, dict[str, dict]]:
             series = compute_stocks_above_dma_series(df[cols], window=200, min_coverage=min_cov)
             if not series:
                 continue
-            trimmed = series[-520:]
+            trimmed = series[-2520:]
             last = trimmed[-1]
             uneligible = max(0, target_cnt - int(last["evaluatedCount"]))
             disclosure = (
-                f"Daily count of current {label} constituents trading strictly above their 200 DMA "
-                f"(non-retroactive basket; {int(last['evaluatedCount'])} of {target_cnt} have >=200 trading days"
-                + (f", {uneligible} recent 2026 listings/REITs <200d excluded from 200-DMA ratio)." if uneligible > 0 else ").")
+                f"Current {label} constituents backfilled up to 10Y; delisted historical members are absent (survivorship bias) "
+                f"and recent listings join once >=200 trading days exist ({int(last['evaluatedCount'])} of {target_cnt} eligible on {last['date']}"
+                + (f", {uneligible} listings/REITs <200d)." if uneligible > 0 else ").")
             )
             by_index[key] = {
                 "universe": label,
