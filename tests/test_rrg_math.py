@@ -84,3 +84,34 @@ def test_generated_bootstraps_have_real_metadata_and_no_nans():
         for tf in ("weekly", "monthly"):
             for pt in inst["series"][tf]:
                 assert math.isfinite(pt["rsRatio"]) and math.isfinite(pt["rsMomentum"]) and math.isfinite(pt["price"])
+
+
+def test_multi_asset_ratios_terminal_and_crisis_payloads():
+    ma = json.loads((ROOT / "src" / "data" / "multiAssetBootstrap.json").read_text())
+    assert len(ma["global"]["instruments"]) == 15
+    assert len(ma["india"]["instruments"]) == 14
+    assert any(b["id"] == "SYNTH_60_40" for b in ma["global"]["benchmarks"])
+    assert any(b["id"] == "INDIA_SYNTH_60_40" for b in ma["india"]["benchmarks"])
+    india_ids = {i["id"] for i in ma["india"]["instruments"]}
+    assert {"AMFI_LIQUID_143269", "AMFI_CORP_118987", "NIFTY_REITS_REALTY"}.issubset(india_ids)
+
+    ratios = json.loads((ROOT / "src" / "data" / "crossAssetRatios.json").read_text())
+    assert len(ratios["ratios"]) == 14
+    for r in ratios["ratios"]:
+        assert math.isfinite(r["currentValue"])
+        assert 0.0 <= r["percentile"] <= 100.0
+        assert r["trend"] in {"Uptrend", "Downtrend", "Neutral / Inflecting"}
+
+    intel = json.loads((ROOT / "src" / "data" / "terminalIntelligence.json").read_text())
+    assert len(intel["macro"]) >= 25
+    assert len(intel["stressMonitor"]) == 8
+    assert intel["regime"]["currentRegime"]
+    assert len(intel["capitalFlows"]["etfTurnover"]) >= 4
+
+    crisis = json.loads((ROOT / "src" / "data" / "crisisReplay.json").read_text())
+    assert len(crisis["crises"]) == 10
+    for c in crisis["crises"]:
+        assert "pitMacro" in c and "subsequentOutcomes" in c
+        for snap in c["rrgSnapshot"]:
+            assert math.isfinite(snap["rsRatio"]) and math.isfinite(snap["rsMomentum"])
+            assert snap["quadrant"] in {"Leading", "Weakening", "Lagging", "Improving"}

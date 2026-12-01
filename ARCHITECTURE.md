@@ -1,14 +1,19 @@
 # ARCHITECTURE.md
 
-## Overview
-- **Frontend**: React 19 + TypeScript + Vite (`vite-plugin-singlefile` outputs `dist/index.html`).
-  - `src/App.tsx`: Multi-universe state (`india` / `world`), controls (timeframe, benchmark, USD/Local currency mode, tail length, partial candle filter, zone filter, historic scrubbing/animation), and `/api/*refresh` triggers.
-  - `src/components/RrgChart.tsx`: Responsive SVG spline chart (`860×560` viewBox) with adaptive square-ratio gridlines, drag-to-zoom, hover tooltips, white-halo endpoint labels, and PNG snapshot export.
-  - `src/components/RrgTable.tsx`: Quadrant-sorted (`Leading → Improving → Weakening → Lagging`) metrics table with date-aligned window `% Change`, currency formatting, and `PR`/`TR`/`<39p` provenance badges.
-  - `src/components/RrgSidebar.tsx`: Searchable selector, category/region quick-load chips, quadrant-tinted pills, and methodology note.
-  - `src/types/rrg.ts`: Shared `resolveSeriesWindow()` helper guaranteeing identical date slicing across chart, table, and sidebar.
-- **Backend / Data Pipeline**:
-  - `scripts/rrg_math.py`: Shared RRG-style calculation (`SMA(10)/SMA(30)*100` & `Ratio/SMA(9)*100`), quadrant classifier, and FX USD converter.
-  - `scripts/generate_rrg_data.py`: Builds `src/data/indianIndicesBootstrap.json` (`103` NSE indices + `GOLDBEES.NS` + `10` starter `.NS` stocks).
-  - `scripts/generate_world_rrg_data.py`: Builds `src/data/worldIndicesBootstrap.json` (`19` global equity indices + `GLD` in both USD-normalized and Local currency modes).
-  - `scripts/api_server.py`: Local `ThreadingHTTPServer` (`127.0.0.1:8787`, proxied at `/api` by Vite) serving `/api/refresh` and `/api/world/refresh`.
+## Frontend (`src/`)
+- `src/App.tsx`: Top-level 7-module navigation (`India RRG`, `World RRG`, `Multi-Asset`, `Ratios`, `Macro & Flows`, `Regime & Crisis`, `Portfolio & AI`), CSV export, PNG snapshot download, zone/timeframe/currency controls.
+- `src/components/RrgChart.tsx`: Responsive SVG spline chart (`860×560` viewBox) with adaptive gridlines, drag-to-zoom, hover tooltips, white-halo labels.
+- `src/components/RrgTable.tsx`: Quadrant-sorted metrics table with Transition (`prev -> current`), RS/Momentum direction arrows (`↗`/`↘`), provenance badges (`PR`/`TR`/`ETF`/`FUT`/`FX`/`<39p`).
+- `src/components/RrgSidebar.tsx`: Searchable selector, World 13 category chips, `localStorage` custom watchlists.
+- `src/components/MultiAssetView.tsx`: Global Multi-Asset (`USD`) & Indian Multi-Asset (`INR`) RRG workspace reusing `RrgChart` and `RrgTable`, including monthly-rebalanced `60:40` benchmarks and CSV/PNG exports.
+- `src/components/RatiosDashboard.tsx`: 14 USD/INR cross-asset ratio cards + spotlight SVG chart with 10W/40W SMAs and historical percentiles.
+- `src/components/MacroFlowsDashboard.tsx`: Macro sparkline cards (FRED/Yahoo), NSE FII/DII daily cash table, ETF turnover intensity, and explicit unavailable tables.
+- `src/components/RegimeStressReplay.tsx`: Rule-based Market Regime summary, 8-factor Stress Monitor, and 10 point-in-time Crisis Replays (`<= cutoff date` isolation with gated forward returns).
+- `src/components/PortfolioAiPanel.tsx`: `localStorage` holdings ledger + CSV import/export + CAGR/Vol/MaxDD/Sharpe/Sortino/HHI/correlation/drift/9 stress tests + zero-token Deterministic Weekly CIO Brief + optional `/api/ai/analyze`.
+- `src/types/rrg.ts`, `src/types/terminal.ts`, `src/data/rrgData.ts`, `src/data/terminalData.ts`.
+
+## Backend & Generators (`scripts/`)
+- `scripts/rrg_math.py`: Shared `SMA(10)/SMA(30)*100` RS-Ratio, `Ratio/SMA(9)*100` RS-Momentum, `classify_quadrant`, `convert_to_usd`.
+- `scripts/registry.py`: Central symbol registry (`WORLD_SPECS`, `FX_TICKERS`) and incremental `yfinance` fetcher.
+- `scripts/generate_rrg_data.py`, `scripts/generate_world_rrg_data.py`, `scripts/generate_multi_asset_and_ratios.py`, `scripts/generate_terminal_intelligence.py`.
+- `scripts/api_server.py`: Local `ThreadingHTTPServer` (`127.0.0.1:8787`, Vite `/api` proxy) exposing `/api/refresh`, `/api/world/refresh`, `/api/multi-asset/refresh`, `/api/terminal/refresh`, `/api/ai/analyze`.

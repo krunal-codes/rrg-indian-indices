@@ -27,3 +27,26 @@ test('resolveSeriesWindow aligns mixed-length series by reference end date', () 
   assert.equal(startPoint?.date, '31st Aug 2026');
   assert.equal(slice.length, 3);
 });
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+test('generated terminal JSON payloads pass structural & quadrant invariants', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const ma = JSON.parse(fs.readFileSync(path.join(root, 'src/data/multiAssetBootstrap.json'), 'utf8'));
+  const ratios = JSON.parse(fs.readFileSync(path.join(root, 'src/data/crossAssetRatios.json'), 'utf8'));
+  const intel = JSON.parse(fs.readFileSync(path.join(root, 'src/data/terminalIntelligence.json'), 'utf8'));
+  const crisis = JSON.parse(fs.readFileSync(path.join(root, 'src/data/crisisReplay.json'), 'utf8'));
+
+  assert.equal(ma.global.instruments.length, 15);
+  assert.equal(ma.india.instruments.length, 14);
+  assert.equal(ratios.ratios.length, 14);
+  assert.equal(intel.stressMonitor.length, 8);
+  assert.equal(crisis.crises.length, 10);
+
+  for (const c of crisis.crises) {
+    for (const snap of c.rrgSnapshot) {
+      assert.equal(getQuadrant(snap.rsRatio, snap.rsMomentum), snap.quadrant);
+    }
+  }
+});

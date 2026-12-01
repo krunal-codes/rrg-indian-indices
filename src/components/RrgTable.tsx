@@ -86,8 +86,9 @@ export const RrgTable: React.FC<RrgTableProps> = ({
   const rows = useMemo(() => {
     const mapped = instruments
       .map((inst) => {
-        const { endPoint: pt, startPoint: startPt } = resolveSeriesWindow(
-          inst.series[timeframe],
+        const series = inst.series[timeframe];
+        const { slice, endPoint: pt, startPoint: startPt } = resolveSeriesWindow(
+          series,
           windowEndIndex,
           tailLength,
           refEndDate,
@@ -98,6 +99,31 @@ export const RrgTable: React.FC<RrgTableProps> = ({
             ? ((pt.price / startPt.price) - 1) * 100
             : inst.changePct;
         const quadrant = getQuadrant(pt.rsRatio, pt.rsMomentum);
+
+        // Compute previous quadrant, transition date, and RS/Momentum direction
+        const endIdx = series.indexOf(pt);
+        const prevPt = endIdx > 0 ? series[endIdx - 1] : undefined;
+        let prevQuadrant: Quadrant = quadrant;
+        let transitionDate = '—';
+        for (let k = endIdx - 1; k >= 0; k--) {
+          const qk = getQuadrant(series[k].rsRatio, series[k].rsMomentum);
+          if (qk !== quadrant) {
+            prevQuadrant = qk;
+            transitionDate = series[k + 1]?.date ?? pt.date;
+            break;
+          }
+        }
+        const rsDir = prevPt
+          ? pt.rsRatio >= prevPt.rsRatio
+            ? '↗'
+            : '↘'
+          : '•';
+        const momDir = prevPt
+          ? pt.rsMomentum >= prevPt.rsMomentum
+            ? '↗'
+            : '↘'
+          : '•';
+
         return {
           instrument: inst,
           rsRatio: pt.rsRatio,
@@ -105,6 +131,11 @@ export const RrgTable: React.FC<RrgTableProps> = ({
           price: pt.price,
           changePct,
           quadrant,
+          prevQuadrant,
+          transitionDate,
+          rsDir,
+          momDir,
+          sliceLen: slice.length,
         };
       })
       .filter((row): row is NonNullable<typeof row> => row !== null);
@@ -201,6 +232,9 @@ export const RrgTable: React.FC<RrgTableProps> = ({
               RS-Momentum
             </th>
             <th scope="col" className="col-num">
+              Transition
+            </th>
+            <th scope="col" className="col-num">
               Price
             </th>
             <th
@@ -229,7 +263,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ instrument, rsRatio, rsMomentum, price, changePct, quadrant }) => {
+          {rows.map(({ instrument, rsRatio, rsMomentum, price, changePct, quadrant, prevQuadrant, transitionDate, rsDir, momDir }) => {
             const isChecked = checkedIds.has(instrument.id);
             return (
               <tr key={instrument.id} className={QUADRANT_ROW_CLASS[quadrant]}>
@@ -275,8 +309,19 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                     )}
                   </div>
                 </th>
-                <td className="col-num">{rsRatio.toFixed(2)}</td>
-                <td className="col-num">{rsMomentum.toFixed(2)}</td>
+                <td className="col-num">
+                  {rsRatio.toFixed(2)} <span className="dir-arrow">{rsDir}</span>
+                </td>
+                <td className="col-num">
+                  {rsMomentum.toFixed(2)} <span className="dir-arrow">{momDir}</span>
+                </td>
+                <td className="col-num transition-cell" title={`Prev: ${prevQuadrant}`}>
+                  {transitionDate === '—' ? (
+                    <span className="muted-dash">{quadrant}</span>
+                  ) : (
+                    <span>{prevQuadrant.slice(0, 4)}→{quadrant.slice(0, 4)} ({transitionDate})</span>
+                  )}
+                </td>
                 <td className="col-num">
                   {formatPrice(price, universe, currencyMode, instrument.currency)}
                 </td>
@@ -303,6 +348,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                 )}
               </div>
             </th>
+            <td className="col-num" />
             <td className="col-num" />
             <td className="col-num" />
             <td className="col-num">

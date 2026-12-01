@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Download,
+  FileSpreadsheet,
   Filter,
   Info,
   RefreshCw,
@@ -10,12 +11,19 @@ import {
 import { RrgChart } from './components/RrgChart';
 import { RrgSidebar } from './components/RrgSidebar';
 import { RrgTable } from './components/RrgTable';
+import { MultiAssetView } from './components/MultiAssetView';
+import { RatiosDashboard } from './components/RatiosDashboard';
+import { MacroFlowsDashboard } from './components/MacroFlowsDashboard';
+import { RegimeStressReplay } from './components/RegimeStressReplay';
+import { PortfolioAiPanel } from './components/PortfolioAiPanel';
 import {
   DEFAULT_IDS_BY_TYPE,
   WORLD_DEFAULT_IDS_BY_TYPE,
   getBootstrapData,
   getWorldBootstrapData,
 } from './data/rrgData';
+import { exportRrgTableCsv } from './data/terminalData';
+import type { TerminalModule } from './types/terminal';
 import type {
   AssetType,
   CurrencyMode,
@@ -41,6 +49,7 @@ const ZONE_OPTIONS: ZoneFilter[] = [
 ];
 
 export function App() {
+  const [activeModule, setActiveModule] = useState<TerminalModule>('india');
   const [universe, setUniverse] = useState<RrgUniverse>('india');
   const [dataByUniverse, setDataByUniverse] = useState<
     Record<RrgUniverse, RrgBootstrapPayload>
@@ -483,15 +492,16 @@ export function App() {
   return (
     <div className="rrg-page">
       <header className="rrg-topbar">
-        <nav className="rrg-page-nav" aria-label="RRG Markets">
+        <nav className="rrg-page-nav" aria-label="Terminal Modules">
           <button
             type="button"
-            className={`page-nav-btn ${universe === 'india' ? 'active' : ''}`}
+            className={`page-nav-btn ${activeModule === 'india' ? 'active' : ''}`}
             onClick={() => {
               setIsAnimating(false);
               setZoneFilter('All');
               setRefreshFeedback(null);
               setUniverse('india');
+              setActiveModule('india');
             }}
           >
             <span aria-hidden="true">🇮🇳</span>
@@ -499,28 +509,72 @@ export function App() {
           </button>
           <button
             type="button"
-            className={`page-nav-btn ${universe === 'world' ? 'active' : ''}`}
+            className={`page-nav-btn ${activeModule === 'world' ? 'active' : ''}`}
             onClick={() => {
               setIsAnimating(false);
               setZoneFilter('All');
               setRefreshFeedback(null);
               setUniverse('world');
+              setActiveModule('world');
             }}
           >
             <span aria-hidden="true">🌐</span>
             <span>World RRG</span>
           </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'multi-asset' ? 'active' : ''}`}
+            onClick={() => setActiveModule('multi-asset')}
+          >
+            <span>Multi-Asset</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'ratios' ? 'active' : ''}`}
+            onClick={() => setActiveModule('ratios')}
+          >
+            <span>Ratios</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'macro-flows' ? 'active' : ''}`}
+            onClick={() => setActiveModule('macro-flows')}
+          >
+            <span>Macro &amp; Flows</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'regime-crisis' ? 'active' : ''}`}
+            onClick={() => setActiveModule('regime-crisis')}
+          >
+            <span>Regime &amp; Crisis</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'portfolio-ai' ? 'active' : ''}`}
+            onClick={() => setActiveModule('portfolio-ai')}
+          >
+            <span>Portfolio &amp; AI</span>
+          </button>
         </nav>
         <div className="topbar-meta">
           <span>
-            {universe === 'india'
+            {activeModule === 'india'
               ? 'Indian Equities, Indices & Gold BeES · INR · RRG-Style'
-              : `Global Markets & Gold · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`}
+              : activeModule === 'world'
+                ? `Global Markets & Commodities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
+                : 'Think Globally, Invest Locally · Institutional Research Terminal'}
           </span>
           <span className="topbar-dot">•</span>
           <span>Data through {bootstrap.asOfDate}</span>
         </div>
       </header>
+      {activeModule === 'multi-asset' && <MultiAssetView />}
+      {activeModule === 'ratios' && <RatiosDashboard />}
+      {activeModule === 'macro-flows' && <MacroFlowsDashboard />}
+      {activeModule === 'regime-crisis' && <RegimeStressReplay />}
+      {activeModule === 'portfolio-ai' && <PortfolioAiPanel />}
+      {(activeModule === 'india' || activeModule === 'world') && (
       <div className="rrg-layout">
         {/* Left Main Card */}
         <main className="rrg-main-card">
@@ -728,6 +782,28 @@ export function App() {
                 <Download size={16} />
               </button>
 
+              <button
+                type="button"
+                className="icon-action-btn"
+                title="Export CSV"
+                aria-label="Export CSV"
+                onClick={() =>
+                  exportRrgTableCsv(
+                    `rrg-${universe}-${timeframe}-${currentEndDate}.csv`,
+                    zoneFilteredInstruments,
+                    benchmarkId,
+                    timeframe,
+                    tailLength,
+                    effectiveWindowEndIndex,
+                    universe === 'world' ? currencyMode : 'local',
+                    universe === 'world',
+                    currentEndDate,
+                  )
+                }
+              >
+                <FileSpreadsheet size={16} />
+              </button>
+
               <div className="zone-wrap">
                 <button
                   type="button"
@@ -830,6 +906,7 @@ export function App() {
           onDeleteCustomWatchlist={deleteWatchlist}
         />
       </div>
+      )}
     </div>
   );
 }
