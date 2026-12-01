@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { STOCK_QUICK_GROUPS } from '../data/rrgData';
+import { STOCK_QUICK_GROUPS, TOP_DOWN_PRESETS } from '../data/rrgData';
 import type {
   AssetType,
   Quadrant,
@@ -22,6 +22,7 @@ interface RrgSidebarProps {
   windowEndIndex: number;
   onAddInstrument: (id: string) => void;
   onAddInstruments: (ids: string[]) => void;
+  onReplaceSelection?: (ids: string[]) => void;
   onRemoveInstrument: (id: string) => void;
   onAddWatchlist: (watchlistName: string) => void;
   customWatchlists?: Array<{ name: string; ids: string[] }>;
@@ -67,6 +68,7 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
   windowEndIndex,
   onAddInstrument,
   onAddInstruments,
+  onReplaceSelection,
   onRemoveInstrument,
   onAddWatchlist,
   customWatchlists = [],
@@ -190,7 +192,19 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         {/* Watchlists / Quick-Add */}
         {activeTab === 'Stock' ? (
           <div className="watchlist-section">
-            <div className="watchlist-title">Quickly add items from:</div>
+            <div className="watchlist-title">Drill into Sector Stocks (replaces chart):</div>
+            <div className="watchlist-chips" style={{ marginBottom: 8 }}>
+              {STOCK_QUICK_GROUPS.map((g) => (
+                <button
+                  key={g.label}
+                  type="button"
+                  className="watchlist-chip"
+                  onClick={() => (onReplaceSelection ?? onAddInstruments)(g.ids)}
+                >
+                  {g.label}
+                </button>
+              ))}
+            </div>
             <div className="select-wrap full-w">
               <select
                 aria-label="Quickly add stocks from group"
@@ -207,7 +221,7 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 }}
               >
                 <option value="" disabled>
-                  Select sector, index, industry group, watchlist, or WealthView.
+                  Or append a sector group to current chart...
                 </option>
                 {STOCK_QUICK_GROUPS.map((g) => (
                   <option key={g.label} value={g.label}>
@@ -219,6 +233,24 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
           </div>
         ) : (
           <div className="watchlist-section">
+            {universe === 'india' && activeTab === 'Index' && onReplaceSelection && (
+              <div style={{ marginBottom: 10 }}>
+                <div className="watchlist-title">Top-Down Funnel:</div>
+                <div className="watchlist-chips">
+                  {TOP_DOWN_PRESETS.map((p) => (
+                    <button
+                      key={p.label}
+                      type="button"
+                      className="watchlist-chip"
+                      title={p.note}
+                      onClick={() => onReplaceSelection(p.ids)}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="watchlist-title">
               {universe === 'world'
                 ? 'Quickly load by category:'

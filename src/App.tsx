@@ -120,9 +120,18 @@ export function App() {
     india: 'Index',
     world: 'Index',
   });
+  const CORE_INDIA_BENCHMARKS = new Set(['NIFTY_TOTAL_MARKET', 'NIFTY_50', 'NIFTY_500']);
   const activeTab = tabByUniverse[universe];
+  const visibleBenchmarks = useMemo(() => {
+    if (universe !== 'india' || activeTab === 'Stock') return benchmarks;
+    return benchmarks.filter((b) => CORE_INDIA_BENCHMARKS.has(b.id));
+  }, [universe, activeTab, benchmarks]);
+
   const setActiveTab = (nextTab: AssetType) => {
     setTabByUniverse((prev) => ({ ...prev, [universe]: nextTab }));
+    if (universe === 'india' && nextTab !== 'Stock' && !CORE_INDIA_BENCHMARKS.has(benchmarkId)) {
+      setBenchmarkByUniverse((prev) => ({ ...prev, india: 'NIFTY_50' }));
+    }
   };
 
   const [selectedByUniverse, setSelectedByUniverse] = useState<
@@ -418,6 +427,18 @@ export function App() {
     });
   };
 
+  const handleReplaceSelection = (ids: string[]) => {
+    setSelectedByUniverse((prev) => ({
+      ...prev,
+      [universe]: { ...prev[universe], [activeTab]: ids },
+    }));
+    setCheckedByUniverse((prev) => {
+      const next = new Set(prev[universe]);
+      ids.forEach((id) => next.add(id));
+      return { ...prev, [universe]: next };
+    });
+  };
+
   const handleRefreshData = async () => {
     if (isRefreshing) return;
     setIsRefreshing(true);
@@ -684,7 +705,7 @@ export function App() {
                   value={benchmarkId}
                   onChange={(e) => setBenchmarkId(e.target.value)}
                 >
-                  {benchmarks.map((b) => (
+                  {visibleBenchmarks.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.name}
                     </option>
@@ -909,6 +930,7 @@ export function App() {
           windowEndIndex={effectiveWindowEndIndex}
           onAddInstrument={handleAddInstrument}
           onAddInstruments={handleAddInstruments}
+          onReplaceSelection={handleReplaceSelection}
           onRemoveInstrument={handleRemoveInstrument}
           onAddWatchlist={handleAddWatchlist}
           customWatchlists={customWatchlistsByUniverse[universe]}

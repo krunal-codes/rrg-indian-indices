@@ -31,17 +31,48 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from rrg_math import compute_rrg_style_series  # noqa: E402
 
 STARTER_STOCKS = [
-    ("RELIANCE.NS", "Reliance Industries Ltd.", "Nifty 50 Core"),
-    ("HDFCBANK.NS", "HDFC Bank Ltd.", "Nifty 50 Core"),
-    ("ICICIBANK.NS", "ICICI Bank Ltd.", "Nifty 50 Core"),
-    ("BHARTIARTL.NS", "Bharti Airtel Ltd.", "Nifty 50 Core"),
-    ("TCS.NS", "Tata Consultancy Services Ltd.", "IT Leaders"),
-    ("INFY.NS", "Infosys Ltd.", "IT Leaders"),
+    # FMCG Leaders
+    ("ITC.NS", "ITC Ltd.", "FMCG Leaders"),
+    ("HINDUNILVR.NS", "Hindustan Unilever Ltd.", "FMCG Leaders"),
+    ("NESTLEIND.NS", "Nestle India Ltd.", "FMCG Leaders"),
+    ("BRITANNIA.NS", "Britannia Industries Ltd.", "FMCG Leaders"),
+    ("TATACONSUM.NS", "Tata Consumer Products Ltd.", "FMCG Leaders"),
+    ("VBL.NS", "Varun Beverages Ltd.", "FMCG Leaders"),
+    # Banking & Finance
+    ("HDFCBANK.NS", "HDFC Bank Ltd.", "Banking & Finance"),
+    ("ICICIBANK.NS", "ICICI Bank Ltd.", "Banking & Finance"),
     ("SBIN.NS", "State Bank of India", "Banking & Finance"),
     ("AXISBANK.NS", "Axis Bank Ltd.", "Banking & Finance"),
-    ("LT.NS", "Larsen & Toubro Ltd.", "Infrastructure & FMCG"),
-    ("ITC.NS", "ITC Ltd.", "Infrastructure & FMCG"),
+    ("KOTAKBANK.NS", "Kotak Mahindra Bank Ltd.", "Banking & Finance"),
+    ("BAJFINANCE.NS", "Bajaj Finance Ltd.", "Banking & Finance"),
+    # IT Leaders
+    ("TCS.NS", "Tata Consultancy Services Ltd.", "IT Leaders"),
+    ("INFY.NS", "Infosys Ltd.", "IT Leaders"),
+    ("HCLTECH.NS", "HCL Technologies Ltd.", "IT Leaders"),
+    ("WIPRO.NS", "Wipro Ltd.", "IT Leaders"),
+    ("TECHM.NS", "Tech Mahindra Ltd.", "IT Leaders"),
+    # Pharma & Healthcare
+    ("SUNPHARMA.NS", "Sun Pharmaceutical Industries Ltd.", "Pharma & Healthcare"),
+    ("CIPLA.NS", "Cipla Ltd.", "Pharma & Healthcare"),
+    ("DRREDDY.NS", "Dr. Reddy's Laboratories Ltd.", "Pharma & Healthcare"),
+    ("DIVISLAB.NS", "Divi's Laboratories Ltd.", "Pharma & Healthcare"),
+    ("APOLLOHOSP.NS", "Apollo Hospitals Enterprise Ltd.", "Pharma & Healthcare"),
+    # Manufacturing & Auto
+    ("LT.NS", "Larsen & Toubro Ltd.", "Manufacturing & Auto"),
+    ("SIEMENS.NS", "Siemens Ltd.", "Manufacturing & Auto"),
+    ("HAL.NS", "Hindustan Aeronautics Ltd.", "Manufacturing & Auto"),
+    ("BEL.NS", "Bharat Electronics Ltd.", "Manufacturing & Auto"),
+    ("M&M.NS", "Mahindra & Mahindra Ltd.", "Manufacturing & Auto"),
+    ("MARUTI.NS", "Maruti Suzuki India Ltd.", "Manufacturing & Auto"),
+    # Energy, Telecom & Metals
+    ("RELIANCE.NS", "Reliance Industries Ltd.", "Energy, Telecom & Metals"),
+    ("BHARTIARTL.NS", "Bharti Airtel Ltd.", "Energy, Telecom & Metals"),
+    ("ONGC.NS", "Oil & Natural Gas Corporation Ltd.", "Energy, Telecom & Metals"),
+    ("TATASTEEL.NS", "Tata Steel Ltd.", "Energy, Telecom & Metals"),
+    ("HINDALCO.NS", "Hindalco Industries Ltd.", "Energy, Telecom & Metals"),
 ]
+
+NIFTY500_STOCKS_CACHE = ENGINE_ROOT / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
 
 PALETTE = [
     "#1677ff", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6",
@@ -369,9 +400,32 @@ def _fetch_india_stocks(start: pd.Timestamp = HISTORY_START) -> pd.DataFrame:
 
 
 def _load_or_fetch_stocks() -> pd.DataFrame:
+    expected_cols = {slug_ticker(sym) for sym, _, _ in STARTER_STOCKS}
     if STOCKS_CACHE_PATH.exists():
         try:
-            return pd.read_csv(STOCKS_CACHE_PATH, parse_dates=["date"], index_col="date").sort_index()
+            df = pd.read_csv(STOCKS_CACHE_PATH, parse_dates=["date"], index_col="date").sort_index()
+            if expected_cols.issubset(set(df.columns)):
+                return df
+        except Exception:
+            pass
+    if NIFTY500_STOCKS_CACHE.exists():
+        try:
+            raw500 = pd.read_csv(NIFTY500_STOCKS_CACHE, parse_dates=["Date"], index_col="Date").sort_index()
+            raw500.index.name = "date"
+            series = {}
+            for sym, _, _ in STARTER_STOCKS:
+                if sym in raw500.columns:
+                    col = slug_ticker(sym)
+                    s = raw500[sym].dropna()
+                    series[col] = s.loc[s.index >= HISTORY_START].astype(float)
+            if expected_cols.issubset(set(series.keys())):
+                frame = pd.DataFrame(series).sort_index()
+                frame.index.name = "date"
+                STOCKS_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+                tmp = STOCKS_CACHE_PATH.with_suffix(".tmp.gz")
+                frame.to_csv(tmp, compression="gzip")
+                tmp.replace(STOCKS_CACHE_PATH)
+                return frame
         except Exception:
             pass
     try:
@@ -516,8 +570,15 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
         (benchmark_meta["name"], benchmark_col, yahoo_symbols.get(benchmark_meta["name"], "^CNX500")),
         ("Nifty 50", "NIFTY_50", yahoo_symbols.get("Nifty 50", "^NSEI")),
         ("Nifty 500", "NIFTY_500", yahoo_symbols.get("Nifty 500", "NIFTY_500.NS")),
+        ("Nifty FMCG", "NIFTY_FMCG", "NIFTY_FMCG.NS"),
+        ("Nifty Bank", "NIFTY_BANK", "NIFTY_BANK.NS"),
+        ("Nifty IT", "NIFTY_IT", "NIFTY_IT.NS"),
+        ("Nifty Pharma", "NIFTY_PHARMA", "NIFTY_PHARMA.NS"),
+        ("Nifty India Manufacturing", "NIFTY_INDIA_MANUFACTURING", "NIFTY_INDIA_MANUFACTURING.NS"),
     ]
+    core_bench_cols = {benchmark_col, "NIFTY_50", "NIFTY_500"}
     active_benchmarks = [(n, c, y) for (n, c, y) in benchmark_defs if c in combined_daily.columns]
+    stock_tickers = [m["ticker"] for m in markets if m["assetType"] == "Stock"]
 
     resampled_by_tf = {
         tf: resample_for_timeframe(combined_daily, tf)
@@ -528,9 +589,10 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
     short_window_all: set[str] = set()
     for _, b_col, _ in active_benchmarks:
         series_by_bench[b_col] = {}
+        bench_tickers = tickers if b_col in core_bench_cols else stock_tickers
         for tf in ("weekly", "monthly"):
             tf_series, short_set = compute_timeframe_series(
-                resampled_by_tf[tf], b_col, tickers, tf, latest_date, max_points=100
+                resampled_by_tf[tf], b_col, bench_tickers, tf, latest_date, max_points=100
             )
             series_by_bench[b_col][tf] = tf_series
             short_window_all.update(short_set)
@@ -589,6 +651,7 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
                 for tf in ("weekly", "monthly")
             }
             for (_, b_col, _) in active_benchmarks
+            if b_col in core_bench_cols or m["assetType"] == "Stock"
         }
         instruments.append({
             "id": t,

@@ -78,8 +78,12 @@ def test_generated_bootstraps_have_real_metadata_and_no_nans():
     world = json.loads((ROOT / "src" / "data" / "worldIndicesBootstrap.json").read_text())
 
     stocks = [i for i in india["instruments"] if i["assetType"] == "Stock"]
-    assert len(stocks) == 10
+    assert len(stocks) == 33
     assert all(s["provider"] == "Yahoo Finance" and s["currency"] == "INR" for s in stocks)
+    fmcg_ids = {s["id"] for s in stocks if s["watchlist"] == "FMCG Leaders"}
+    assert {"ITC_NS", "HINDUNILVR_NS", "NESTLEIND_NS", "BRITANNIA_NS"}.issubset(fmcg_ids)
+    itc = next(s for s in stocks if s["id"] == "ITC_NS")
+    assert "NIFTY_FMCG" in itc.get("seriesByBenchmark", {})
 
     etf_ids = {i["id"] for i in india["instruments"] if i["assetType"] == "ETF"}
     assert {"GOLD_BEES", "SILVER_BEES"}.issubset(etf_ids)
