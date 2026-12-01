@@ -16,7 +16,7 @@ export const DEFAULT_SELECTED_IDS = [
 export const DEFAULT_IDS_BY_TYPE: Record<AssetType, string[]> = {
   Index: DEFAULT_SELECTED_IDS,
   Stock: ['HDFCBANK_NS', 'BHARTIARTL_NS', 'ICICIBANK_NS', 'RELIANCE_NS'],
-  ETF: ['GOLD_BEES'],
+  ETF: ['GOLD_BEES', 'SILVER_BEES'],
 };
 
 export const WORLD_DEFAULT_IDS_BY_TYPE: Record<AssetType, string[]> = {

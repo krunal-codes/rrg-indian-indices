@@ -275,13 +275,17 @@ def _fetch_official_index(index_name: str, start: pd.Timestamp = HISTORY_START) 
     return combined[~combined.index.duplicated(keep="last")].sort_index().rename(index_name)
 
 
-def _fetch_gold(start: pd.Timestamp = HISTORY_START) -> pd.Series:
+def _fetch_yahoo_etf(
+    symbol: str,
+    col_name: str,
+    start: pd.Timestamp = HISTORY_START,
+) -> pd.Series:
     try:
         import yfinance as yf  # type: ignore
 
         yf.set_tz_cache_location(str(ENGINE_ROOT / ".yf-cache"))
         raw = yf.download(
-            "GOLDBEES.NS",
+            symbol,
             period="10y",
             interval="1d",
             auto_adjust=True,
@@ -296,15 +300,15 @@ def _fetch_gold(start: pd.Timestamp = HISTORY_START) -> pd.Series:
             close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
             close = close[~close.index.duplicated(keep="last")].sort_index()
             if pd.isna(close.iloc[-1]):
-                last_px = yf.Ticker("GOLDBEES.NS").fast_info.get("lastPrice")
+                last_px = yf.Ticker(symbol).fast_info.get("lastPrice")
                 if last_px and float(last_px) > 0:
                     close.iloc[-1] = float(last_px)
             close = close.dropna()
-            return close.loc[close.index >= start].astype(float).rename("GOLD_BEES")
+            return close.loc[close.index >= start].astype(float).rename(col_name)
     except Exception:
         pass
 
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/GOLDBEES.NS"
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
     resp = requests.get(
         url,
         params={"range": "10y", "interval": "1d"},
@@ -316,9 +320,13 @@ def _fetch_gold(start: pd.Timestamp = HISTORY_START) -> pd.Series:
     timestamps = result["timestamp"]
     closes = result["indicators"]["adjclose"][0]["adjclose"] if "adjclose" in result["indicators"] else result["indicators"]["quote"][0]["close"]
     dates = pd.to_datetime(timestamps, unit="s").tz_localize(None).normalize()
-    series = pd.Series(closes, index=dates, dtype=float, name="GOLD_BEES").dropna()
+    series = pd.Series(closes, index=dates, dtype=float, name=col_name).dropna()
     series = series[~series.index.duplicated(keep="last")].sort_index()
     return series.loc[series.index >= start]
+
+
+def _fetch_gold(start: pd.Timestamp = HISTORY_START) -> pd.Series:
+    return _fetch_yahoo_etf("GOLDBEES.NS", "GOLD_BEES", start=start)
 
 
 def _fetch_india_stocks(start: pd.Timestamp = HISTORY_START) -> pd.DataFrame:
@@ -407,14 +415,20 @@ def refresh_official_prices() -> tuple[pd.DataFrame, list[str]]:
             except Exception as exc:
                 errors.append(f"{name}: {exc}")
 
-    try:
-        gold = _fetch_gold()
-        if not gold.empty:
-            series["GOLD_BEES"] = gold
-        else:
-            errors.append("Gold BeES: empty response")
-    except Exception as exc:
-        errors.append(f"Gold BeES: {exc}")
+    yahoo_symbols = cfg.get("yahoo_symbols", {})
+    for alt_name in cfg["groups"].get("Alternative Assets", []):
+        col_name = slug_ticker(alt_name)
+        sym = yahoo_symbols.get(alt_name)
+        if not sym:
+            continue
+        try:
+            etf_s = _fetch_yahoo_etf(sym, col_name)
+            if not etf_s.empty:
+                series[col_name] = etf_s
+            else:
+                errors.append(f"{alt_name}: empty response")
+        except Exception as exc:
+            errors.append(f"{alt_name}: {exc}")
 
     if bench_ticker not in series or series[bench_ticker].empty:
         raise RuntimeError("Official NSE benchmark download failed: " + "; ".join(errors[:5]))
@@ -438,20 +452,37 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
     cfg = parse_markets_yaml(ENGINE_ROOT / "config" / "markets.yaml")
     if daily is None:
         daily = pd.read_csv(CACHE_PATH, parse_dates=["date"], index_col="date").sort_index()
+    yahoo_symbols = cfg.get("yahoo_symbols", {})
+    alt_updated = False
+    for alt_name in cfg["groups"].get("Alternative Assets", []):
+        col_name = slug_ticker(alt_name)
+        sym = yahoo_symbols.get(alt_name)
+        if sym and (col_name not in daily.columns or daily[col_name].dropna().empty):
+            try:
+                etf_s = _fetch_yahoo_etf(sym, col_name)
+                if not etf_s.empty:
+                    daily[col_name] = etf_s.reindex(daily.index)
+                    alt_updated = True
+            except Exception:
+                pass
+    if alt_updated and CACHE_PATH.exists():
+        tmp_path = CACHE_PATH.with_suffix(".tmp.gz")
+        daily.to_csv(tmp_path, compression="gzip")
+        tmp_path.replace(CACHE_PATH)
     stocks_daily = _load_or_fetch_stocks()
     combined_daily = daily.join(stocks_daily, how="left") if not stocks_daily.empty else daily
 
     benchmark_meta = cfg["benchmark"]
     benchmark_col = benchmark_meta["ticker"]
-    yahoo_symbols = cfg.get("yahoo_symbols", {})
 
     markets: list[dict] = []
+    alt_tickers = {slug_ticker(n) for n in cfg["groups"].get("Alternative Assets", [])}
     for group_name, names in cfg["groups"].items():
         for name in names:
             ticker = slug_ticker(name)
             if ticker in combined_daily.columns:
                 asset_type = "ETF" if group_name == "Alternative Assets" else "Index"
-                is_yahoo = ticker == "GOLD_BEES"
+                is_yahoo = ticker in alt_tickers
                 markets.append({
                     "name": name,
                     "ticker": ticker,

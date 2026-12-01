@@ -73,6 +73,9 @@ def test_generated_bootstraps_have_real_metadata_and_no_nans():
     assert len(stocks) == 10
     assert all(s["provider"] == "Yahoo Finance" and s["currency"] == "INR" for s in stocks)
 
+    etf_ids = {i["id"] for i in india["instruments"] if i["assetType"] == "ETF"}
+    assert {"GOLD_BEES", "SILVER_BEES"}.issubset(etf_ids)
+
     ai_cat = next(i for i in india["instruments"] if i["id"] == "NIFTY_AI_CATALYSTS")
     assert ai_cat["dataStatus"] == "short_window"
 
