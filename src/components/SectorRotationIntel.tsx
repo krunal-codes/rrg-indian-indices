@@ -144,7 +144,9 @@ export const SectorRotationIntel: React.FC<{
         <span className="basis-pill">Regime: {mc.regimeLabel}</span>
         <span className="basis-pill">Nifty 500: {mc.marketPhase}</span>
         {mc.indiaVix !== null && <span className="basis-pill">India VIX: {mc.indiaVix}</span>}
+        {mc.usVix !== null && <span className="basis-pill">US VIX: {mc.usVix}</span>}
         {mc.usdInr !== null && <span className="basis-pill">USD/INR: {mc.usdInr}</span>}
+        {mc.brentCrude !== null && <span className="basis-pill">Brent: ${mc.brentCrude}</span>}
         {mc.nseFiiNetCr !== null && (
           <span className="basis-pill">
             NSE Cash FII: {fmtInrCr(mc.nseFiiNetCr)} Cr · DII: {fmtInrCr(mc.nseDiiNetCr)} Cr
@@ -154,6 +156,25 @@ export const SectorRotationIntel: React.FC<{
           External checks (Sharpely / Trendlyne): {rot.externalChecks.join(' · ')}
         </span>
       </div>
+
+      {/* Live Risk-On vs Risk-Off Rotation Character Comparison */}
+      {rot.rotationCharacter && (
+        <div className="rot-char-grid">
+          <div className="rot-char-box">
+            <span className="regime-kicker">Cyclical Risk-On Pulse (Mid / Smallcap)</span>
+            <p>{rot.rotationCharacter.cyclicalSummary}</p>
+          </div>
+          <div className="rot-char-box">
+            <span className="regime-kicker">Defensive &amp; Safe-Haven Pulse (FMCG / Metals)</span>
+            <p>{rot.rotationCharacter.defensiveSummary}</p>
+          </div>
+          <div className="rot-char-box verdict">
+            <span className="regime-kicker">Detected Rotation Character</span>
+            <strong>{rot.rotationCharacter.label}</strong>
+            <p style={{ marginTop: 3 }}>{rot.rotationCharacter.note}</p>
+          </div>
+        </div>
+      )}
 
       {filteredRows.length === 0 ? (
         <div className="empty-state" style={{ marginTop: 10 }}>

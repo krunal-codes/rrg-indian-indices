@@ -2191,6 +2191,39 @@ body {
 .rotation-table tbody td {
   padding: 8px 8px;
 }
+.rot-char-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+.rot-char-box {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #f8fafc;
+}
+.rot-char-box p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #334155;
+}
+.rot-char-box.verdict {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+.rot-char-box.verdict strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: #0f172a;
+}
+@media (max-width: 1100px) {
+  .rot-char-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .rotation-intel-head {
   display: flex;
   justify-content: space-between;

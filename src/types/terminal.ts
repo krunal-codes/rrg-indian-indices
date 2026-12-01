@@ -85,8 +85,15 @@ export interface RotationIntelligencePayload {
     indiaVix: number | null;
     usVix: number | null;
     usdInr: number | null;
+    brentCrude: number | null;
     nseFiiNetCr: number | null;
     nseDiiNetCr: number | null;
+  };
+  rotationCharacter?: {
+    label: string;
+    cyclicalSummary: string;
+    defensiveSummary: string;
+    note: string;
   };
   sectors: SectorRotationRow[];
 }

@@ -595,6 +595,7 @@ def _compute_rotation_intelligence(
     india_vix: float | None,
     us_vix: float | None,
     usd_inr: float | None,
+    brent_crude: float | None,
     fii_net_cr: float | None,
     dii_net_cr: float | None,
 ) -> dict | None:
@@ -725,6 +726,43 @@ def _compute_rotation_intelligence(
         )
     )
 
+    by_id = {r["id"]: r for r in rows}
+    mid = by_id.get("NIFTY_MIDCAP_150")
+    sml = by_id.get("NIFTY_SMALLCAP_250")
+    fmcg = by_id.get("NIFTY_FMCG")
+    gold = by_id.get("GOLD_BEES")
+    silver = by_id.get("SILVER_BEES")
+
+    cyclical_ids = ["NIFTY_AUTO", "NIFTY_METAL", "NIFTY_REALTY", "NIFTY_BANK", "NIFTY_INDIA_MANUFACTURING", "NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250"]
+    defensive_ids = ["NIFTY_FMCG", "NIFTY_PHARMA", "GOLD_BEES", "SILVER_BEES"]
+    cyc_ne = sum(1 for cid in cyclical_ids if cid in by_id and 0.0 <= by_id[cid]["headingDeg"] <= 90.0)
+    def_ne = sum(1 for did in defensive_ids if did in by_id and 0.0 <= by_id[did]["headingDeg"] <= 90.0)
+    sml_in_lag = sml is not None and sml["quadrant"] == "Lagging"
+    def_leading_or_impr = sum(1 for did in defensive_ids if did in by_id and by_id[did]["quadrant"] in ("Leading", "Improving"))
+
+    if cyc_ne >= 3 and not sml_in_lag and (sml is None or (sml.get("pctAbove200Dma") or 0) >= 55):
+        rot_char_label = "Risk-On Cyclical Leadership"
+    elif (def_ne >= 2 or def_leading_or_impr >= 2) and (sml_in_lag or (us_vix is not None and us_vix >= 20.0)):
+        rot_char_label = "Defensive / Risk-Off Rotation"
+    elif def_ne >= 1 and sml_in_lag:
+        rot_char_label = "Selective Defensive Lean (Mixed Tape)"
+    else:
+        rot_char_label = "Mixed / Balanced Rotation"
+
+    cyc_bits = []
+    if mid:
+        cyc_bits.append(f"Midcap 150 {mid['quadrant']} ({mid['headingDeg']:.0f}° {mid['compass']})")
+    if sml:
+        b200_s = f", {sml['pctAbove200Dma']:.0f}% >200D" if sml.get("pctAbove200Dma") is not None else ""
+        cyc_bits.append(f"Smallcap 250 {sml['transition']} ({sml['headingDeg']:.0f}° {sml['compass']}{b200_s})")
+    def_bits = []
+    if fmcg:
+        def_bits.append(f"FMCG {fmcg['quadrant']} ({fmcg['headingDeg']:.0f}° {fmcg['compass']})")
+    if gold:
+        def_bits.append(f"Gold BeES {gold['quadrant']} ({gold['headingDeg']:.0f}° {gold['compass']})")
+    if silver:
+        def_bits.append(f"Silver BeES {silver['quadrant']} ({silver['headingDeg']:.0f}° {silver['compass']})")
+
     return {
         "benchmark": "NIFTY 50",
         "methodology": "Independent RRG-style approximation (10/30 SMA RS-Ratio, 9 SMA RS-Momentum vs Nifty 50; completed weekly bars only; North = 0 deg clockwise). Relative strength ≠ verified institutional flow.",
@@ -740,8 +778,15 @@ def _compute_rotation_intelligence(
             "indiaVix": india_vix,
             "usVix": us_vix,
             "usdInr": usd_inr,
+            "brentCrude": brent_crude,
             "nseFiiNetCr": fii_net_cr,
             "nseDiiNetCr": dii_net_cr,
+        },
+        "rotationCharacter": {
+            "label": rot_char_label,
+            "cyclicalSummary": " · ".join(cyc_bits) or "Cyclicals neutral",
+            "defensiveSummary": " · ".join(def_bits) or "Defensives neutral",
+            "note": "The same RRG formation carries different implications depending on risk appetite — compare Cyclical/Smallcap leadership vs Defensive/Gold demand alongside VIX & breadth before acting.",
         },
         "sectors": rows,
     }
@@ -983,6 +1028,7 @@ def main() -> None:
         india_vix=indian_stress[0]["value"] if indian_stress and indian_stress[0]["id"] == "INDIAVIX" else None,
         us_vix=round(vix_v, 2) if "^VIX" in mkt_hist else None,
         usd_inr=round(float(mkt_hist["INR=X"].iloc[-1]), 2) if "INR=X" in mkt_hist else None,
+        brent_crude=round(float(mkt_hist["BZ=F"].iloc[-1]), 2) if "BZ=F" in mkt_hist else None,
         fii_net_cr=latest_fii["netValueCr"] if latest_fii else None,
         dii_net_cr=latest_dii["netValueCr"] if latest_dii else None,
     )
