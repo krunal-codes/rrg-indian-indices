@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import type { RrgInstrument, RrgPoint, Timeframe } from '../types/rrg';
-import { resolveSeriesWindow } from '../types/rrg';
+import { pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
 
 interface RrgChartProps {
   instruments: RrgInstrument[];
@@ -107,11 +107,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const visibleSeries = useMemo(() => {
-    const refSeries = instruments[0]?.series[timeframe];
-    const refEndDate =
-      refSeries && refSeries.length > 0
-        ? refSeries[Math.min(windowEndIndex, refSeries.length - 1)]?.date
-        : undefined;
+    const refEndDate = pickReferenceEndDate(instruments, timeframe, windowEndIndex);
 
     return instruments
       .filter((inst) => visibleIds.has(inst.id))

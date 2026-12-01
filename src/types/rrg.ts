@@ -82,9 +82,36 @@ export function getQuadrant(rsRatio: number, rsMomentum: number): Quadrant {
   return 'Improving';
 }
 
+const MONTH_INDEX: Record<string, number> = {
+  Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+  Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11,
+};
+
+export function parseRrgDateMs(label: string): number | null {
+  const m = /^(\d{1,2})(?:st|nd|rd|th)\s+([A-Za-z]{3})\s+(\d{4})$/.exec(label.trim());
+  if (!m) return null;
+  const mon = MONTH_INDEX[m[2]];
+  if (mon === undefined) return null;
+  return Date.UTC(Number(m[3]), mon, Number(m[1]));
+}
+
+export function pickReferenceEndDate(
+  instruments: RrgInstrument[],
+  timeframe: Timeframe,
+  windowEndIndex: number,
+): string | undefined {
+  let longest: RrgPoint[] = [];
+  for (const inst of instruments) {
+    const s = inst.series[timeframe] ?? [];
+    if (s.length > longest.length) longest = s;
+  }
+  if (longest.length === 0) return undefined;
+  return longest[Math.min(windowEndIndex, longest.length - 1)]?.date;
+}
+
 /**
- * Aligns any series slice to a common reference end date so mixed-length
- * histories never display mismatched dates across chart, table, and sidebar.
+ * Aligns any series slice to a common reference end date chronologically so
+ * shorter-history series never teleport to future dates before they begin.
  */
 export function resolveSeriesWindow<T extends { date: string }>(
   series: T[],
@@ -95,11 +122,29 @@ export function resolveSeriesWindow<T extends { date: string }>(
   if (series.length === 0) {
     return { slice: [], endPoint: undefined, startPoint: undefined };
   }
-  const matchedIdx = refEndDate
-    ? series.findIndex((p) => p.date === refEndDate)
-    : -1;
-  const endIdx =
-    matchedIdx >= 0 ? matchedIdx : Math.min(windowEndIndex, series.length - 1);
+  let endIdx = -1;
+  if (refEndDate) {
+    endIdx = series.findIndex((p) => p.date === refEndDate);
+    if (endIdx < 0) {
+      const refMs = parseRrgDateMs(refEndDate);
+      if (refMs !== null) {
+        for (let i = series.length - 1; i >= 0; i--) {
+          const pMs = parseRrgDateMs(series[i].date);
+          if (pMs !== null && pMs <= refMs) {
+            endIdx = i;
+            break;
+          }
+        }
+        if (endIdx < 0) {
+          return { slice: [], endPoint: undefined, startPoint: undefined };
+        }
+      } else {
+        endIdx = Math.min(windowEndIndex, series.length - 1);
+      }
+    }
+  } else {
+    endIdx = Math.min(windowEndIndex, series.length - 1);
+  }
   const startIdx = Math.max(0, endIdx - tailLength);
   const slice = series.slice(startIdx, endIdx + 1);
   return {

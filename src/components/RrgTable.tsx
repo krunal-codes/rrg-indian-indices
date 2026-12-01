@@ -8,7 +8,7 @@ import type {
   RrgUniverse,
   Timeframe,
 } from '../types/rrg';
-import { getQuadrant, resolveSeriesWindow } from '../types/rrg';
+import { getQuadrant, pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
 import { IndiaFlag } from './IndiaFlag';
 
 interface RrgTableProps {
@@ -77,11 +77,10 @@ export const RrgTable: React.FC<RrgTableProps> = ({
   const [sortDir, setSortDir] = useState<SortDir>('none');
   const [statusMessage, setStatusMessage] = useState('');
 
-  const refEndDate = useMemo(() => {
-    const refSeries = instruments[0]?.series[timeframe];
-    if (!refSeries || refSeries.length === 0) return undefined;
-    return refSeries[Math.min(windowEndIndex, refSeries.length - 1)]?.date;
-  }, [instruments, timeframe, windowEndIndex]);
+  const refEndDate = useMemo(
+    () => pickReferenceEndDate(instruments, timeframe, windowEndIndex),
+    [instruments, timeframe, windowEndIndex],
+  );
 
   const rows = useMemo(() => {
     const mapped = instruments
@@ -329,6 +328,42 @@ export const RrgTable: React.FC<RrgTableProps> = ({
               </tr>
             );
           })}
+
+          {/* Unavailable / not yet launched at selected historical date */}
+          {instruments
+            .filter((inst) => {
+              const s = inst.series[timeframe];
+              return s.length > 0 && !resolveSeriesWindow(s, windowEndIndex, tailLength, refEndDate).endPoint;
+            })
+            .map((inst) => (
+              <tr key={`${inst.id}-unavail`} className="row-benchmark">
+                <td className="col-check">
+                  <input
+                    type="checkbox"
+                    aria-label={`Toggle ${inst.name}`}
+                    checked={checkedIds.has(inst.id)}
+                    onChange={() => onToggleOne(inst.id)}
+                  />
+                </td>
+                <th scope="row" className="col-name">
+                  <div className="name-cell">
+                    {inst.flag ? (
+                      <span className="emoji-flag" aria-hidden="true">{inst.flag}</span>
+                    ) : (
+                      <IndiaFlag size={18} />
+                    )}
+                    <span>{inst.name}</span>
+                  </div>
+                </th>
+                <td className="col-num muted-dash">—</td>
+                <td className="col-num muted-dash">—</td>
+                <td className="col-num transition-cell">
+                  Starts {inst.series[timeframe][0]?.date}
+                </td>
+                <td className="col-num muted-dash">—</td>
+                <td className="col-num muted-dash">—</td>
+              </tr>
+            ))}
 
           {/* Benchmark summary row */}
           <tr className="row-benchmark">

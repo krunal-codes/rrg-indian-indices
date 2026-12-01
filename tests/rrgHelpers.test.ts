@@ -50,3 +50,19 @@ test('generated terminal JSON payloads pass structural & quadrant invariants', (
     }
   }
 });
+
+test('resolveSeriesWindow does not jump short series into future before start date (Feb vs Mar 2025)', () => {
+  const silverMonthly = [
+    { date: '31st Mar 2025', price: 97.6 },
+    { date: '30th Apr 2025', price: 91.62 },
+    { date: '30th Nov 2026', price: 147.49 },
+  ];
+  const feb = resolveSeriesWindow(silverMonthly, 36, 12, '28th Feb 2025');
+  assert.equal(feb.slice.length, 0);
+  assert.equal(feb.endPoint, undefined);
+
+  const mar = resolveSeriesWindow(silverMonthly, 37, 12, '31st Mar 2025');
+  assert.equal(mar.slice.length, 1);
+  assert.equal(mar.endPoint?.date, '31st Mar 2025');
+  assert.equal(mar.endPoint?.price, 97.6);
+});

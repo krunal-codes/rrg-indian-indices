@@ -32,7 +32,7 @@ import type {
   Timeframe,
   ZoneFilter,
 } from './types/rrg';
-import { getQuadrant, resolveSeriesWindow } from './types/rrg';
+import { getQuadrant, pickReferenceEndDate, resolveSeriesWindow } from './types/rrg';
 
 const DISTINCT_PALETTE = [
   '#1677ff', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
@@ -222,9 +222,13 @@ export function App() {
   }, [activeInstruments, selectedIds]);
 
   const maxWindowIndex = useMemo(() => {
-    const refInst = selectedInstruments[0] ?? activeInstruments[0];
-    const len = refInst?.series[timeframe]?.length ?? 100;
-    return Math.max(1, len - 1);
+    const pool = selectedInstruments.length > 0 ? selectedInstruments : activeInstruments;
+    let maxLen = 1;
+    for (const inst of pool) {
+      const len = inst.series[timeframe]?.length ?? 0;
+      if (len > maxLen) maxLen = len;
+    }
+    return Math.max(1, maxLen - 1);
   }, [selectedInstruments, activeInstruments, timeframe]);
 
   useEffect(() => {
@@ -234,9 +238,11 @@ export function App() {
   const effectiveWindowEndIndex = Math.min(windowEndIndex, maxWindowIndex);
 
   const currentEndDate = useMemo(() => {
-    const refInst = selectedInstruments[0] ?? activeInstruments[0];
-    const s = refInst.series[timeframe];
-    return s[Math.min(effectiveWindowEndIndex, s.length - 1)]?.date ?? bootstrap.asOfDate;
+    const pool = selectedInstruments.length > 0 ? selectedInstruments : activeInstruments;
+    return (
+      pickReferenceEndDate(pool, timeframe, effectiveWindowEndIndex) ??
+      bootstrap.asOfDate
+    );
   }, [selectedInstruments, activeInstruments, timeframe, effectiveWindowEndIndex, bootstrap.asOfDate]);
 
   const zoneFilteredInstruments = useMemo(() => {

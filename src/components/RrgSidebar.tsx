@@ -8,7 +8,7 @@ import type {
   RrgUniverse,
   Timeframe,
 } from '../types/rrg';
-import { getQuadrant, resolveSeriesWindow } from '../types/rrg';
+import { getQuadrant, pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
 import { IndiaFlag } from './IndiaFlag';
 
 interface RrgSidebarProps {
@@ -283,24 +283,25 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         {/* Selected Symbols Pills */}
         <div className="selected-pills">
           {selectedInstruments.map((inst) => {
-            const refSeries = selectedInstruments[0]?.series[timeframe];
-            const refEndDate =
-              refSeries && refSeries.length > 0
-                ? refSeries[Math.min(windowEndIndex, refSeries.length - 1)]?.date
-                : undefined;
+            const refEndDate = pickReferenceEndDate(
+              selectedInstruments,
+              timeframe,
+              windowEndIndex,
+            );
             const { endPoint: pt } = resolveSeriesWindow(
               inst.series[timeframe],
               windowEndIndex,
               0,
               refEndDate,
             );
-            if (!pt) return null;
-            const quadrant = getQuadrant(pt.rsRatio, pt.rsMomentum);
+            const quadrant = pt ? getQuadrant(pt.rsRatio, pt.rsMomentum) : null;
+            const firstDate = inst.series[timeframe]?.[0]?.date;
 
             return (
               <div
                 key={inst.id}
-                className={`symbol-pill ${QUADRANT_PILL_CLASS[quadrant]}`}
+                className={`symbol-pill ${quadrant ? QUADRANT_PILL_CLASS[quadrant] : ''}`}
+                title={!pt && firstDate ? `RRG history starts ${firstDate}` : undefined}
               >
                 <button
                   type="button"
@@ -317,7 +318,10 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 ) : (
                   <IndiaFlag size={18} />
                 )}
-                <span className="pill-name">{inst.name}</span>
+                <span className="pill-name">
+                  {inst.name}
+                  {!pt && firstDate ? ` (starts ${firstDate})` : ''}
+                </span>
               </div>
             );
           })}
