@@ -56,7 +56,8 @@ const Breadth4WTrend: React.FC<{
   latest: number;
   pts?: { date: string; pct: number }[];
   delta4w?: number | null;
-}> = ({ latest, pts, delta4w }) => {
+  labelPrefix?: string;
+}> = ({ latest, pts, delta4w, labelPrefix = 'Weekly' }) => {
   const series = pts && pts.length > 0 ? pts : [{ date: 'Latest', pct: latest }];
   const d =
     delta4w !== undefined && delta4w !== null
@@ -88,7 +89,7 @@ const Breadth4WTrend: React.FC<{
   const svgH = 26;
 
   return (
-    <div className="rot-breadth-4w" title={`Weekly >200D Breadth: ${tooltip}`}>
+    <div className="rot-breadth-4w" title={`${labelPrefix} >200D Breadth: ${tooltip}`}>
       <svg
         width={svgW}
         height={svgH}
@@ -300,7 +301,7 @@ export const SectorRotationIntel: React.FC<{
             <tr>
               <th>Sector / Asset</th>
               <th>{isMonthly ? 'Monthly Status' : 'Weekly Status'}</th>
-              <th style={{ minWidth: 190 }}>Breadth (4W &gt;200D)</th>
+              <th style={{ minWidth: 190 }}>{isMonthly ? 'Breadth (4M >200D)' : 'Breadth (4W >200D)'}</th>
               <th>{isMonthly ? '1M / 3M Return' : '4W Return'}</th>
               <th>Verified NSDL FPI</th>
             </tr>
@@ -351,11 +352,12 @@ export const SectorRotationIntel: React.FC<{
                   </td>
 
                   <td>
-                    {row.pctAbove200Dma !== null ? (
+                    {(isMonthly ? (row.pctAbove200DmaMonthly ?? row.pctAbove200Dma) : row.pctAbove200Dma) !== null ? (
                       <Breadth4WTrend
-                        latest={row.pctAbove200Dma}
-                        pts={row.pctAbove200Dma4w}
-                        delta4w={row.pctAbove200DmaDelta4w}
+                        latest={(isMonthly ? (row.pctAbove200DmaMonthly ?? row.pctAbove200Dma) : row.pctAbove200Dma) as number}
+                        pts={isMonthly ? (row.pctAbove200Dma4m ?? row.pctAbove200Dma4w) : row.pctAbove200Dma4w}
+                        delta4w={isMonthly ? (row.pctAbove200DmaDelta4m ?? row.pctAbove200DmaDelta4w) : row.pctAbove200DmaDelta4w}
+                        labelPrefix={isMonthly ? 'Monthly' : 'Weekly'}
                       />
                     ) : (
                       <span className="rot-submeta">Single-Asset ETF</span>

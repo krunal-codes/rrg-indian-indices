@@ -68,6 +68,9 @@ export interface SectorRotationRow {
   pctAbove200Dma: number | null;
   pctAbove200Dma4w?: { date: string; pct: number }[];
   pctAbove200DmaDelta4w?: number | null;
+  pctAbove200DmaMonthly?: number | null;
+  pctAbove200Dma4m?: { date: string; pct: number }[];
+  pctAbove200DmaDelta4m?: number | null;
   equalWeight4wPct: number | null;
   capWeight4wPct: number | null;
   equalVsCap4wPct: number | null;

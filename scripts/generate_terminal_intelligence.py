@@ -40,15 +40,11 @@ INDIA_BOOTSTRAP_JSON = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
 
 INDEX_TO_INDUSTRIES: dict[str, list[str]] = {
     "NIFTY_FMCG": ["Fast Moving Consumer Goods"],
-    "NIFTY_BANK": ["Financial Services"],
     "NIFTY_FINANCIAL_SERVICES": ["Financial Services"],
-    "NIFTY_PRIVATE_BANK": ["Financial Services"],
-    "NIFTY_PSU_BANK": ["Financial Services"],
-    "NIFTY_NBFC": ["Financial Services"],
-    "NIFTY_INSURANCE": ["Financial Services"],
+    "NIFTY_FINANCIAL_SERVICES_25_50": ["Financial Services"],
     "NIFTY_IT": ["Information Technology"],
-    "NIFTY_PHARMA": ["Healthcare"],
     "NIFTY_HEALTHCARE": ["Healthcare"],
+    "NIFTY500_HEALTHCARE": ["Healthcare"],
     "NIFTY_AUTO": ["Automobile and Auto Components"],
     "NIFTY_CAPITAL_GOODS": ["Capital Goods"],
     "NIFTY_INDIA_MANUFACTURING": ["Capital Goods", "Automobile and Auto Components"],
@@ -58,6 +54,7 @@ INDEX_TO_INDUSTRIES: dict[str, list[str]] = {
     "NIFTY_ENERGY": ["Oil Gas & Consumable Fuels", "Power"],
     "NIFTY_POWER": ["Power"],
     "NIFTY_REALTY": ["Realty"],
+    "NIFTY_REITS_REALTY": ["Realty"],
     "NIFTY_CONSUMER_DURABLES": ["Consumer Durables"],
     "NIFTY_CONSUMER_SERVICES": ["Consumer Services"],
     "NIFTY_INDIA_CONSUMPTION": ["Fast Moving Consumer Goods", "Consumer Services", "Consumer Durables"],
@@ -67,6 +64,24 @@ INDEX_TO_INDUSTRIES: dict[str, list[str]] = {
     "NIFTY_INFRASTRUCTURE": ["Construction", "Capital Goods", "Power"],
     "NIFTY_MEDIA": ["Media Entertainment & Publication"],
     "NIFTY_SERVICES_SECTOR": ["Services", "Financial Services", "Information Technology"],
+    "NIFTY_COMMERCIAL_TRANSPORT_SERVICES": ["Services"],
+}
+
+PSU_BANK_SYMBOLS = {
+    "BANKBARODA.NS", "BANKINDIA.NS", "MAHABANK.NS", "CANBK.NS", "CENTRALBK.NS",
+    "IDBI.NS", "INDIANB.NS", "IOB.NS", "J&KBANK.NS", "PNB.NS", "SBIN.NS",
+    "UCOBANK.NS", "UNIONBANK.NS",
+}
+
+INDEX_TO_SUB_INDUSTRIES: dict[str, list[str]] = {
+    "NIFTY_BANK": ["Banks - Regional"],
+    "NIFTY_INSURANCE": ["Insurance - Life", "Insurance - Diversified", "Insurance - Property & Casualty", "Insurance Brokers"],
+    "NIFTY_HOUSING_FINANCE": ["Mortgage Finance"],
+    "NIFTY_NBFC": ["Credit Services", "Mortgage Finance", "Asset Management", "Capital Markets", "Financial Data & Stock Exchanges"],
+    "NIFTY_FINANCIAL_SERVICES_EX_BANK": ["Credit Services", "Mortgage Finance", "Asset Management", "Capital Markets", "Financial Data & Stock Exchanges", "Insurance - Life", "Insurance - Diversified", "Insurance - Property & Casualty", "Insurance Brokers"],
+    "NIFTY_PHARMA": ["Drug Manufacturers - Specialty & Generic", "Drug Manufacturers - General", "Biotechnology"],
+    "NIFTY_HOSPITALS": ["Medical Care Facilities", "Diagnostics & Research"],
+    "NIFTY_RETAIL": ["Discount Stores", "Department Stores", "Specialty Retail", "Apparel Retail", "Internet Retail"],
 }
 
 MARKET_CAP_TO_LIST: dict[str, Path] = {
@@ -613,7 +628,10 @@ def _compute_rotation_intelligence(
     above200_mat = pd.DataFrame()
     valid200_mat = pd.DataFrame()
     snap_4w_dates: list[pd.Timestamp] = []
+    snap_4m_dates: list[pd.Timestamp] = []
     industry_syms: dict[str, list[str]] = {}
+    sub_industry_syms: dict[str, list[str]] = {}
+    midsmall_syms: set[str] = set()
     if STOCKS_500_CACHE.exists() and (CONSTITUENTS_DIR / "nifty500_constituents.csv").exists():
         df_stocks = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
         dfc = pd.read_csv(CONSTITUENTS_DIR / "nifty500_constituents.csv")
@@ -621,28 +639,58 @@ def _compute_rotation_intelligence(
             syms = [f"{str(s).strip()}.NS" for s in grp["Symbol"].dropna().tolist() if f"{str(s).strip()}.NS" in df_stocks.columns]
             if syms:
                 industry_syms[str(ind_name)] = syms
+        if "SubIndustry" in dfc.columns:
+            for sub_name, grp in dfc.groupby("SubIndustry"):
+                syms = [f"{str(s).strip()}.NS" for s in grp["Symbol"].dropna().tolist() if f"{str(s).strip()}.NS" in df_stocks.columns]
+                if syms:
+                    sub_industry_syms[str(sub_name).strip()] = syms
+        for cap_id in ("NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250"):
+            cap_csv = MARKET_CAP_TO_LIST.get(cap_id)
+            if cap_csv and cap_csv.exists():
+                dfc_cap = pd.read_csv(cap_csv)
+                midsmall_syms.update(
+                    f"{str(s).strip()}.NS"
+                    for s in dfc_cap["Symbol"].dropna().tolist()
+                    if f"{str(s).strip()}.NS" in df_stocks.columns
+                )
 
-        # Precompute 200-DMA breadth at the 4 latest completed Friday weekly bars
+        # Precompute 200-DMA breadth at the 4 latest completed Friday weekly bars and 4 latest completed month-end bars
         sma200_mat = df_stocks.rolling(200, min_periods=200).mean()
         above200_mat = df_stocks > sma200_mat
         valid200_mat = sma200_mat.notna()
         ref_completed_ts: pd.Timestamp | None = None
+        ref_completed_m_ts: pd.Timestamp | None = None
         for inst0 in boot.get("instruments", []):
             w0 = [p for p in inst0.get("seriesByBenchmark", {}).get("NIFTY_50", {}).get("weekly", []) if not p.get("isPartial")]
-            if w0:
+            if w0 and ref_completed_ts is None:
                 dt_clean = re.sub(r"(\d+)(st|nd|rd|th)", r"\1", str(w0[-1].get("date", "")))
                 try:
                     ref_completed_ts = pd.Timestamp(dt_clean)
-                    break
                 except Exception:
                     pass
+            m0 = [p for p in inst0.get("seriesByBenchmark", {}).get("NIFTY_50", {}).get("monthly", []) if not p.get("isPartial")]
+            if m0 and ref_completed_m_ts is None:
+                dt_clean_m = re.sub(r"(\d+)(st|nd|rd|th)", r"\1", str(m0[-1].get("date", "")))
+                try:
+                    ref_completed_m_ts = pd.Timestamp(dt_clean_m)
+                except Exception:
+                    pass
+            if ref_completed_ts is not None and ref_completed_m_ts is not None:
+                break
         if ref_completed_ts is None:
             ref_completed_ts = pd.Timestamp(df_stocks.index[-1])
+        if ref_completed_m_ts is None:
+            ref_completed_m_ts = pd.Timestamp(df_stocks.index[-1])
         w_fris = [d for d in df_stocks.resample("W-FRI").last().dropna(how="all").index if d <= ref_completed_ts][-4:]
         for fdt in w_fris:
             le_dates = df_stocks.index[df_stocks.index <= fdt]
             if len(le_dates):
                 snap_4w_dates.append(pd.Timestamp(le_dates[-1]))
+        m_ends = [d for d in df_stocks.resample("ME").last().dropna(how="all").index if d <= ref_completed_m_ts][-4:]
+        for mdt in m_ends:
+            le_dates = df_stocks.index[df_stocks.index <= mdt]
+            if len(le_dates):
+                snap_4m_dates.append(pd.Timestamp(le_dates[-1]))
 
     df_idx = pd.DataFrame()
     if INDIA_INDICES_CACHE.exists():
@@ -655,16 +703,36 @@ def _compute_rotation_intelligence(
             if rrg_id not in nsdl_by_rrg:
                 nsdl_by_rrg[rrg_id] = row
 
+    def _breadth_trail(snap_dates: list[pd.Timestamp], valid_cols: list[str]) -> tuple[list[dict] | None, float | None, float | None]:
+        if not snap_dates or not valid_cols:
+            return None, None, None
+        pts: list[dict] = []
+        for dt in snap_dates:
+            v_row = valid200_mat.loc[dt, valid_cols]
+            a_row = above200_mat.loc[dt, valid_cols]
+            cnt_d = int(v_row.sum())
+            if cnt_d > 0:
+                pct_d = round(float(a_row[v_row].sum()) / cnt_d * 100.0, 1)
+                pts.append({"date": format_sharpely_date(dt), "pct": pct_d})
+        if not pts:
+            return None, None, None
+        return pts, pts[-1]["pct"], round(pts[-1]["pct"] - pts[0]["pct"], 1)
+
     def sector_metrics(
         syms: list[str], cap_col: str
-    ) -> tuple[int | None, float | None, float | None, list[dict] | None, float | None, float | None, float | None, float | None]:
+    ) -> dict[str, Any]:
         if df_stocks.empty or not syms:
             cap_4w = None
             if cap_col in df_idx.columns:
                 sc = df_idx[cap_col].dropna()
                 if len(sc) > 20:
                     cap_4w = round((float(sc.iloc[-1]) / float(sc.iloc[-21]) - 1.0) * 100.0, 2)
-            return None, None, None, None, None, None, cap_4w, None
+            return {
+                "cnt": None, "p50": None, "p200": None,
+                "hist200_4w": None, "delta_4w": None,
+                "p200_m": None, "hist200_4m": None, "delta_4m": None,
+                "ew4w": None, "cap4w": cap_4w, "spread4w": None,
+            }
 
         valid_cols = [c for c in syms if c in df_stocks.columns]
         sub = df_stocks[valid_cols]
@@ -686,21 +754,10 @@ def _compute_rotation_intelligence(
         p50 = round((above50 / eval50) * 100.0, 1) if eval50 else None
         p200 = round((above200 / eval200) * 100.0, 1) if eval200 else None
 
-        hist_200: list[dict] | None = None
-        p200_delta_4w: float | None = None
-        if snap_4w_dates and valid_cols:
-            pts_4w: list[dict] = []
-            for dt in snap_4w_dates:
-                v_row = valid200_mat.loc[dt, valid_cols]
-                a_row = above200_mat.loc[dt, valid_cols]
-                cnt_w = int(v_row.sum())
-                if cnt_w > 0:
-                    pct_w = round(float(a_row[v_row].sum()) / cnt_w * 100.0, 1)
-                    pts_4w.append({"date": format_sharpely_date(dt), "pct": pct_w})
-            if pts_4w:
-                hist_200 = pts_4w
-                p200 = pts_4w[-1]["pct"]
-                p200_delta_4w = round(pts_4w[-1]["pct"] - pts_4w[0]["pct"], 1)
+        hist_200_4w, p200_w, p200_delta_4w = _breadth_trail(snap_4w_dates, valid_cols)
+        if p200_w is not None:
+            p200 = p200_w
+        hist_200_4m, p200_m, p200_delta_4m = _breadth_trail(snap_4m_dates, valid_cols)
 
         ew_4w = round(float(np.mean(ew_rets)), 2) if ew_rets else None
         cap_4w = None
@@ -709,7 +766,12 @@ def _compute_rotation_intelligence(
             if len(sc) > 20:
                 cap_4w = round((float(sc.iloc[-1]) / float(sc.iloc[-21]) - 1.0) * 100.0, 2)
         spread = round(ew_4w - cap_4w, 2) if (ew_4w is not None and cap_4w is not None) else None
-        return len(sub.columns), p50, p200, hist_200, p200_delta_4w, ew_4w, cap_4w, spread
+        return {
+            "cnt": len(sub.columns), "p50": p50, "p200": p200,
+            "hist200_4w": hist_200_4w, "delta_4w": p200_delta_4w,
+            "p200_m": p200_m, "hist200_4m": hist_200_4m, "delta_4m": p200_delta_4m,
+            "ew4w": ew_4w, "cap4w": cap_4w, "spread4w": spread,
+        }
 
     featured_caps = {"NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250"}
     featured_etfs = {"GOLD_BEES", "SILVER_BEES"}
@@ -735,12 +797,27 @@ def _compute_rotation_intelligence(
         if iid in MARKET_CAP_TO_LIST and MARKET_CAP_TO_LIST[iid].exists():
             dfc_cap = pd.read_csv(MARKET_CAP_TO_LIST[iid])
             syms = [f"{str(s).strip()}.NS" for s in dfc_cap["Symbol"].dropna().tolist() if f"{str(s).strip()}.NS" in df_stocks.columns]
+        elif iid == "NIFTY_PSU_BANK":
+            syms = [s for s in sub_industry_syms.get("Banks - Regional", []) if s in PSU_BANK_SYMBOLS]
+        elif iid == "NIFTY_PRIVATE_BANK":
+            syms = [s for s in sub_industry_syms.get("Banks - Regional", []) if s not in PSU_BANK_SYMBOLS]
+        elif iid == "NIFTY_MIDSMALL_HEALTHCARE":
+            syms = [s for s in industry_syms.get("Healthcare", []) if s in midsmall_syms]
+        elif iid == "NIFTY_MIDSMALL_FINANCIAL_SERVICES":
+            syms = [s for s in industry_syms.get("Financial Services", []) if s in midsmall_syms]
+        elif iid == "NIFTY_MIDSMALL_IT_TELECOM":
+            base = industry_syms.get("Information Technology", []) + industry_syms.get("Telecommunication", [])
+            syms = [s for s in dict.fromkeys(base) if s in midsmall_syms]
+        elif iid in INDEX_TO_SUB_INDUSTRIES:
+            for sub_nm in INDEX_TO_SUB_INDUSTRIES[iid]:
+                syms.extend(sub_industry_syms.get(sub_nm, []))
+            syms = list(dict.fromkeys(syms))
         elif iid in INDEX_TO_INDUSTRIES:
             for ind_nm in INDEX_TO_INDUSTRIES[iid]:
                 syms.extend(industry_syms.get(ind_nm, []))
             syms = list(dict.fromkeys(syms))
 
-        cnt, p50, p200, hist200, p200_delta4w, ew4w, cap4w, spread4w = sector_metrics(syms, iid)
+        sm = sector_metrics(syms, iid)
         nsdl = nsdl_by_rrg.get(iid)
         rows.append({
             "id": iid,
@@ -748,14 +825,17 @@ def _compute_rotation_intelligence(
             "name": inst.get("name", iid),
             "category": "Market Cap" if is_cap else ("Asset Class ETF" if is_etf else "Sector"),
             **rot,
-            "constituentCount": cnt,
-            "pctAbove50Dma": p50,
-            "pctAbove200Dma": p200,
-            "pctAbove200Dma4w": hist200,
-            "pctAbove200DmaDelta4w": p200_delta4w,
-            "equalWeight4wPct": ew4w,
-            "capWeight4wPct": cap4w,
-            "equalVsCap4wPct": spread4w,
+            "constituentCount": sm["cnt"],
+            "pctAbove50Dma": sm["p50"],
+            "pctAbove200Dma": sm["p200"],
+            "pctAbove200Dma4w": sm["hist200_4w"],
+            "pctAbove200DmaDelta4w": sm["delta_4w"],
+            "pctAbove200DmaMonthly": sm["p200_m"],
+            "pctAbove200Dma4m": sm["hist200_4m"],
+            "pctAbove200DmaDelta4m": sm["delta_4m"],
+            "equalWeight4wPct": sm["ew4w"],
+            "capWeight4wPct": sm["cap4w"],
+            "equalVsCap4wPct": sm["spread4w"],
             "nsdlSector": nsdl.get("sector") if nsdl else None,
             "nsdlLatest1FCr": nsdl.get("latestFortnightCr") if nsdl else None,
             "nsdlM3Cr": nsdl.get("m3Cr") if nsdl else None,
