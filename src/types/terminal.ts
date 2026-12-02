@@ -65,6 +65,8 @@ export interface SectorRotationRow {
   constituentCount: number | null;
   pctAbove50Dma: number | null;
   pctAbove200Dma: number | null;
+  pctAbove200Dma4w?: { date: string; pct: number }[];
+  pctAbove200DmaDelta4w?: number | null;
   equalWeight4wPct: number | null;
   capWeight4wPct: number | null;
   equalVsCap4wPct: number | null;
@@ -91,6 +93,7 @@ export interface RotationIntelligencePayload {
   };
   rotationCharacter?: {
     label: string;
+    meaning?: string;
     timeframe?: string;
     asOfCompletedDate?: string;
     cyclicalSummary: string;

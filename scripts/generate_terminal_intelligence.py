@@ -607,8 +607,12 @@ def _compute_rotation_intelligence(
     except Exception:
         return None
 
-    # Load constituent stocks & official index prices for real 50/200 DMA breadth + Equal-Wt 4W vs Cap-Wt 4W
+    # Load constituent stocks & official index prices for real 50/200 DMA breadth + 4W 200-DMA weekly progression
     df_stocks = pd.DataFrame()
+    sma200_mat = pd.DataFrame()
+    above200_mat = pd.DataFrame()
+    valid200_mat = pd.DataFrame()
+    snap_4w_dates: list[pd.Timestamp] = []
     industry_syms: dict[str, list[str]] = {}
     if STOCKS_500_CACHE.exists() and (CONSTITUENTS_DIR / "nifty500_constituents.csv").exists():
         df_stocks = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
@@ -617,6 +621,28 @@ def _compute_rotation_intelligence(
             syms = [f"{str(s).strip()}.NS" for s in grp["Symbol"].dropna().tolist() if f"{str(s).strip()}.NS" in df_stocks.columns]
             if syms:
                 industry_syms[str(ind_name)] = syms
+
+        # Precompute 200-DMA breadth at the 4 latest completed Friday weekly bars
+        sma200_mat = df_stocks.rolling(200, min_periods=200).mean()
+        above200_mat = df_stocks > sma200_mat
+        valid200_mat = sma200_mat.notna()
+        ref_completed_ts: pd.Timestamp | None = None
+        for inst0 in boot.get("instruments", []):
+            w0 = [p for p in inst0.get("seriesByBenchmark", {}).get("NIFTY_50", {}).get("weekly", []) if not p.get("isPartial")]
+            if w0:
+                dt_clean = re.sub(r"(\d+)(st|nd|rd|th)", r"\1", str(w0[-1].get("date", "")))
+                try:
+                    ref_completed_ts = pd.Timestamp(dt_clean)
+                    break
+                except Exception:
+                    pass
+        if ref_completed_ts is None:
+            ref_completed_ts = pd.Timestamp(df_stocks.index[-1])
+        w_fris = [d for d in df_stocks.resample("W-FRI").last().dropna(how="all").index if d <= ref_completed_ts][-4:]
+        for fdt in w_fris:
+            le_dates = df_stocks.index[df_stocks.index <= fdt]
+            if len(le_dates):
+                snap_4w_dates.append(pd.Timestamp(le_dates[-1]))
 
     df_idx = pd.DataFrame()
     if INDIA_INDICES_CACHE.exists():
@@ -629,16 +655,19 @@ def _compute_rotation_intelligence(
             if rrg_id not in nsdl_by_rrg:
                 nsdl_by_rrg[rrg_id] = row
 
-    def sector_metrics(syms: list[str], cap_col: str) -> tuple[int | None, float | None, float | None, float | None, float | None, float | None]:
+    def sector_metrics(
+        syms: list[str], cap_col: str
+    ) -> tuple[int | None, float | None, float | None, list[dict] | None, float | None, float | None, float | None, float | None]:
         if df_stocks.empty or not syms:
             cap_4w = None
             if cap_col in df_idx.columns:
                 sc = df_idx[cap_col].dropna()
                 if len(sc) > 20:
                     cap_4w = round((float(sc.iloc[-1]) / float(sc.iloc[-21]) - 1.0) * 100.0, 2)
-            return None, None, None, None, cap_4w, None
+            return None, None, None, None, None, None, cap_4w, None
 
-        sub = df_stocks[[c for c in syms if c in df_stocks.columns]]
+        valid_cols = [c for c in syms if c in df_stocks.columns]
+        sub = df_stocks[valid_cols]
         above50, eval50, above200, eval200 = 0, 0, 0, 0
         ew_rets: list[float] = []
         for col in sub.columns:
@@ -656,6 +685,23 @@ def _compute_rotation_intelligence(
 
         p50 = round((above50 / eval50) * 100.0, 1) if eval50 else None
         p200 = round((above200 / eval200) * 100.0, 1) if eval200 else None
+
+        hist_200: list[dict] | None = None
+        p200_delta_4w: float | None = None
+        if snap_4w_dates and valid_cols:
+            pts_4w: list[dict] = []
+            for dt in snap_4w_dates:
+                v_row = valid200_mat.loc[dt, valid_cols]
+                a_row = above200_mat.loc[dt, valid_cols]
+                cnt_w = int(v_row.sum())
+                if cnt_w > 0:
+                    pct_w = round(float(a_row[v_row].sum()) / cnt_w * 100.0, 1)
+                    pts_4w.append({"date": format_sharpely_date(dt), "pct": pct_w})
+            if pts_4w:
+                hist_200 = pts_4w
+                p200 = pts_4w[-1]["pct"]
+                p200_delta_4w = round(pts_4w[-1]["pct"] - pts_4w[0]["pct"], 1)
+
         ew_4w = round(float(np.mean(ew_rets)), 2) if ew_rets else None
         cap_4w = None
         if cap_col in df_idx.columns:
@@ -663,7 +709,7 @@ def _compute_rotation_intelligence(
             if len(sc) > 20:
                 cap_4w = round((float(sc.iloc[-1]) / float(sc.iloc[-21]) - 1.0) * 100.0, 2)
         spread = round(ew_4w - cap_4w, 2) if (ew_4w is not None and cap_4w is not None) else None
-        return len(sub.columns), p50, p200, ew_4w, cap_4w, spread
+        return len(sub.columns), p50, p200, hist_200, p200_delta_4w, ew_4w, cap_4w, spread
 
     featured_caps = {"NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250"}
     featured_etfs = {"GOLD_BEES", "SILVER_BEES"}
@@ -694,7 +740,7 @@ def _compute_rotation_intelligence(
                 syms.extend(industry_syms.get(ind_nm, []))
             syms = list(dict.fromkeys(syms))
 
-        cnt, p50, p200, ew4w, cap4w, spread4w = sector_metrics(syms, iid)
+        cnt, p50, p200, hist200, p200_delta4w, ew4w, cap4w, spread4w = sector_metrics(syms, iid)
         nsdl = nsdl_by_rrg.get(iid)
         rows.append({
             "id": iid,
@@ -705,6 +751,8 @@ def _compute_rotation_intelligence(
             "constituentCount": cnt,
             "pctAbove50Dma": p50,
             "pctAbove200Dma": p200,
+            "pctAbove200Dma4w": hist200,
+            "pctAbove200DmaDelta4w": p200_delta4w,
             "equalWeight4wPct": ew4w,
             "capWeight4wPct": cap4w,
             "equalVsCap4wPct": spread4w,
@@ -721,7 +769,7 @@ def _compute_rotation_intelligence(
             0 if r["patterns"] and any("Transition" in p or "Leading" in p or "Turn" in p or "NE" in p for p in r["patterns"]) else 1,
             q_rank.get(r["quadrant"], 9),
             -(1 if 0.0 <= r["headingDeg"] <= 90.0 else 0),
-            -(r["pctAbove50Dma"] or -1.0),
+            -(r["pctAbove200Dma"] or -1.0),
             -r["rsMomentum"],
         )
     )
@@ -758,13 +806,17 @@ def _compute_rotation_intelligence(
     gold_weak = gold is None or gold["quadrant"] in ("Weakening", "Lagging")
 
     if cyc_strong >= 3 and sml_in_lead and gold_weak:
-        rot_char_label = "Risk-On Cyclical Leadership"
+        rot_char_label = "Risk-On"
+        rot_char_meaning = "Cyclicals + Mid/Smallcaps beat Nifty 50 while Gold trails."
     elif (def_ne_or_lead >= 2 or not gold_weak) and sml_in_lag:
-        rot_char_label = "Defensive / Risk-Off Rotation"
+        rot_char_label = "Risk-Off"
+        rot_char_meaning = "Gold/Silver & Defensives lead while Smallcaps lag Nifty 50."
     elif cyc_strong >= 3 and not sml_in_lag:
-        rot_char_label = "Constructive Cyclical Bias"
+        rot_char_label = "Mild Risk-On"
+        rot_char_meaning = "Cyclical sectors are constructive, while Smallcaps are mixed."
     else:
-        rot_char_label = "Mixed / Balanced Rotation"
+        rot_char_label = "Neutral / Mixed"
+        rot_char_meaning = "Balanced tape with no clear Risk-On or Risk-Off leadership."
 
     cyc_bits = []
     if mid:
@@ -801,6 +853,7 @@ def _compute_rotation_intelligence(
         },
         "rotationCharacter": {
             "label": rot_char_label,
+            "meaning": rot_char_meaning,
             "timeframe": "Monthly RRG",
             "asOfCompletedDate": monthly_as_of or as_of_completed,
             "cyclicalSummary": " · ".join(cyc_bits) or "Cyclicals neutral",

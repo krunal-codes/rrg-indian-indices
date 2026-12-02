@@ -56,6 +56,8 @@ test('generated terminal JSON payloads pass structural & quadrant invariants', (
   assert.ok(intel.rotationIntelligence && intel.rotationIntelligence.sectors.length >= 30);
   const fmcg = intel.rotationIntelligence.sectors.find((s: { id: string }) => s.id === 'NIFTY_FMCG');
   assert.ok(fmcg && typeof fmcg.headingDeg === 'number' && fmcg.pctAbove50Dma !== null);
+  assert.ok(Array.isArray(fmcg.pctAbove200Dma4w) && fmcg.pctAbove200Dma4w.length === 4);
+  assert.ok(['Risk-On', 'Mild Risk-On', 'Neutral / Mixed', 'Risk-Off'].includes(intel.rotationIntelligence.rotationCharacter.label));
   const lastBreadth = intel.marketRisk.breadth.nifty500Above200Dma.series.at(-1);
   assert.ok(lastBreadth && lastBreadth.aboveCount >= 0 && lastBreadth.aboveCount <= lastBreadth.evaluatedCount);
   assert.equal(crisis.crises.length, 5);
