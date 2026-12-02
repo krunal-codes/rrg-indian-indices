@@ -458,6 +458,86 @@ def build_industry_stocks_rrg_payload(industry_name: str, benchmark: str = "NIFT
     return _build_group_stocks_rrg_payload(sub, industry_name, "industry", benchmark=benchmark)
 
 
+def build_sub_industries_index_rrg_payload(
+    benchmark: str = "NIFTY_50",
+    quadrants: list[str] | None = None,
+    min_stocks: int = 2,
+) -> dict[str, Any]:
+    """Build full RrgInstrument[] (assetType='Index', Weekly & Monthly) for granular Nifty 500 Sub-Industries."""
+    df_stocks, df_indices, dfc = _load_caches()
+    if benchmark not in df_indices.columns:
+        raise ValueError(f"Unknown benchmark {benchmark}")
+
+    sub_series = _build_group_equal_weight_series(df_stocks, dfc, group_col="SubIndustry")
+    target_quads = set(quadrants) if quadrants else None
+    latest_daily = pd.Timestamp(max(df_stocks.index[-1], df_indices.index[-1]))
+    bench_ids = [b for b in ("NIFTY_50", "NIFTY_500") if b in df_indices.columns]
+    if benchmark not in bench_ids:
+        bench_ids.insert(0, benchmark)
+
+    # Filter sub-industries with >= min_stocks
+    eligible_names = [
+        name for name in sorted(sub_series.keys())
+        if int((dfc["SubIndustry"] == name).sum()) >= min_stocks
+    ]
+    sub_df = pd.DataFrame({name: sub_series[name] for name in eligible_names})
+    combined = pd.concat([sub_df, df_indices[bench_ids]], axis=1).sort_index()
+    weekly_px = combined.ffill(limit=3).resample("W-FRI").last()
+    monthly_px = combined.ffill(limit=3).resample("ME").last()
+
+    weekly_by_bench: dict[str, dict[str, list[dict]]] = {}
+    monthly_by_bench: dict[str, dict[str, list[dict]]] = {}
+    for bid in bench_ids:
+        wm, _ = compute_timeframe_series(weekly_px, bid, eligible_names, "weekly", latest_daily, max_points=100)
+        mm, _ = compute_timeframe_series(monthly_px, bid, eligible_names, "monthly", latest_daily, max_points=60)
+        weekly_by_bench[bid] = wm
+        monthly_by_bench[bid] = mm
+
+    default_bench = benchmark if benchmark in bench_ids else bench_ids[0]
+    instruments: list[dict[str, Any]] = []
+    for idx, name in enumerate(eligible_names):
+        w_pts = weekly_by_bench[default_bench].get(name, [])
+        cur_w = _latest_completed_point(w_pts)
+        if not cur_w:
+            continue
+        q = classify_quadrant(float(cur_w["rsRatio"]), float(cur_w["rsMomentum"]))
+        if target_quads is not None and q not in target_quads:
+            continue
+        cnt = int((dfc["SubIndustry"] == name).sum())
+        s_by_b = {
+            bid: {
+                "weekly": weekly_by_bench[bid].get(name, []),
+                "monthly": monthly_by_bench[bid].get(name, []),
+            }
+            for bid in bench_ids
+        }
+        instruments.append({
+            "id": f"SUB_{slug_ticker(name)}",
+            "shortCode": f"{name} ({cnt})",
+            "name": name,
+            "yfTicker": f"SUB_{slug_ticker(name)}",
+            "assetType": "Index",
+            "watchlist": "Sub-Industry",
+            "currency": "INR",
+            "returnBasis": "PR",
+            "provider": "Nifty 500 Eq-Wt",
+            "dataStatus": "ok",
+            "color": PALETTE[idx % len(PALETTE)],
+            "changePct": distinct_pct_1d(sub_series[name].dropna()),
+            "series": s_by_b[default_bench],
+            "seriesByBenchmark": s_by_b,
+        })
+
+    return {
+        "benchmark": default_bench,
+        "quadrantsFilter": sorted(target_quads) if target_quads else None,
+        "minStocks": min_stocks,
+        "subIndustriesCount": len(instruments),
+        "timeframes": ["weekly", "monthly"],
+        "instruments": instruments,
+    }
+
+
 def build_sub_industry_stocks_rrg_payload(sub_industry_name: str, benchmark: str = "NIFTY_50") -> dict[str, Any]:
     """Build full RrgInstrument[] payload (Weekly & Monthly only) for any of the 94 granular Nifty 500 sub-industries."""
     _, _, dfc = _load_caches()

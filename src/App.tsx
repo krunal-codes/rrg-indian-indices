@@ -540,6 +540,58 @@ export function App() {
     }
   };
 
+  const handleLoadSubIndustriesIndex = async () => {
+    setIsAnimating(false);
+    setZoneFilter('All');
+    setUniverse('india');
+    setActiveModule('india');
+    setTabByUniverse((prev) => ({ ...prev, india: 'Index' }));
+    setRefreshFeedback({ kind: 'success', text: 'Loading Leading & Improving Nifty 500 Sub-Industries (Weekly & Monthly)…' });
+    try {
+      const resp = await fetch('/api/india/sub-industries-rrg?benchmark=NIFTY_50&quadrants=Leading,Improving&minStocks=2');
+      const data = await resp.json();
+      if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {
+        throw new Error(data.error || 'Failed to load sub-industries');
+      }
+      const fetchedInsts = data.instruments as RrgBootstrapPayload['instruments'];
+      setDataByUniverse((prev) => {
+        const cur = prev.india;
+        const instMap = new Map(cur.instruments.map((i) => [i.id, i]));
+        for (const fi of fetchedInsts) {
+          instMap.set(fi.id, fi);
+        }
+        return {
+          ...prev,
+          india: {
+            ...cur,
+            instruments: Array.from(instMap.values()),
+          },
+        };
+      });
+      const subIds = fetchedInsts.map((i) => i.id);
+      const initialChecked = subIds.slice(0, 20);
+      setBenchmarkByUniverse((prev) => ({ ...prev, india: 'NIFTY_50' }));
+      setWindowEndIndex(999);
+      setSelectedByUniverse((prev) => ({
+        ...prev,
+        india: { ...prev.india, Index: subIds },
+      }));
+      setCheckedByUniverse((prev) => ({
+        ...prev,
+        india: new Set(initialChecked),
+      }));
+      setRefreshFeedback({
+        kind: 'success',
+        text: `Loaded ${subIds.length} Leading/Improving Sub-Industries on Index RRG. Click "Stocks →" on any pill to drill down.`,
+      });
+    } catch (err) {
+      setRefreshFeedback({
+        kind: 'error',
+        text: err instanceof Error ? err.message : 'Failed to load sub-industries',
+      });
+    }
+  };
+
   const pulseSummary = useMemo(() => {
     const ti = getTerminalIntelligence();
     const rr = (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly;
@@ -1147,6 +1199,7 @@ export function App() {
           onSaveCustomWatchlist={saveWatchlist}
           onDeleteCustomWatchlist={deleteWatchlist}
           onDrillSectorStocks={universe === 'india' ? handleDrillSectorStocks : undefined}
+          onLoadSubIndustriesIndex={universe === 'india' ? handleLoadSubIndustriesIndex : undefined}
         />
       </div>
       )}

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { STOCK_QUICK_GROUPS, SUB_INDUSTRY_PRESETS, TOP_DOWN_PRESETS } from '../data/rrgData';
+import { STOCK_QUICK_GROUPS, TOP_DOWN_PRESETS } from '../data/rrgData';
 import nifty500SubIndustries from '../data/nifty500SubIndustries.json';
 import type {
   AssetType,
@@ -30,6 +30,7 @@ interface RrgSidebarProps {
   onSaveCustomWatchlist?: (name: string) => void;
   onDeleteCustomWatchlist?: (name: string) => void;
   onDrillSectorStocks?: (sectorId: string) => void;
+  onLoadSubIndustriesIndex?: () => void;
 }
 
 const NIFTY500_SECTOR_DRILL_OPTIONS = [
@@ -104,6 +105,7 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
   onSaveCustomWatchlist,
   onDeleteCustomWatchlist,
   onDrillSectorStocks,
+  onLoadSubIndustriesIndex,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -315,27 +317,25 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                       {p.label}
                     </button>
                   ))}
-                </div>
-                <div className="watchlist-title" style={{ marginTop: 8 }}>Sub-Industry Groups:</div>
-                <div className="watchlist-chips">
-                  {SUB_INDUSTRY_PRESETS.map((p) => (
+                  {onLoadSubIndustriesIndex && (
                     <button
-                      key={p.label}
                       type="button"
                       className="watchlist-chip"
-                      title={p.note}
-                      onClick={() => onReplaceSelection(p.ids)}
+                      title="Plot Leading & Improving Nifty 500 Sub-Industries as Index RRG tails"
+                      onClick={onLoadSubIndustriesIndex}
                     >
-                      {p.label}
+                      4. Sub-Industries (L/I)
                     </button>
-                  ))}
+                  )}
                 </div>
               </div>
             )}
             <div className="watchlist-title">
               {universe === 'world'
                 ? 'Quickly load by category:'
-                : 'Quickly add from your watchlists:'}
+                : activeTab === 'Index'
+                  ? 'Add all by NSE index family:'
+                  : 'Quickly add from your watchlists:'}
             </div>
             <div className="watchlist-chips">
               {chips.map((chip) => (
@@ -512,6 +512,17 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                   {inst.name}
                   {!pt && firstDate ? ` (starts ${firstDate})` : ''}
                 </span>
+                {inst.id.startsWith('SUB_') && onDrillSectorStocks && (
+                  <button
+                    type="button"
+                    className="watchlist-chip"
+                    style={{ marginLeft: 'auto', padding: '1px 6px', fontSize: 11 }}
+                    title={`Drill into ${inst.name} constituent stocks`}
+                    onClick={() => onDrillSectorStocks(`sub:${inst.name}`)}
+                  >
+                    Stocks →
+                  </button>
+                )}
               </div>
             );
           })}

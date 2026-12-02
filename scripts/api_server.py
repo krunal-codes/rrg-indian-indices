@@ -25,6 +25,7 @@ from risk_regime_engine import (  # noqa: E402
 from sector_stocks_drilldown import build_sector_stocks_payload  # noqa: E402
 from nifty500_screener import (  # noqa: E402
     build_industry_stocks_rrg_payload,
+    build_sub_industries_index_rrg_payload,
     build_sub_industry_stocks_rrg_payload,
     find_top_down_leaders,
     screen_nifty500_stocks,
@@ -35,6 +36,7 @@ from nifty500_screener import (  # noqa: E402
 _SECTOR_STOCKS_CACHE: dict[str, dict] = {}
 _INDUSTRY_STOCKS_CACHE: dict[tuple[str, str], dict] = {}
 _SUB_INDUSTRY_STOCKS_CACHE: dict[tuple[str, str], dict] = {}
+_SUB_INDUSTRIES_RRG_CACHE: dict[tuple[str, str, int], dict] = {}
 
 HOST = "127.0.0.1"
 PORT = 8787
@@ -142,6 +144,27 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 self._send_json(200, {"ok": True, **_SUB_INDUSTRY_STOCKS_CACHE[cache_key]})
             except Exception as exc:
                 self._send_json(404, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/india/sub-industries-rrg":
+            qs = parse_qs(parsed.query)
+            benchmark = (qs.get("benchmark") or ["NIFTY_50"])[0].strip() or "NIFTY_50"
+            quad_raw = (qs.get("quadrants") or [""])[0].strip()
+            quadrants = [q.strip() for q in quad_raw.split(",") if q.strip()] if quad_raw else None
+            try:
+                min_stocks = int((qs.get("minStocks") or ["2"])[0])
+            except ValueError:
+                min_stocks = 2
+            try:
+                cache_key = (benchmark, quad_raw, min_stocks)
+                if cache_key not in _SUB_INDUSTRIES_RRG_CACHE:
+                    _SUB_INDUSTRIES_RRG_CACHE[cache_key] = build_sub_industries_index_rrg_payload(
+                        benchmark=benchmark,
+                        quadrants=quadrants,
+                        min_stocks=min_stocks,
+                    )
+                self._send_json(200, {"ok": True, **_SUB_INDUSTRIES_RRG_CACHE[cache_key]})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
             return
         if parsed.path == "/api/india/sub-industries-screen":
             qs = parse_qs(parsed.query)
