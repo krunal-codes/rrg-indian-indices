@@ -299,7 +299,9 @@ const SectorFortnightChart: React.FC<{ row: NsdlSectorFpiRow }> = ({ row }) => {
   );
 };
 
-export const MacroFlowsDashboard: React.FC = () => {
+export const MacroFlowsDashboard: React.FC<{
+  onJumpToIndiaSector?: (id: string) => void;
+}> = ({ onJumpToIndiaSector }) => {
   const [data, setData] = useState<TerminalIntelligencePayload>(() => getTerminalIntelligence());
   const indiaBoot = useMemo(() => getBootstrapData(), []);
 
@@ -581,9 +583,16 @@ export const MacroFlowsDashboard: React.FC = () => {
                         const r = rrgById.get(id);
                         if (!r) return null;
                         return (
-                          <span key={id} className={`quadrant-badge ${QUADRANT_BADGE_CLASS[r.quadrant]}`}>
-                            {r.name} · {r.quadrant} ({r.rsRatio.toFixed(1)}/{r.rsMomentum.toFixed(1)})
-                          </span>
+                          <button
+                            key={id}
+                            type="button"
+                            className={`quadrant-badge ${QUADRANT_BADGE_CLASS[r.quadrant]}`}
+                            style={{ cursor: 'pointer', border: 'none' }}
+                            title={`Plot ${r.name} in India RRG`}
+                            onClick={() => onJumpToIndiaSector?.(id)}
+                          >
+                            {r.name} · {r.quadrant} ({r.rsRatio.toFixed(1)}/{r.rsMomentum.toFixed(1)}) ↗
+                          </button>
                         );
                       })}
                     </div>

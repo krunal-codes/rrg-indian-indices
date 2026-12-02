@@ -22,7 +22,9 @@ import {
   getBootstrapData,
   getWorldBootstrapData,
 } from './data/rrgData';
-import { exportRrgTableCsv } from './data/terminalData';
+import { exportRrgTableCsv, getTerminalIntelligence } from './data/terminalData';
+import riskRegimeRaw from './data/riskRegimeData.json';
+import type { RiskRegimeDatasetPayload } from './types/riskRegime';
 import type { TerminalModule } from './types/terminal';
 import type {
   AssetType,
@@ -441,29 +443,44 @@ export function App() {
     });
   };
 
-  const handlePlotMonthlyRegime = () => {
-    const ids = ['NIFTY_MIDCAP_150', 'NIFTY_SMALLCAP_250', 'GOLD_BEES', 'SILVER_BEES', 'NIFTY_FMCG'];
+  const handleOpenModule = (mod: TerminalModule) => {
+    setActiveModule(mod);
+    if (mod === 'india') setUniverse('india');
+    if (mod === 'world') setUniverse('world');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleJumpToIndiaSector = (sectorId: string) => {
     setIsAnimating(false);
     setZoneFilter('All');
     setUniverse('india');
     setActiveModule('india');
     setTabByUniverse((prev) => ({ ...prev, india: 'Index' }));
-    setBenchmarkByUniverse((prev) => ({ ...prev, india: 'NIFTY_50' }));
-    setTimeframeByUniverse((prev) => ({ ...prev, india: 'monthly' }));
-    setWindowEndIndex(999);
-    setSelectedByUniverse((prev) => ({
-      ...prev,
-      india: { ...prev.india, Index: ids },
-    }));
-    setCheckedByUniverse((prev) => {
-      const next = new Set(prev.india);
-      ids.forEach((id) => next.add(id));
-      return { ...prev, india: next };
-    });
+    handleAddInstrument(sectorId);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  const pulseSummary = useMemo(() => {
+    const ti = getTerminalIntelligence();
+    const rr = (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly;
+    const latestFii = [...ti.institutionalFlows.fiiDiiDaily].reverse().find((r) => r.category.includes('FII'));
+    const latestDii = [...ti.institutionalFlows.fiiDiiDaily].reverse().find((r) => r.category.includes('DII'));
+    return {
+      regime: rr.summary.regime,
+      regimeScore: rr.summary.totalScore,
+      phase: ti.nifty500Phase?.currentPhase ?? 'Unavailable',
+      stressRegime: ti.marketRisk.regimeLabel,
+      vix: rr.confirmations.marketVolatility.latestValue,
+      breadthPct: rr.confirmations.marketBreadth.pctAbove200Dma,
+      breadthDelta: rr.confirmations.marketBreadth.delta4wPct,
+      fiiCr: latestFii?.netValueCr ?? null,
+      diiCr: latestDii?.netValueCr ?? null,
+    };
+  }, []);
 
   const handleRefreshData = async () => {
     if (isRefreshing) return;
@@ -563,7 +580,28 @@ export function App() {
             className={`page-nav-btn ${activeModule === 'risk-regime' ? 'active' : ''}`}
             onClick={() => setActiveModule('risk-regime')}
           >
-            <span>Market Risk Regime</span>
+            <span>Risk Regime</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
+            onClick={() => setActiveModule('nifty500-phase')}
+          >
+            <span>Nifty 500 Phase</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'market-risk' ? 'active' : ''}`}
+            onClick={() => setActiveModule('market-risk')}
+          >
+            <span>Stress &amp; Breadth</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'macro-flows' ? 'active' : ''}`}
+            onClick={() => setActiveModule('macro-flows')}
+          >
+            <span>Macro &amp; Flows</span>
           </button>
           <button
             type="button"
@@ -579,48 +617,108 @@ export function App() {
             <span aria-hidden="true">🌐</span>
             <span>World RRG</span>
           </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'macro-flows' ? 'active' : ''}`}
-            onClick={() => setActiveModule('macro-flows')}
-          >
-            <span>Macro &amp; Flows</span>
-          </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'market-risk' ? 'active' : ''}`}
-            onClick={() => setActiveModule('market-risk')}
-          >
-            <span>Market Risk</span>
-          </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
-            onClick={() => setActiveModule('nifty500-phase')}
-          >
-            <span>Nifty 500 Phase</span>
-          </button>
         </nav>
         <div className="topbar-meta">
           <span>
             {activeModule === 'india'
-              ? 'Indian Equities, Indices, Gold & Silver BeES · INR · RRG-Style'
+              ? 'Indian Equities, Indices & Precious Metals · INR · RRG-Style'
               : activeModule === 'risk-regime'
-                ? 'Indian Market Risk Regime · Monthly TRI Composite RRG (−8 to +8 Score)'
+                ? 'Indian Market Risk Regime · Monthly TRI Composite (−8 to +8 Score)'
                 : activeModule === 'world'
-                  ? `Global Macro Proxies & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
+                  ? `Global Macro & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
                   : activeModule === 'nifty500-phase'
-                    ? 'Nifty 500 Daily Price + 200-Day SMA · Automatic Market Phase Detector'
-                    : 'Ride the Whale · FPI Flows & Market Risk'}
+                    ? 'Nifty 500 Daily Structure vs 200-Day SMA'
+                    : activeModule === 'market-risk'
+                      ? 'Stress Triggers, 10Y Breadth & Valuations'
+                      : 'Institutional FPI Cash Flows & Liquidity'}
           </span>
           <span className="topbar-dot">•</span>
           <span>Data through {bootstrap.asOfDate}</span>
         </div>
       </header>
-      {activeModule === 'risk-regime' && <RiskRegimeModule />}
-      {activeModule === 'nifty500-phase' && <Nifty500PhaseView />}
-      {activeModule === 'macro-flows' && <MacroFlowsDashboard />}
-      {activeModule === 'market-risk' && <MarketRiskView />}
+
+      {/* Connected SaaS Live Pulse Ribbon — Single Source of Truth across all modules */}
+      <div className="saas-pulse-ribbon" role="navigation" aria-label="Connected live market context">
+        <button
+          type="button"
+          className={`saas-pulse-item ${activeModule === 'risk-regime' ? 'active' : ''}`}
+          onClick={() => handleOpenModule('risk-regime')}
+        >
+          <span className="saas-pulse-k">Risk Regime</span>
+          <strong className="saas-pulse-v">
+            {pulseSummary.regime} ({pulseSummary.regimeScore > 0 ? `+${pulseSummary.regimeScore}` : pulseSummary.regimeScore}/8)
+          </strong>
+        </button>
+
+        <button
+          type="button"
+          className={`saas-pulse-item ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
+          onClick={() => handleOpenModule('nifty500-phase')}
+        >
+          <span className="saas-pulse-k">Nifty 500 Phase</span>
+          <strong className="saas-pulse-v">{pulseSummary.phase}</strong>
+        </button>
+
+        <button
+          type="button"
+          className={`saas-pulse-item ${activeModule === 'market-risk' ? 'active' : ''}`}
+          onClick={() => handleOpenModule('market-risk')}
+        >
+          <span className="saas-pulse-k">Stress &amp; VIX</span>
+          <strong className="saas-pulse-v">
+            India VIX {pulseSummary.vix ?? '—'} · {pulseSummary.stressRegime}
+          </strong>
+        </button>
+
+        <button
+          type="button"
+          className={`saas-pulse-item ${activeModule === 'market-risk' ? 'active' : ''}`}
+          onClick={() => handleOpenModule('market-risk')}
+        >
+          <span className="saas-pulse-k">200D Breadth</span>
+          <strong className="saas-pulse-v">
+            {pulseSummary.breadthPct !== null ? `${pulseSummary.breadthPct}%` : '—'}
+            {pulseSummary.breadthDelta !== null
+              ? ` (${pulseSummary.breadthDelta >= 0 ? '+' : ''}${pulseSummary.breadthDelta}% 4W)`
+              : ''}
+          </strong>
+        </button>
+
+        <button
+          type="button"
+          className={`saas-pulse-item ${activeModule === 'macro-flows' ? 'active' : ''}`}
+          onClick={() => handleOpenModule('macro-flows')}
+        >
+          <span className="saas-pulse-k">NSE Cash (FII / DII)</span>
+          <strong className="saas-pulse-v">
+            {pulseSummary.fiiCr !== null ? `${pulseSummary.fiiCr >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pulseSummary.fiiCr)).toLocaleString('en-IN')}` : '—'}
+            {' / '}
+            {pulseSummary.diiCr !== null ? `${pulseSummary.diiCr >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pulseSummary.diiCr)).toLocaleString('en-IN')} Cr` : '—'}
+          </strong>
+        </button>
+      </div>
+
+      {activeModule === 'risk-regime' && (
+        <RiskRegimeModule
+          onOpenNifty500Phase={() => handleOpenModule('nifty500-phase')}
+          onOpenStressBreadth={() => handleOpenModule('market-risk')}
+        />
+      )}
+      {activeModule === 'nifty500-phase' && (
+        <Nifty500PhaseView
+          onOpenStressBreadth={() => handleOpenModule('market-risk')}
+          onOpenIndiaRrg={() => handleOpenModule('india')}
+        />
+      )}
+      {activeModule === 'macro-flows' && (
+        <MacroFlowsDashboard onJumpToIndiaSector={handleJumpToIndiaSector} />
+      )}
+      {activeModule === 'market-risk' && (
+        <MarketRiskView
+          onOpenRiskRegime={() => handleOpenModule('risk-regime')}
+          onOpenNifty500Phase={() => handleOpenModule('nifty500-phase')}
+        />
+      )}
       {(activeModule === 'india' || activeModule === 'world') && (
       <div className="rrg-layout">
         {/* Left Main Card */}
@@ -979,7 +1077,8 @@ export function App() {
         <div className="rotation-intel-outer">
           <SectorRotationIntel
             onFocusInstrument={handleAddInstrument}
-            onPlotMonthlyRegime={handlePlotMonthlyRegime}
+            onOpenRiskRegime={() => handleOpenModule('risk-regime')}
+            onOpenMacroFlows={() => handleOpenModule('macro-flows')}
           />
         </div>
       )}

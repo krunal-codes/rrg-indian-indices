@@ -109,7 +109,10 @@ function buildTimeTicks(pts: Nifty500PhasePoint[], range: PhaseRange): Array<{ i
   return ticks;
 }
 
-export const Nifty500PhaseView: React.FC = () => {
+export const Nifty500PhaseView: React.FC<{
+  onOpenStressBreadth?: () => void;
+  onOpenIndiaRrg?: () => void;
+}> = ({ onOpenStressBreadth, onOpenIndiaRrg }) => {
   const intel = useMemo(() => getTerminalIntelligence(), []);
   const data = intel.nifty500Phase;
 
@@ -208,6 +211,18 @@ export const Nifty500PhaseView: React.FC = () => {
             <p className="terminal-subtitle">
               Tracks daily Nifty 500 closing structure against its 200-Day Simple Moving Average to automatically identify market phase.
             </p>
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {onOpenStressBreadth && (
+              <button type="button" className="watchlist-chip" onClick={onOpenStressBreadth}>
+                10Y Breadth &amp; Stress →
+              </button>
+            )}
+            {onOpenIndiaRrg && (
+              <button type="button" className="watchlist-chip" onClick={onOpenIndiaRrg}>
+                India Sector RRG →
+              </button>
+            )}
           </div>
         </div>
 

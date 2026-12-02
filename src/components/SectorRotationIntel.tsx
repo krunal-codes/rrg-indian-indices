@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { getTerminalIntelligence } from '../data/terminalData';
+import riskRegimeRaw from '../data/riskRegimeData.json';
 import type { Quadrant } from '../types/rrg';
+import type { MarketRiskRegimeLabel, RiskRegimeDatasetPayload } from '../types/riskRegime';
 import type { SectorRotationRow } from '../types/terminal';
 
 const QUADRANT_BADGE: Record<Quadrant, string> = {
@@ -10,35 +12,13 @@ const QUADRANT_BADGE: Record<Quadrant, string> = {
   Lagging: 'badge-lagging',
 };
 
-const REGIME_DEFINITIONS = [
-  {
-    label: 'Risk-On',
-    tone: 'regime-risk-on',
-    desc: 'Broad cyclicals + Midcap 150 & Smallcap 250 lead Nifty 50 while Gold trails. Equities favored.',
-  },
-  {
-    label: 'Mild Risk-On',
-    tone: 'regime-mild-risk-on',
-    desc: 'Cyclical sectors are constructive, though Smallcaps are not yet broadly leading.',
-  },
-  {
-    label: 'Neutral / Mixed',
-    tone: 'regime-neutral',
-    desc: 'Mixed tape with no clear cyclical or safe-haven edge. Stick to selective sector leaders.',
-  },
-  {
-    label: 'Risk-Off',
-    tone: 'regime-risk-off',
-    desc: 'Safe havens (Gold/Silver, FMCG, Pharma) lead while Smallcaps lag Nifty 50. Favor defense.',
-  },
-] as const;
-
-function regimeBadgeClass(label: string): string {
-  if (label === 'Risk-On') return 'regime-risk-on';
-  if (label === 'Mild Risk-On') return 'regime-mild-risk-on';
-  if (label === 'Risk-Off') return 'regime-risk-off';
-  return 'regime-neutral';
-}
+const REGIME_TONE: Record<MarketRiskRegimeLabel, string> = {
+  'Risk-On': 'rrg-reg-on',
+  'Mild Risk-On': 'rrg-reg-mild-on',
+  'Neutral / Mixed': 'rrg-reg-neutral',
+  'Mild Risk-Off': 'rrg-reg-mild-off',
+  'Risk-Off': 'rrg-reg-off',
+};
 
 function fmtSigned(v: number | null, suffix = '%'): string {
   if (v === null) return '—';
@@ -155,14 +135,17 @@ const Breadth4WTrend: React.FC<{
 
 export const SectorRotationIntel: React.FC<{
   onFocusInstrument: (id: string) => void;
-  onPlotMonthlyRegime?: () => void;
-}> = ({ onFocusInstrument, onPlotMonthlyRegime }) => {
+  onOpenRiskRegime?: () => void;
+  onOpenMacroFlows?: () => void;
+}> = ({ onFocusInstrument, onOpenRiskRegime, onOpenMacroFlows }) => {
   const intel = useMemo(() => getTerminalIntelligence(), []);
+  const canonicalRegime = useMemo(
+    () => (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly.summary,
+    [],
+  );
   const rot = intel.rotationIntelligence;
-  const [showRegimeGuide, setShowRegimeGuide] = useState(false);
 
   if (!rot || rot.sectors.length === 0) return null;
-  const rc = rot.rotationCharacter;
 
   return (
     <section className="rotation-intel-card" aria-label="Weekly sector rotation">
@@ -178,61 +161,39 @@ export const SectorRotationIntel: React.FC<{
             <span className="basis-pill">All ({rot.sectors.length})</span>
           </div>
           <p className="terminal-subtitle" style={{ marginTop: 4 }}>
-            RRG-style weekly sector summary (completed candles). Relative strength ≠ verified FPI flow.
+            RRG-style weekly sector summary (completed candles). Click any row to plot on RRG above. Relative strength ≠ verified FPI flow.
           </p>
         </div>
 
-        {rc && (
-          <div className="rot-regime-inline">
-            <span className="rot-submeta" style={{ marginTop: 0 }}>
-              Monthly Regime ({rc.asOfCompletedDate ?? ''}):
-            </span>
-            <span
-              className={`rot-verdict-badge ${regimeBadgeClass(rc.label)}`}
-              title={rc.meaning ?? rc.label}
-            >
-              {rc.label}
-            </span>
+        <div className="rot-regime-inline">
+          <span className="rot-submeta" style={{ marginTop: 0 }}>
+            Monthly Regime ({canonicalRegime.confirmedDate}):
+          </span>
+          <span className={`rrg-regime-pill ${REGIME_TONE[canonicalRegime.regime]}`}>
+            {canonicalRegime.regime} ({canonicalRegime.totalScore > 0 ? `+${canonicalRegime.totalScore}` : canonicalRegime.totalScore}/8)
+          </span>
+          {onOpenRiskRegime && (
             <button
               type="button"
-              className="rot-help-btn"
-              onClick={() => setShowRegimeGuide((v) => !v)}
-              aria-expanded={showRegimeGuide}
-              title="Explain Risk-On, Mild Risk-On, Neutral / Mixed, and Risk-Off regimes"
+              className="watchlist-chip"
+              style={{ fontSize: 11, padding: '3px 9px' }}
+              onClick={onOpenRiskRegime}
             >
-              ?
+              Risk Regime →
             </button>
-            {onPlotMonthlyRegime && (
-              <button
-                type="button"
-                className="watchlist-chip"
-                style={{ fontSize: 11, padding: '3px 9px' }}
-                onClick={onPlotMonthlyRegime}
-                title="Plot Midcap 150, Smallcap 250, Gold BeES, Silver BeES & FMCG on Monthly RRG vs Nifty 50"
-              >
-                Plot Monthly RRG ↗
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-
-      {rc && showRegimeGuide && (
-        <div className="rot-regime-guide" role="region" aria-label="Monthly Regime Types">
-          {REGIME_DEFINITIONS.map((item) => {
-            const isActive = item.label === rc.label;
-            return (
-              <div key={item.label} className={`rot-regime-guide-item ${isActive ? 'active' : ''}`}>
-                <div className="rot-regime-guide-top">
-                  <span className={`rot-verdict-badge ${item.tone}`}>{item.label}</span>
-                  {isActive && <span className="rot-submeta" style={{ marginTop: 0, fontWeight: 700, color: '#0f172a' }}>Current</span>}
-                </div>
-                <p>{item.desc}</p>
-              </div>
-            );
-          })}
+          )}
+          {onOpenMacroFlows && (
+            <button
+              type="button"
+              className="watchlist-chip"
+              style={{ fontSize: 11, padding: '3px 9px' }}
+              onClick={onOpenMacroFlows}
+            >
+              FPI Radar →
+            </button>
+          )}
         </div>
-      )}
+      </div>
 
       {/* Single Unified 5-Column Table */}
       <div className="table-scroll" style={{ marginTop: 12 }}>

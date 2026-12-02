@@ -116,7 +116,7 @@ const RiskRegimeGauge: React.FC<{
   return (
     <div className="risk-gauge-card">
       <div className="risk-gauge-head">
-        <span className="regime-kicker">Section B · Risk Regime Gauge (−8 to +8)</span>
+        <span className="regime-kicker">Risk Score Gauge (−8 to +8)</span>
         <span className={`rrg-regime-pill ${REGIME_TONE[regime]}`}>
           {regime} ({fmtSignedInt(score)} / 8)
         </span>
@@ -166,7 +166,10 @@ const RiskRegimeGauge: React.FC<{
   );
 };
 
-export const RiskRegimeModule: React.FC = () => {
+export const RiskRegimeModule: React.FC<{
+  onOpenNifty500Phase?: () => void;
+  onOpenStressBreadth?: () => void;
+}> = ({ onOpenNifty500Phase, onOpenStressBreadth }) => {
   const defaultDataset = useMemo(
     () => riskRegimeRaw as unknown as RiskRegimeDatasetPayload,
     [],
@@ -561,7 +564,7 @@ export const RiskRegimeModule: React.FC = () => {
         <section className="terminal-card" style={{ padding: '16px 20px' }}>
           <div className="rot-verdict-top">
             <span className="regime-kicker">
-              Section A · Confirmed {timeframe === 'monthly' ? 'Monthly' : 'Weekly'} Regime ({latestConfirmed?.date})
+              Confirmed {timeframe === 'monthly' ? 'Monthly' : 'Weekly'} Regime ({latestConfirmed?.date})
             </span>
             <span className={`rrg-regime-pill ${REGIME_TONE[latestConfirmed.regime]}`}>
               {latestConfirmed.regime} · Score {fmtSignedInt(latestConfirmed.totalScore)}/8
@@ -619,7 +622,19 @@ export const RiskRegimeModule: React.FC = () => {
 
           <div className="terminal-card" style={{ padding: '16px 20px' }}>
             <div className="rot-verdict-top" style={{ marginBottom: 10 }}>
-              <span className="regime-kicker">Market Risk Confirmation (Separate from −8..+8 RRG Score)</span>
+              <span className="regime-kicker">Market Risk Confirmation (Separate from −8..+8 Score)</span>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {onOpenNifty500Phase && (
+                  <button type="button" className="watchlist-chip" style={{ fontSize: 11, padding: '2px 8px' }} onClick={onOpenNifty500Phase}>
+                    Nifty 500 Phase →
+                  </button>
+                )}
+                {onOpenStressBreadth && (
+                  <button type="button" className="watchlist-chip" style={{ fontSize: 11, padding: '2px 8px' }} onClick={onOpenStressBreadth}>
+                    Stress &amp; Breadth →
+                  </button>
+                )}
+              </div>
             </div>
 
             {divergence && (
@@ -635,22 +650,30 @@ export const RiskRegimeModule: React.FC = () => {
             )}
 
             <div className="risk-conf-grid">
-              <div className="rot-macro-cell">
-                <span>1. Absolute Trend (Nifty 50 TRI vs 10M SMA)</span>
+              <div
+                className={`rot-macro-cell ${onOpenNifty500Phase ? 'risk-link-cell' : ''}`}
+                onClick={onOpenNifty500Phase}
+                title={onOpenNifty500Phase ? 'Open Nifty 500 Phase & 200-DMA chart' : undefined}
+              >
+                <span>Nifty 50 TRI vs 10M SMA</span>
                 <strong>
                   <span className={conf.absoluteTrend.aboveSma10M ? 'pos-text' : 'neg-text'}>
                     {conf.absoluteTrend.aboveSma10M ? 'Above' : 'Below'} ({fmtPct(conf.absoluteTrend.distancePct, 1)})
                   </span>
                   {' · '}
-                  SMA {conf.absoluteTrend.smaDirection}
+                  {conf.absoluteTrend.smaDirection}
                 </strong>
                 <div className="rot-submeta">
                   {conf.absoluteTrend.close.toLocaleString('en-IN')} vs {conf.absoluteTrend.sma10M?.toLocaleString('en-IN') ?? '—'}
                 </div>
               </div>
 
-              <div className="rot-macro-cell">
-                <span>2. Market Breadth (Nifty 500 &gt;200-DMA)</span>
+              <div
+                className={`rot-macro-cell ${onOpenStressBreadth ? 'risk-link-cell' : ''}`}
+                onClick={onOpenStressBreadth}
+                title={onOpenStressBreadth ? 'Open 10Y 200-DMA Breadth History' : undefined}
+              >
+                <span>Nifty 500 Breadth (&gt;200D)</span>
                 <strong>
                   {conf.marketBreadth.pctAbove200Dma !== null ? `${conf.marketBreadth.pctAbove200Dma}%` : '—'}
                   {' · '}
@@ -663,8 +686,12 @@ export const RiskRegimeModule: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rot-macro-cell">
-                <span>3. Market Volatility (India VIX)</span>
+              <div
+                className={`rot-macro-cell ${onOpenStressBreadth ? 'risk-link-cell' : ''}`}
+                onClick={onOpenStressBreadth}
+                title={onOpenStressBreadth ? 'Open Stress Gatekeeper & VIX Details' : undefined}
+              >
+                <span>India VIX</span>
                 <strong>
                   {conf.marketVolatility.latestValue ?? '—'} · {conf.marketVolatility.state}
                 </strong>
@@ -683,7 +710,7 @@ export const RiskRegimeModule: React.FC = () => {
           <div className="rot-verdict-top" style={{ marginBottom: 8 }}>
             <div>
               <h3 className="rrg-title" style={{ fontSize: 17 }}>
-                Section C · 4-Instrument Risk Regime RRG
+                4-Instrument Risk Regime RRG
               </h3>
               <p className="terminal-subtitle" style={{ marginTop: 2 }}>
                 Replay Date: <strong>{activeReplayRow.date}</strong>{activeReplayRow.isPartial ? ' (Provisional)' : ''} ·{' '}
@@ -771,7 +798,7 @@ export const RiskRegimeModule: React.FC = () => {
           <div className="rot-verdict-top" style={{ marginBottom: 10 }}>
             <div>
               <h3 className="rrg-title" style={{ fontSize: 17 }}>
-                Section D · Basket Breakdown ({activeReplayRow.date})
+                Basket Breakdown &amp; Constituents ({activeReplayRow.date})
               </h3>
               <p className="terminal-subtitle" style={{ marginTop: 2 }}>
                 Click any basket row to expand constituents, weights, and return attribution.
@@ -898,7 +925,7 @@ export const RiskRegimeModule: React.FC = () => {
           <div>
             <div className="rot-title-row">
               <h3 className="rrg-title" style={{ fontSize: 17 }}>
-                Section E · Interactive Risk Regime Calculator
+                What-If Risk Regime Simulator
               </h3>
               <span className="basis-pill" style={{ background: '#fef3c7', color: '#92400e', borderColor: '#fde68a' }}>
                 {isSimModified ? 'Simulated Scenario (Does Not Overwrite Live Data)' : 'Synced to Market Actuals'}
@@ -971,7 +998,7 @@ export const RiskRegimeModule: React.FC = () => {
         <div className="rot-verdict-top">
           <div>
             <h3 className="rrg-title" style={{ fontSize: 17 }}>
-              Section F · Historical Risk Regime Timeline ({slicedConfirmedHistory[0]?.date} → {slicedConfirmedHistory.at(-1)?.date})
+              Historical Risk Regime Timeline ({slicedConfirmedHistory[0]?.date} → {slicedConfirmedHistory.at(-1)?.date})
             </h3>
             <p className="terminal-subtitle" style={{ marginTop: 2 }}>
               Click any historical bar to replay all 4 baskets in the RRG chart above. Common TRI/AMFI base Mar 2007; 38–39M SMA warmup starts Apr 2010.
