@@ -82,8 +82,41 @@ export function App() {
     world: 'monthly',
   });
   const timeframe = timeframeByUniverse[universe];
+  const getLeadingImprovingSubIds = (
+    insts: RrgBootstrapPayload['instruments'],
+    tf: Timeframe,
+  ): string[] => {
+    return insts
+      .filter((inst) => {
+        const pts = inst.series[tf] ?? [];
+        const completed = pts.filter((p) => !p.isPartial);
+        const last = completed[completed.length - 1] ?? pts[pts.length - 1];
+        if (!last) return false;
+        const q = getQuadrant(last.rsRatio, last.rsMomentum);
+        return q === 'Leading' || q === 'Improving';
+      })
+      .map((i) => i.id);
+  };
+
   const setTimeframe = (nextTf: Timeframe) => {
     setTimeframeByUniverse((prev) => ({ ...prev, [universe]: nextTf }));
+    if (
+      universe === 'india' &&
+      activeTab === 'Index' &&
+      selectedIds.length > 0 &&
+      selectedIds.every((id) => id.startsWith('SUB_'))
+    ) {
+      const liIds = getLeadingImprovingSubIds(selectedInstruments, nextTf);
+      const plotted = (liIds.length > 0 ? liIds : selectedIds).slice(0, 20);
+      setCheckedByUniverse((prev) => ({
+        ...prev,
+        india: new Set(plotted),
+      }));
+      setRefreshFeedback({
+        kind: 'success',
+        text: `All ${selectedIds.length} Sub-Industries (${liIds.length} Leading/Improving on ${nextTf}; ${plotted.length} plotted). Use Zone filter or table checkboxes, and click "Stocks →" to drill down.`,
+      });
+    }
   };
 
   const [benchmarkByUniverse, setBenchmarkByUniverse] = useState<
@@ -569,16 +602,7 @@ export function App() {
         };
       });
       const subIds = fetchedInsts.map((i) => i.id);
-      const liForActiveTf = fetchedInsts
-        .filter((inst) => {
-          const pts = inst.series[timeframe] ?? [];
-          const completed = pts.filter((p) => !p.isPartial);
-          const last = completed[completed.length - 1] ?? pts[pts.length - 1];
-          if (!last) return false;
-          const q = getQuadrant(last.rsRatio, last.rsMomentum);
-          return q === 'Leading' || q === 'Improving';
-        })
-        .map((i) => i.id);
+      const liForActiveTf = getLeadingImprovingSubIds(fetchedInsts, timeframe);
       const initialChecked = (liForActiveTf.length > 0 ? liForActiveTf : subIds).slice(0, 20);
       setBenchmarkByUniverse((prev) => ({ ...prev, india: 'NIFTY_50' }));
       setWindowEndIndex(999);
