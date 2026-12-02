@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from urllib.parse import parse_qs, urlsplit
 
 import requests
 
@@ -21,6 +22,9 @@ from risk_regime_engine import (  # noqa: E402
     generate_risk_regime_payload,
     recalculate_with_custom_config,
 )
+from sector_stocks_drilldown import build_sector_stocks_payload  # noqa: E402
+
+_SECTOR_STOCKS_CACHE: dict[str, dict] = {}
 
 HOST = "127.0.0.1"
 PORT = 8787
@@ -80,6 +84,20 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 else generate_risk_regime_payload(refresh_cache=False)
             )
             self._send_json(200, {"ok": True, "payload": payload})
+            return
+        parsed = urlsplit(self.path)
+        if parsed.path == "/api/india/sector-stocks":
+            qs = parse_qs(parsed.query)
+            sector_id = (qs.get("sectorId") or [""])[0].strip()
+            if not sector_id:
+                self._send_json(400, {"ok": False, "error": "Missing sectorId parameter"})
+                return
+            try:
+                if sector_id not in _SECTOR_STOCKS_CACHE:
+                    _SECTOR_STOCKS_CACHE[sector_id] = build_sector_stocks_payload(sector_id)
+                self._send_json(200, {"ok": True, **_SECTOR_STOCKS_CACHE[sector_id]})
+            except Exception as exc:
+                self._send_json(404, {"ok": False, "error": str(exc)})
             return
         self._send_json(404, {"ok": False, "error": "Not found"})
 

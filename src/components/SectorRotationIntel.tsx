@@ -135,9 +135,10 @@ const Breadth4WTrend: React.FC<{
 
 export const SectorRotationIntel: React.FC<{
   onFocusInstrument: (id: string) => void;
+  onDrillSectorStocks?: (sectorId: string) => void;
   onOpenRiskRegime?: () => void;
   onOpenMacroFlows?: () => void;
-}> = ({ onFocusInstrument, onOpenRiskRegime, onOpenMacroFlows }) => {
+}> = ({ onFocusInstrument, onDrillSectorStocks, onOpenRiskRegime, onOpenMacroFlows }) => {
   const intel = useMemo(() => getTerminalIntelligence(), []);
   const canonicalRegime = useMemo(
     () => (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly.summary,
@@ -218,8 +219,22 @@ export const SectorRotationIntel: React.FC<{
                 >
                   <td>
                     <div className="rot-sector-name">{row.name}</div>
-                    <div className="rot-submeta">
-                      {row.constituentCount ? `${row.constituentCount} stocks` : row.category}
+                    <div className="rot-submeta" style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                      <span>{row.constituentCount ? `${row.constituentCount} stocks` : row.category}</span>
+                      {onDrillSectorStocks && row.constituentCount && row.constituentCount > 0 && (
+                        <button
+                          type="button"
+                          className="watchlist-chip"
+                          style={{ fontSize: 10, padding: '1px 6px' }}
+                          title={`Plot all ${row.constituentCount} stocks inside ${row.name} (Weekly / Monthly)`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onDrillSectorStocks(row.id);
+                          }}
+                        >
+                          Stocks ↗
+                        </button>
+                      )}
                     </div>
                   </td>
 

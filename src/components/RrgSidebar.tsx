@@ -28,7 +28,31 @@ interface RrgSidebarProps {
   customWatchlists?: Array<{ name: string; ids: string[] }>;
   onSaveCustomWatchlist?: (name: string) => void;
   onDeleteCustomWatchlist?: (name: string) => void;
+  onDrillSectorStocks?: (sectorId: string) => void;
 }
+
+const NIFTY500_SECTOR_DRILL_OPTIONS = [
+  { id: 'NIFTY_IT', label: 'Nifty IT (25)' },
+  { id: 'NIFTY_FMCG', label: 'Nifty FMCG (28)' },
+  { id: 'NIFTY_PHARMA', label: 'Nifty Pharma / Healthcare (44)' },
+  { id: 'NIFTY_AUTO', label: 'Nifty Auto (40)' },
+  { id: 'NIFTY_BANK', label: 'Nifty Bank / FinServ (98)' },
+  { id: 'NIFTY_CAPITAL_GOODS', label: 'Nifty Capital Goods (70)' },
+  { id: 'NIFTY_CHEMICALS', label: 'Nifty Chemicals (26)' },
+  { id: 'NIFTY_METAL', label: 'Nifty Metal (20)' },
+  { id: 'NIFTY_POWER', label: 'Nifty Power (19)' },
+  { id: 'NIFTY_OIL_GAS', label: 'Nifty Oil & Gas (19)' },
+  { id: 'NIFTY_CONSUMER_DURABLES', label: 'Nifty Consumer Durables (16)' },
+  { id: 'NIFTY_CONSUMER_SERVICES', label: 'Nifty Consumer Services (23)' },
+  { id: 'NIFTY_REALTY', label: 'Nifty Realty (14)' },
+  { id: 'NIFTY_CONSTRUCTION', label: 'Nifty Construction (13)' },
+  { id: 'NIFTY_CEMENT', label: 'Nifty Cement (11)' },
+  { id: 'NIFTY_TELECOMMUNICATIONS', label: 'Nifty Telecom (11)' },
+  { id: 'NIFTY_MEDIA', label: 'Nifty Media (4)' },
+  { id: 'NIFTY_50', label: 'Nifty 50 (50)' },
+  { id: 'NIFTY_MIDCAP_150', label: 'Nifty Midcap 150 (150)' },
+  { id: 'NIFTY_SMALLCAP_250', label: 'Nifty Smallcap 250 (250)' },
+];
 
 const INDIA_ASSET_TABS: AssetType[] = ['Index', 'Stock', 'ETF'];
 const WORLD_ASSET_TABS: AssetType[] = ['Index', 'ETF'];
@@ -74,6 +98,7 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
   customWatchlists = [],
   onSaveCustomWatchlist,
   onDeleteCustomWatchlist,
+  onDrillSectorStocks,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -192,7 +217,35 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         {/* Watchlists / Quick-Add */}
         {activeTab === 'Stock' ? (
           <div className="watchlist-section">
-            <div className="watchlist-title">Drill into Sector Stocks (replaces chart):</div>
+            {universe === 'india' && onDrillSectorStocks && (
+              <div style={{ marginBottom: 10 }}>
+                <div className="watchlist-title">All Nifty 500 Sector Stocks (Weekly / Monthly):</div>
+                <div className="select-wrap full-w">
+                  <select
+                    aria-label="Drill into any Nifty 500 sector's stocks"
+                    className="sharp-select full-w"
+                    defaultValue=""
+                    onChange={(e) => {
+                      const sid = e.target.value;
+                      if (sid) {
+                        onDrillSectorStocks(sid);
+                        e.target.value = '';
+                      }
+                    }}
+                  >
+                    <option value="" disabled>
+                      Select sector (e.g. Nifty IT)...
+                    </option>
+                    {NIFTY500_SECTOR_DRILL_OPTIONS.map((opt) => (
+                      <option key={opt.id} value={opt.id}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            )}
+            <div className="watchlist-title">Starter Leader Presets (replaces chart):</div>
             <div className="watchlist-chips" style={{ marginBottom: 8 }}>
               {STOCK_QUICK_GROUPS.map((g) => (
                 <button
@@ -221,7 +274,7 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 }}
               >
                 <option value="" disabled>
-                  Or append a sector group to current chart...
+                  Append preset stock group...
                 </option>
                 {STOCK_QUICK_GROUPS.map((g) => (
                   <option key={g.label} value={g.label}>

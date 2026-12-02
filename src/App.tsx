@@ -464,6 +464,74 @@ export function App() {
     }
   };
 
+  const handleDrillSectorStocks = async (sectorId: string) => {
+    setIsAnimating(false);
+    setZoneFilter('All');
+    setUniverse('india');
+    setActiveModule('india');
+    setTabByUniverse((prev) => ({ ...prev, india: 'Stock' }));
+    setRefreshFeedback({ kind: 'success', text: `Loading ${sectorId} constituent stocks (Weekly & Monthly)…` });
+    try {
+      const resp = await fetch(`/api/india/sector-stocks?sectorId=${encodeURIComponent(sectorId)}`);
+      const data = await resp.json();
+      if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {
+        throw new Error(data.error || `Failed to load ${sectorId} stocks`);
+      }
+      const fetchedInsts = data.instruments as RrgBootstrapPayload['instruments'];
+      const fetchedBenchmarks = (data.benchmarks ?? []) as RrgBootstrapPayload['benchmarks'];
+      const defaultBench = (data.defaultBenchmarkId as string) || 'NIFTY_50';
+
+      setDataByUniverse((prev) => {
+        const cur = prev.india;
+        const instMap = new Map(cur.instruments.map((i) => [i.id, i]));
+        for (const fi of fetchedInsts) {
+          instMap.set(fi.id, fi);
+        }
+        const benchMap = new Map(cur.benchmarks.map((b) => [b.id, b]));
+        for (const fb of fetchedBenchmarks) {
+          const existing = benchMap.get(fb.id);
+          if (!existing) benchMap.set(fb.id, fb);
+        }
+        return {
+          ...prev,
+          india: {
+            ...cur,
+            benchmarks: Array.from(benchMap.values()),
+            instruments: Array.from(instMap.values()),
+          },
+        };
+      });
+
+      const stockIds = fetchedInsts.map((i) => i.id);
+      const initialChecked = stockIds.length <= 30 ? stockIds : stockIds.slice(0, 20);
+      setBenchmarkByUniverse((prev) => ({ ...prev, india: defaultBench }));
+      setWindowEndIndex(999);
+      setSelectedByUniverse((prev) => ({
+        ...prev,
+        india: { ...prev.india, Stock: stockIds },
+      }));
+      setCheckedByUniverse((prev) => ({
+        ...prev,
+        india: new Set([
+          ...Array.from(prev.india).filter((id) => !stockIds.includes(id)),
+          ...initialChecked,
+        ]),
+      }));
+      setRefreshFeedback({
+        kind: 'success',
+        text: `Loaded ${stockIds.length} stocks for ${sectorId} vs ${defaultBench} (Weekly & Monthly).${stockIds.length > 30 ? ' Top 20 checked on chart; use table checkboxes for all.' : ''}`,
+      });
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } catch (err) {
+      setRefreshFeedback({
+        kind: 'error',
+        text: err instanceof Error ? err.message : 'Failed to load sector stocks',
+      });
+    }
+  };
+
   const pulseSummary = useMemo(() => {
     const ti = getTerminalIntelligence();
     const rr = (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly;
@@ -1070,6 +1138,7 @@ export function App() {
           customWatchlists={customWatchlistsByUniverse[universe]}
           onSaveCustomWatchlist={saveWatchlist}
           onDeleteCustomWatchlist={deleteWatchlist}
+          onDrillSectorStocks={universe === 'india' ? handleDrillSectorStocks : undefined}
         />
       </div>
       )}
@@ -1077,6 +1146,7 @@ export function App() {
         <div className="rotation-intel-outer">
           <SectorRotationIntel
             onFocusInstrument={handleAddInstrument}
+            onDrillSectorStocks={handleDrillSectorStocks}
             onOpenRiskRegime={() => handleOpenModule('risk-regime')}
             onOpenMacroFlows={() => handleOpenModule('macro-flows')}
           />

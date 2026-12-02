@@ -346,6 +346,10 @@ body {
 
 .sharp-select.full-w {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sharp-select:focus-visible {
