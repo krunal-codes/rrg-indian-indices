@@ -2246,6 +2246,9 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+.rot-macro-mini-grid.rot-macro-compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .rot-macro-cell {
   border: 1px solid #e2e8f0;
   border-radius: 8px;
@@ -2278,7 +2281,15 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: #64748b;
-  padding: 10px 10px;
+  padding: 10px 12px;
+}
+.rotation-table th:nth-child(-n + 3),
+.rotation-table td:nth-child(-n + 3) {
+  text-align: left;
+}
+.rotation-table th:nth-child(n + 4),
+.rotation-table td:nth-child(n + 4) {
+  text-align: right;
 }
 .rotation-table tbody tr {
   cursor: pointer;
@@ -2288,50 +2299,27 @@ body {
   background: #f8fafc;
 }
 .rotation-table tbody td {
-  padding: 11px 10px;
+  padding: 12px 12px;
   vertical-align: middle;
 }
 .rot-sector-name {
   font-weight: 700;
   color: #0f172a;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 .rot-submeta {
   font-size: 11px;
   color: var(--text-secondary);
   margin-top: 2px;
 }
-.rot-heading-cell {
+.rot-status-top {
   display: flex;
   align-items: center;
-  gap: 7px;
-}
-.rot-compass-svg {
-  flex-shrink: 0;
-}
-.rot-heading-deg {
-  font-size: 14px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-.rot-speed-main {
-  display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
   gap: 6px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.rot-speed-main span:last-child {
-  font-size: 11px;
-  font-weight: 600;
 }
 .rot-num-cell {
   font-variant-numeric: tabular-nums;
-}
-.rot-pat-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
 }
 .rot-pat-pill {
   display: inline-block;
