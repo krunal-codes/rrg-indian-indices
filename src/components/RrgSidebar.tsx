@@ -321,10 +321,10 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                     <button
                       type="button"
                       className="watchlist-chip"
-                      title="Plot Leading & Improving Nifty 500 Sub-Industries as Index RRG tails"
+                      title="Load all 94 granular Nifty 500 Sub-Industries onto Index RRG (Weekly & Monthly)"
                       onClick={onLoadSubIndustriesIndex}
                     >
-                      4. Sub-Industries (L/I)
+                      3. Sub-Industries (All 94)
                     </button>
                   )}
                 </div>

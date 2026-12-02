@@ -546,9 +546,9 @@ export function App() {
     setUniverse('india');
     setActiveModule('india');
     setTabByUniverse((prev) => ({ ...prev, india: 'Index' }));
-    setRefreshFeedback({ kind: 'success', text: 'Loading Leading & Improving Nifty 500 Sub-Industries (Weekly & Monthly)…' });
+    setRefreshFeedback({ kind: 'success', text: 'Loading all 94 Nifty 500 Sub-Industries (Weekly & Monthly)…' });
     try {
-      const resp = await fetch('/api/india/sub-industries-rrg?benchmark=NIFTY_50&quadrants=Leading,Improving&minStocks=2');
+      const resp = await fetch('/api/india/sub-industries-rrg?benchmark=NIFTY_50&minStocks=1');
       const data = await resp.json();
       if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {
         throw new Error(data.error || 'Failed to load sub-industries');
@@ -569,7 +569,17 @@ export function App() {
         };
       });
       const subIds = fetchedInsts.map((i) => i.id);
-      const initialChecked = subIds.slice(0, 20);
+      const liForActiveTf = fetchedInsts
+        .filter((inst) => {
+          const pts = inst.series[timeframe] ?? [];
+          const completed = pts.filter((p) => !p.isPartial);
+          const last = completed[completed.length - 1] ?? pts[pts.length - 1];
+          if (!last) return false;
+          const q = getQuadrant(last.rsRatio, last.rsMomentum);
+          return q === 'Leading' || q === 'Improving';
+        })
+        .map((i) => i.id);
+      const initialChecked = (liForActiveTf.length > 0 ? liForActiveTf : subIds).slice(0, 20);
       setBenchmarkByUniverse((prev) => ({ ...prev, india: 'NIFTY_50' }));
       setWindowEndIndex(999);
       setSelectedByUniverse((prev) => ({
@@ -582,7 +592,7 @@ export function App() {
       }));
       setRefreshFeedback({
         kind: 'success',
-        text: `Loaded ${subIds.length} Leading/Improving Sub-Industries on Index RRG. Click "Stocks →" on any pill to drill down.`,
+        text: `Loaded all ${subIds.length} Sub-Industries (${liForActiveTf.length} Leading/Improving on ${timeframe}; ${initialChecked.length} plotted). Use Zone filter or table checkboxes, and click "Stocks →" to drill down.`,
       });
     } catch (err) {
       setRefreshFeedback({

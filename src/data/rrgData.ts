@@ -47,20 +47,6 @@ export const TOP_DOWN_PRESETS: Array<{ label: string; ids: string[]; note: strin
     ids: ['NIFTY_MIDCAP_150', 'NIFTY_SMALLCAP_250'],
     note: 'Compare Midcap 150 and Smallcap 250 rotation',
   },
-  {
-    label: '3. Core Sectors',
-    ids: [
-      'NIFTY_FMCG',
-      'NIFTY_BANK',
-      'NIFTY_FINANCIAL_SERVICES',
-      'NIFTY_IT',
-      'NIFTY_PHARMA',
-      'NIFTY_INDIA_MANUFACTURING',
-      'NIFTY_AUTO',
-      'NIFTY_METAL',
-    ],
-    note: 'Core Indian sector rotation',
-  },
 ];
 
 export const STOCK_QUICK_GROUPS: Array<{ label: string; ids: string[] }> = [
