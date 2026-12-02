@@ -122,6 +122,11 @@ body {
   border-radius: 14px;
   padding: 20px 24px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+  min-width: 0;
+}
+
+.rrg-main-card {
+  overflow-x: auto;
 }
 
 /* Header Row */
@@ -426,7 +431,7 @@ body {
 .partial-label {
   font-size: 13px;
   color: var(--text-secondary);
-  max-width: 110px;
+  white-space: nowrap;
   line-height: 1.25;
 }
 
@@ -834,9 +839,11 @@ body {
 
 .rrg-table tbody th,
 .rrg-table tbody td {
-  padding: 12px 14px;
+  padding: 11px 14px;
   text-align: right;
   color: var(--text-primary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .name-cell {
@@ -1071,20 +1078,64 @@ body {
   background: #f3f4f6;
 }
 
+.selected-pills-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
 .selected-pills {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .symbol-pill {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 10px;
-  border-radius: 6px;
+  padding: 7px 10px;
+  border-radius: 7px;
   font-size: 13px;
   color: var(--text-primary);
+  min-width: 0;
+}
+
+.pill-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill-drill-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-left: auto;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.85);
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.pill-drill-btn:hover {
+  background: #ffffff;
+  border-color: #94a3b8;
 }
 
 .pill-leading {

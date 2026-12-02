@@ -73,13 +73,13 @@ function generateTicks(min: number, max: number, step: number): number[] {
 
 const NICE_STEPS = [0.25, 0.5, 1, 1.5, 2, 2.5, 5, 10];
 
-function pickTickStep(span: number, plotPx: number, targetCellPx = 36): number {
+function pickTickStep(span: number, plotPx: number, targetCellPx = 56): number {
   let bestStep = NICE_STEPS[0];
   let bestDiff = Infinity;
   for (const step of NICE_STEPS) {
     const cellPx = plotPx / (span / step);
-    // Avoid overly crowded (< 22px) or overly sparse (> 72px) grid boxes
-    const penalty = cellPx < 22 || cellPx > 72 ? 100 : 0;
+    // Avoid overly crowded (< 34px) or overly sparse (> 92px) grid boxes
+    const penalty = cellPx < 34 || cellPx > 92 ? 100 : 0;
     const diff = Math.abs(cellPx - targetCellPx) + penalty;
     if (diff < bestDiff) {
       bestDiff = diff;
@@ -387,11 +387,11 @@ export const RrgChart: React.FC<RrgChartProps> = ({
           <g opacity={0.32} pointerEvents="none">
             <text
               x={MARGIN.left + PLOT_W / 2}
-              y={MARGIN.top + 24}
+              y={MARGIN.top - 10}
               textAnchor="middle"
-              fontSize="13.5"
+              fontSize="11"
               fontWeight="500"
-              fill="#64748b"
+              fill="#94a3b8"
             >
               RRG-Style Relative Strength · Think Globally, Invest Locally
             </text>
@@ -576,9 +576,8 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             <text
               key={`xt-${t}`}
               x={x}
-              y={MARGIN.top + PLOT_H + 14}
-              transform={`rotate(-40, ${x}, ${MARGIN.top + PLOT_H + 14})`}
-              textAnchor="end"
+              y={MARGIN.top + PLOT_H + 17}
+              textAnchor="middle"
               fontSize="10.5"
               fill="#64748b"
             >

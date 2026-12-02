@@ -395,6 +395,14 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         </div>
 
         {/* Selected Symbols Pills */}
+        {selectedInstruments.length > 0 && (
+          <div className="selected-pills-header">
+            <span>Selected ({selectedInstruments.length})</span>
+            {selectedInstruments.length > 12 && (
+              <span>Scroll list</span>
+            )}
+          </div>
+        )}
         <div className="selected-pills">
           {selectedInstruments.map((inst) => {
             const refEndDate = pickReferenceEndDate(
@@ -432,15 +440,14 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 ) : (
                   <IndiaFlag size={18} />
                 )}
-                <span className="pill-name">
+                <span className="pill-name" title={inst.name}>
                   {inst.name}
                   {!pt && firstDate ? ` (starts ${firstDate})` : ''}
                 </span>
                 {inst.id.startsWith('SUB_') && onDrillSectorStocks && (
                   <button
                     type="button"
-                    className="watchlist-chip"
-                    style={{ marginLeft: 'auto', padding: '1px 6px', fontSize: 11 }}
+                    className="pill-drill-btn"
                     title={`Drill into ${inst.name} constituent stocks`}
                     onClick={() => onDrillSectorStocks(`sub:${inst.name}`)}
                   >

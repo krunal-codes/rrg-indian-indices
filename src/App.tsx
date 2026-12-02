@@ -148,6 +148,7 @@ export function App() {
   const [windowEndIndex, setWindowEndIndex] = useState<number>(99);
   const [zoneFilter, setZoneFilter] = useState<ZoneFilter>('All');
   const [zoneMenuOpen, setZoneMenuOpen] = useState<boolean>(false);
+  const [showAllLegend, setShowAllLegend] = useState<boolean>(false);
   const [showInfo, setShowInfo] = useState<boolean>(false);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
 
@@ -1174,31 +1175,50 @@ export function App() {
           />
 
           {/* Interactive Legend */}
-          <div className="rrg-legend" aria-label="Series legend">
-            {zoneFilteredInstruments.map((inst) => {
-              const isVisible = checkedIds.has(inst.id);
-              return (
-                <button
-                  key={inst.id}
-                  type="button"
-                  className={`legend-item ${isVisible ? '' : 'hidden'}`}
-                  onClick={() => handleToggleOne(inst.id)}
-                >
-                  <span className="legend-swatch" aria-hidden="true">
-                    <span
-                      className="legend-line"
-                      style={{ backgroundColor: isVisible ? inst.color : '#cbd5e1' }}
-                    />
-                    <span
-                      className="legend-dot"
-                      style={{ backgroundColor: isVisible ? inst.color : '#cbd5e1' }}
-                    />
-                  </span>
-                  <span className="legend-code">{inst.shortCode}</span>
-                </button>
-              );
-            })}
-          </div>
+          {(() => {
+            const collapseLegend = zoneFilteredInstruments.length > 24 && !showAllLegend;
+            const legendItems = collapseLegend
+              ? zoneFilteredInstruments.filter((inst) => checkedIds.has(inst.id))
+              : zoneFilteredInstruments;
+            return (
+              <div className="rrg-legend" aria-label="Series legend">
+                {legendItems.map((inst) => {
+                  const isVisible = checkedIds.has(inst.id);
+                  return (
+                    <button
+                      key={inst.id}
+                      type="button"
+                      className={`legend-item ${isVisible ? '' : 'hidden'}`}
+                      onClick={() => handleToggleOne(inst.id)}
+                    >
+                      <span className="legend-swatch" aria-hidden="true">
+                        <span
+                          className="legend-line"
+                          style={{ backgroundColor: isVisible ? inst.color : '#cbd5e1' }}
+                        />
+                        <span
+                          className="legend-dot"
+                          style={{ backgroundColor: isVisible ? inst.color : '#cbd5e1' }}
+                        />
+                      </span>
+                      <span className="legend-code">{inst.shortCode}</span>
+                    </button>
+                  );
+                })}
+                {zoneFilteredInstruments.length > 24 && (
+                  <button
+                    type="button"
+                    className="watchlist-chip"
+                    onClick={() => setShowAllLegend((v) => !v)}
+                  >
+                    {showAllLegend
+                      ? 'Show plotted only'
+                      : `+ Show all ${zoneFilteredInstruments.length} in legend`}
+                  </button>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Data Table */}
           <RrgTable
