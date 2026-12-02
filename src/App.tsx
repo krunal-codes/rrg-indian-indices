@@ -470,9 +470,14 @@ export function App() {
     setUniverse('india');
     setActiveModule('india');
     setTabByUniverse((prev) => ({ ...prev, india: 'Stock' }));
-    setRefreshFeedback({ kind: 'success', text: `Loading ${sectorId} constituent stocks (Weekly & Monthly)…` });
+    const isIndustry = sectorId.startsWith('ind:');
+    const displayLabel = isIndustry ? sectorId.slice(4) : sectorId;
+    setRefreshFeedback({ kind: 'success', text: `Loading ${displayLabel} constituent stocks (Weekly & Monthly)…` });
     try {
-      const resp = await fetch(`/api/india/sector-stocks?sectorId=${encodeURIComponent(sectorId)}`);
+      const url = isIndustry
+        ? `/api/india/industry-stocks?industry=${encodeURIComponent(displayLabel)}&benchmark=NIFTY_50`
+        : `/api/india/sector-stocks?sectorId=${encodeURIComponent(sectorId)}`;
+      const resp = await fetch(url);
       const data = await resp.json();
       if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {
         throw new Error(data.error || `Failed to load ${sectorId} stocks`);

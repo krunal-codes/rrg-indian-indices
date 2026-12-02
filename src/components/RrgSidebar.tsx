@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { STOCK_QUICK_GROUPS, TOP_DOWN_PRESETS } from '../data/rrgData';
+import { STOCK_QUICK_GROUPS, SUB_INDUSTRY_PRESETS, TOP_DOWN_PRESETS } from '../data/rrgData';
 import type {
   AssetType,
   Quadrant,
@@ -52,6 +52,10 @@ const NIFTY500_SECTOR_DRILL_OPTIONS = [
   { id: 'NIFTY_50', label: 'Nifty 50 (50)' },
   { id: 'NIFTY_MIDCAP_150', label: 'Nifty Midcap 150 (150)' },
   { id: 'NIFTY_SMALLCAP_250', label: 'Nifty Smallcap 250 (250)' },
+  { id: 'ind:Services', label: 'Industry: Services (14)' },
+  { id: 'ind:Textiles', label: 'Industry: Textiles (5)' },
+  { id: 'ind:Chemicals', label: 'Industry: Chemicals (26)' },
+  { id: 'ind:Diversified', label: 'Industry: Diversified (1)' },
 ];
 
 const INDIA_ASSET_TABS: AssetType[] = ['Index', 'Stock', 'ETF'];
@@ -291,6 +295,20 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 <div className="watchlist-title">Top-Down Funnel:</div>
                 <div className="watchlist-chips">
                   {TOP_DOWN_PRESETS.map((p) => (
+                    <button
+                      key={p.label}
+                      type="button"
+                      className="watchlist-chip"
+                      title={p.note}
+                      onClick={() => onReplaceSelection(p.ids)}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="watchlist-title" style={{ marginTop: 8 }}>Sub-Industry Groups:</div>
+                <div className="watchlist-chips">
+                  {SUB_INDUSTRY_PRESETS.map((p) => (
                     <button
                       key={p.label}
                       type="button"

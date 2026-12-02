@@ -23,8 +23,15 @@ from risk_regime_engine import (  # noqa: E402
     recalculate_with_custom_config,
 )
 from sector_stocks_drilldown import build_sector_stocks_payload  # noqa: E402
+from nifty500_screener import (  # noqa: E402
+    build_industry_stocks_rrg_payload,
+    find_top_down_leaders,
+    screen_nifty500_stocks,
+    screen_sectors_and_industries,
+)
 
 _SECTOR_STOCKS_CACHE: dict[str, dict] = {}
+_INDUSTRY_STOCKS_CACHE: dict[tuple[str, str], dict] = {}
 
 HOST = "127.0.0.1"
 PORT = 8787
@@ -98,6 +105,93 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 self._send_json(200, {"ok": True, **_SECTOR_STOCKS_CACHE[sector_id]})
             except Exception as exc:
                 self._send_json(404, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/india/industry-stocks":
+            qs = parse_qs(parsed.query)
+            industry = (qs.get("industry") or [""])[0].strip()
+            benchmark = (qs.get("benchmark") or ["NIFTY_50"])[0].strip() or "NIFTY_50"
+            if not industry:
+                self._send_json(400, {"ok": False, "error": "Missing industry parameter"})
+                return
+            try:
+                cache_key = (industry, benchmark)
+                if cache_key not in _INDUSTRY_STOCKS_CACHE:
+                    _INDUSTRY_STOCKS_CACHE[cache_key] = build_industry_stocks_rrg_payload(
+                        industry, benchmark=benchmark
+                    )
+                self._send_json(200, {"ok": True, **_INDUSTRY_STOCKS_CACHE[cache_key]})
+            except Exception as exc:
+                self._send_json(404, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/india/sectors-screen":
+            qs = parse_qs(parsed.query)
+            timeframe = (qs.get("timeframe") or ["weekly"])[0].strip().lower()
+            if timeframe not in ("weekly", "monthly"):
+                self._send_json(400, {"ok": False, "error": "Only 'weekly' and 'monthly' timeframes are supported"})
+                return
+            benchmark = (qs.get("benchmark") or ["NIFTY_50"])[0].strip() or "NIFTY_50"
+            quad_raw = (qs.get("quadrants") or [""])[0].strip()
+            quadrants = [q.strip() for q in quad_raw.split(",") if q.strip()] if quad_raw else None
+            include_synth = (qs.get("includeSynthetic") or ["true"])[0].strip().lower() != "false"
+            try:
+                result = screen_sectors_and_industries(
+                    timeframe=timeframe,
+                    benchmark=benchmark,
+                    quadrants=quadrants,
+                    include_synthetic_industries=include_synth,
+                )
+                self._send_json(200, {"ok": True, **result})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/india/stocks-screen":
+            qs = parse_qs(parsed.query)
+            timeframe = (qs.get("timeframe") or ["weekly"])[0].strip().lower()
+            if timeframe not in ("weekly", "monthly"):
+                self._send_json(400, {"ok": False, "error": "Only 'weekly' and 'monthly' timeframes are supported"})
+                return
+            benchmark = (qs.get("benchmark") or ["NIFTY_50"])[0].strip() or "NIFTY_50"
+            quad_raw = (qs.get("quadrants") or [""])[0].strip()
+            quadrants = [q.strip() for q in quad_raw.split(",") if q.strip()] if quad_raw else None
+            industry = (qs.get("industry") or [""])[0].strip() or None
+            sector_id = (qs.get("sectorId") or [""])[0].strip() or None
+            above_200dma = (qs.get("above200dma") or ["false"])[0].strip().lower() == "true"
+            try:
+                limit = int((qs.get("limit") or ["100"])[0])
+            except ValueError:
+                limit = 100
+            try:
+                result = screen_nifty500_stocks(
+                    timeframe=timeframe,
+                    benchmark=benchmark,
+                    quadrants=quadrants,
+                    industry=industry,
+                    sector_id=sector_id,
+                    above_200dma_only=above_200dma,
+                    limit=limit,
+                )
+                self._send_json(200, {"ok": True, **result})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/india/top-down-leaders":
+            qs = parse_qs(parsed.query)
+            timeframe = (qs.get("timeframe") or ["weekly"])[0].strip().lower()
+            if timeframe not in ("weekly", "monthly"):
+                self._send_json(400, {"ok": False, "error": "Only 'weekly' and 'monthly' timeframes are supported"})
+                return
+            benchmark = (qs.get("benchmark") or ["NIFTY_50"])[0].strip() or "NIFTY_50"
+            quad_raw = (qs.get("quadrants") or [""])[0].strip()
+            quadrants = [q.strip() for q in quad_raw.split(",") if q.strip()] if quad_raw else None
+            try:
+                result = find_top_down_leaders(
+                    timeframe=timeframe,
+                    benchmark=benchmark,
+                    quadrants=quadrants,
+                )
+                self._send_json(200, {"ok": True, **result})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
             return
         self._send_json(404, {"ok": False, "error": "Not found"})
 

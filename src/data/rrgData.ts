@@ -63,6 +63,65 @@ export const TOP_DOWN_PRESETS: Array<{ label: string; ids: string[]; note: strin
   },
 ];
 
+export const SUB_INDUSTRY_PRESETS = [
+  {
+    label: 'Financials Sub-Indices',
+    ids: [
+      'NIFTY_BANK',
+      'NIFTY_PSU_BANK',
+      'NIFTY_PRIVATE_BANK',
+      'NIFTY_FINANCIAL_SERVICES_EX_BANK',
+      'NIFTY_NBFC',
+      'NIFTY_HOUSING_FINANCE',
+      'NIFTY_INSURANCE',
+      'NIFTY_CAPITAL_MARKETS',
+    ],
+    note: 'Banks, NBFCs, insurance, capital markets',
+  },
+  {
+    label: 'Capex & Mfg Sub-Indices',
+    ids: [
+      'NIFTY_INDIA_MANUFACTURING',
+      'NIFTY_CAPITAL_GOODS',
+      'NIFTY_INDIA_DEFENCE',
+      'NIFTY_INDIA_RAILWAYS_PSU',
+      'NIFTY_POWER',
+      'NIFTY_INFRASTRUCTURE',
+      'NIFTY_CONSTRUCTION',
+      'NIFTY_CEMENT',
+    ],
+    note: 'Manufacturing, defence, railways, power, infra',
+  },
+  {
+    label: 'Healthcare & Consumption',
+    ids: [
+      'NIFTY_PHARMA',
+      'NIFTY_HEALTHCARE',
+      'NIFTY_HOSPITALS',
+      'NIFTY_FMCG',
+      'NIFTY_CONSUMER_DURABLES',
+      'NIFTY_RETAIL',
+      'NIFTY_INDIA_TOURISM',
+      'NIFTY_INDIA_NEW_AGE_CONSUMPTION',
+    ],
+    note: 'Pharma, hospitals, FMCG, retail, tourism',
+  },
+  {
+    label: 'Tech & New Age',
+    ids: [
+      'NIFTY_IT',
+      'NIFTY_INDIA_DIGITAL',
+      'NIFTY_INDIA_INTERNET',
+      'NIFTY_AI_CATALYSTS',
+      'NIFTY_TELECOMMUNICATIONS',
+      'NIFTY_EV_NEW_AGE_AUTOMOTIVE',
+      'NIFTY_CHEMICALS',
+      'NIFTY_MEDIA',
+    ],
+    note: 'IT, digital, AI, telecom, EV, chemicals',
+  },
+];
+
 export const STOCK_QUICK_GROUPS: Array<{ label: string; ids: string[] }> = [
   {
     label: 'FMCG Leaders',
