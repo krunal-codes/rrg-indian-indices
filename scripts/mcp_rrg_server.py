@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
-"""Stdio MCP server exposing India RRG Terminal top-down sector, industry, and Nifty 500 stock tools."""
+"""MCP server exposing the entire India & Global RRG Terminal (stdio, sse, and streamable-http).
+
+Covers all 6 terminal modules strictly on Weekly and Monthly timeframes (no daily RRG):
+1. Market Risk Regime (4-instrument RRG score -8..+8)
+2. Nifty 500 Phase (200-DMA structure & phase)
+3. Stress & Breadth (VIX, HY spread, 200-DMA breadth across cap tiers, valuations)
+4. Macro & FPI Flows (NSE FII/DII cash, NSDL 24-sector FPI radar, global macro tide)
+5. India RRG (Asset Class Eq vs Gold, Mid/Smallcap, Weekly/Monthly Sector Rotation, 94 Sub-Industries, 501 Stocks)
+6. World RRG (51 global macro/equity/commodity/FX/bond instruments in USD or Local currency)
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -17,16 +27,32 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from nifty500_screener import (  # noqa: E402
+    build_sub_industries_index_rrg_payload,
     find_top_down_leaders as _find_top_down_leaders,
     screen_nifty500_stocks as _screen_nifty500_stocks,
     screen_sectors_and_industries as _screen_sectors_and_industries,
     screen_sub_industries as _screen_sub_industries,
 )
+from rrg_math import classify_quadrant  # noqa: E402
 
 TERMINAL_PATH = ROOT / "src" / "data" / "terminalIntelligence.json"
 RISK_REGIME_PATH = ROOT / "src" / "data" / "riskRegimeData.json"
+INDIA_BOOTSTRAP_PATH = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
+WORLD_BOOTSTRAP_PATH = ROOT / "src" / "data" / "worldIndicesBootstrap.json"
 
-mcp = MCPServer("India-RRG-Terminal")
+SERVER_INSTRUCTIONS = """
+India & Global RRG Terminal MCP Server (Weekly & Monthly RRG-style 10/30 SMA + 9 SMA).
+Recommended Top-Down Workflow:
+1. Check macro risk & breadth: call get_market_risk_regime(), get_nifty500_market_phase(), and get_market_stress_and_breadth().
+2. Check institutional flows: call get_macro_and_fpi_flows() for NSE FII/DII cash and NSDL 24-sector FPI radar.
+3. Check Asset Class (Nifty 500 vs Gold) & Market Cap (Midcap 150 vs Smallcap 250): call get_india_asset_and_cap_rrg().
+4. Check Sectors & 94 Sub-Industries: call get_sector_rotation_summary(timeframe='weekly'|'monthly') and screen_sub_industries(quadrants=['Leading','Improving']).
+5. Drill into Nifty 500 stocks: call screen_nifty500_stocks(sub_industry=..., timeframe='weekly'|'monthly') or find_top_down_leaders().
+6. For global macro context: call screen_world_rrg(timeframe='monthly', benchmark='ACWI').
+Note: Only 'weekly' and 'monthly' timeframes are supported for RRG; daily RRG is intentionally disabled.
+""".strip()
+
+mcp = MCPServer("India-RRG-Terminal", instructions=SERVER_INSTRUCTIONS)
 
 
 def _validate_timeframe(timeframe: str) -> str:
@@ -36,13 +62,96 @@ def _validate_timeframe(timeframe: str) -> str:
     return tf
 
 
+def _load_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        raise FileNotFoundError(f"Missing data file at {path}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _completed_points(pts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    completed = [p for p in pts if not p.get("isPartial")]
+    return completed if completed else pts
+
+
+def _extract_series(
+    inst: dict[str, Any],
+    timeframe: str,
+    benchmark: str,
+    use_local: bool = False,
+) -> list[dict[str, Any]]:
+    if use_local:
+        by_b = inst.get("localSeriesByBenchmark") or {}
+        if benchmark in by_b and timeframe in by_b[benchmark]:
+            return by_b[benchmark][timeframe]
+        return (inst.get("localSeries") or {}).get(timeframe, [])
+    by_b = inst.get("seriesByBenchmark") or {}
+    if benchmark in by_b and timeframe in by_b[benchmark]:
+        return by_b[benchmark][timeframe]
+    return (inst.get("series") or {}).get(timeframe, [])
+
+
+def _score_bootstrap_instruments(
+    boot: dict[str, Any],
+    timeframe: str,
+    benchmark: str,
+    quadrants: list[str] | None = None,
+    watchlist: str | None = None,
+    ids: list[str] | None = None,
+    use_local: bool = False,
+) -> list[dict[str, Any]]:
+    target_quads = set(quadrants or ["Leading", "Improving", "Weakening", "Lagging"])
+    id_set = set(ids) if ids else None
+    wl_filter = watchlist.strip().lower() if watchlist else None
+    rows: list[dict[str, Any]] = []
+    for inst in boot.get("instruments", []):
+        iid = inst.get("id", "")
+        if id_set is not None and iid not in id_set:
+            continue
+        if iid == benchmark:
+            continue
+        if wl_filter and str(inst.get("watchlist", "")).lower() != wl_filter:
+            continue
+        pts = _completed_points(_extract_series(inst, timeframe, benchmark, use_local=use_local))
+        if not pts:
+            continue
+        last = pts[-1]
+        prev = pts[-2] if len(pts) >= 2 else None
+        r_val = round(float(last["rsRatio"]), 2)
+        m_val = round(float(last["rsMomentum"]), 2)
+        q = classify_quadrant(r_val, m_val)
+        if q not in target_quads:
+            continue
+        prev_q = classify_quadrant(round(float(prev["rsRatio"]), 2), round(float(prev["rsMomentum"]), 2)) if prev else q
+        rows.append({
+            "id": iid,
+            "shortCode": inst.get("shortCode", iid),
+            "name": inst.get("name", iid),
+            "assetType": inst.get("assetType"),
+            "watchlist": inst.get("watchlist"),
+            "date": last.get("date"),
+            "quadrant": q,
+            "prevQuadrant": prev_q,
+            "transition": f"{prev_q} → {q}" if prev_q != q else q,
+            "rsRatio": r_val,
+            "rsMomentum": m_val,
+            "price": last.get("price"),
+        })
+    q_order = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3}
+    rows.sort(key=lambda r: (q_order.get(r["quadrant"], 9), -r["rsMomentum"], -r["rsRatio"]))
+    return rows
+
+
+@mcp.resource("rrg://terminal/guide")
+def get_terminal_guide() -> str:
+    """Guide to using the India & Global RRG Terminal MCP tools."""
+    return SERVER_INSTRUCTIONS
+
+
 @mcp.tool()
 def get_market_risk_regime(timeframe: str = "monthly") -> dict[str, Any]:
-    """Get the current India Market Risk Regime (Risk-On / Mild Risk-On / Neutral / Risk-Off) for weekly or monthly timeframe."""
+    """Get the current India Market Risk Regime (Risk-On / Mild Risk-On / Neutral / Risk-Off, -8..+8) for weekly or monthly timeframe."""
     tf = _validate_timeframe(timeframe)
-    if not RISK_REGIME_PATH.exists():
-        raise FileNotFoundError(f"Missing risk regime data at {RISK_REGIME_PATH}")
-    data = json.loads(RISK_REGIME_PATH.read_text(encoding="utf-8"))
+    data = _load_json(RISK_REGIME_PATH)
     tf_block = data.get(tf) or {}
     return {
         "timeframe": tf,
@@ -53,13 +162,165 @@ def get_market_risk_regime(timeframe: str = "monthly") -> dict[str, Any]:
 
 @mcp.tool()
 def get_nifty500_market_phase() -> dict[str, Any]:
-    """Get the current Nifty 500 Market Phase (breadth, % above 200DMA, % above 50DMA, net new highs/lows, phase label)."""
-    if not TERMINAL_PATH.exists():
-        raise FileNotFoundError(f"Missing terminal intelligence data at {TERMINAL_PATH}")
-    data = json.loads(TERMINAL_PATH.read_text(encoding="utf-8"))
+    """Get the current Nifty 500 Market Phase (Sideways / Trending / Distribution / Downtrend, 200-DMA & 50-DMA structure, 52W drawdown)."""
+    data = _load_json(TERMINAL_PATH)
+    phase = dict(data.get("nifty500Phase") or {})
+    phase.pop("series", None)  # Keep response compact for LLM context
     return {
-        "nifty500Phase": data.get("nifty500Phase", {}),
-        "generatedAt": data.get("generatedAt"),
+        "nifty500Phase": phase,
+        "asOfDate": data.get("asOfDate"),
+    }
+
+
+@mcp.tool()
+def get_market_stress_and_breadth() -> dict[str, Any]:
+    """Get Stress & Breadth metrics: global/Indian VIX & HY spread triggers, caution flags, 200-DMA breadth across Nifty 500/50/Midcap 150/Smallcap 250, and NSE index valuations."""
+    data = _load_json(TERMINAL_PATH)
+    mr = data.get("marketRisk") or {}
+    breadth = dict(mr.get("breadth") or {})
+    # Strip multi-year daily arrays from byIndex while preserving latest snapshot
+    by_index_summary: dict[str, Any] = {}
+    for k, v in (breadth.get("byIndex") or {}).items():
+        if isinstance(v, dict):
+            entry = {bk: bv for bk, bv in v.items() if bk != "series"}
+            if isinstance(v.get("series"), list) and v["series"]:
+                entry["latest"] = v["series"][-1]
+            by_index_summary[k] = entry
+    breadth["byIndex"] = by_index_summary
+    return {
+        "asOfDate": data.get("asOfDate"),
+        "regimeLabel": mr.get("regimeLabel"),
+        "globalStress": mr.get("globalStress"),
+        "indianStress": mr.get("indianStress"),
+        "breadth": breadth,
+        "valuations": mr.get("valuations"),
+        "pillarAssessments": mr.get("pillarAssessments"),
+        "contradictions": mr.get("contradictions"),
+    }
+
+
+@mcp.tool()
+def get_macro_and_fpi_flows(
+    sector_filter: str | None = None,
+    top_sectors: int = 24,
+) -> dict[str, Any]:
+    """Get Macro & FPI Flows: NSE FII/DII daily cash, cumulative horizons, NSDL 24-sector FPI radar, 2026 monthly FPI, and global macro tide indicators."""
+    data = _load_json(TERMINAL_PATH)
+    flows = data.get("institutionalFlows") or {}
+    nsdl = flows.get("nsdlSectorFpi") or {}
+    sectors = nsdl.get("sectors") or []
+    if sector_filter:
+        q = sector_filter.strip().lower()
+        sectors = [s for s in sectors if q in str(s.get("sector", "")).lower()]
+    if top_sectors > 0:
+        sectors = sectors[:top_sectors]
+    compact_sectors = [
+        {k: v for k, v in s.items() if k != "history"}
+        for s in sectors
+    ]
+    return {
+        "asOfDate": data.get("asOfDate"),
+        "fiiDiiLatest": (flows.get("fiiDiiDaily") or [])[-6:],
+        "cumulativeHorizons": flows.get("cumulativeHorizons"),
+        "nsdlLatestPeriod": nsdl.get("latestPeriod"),
+        "nsdlSectorsCount": len(compact_sectors),
+        "nsdlSectors": compact_sectors,
+        "nsdlMonthly2026": flows.get("nsdlMonthly2026"),
+        "macroIndicators": [
+            {k: v for k, v in ind.items() if k != "series"}
+            for ind in (data.get("indicators") or [])
+        ],
+    }
+
+
+@mcp.tool()
+def get_india_asset_and_cap_rrg(
+    timeframe: str = "weekly",
+    benchmark: str = "NIFTY_50",
+) -> dict[str, Any]:
+    """Get Top-Down Step 1 (Asset Class: Nifty 500 vs Gold BeES) & Step 2 (Market Cap: Midcap 150 vs Smallcap 250 + Microcap 250) on Weekly or Monthly RRG."""
+    tf = _validate_timeframe(timeframe)
+    boot = _load_json(INDIA_BOOTSTRAP_PATH)
+    target_ids = ["NIFTY_500", "GOLD_BEES", "NIFTY_50", "NIFTY_NEXT_50", "NIFTY_MIDCAP_150", "NIFTY_SMALLCAP_250", "NIFTY_MICROCAP_250"]
+    rows = _score_bootstrap_instruments(boot, tf, benchmark, ids=target_ids)
+    return {
+        "timeframe": tf,
+        "benchmark": benchmark,
+        "asOfDate": boot.get("asOfDate"),
+        "instruments": rows,
+    }
+
+
+@mcp.tool()
+def get_sector_rotation_summary(
+    timeframe: str = "weekly",
+    quadrant: str | None = None,
+) -> dict[str, Any]:
+    """Get the 38-row Sector Rotation summary (Weekly or Monthly) with completed quadrant, streak/transition, >200D breadth (4W or 4M), returns, and NSDL FPI."""
+    tf = _validate_timeframe(timeframe)
+    data = _load_json(TERMINAL_PATH)
+    rot = data.get("rotationIntelligence") or {}
+    sectors = rot.get("sectors") or []
+    q_filter = quadrant.strip() if quadrant else None
+
+    if tf == "weekly":
+        rows = [
+            s for s in sectors
+            if q_filter is None or s.get("quadrant") == q_filter
+        ]
+        return {
+            "timeframe": "weekly",
+            "benchmark": rot.get("benchmark", "NIFTY_50"),
+            "asOfCompletedDate": rot.get("asOfCompletedDate"),
+            "count": len(rows),
+            "sectors": rows,
+        }
+
+    # Monthly: compute from completed monthly candles in indianIndicesBootstrap.json
+    boot = _load_json(INDIA_BOOTSTRAP_PATH)
+    inst_map = {i["id"]: i for i in boot.get("instruments", [])}
+    monthly_rows: list[dict[str, Any]] = []
+    latest_m_date = ""
+    for row in sectors:
+        inst = inst_map.get(row["id"])
+        pts = _completed_points(_extract_series(inst, "monthly", "NIFTY_50")) if inst else []
+        if not pts:
+            continue
+        last = pts[-1]
+        prev = pts[-2] if len(pts) >= 2 else None
+        prev3m = pts[-4] if len(pts) >= 4 else None
+        latest_m_date = latest_m_date or str(last.get("date", ""))
+        q = classify_quadrant(float(last["rsRatio"]), float(last["rsMomentum"]))
+        if q_filter and q != q_filter:
+            continue
+        prev_q = classify_quadrant(float(prev["rsRatio"]), float(prev["rsMomentum"])) if prev else q
+        m1_pct = round(((float(last["price"]) / float(prev["price"])) - 1.0) * 100.0, 1) if prev and prev.get("price") and last.get("price") else None
+        m3_pct = round(((float(last["price"]) / float(prev3m["price"])) - 1.0) * 100.0, 1) if prev3m and prev3m.get("price") and last.get("price") else None
+        monthly_rows.append({
+            "id": row["id"],
+            "name": row["name"],
+            "category": row.get("category"),
+            "constituentCount": row.get("constituentCount"),
+            "quadrant": q,
+            "transition": f"{prev_q} → {q}" if prev_q != q else q,
+            "rsRatio": round(float(last["rsRatio"]), 2),
+            "rsMomentum": round(float(last["rsMomentum"]), 2),
+            "pctAbove200DmaMonthly": row.get("pctAbove200DmaMonthly"),
+            "pctAbove200DmaDelta4m": row.get("pctAbove200DmaDelta4m"),
+            "ret1mPct": m1_pct,
+            "ret3mPct": m3_pct,
+            "nsdlSector": row.get("nsdlSector"),
+            "nsdlLatest1FCr": row.get("nsdlLatest1FCr"),
+            "nsdlM3Cr": row.get("nsdlM3Cr"),
+        })
+    q_order = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3}
+    monthly_rows.sort(key=lambda r: (q_order.get(r["quadrant"], 9), -r["rsMomentum"], -r["rsRatio"]))
+    return {
+        "timeframe": "monthly",
+        "benchmark": "NIFTY_50",
+        "asOfCompletedDate": latest_m_date,
+        "count": len(monthly_rows),
+        "sectors": monthly_rows,
     }
 
 
@@ -70,7 +331,7 @@ def screen_sectors_and_industries(
     quadrants: list[str] | None = None,
     include_synthetic_industries: bool = True,
 ) -> dict[str, Any]:
-    """Screen official NSE sectoral/thematic indices and all 20 synthetic Equal-Weight Nifty 500 industries on Weekly or Monthly RRG."""
+    """Screen 102 official NSE sectoral/thematic/strategy indices and all 20 synthetic Equal-Weight Nifty 500 industries on Weekly or Monthly RRG."""
     tf = _validate_timeframe(timeframe)
     return _screen_sectors_and_industries(
         timeframe=tf,
@@ -128,7 +389,7 @@ def find_top_down_leaders(
     benchmark: str = "NIFTY_50",
     quadrants: list[str] | None = None,
 ) -> dict[str, Any]:
-    """One-shot top-down AI screener: finds Leading/Improving sectors & Nifty 500 industries AND their Leading/Improving constituent stocks."""
+    """One-shot top-down AI screener: finds Leading/Improving sectors, 20 industries, and 94 sub-industries AND their Leading/Improving constituent stocks."""
     tf = _validate_timeframe(timeframe)
     return _find_top_down_leaders(
         timeframe=tf,
@@ -137,5 +398,98 @@ def find_top_down_leaders(
     )
 
 
+@mcp.tool()
+def screen_world_rrg(
+    timeframe: str = "monthly",
+    benchmark: str = "ACWI",
+    currency: str = "usd",
+    quadrants: list[str] | None = None,
+    watchlist: str | None = None,
+) -> dict[str, Any]:
+    """Screen all 51 World RRG instruments (global equities, commodities, currencies, bonds) on Weekly or Monthly RRG in USD or Local currency."""
+    tf = _validate_timeframe(timeframe)
+    use_local = (currency or "usd").strip().lower() == "local"
+    boot = _load_json(WORLD_BOOTSTRAP_PATH)
+    rows = _score_bootstrap_instruments(
+        boot,
+        tf,
+        benchmark,
+        quadrants=quadrants,
+        watchlist=watchlist,
+        use_local=use_local,
+    )
+    return {
+        "timeframe": tf,
+        "benchmark": benchmark,
+        "currency": "local" if use_local else "usd",
+        "asOfDate": boot.get("asOfDate"),
+        "count": len(rows),
+        "instruments": rows,
+    }
+
+
+@mcp.tool()
+def get_instrument_rrg_trail(
+    instrument_id: str,
+    universe: str = "india",
+    timeframe: str = "weekly",
+    benchmark: str | None = None,
+    tail_length: int = 8,
+    currency: str = "usd",
+) -> dict[str, Any]:
+    """Get the completed RS-Ratio & RS-Momentum trajectory trail for any India index/ETF/sub-industry (SUB_*) or World instrument."""
+    tf = _validate_timeframe(timeframe)
+    uni = (universe or "india").strip().lower()
+    if uni not in ("india", "world"):
+        raise ValueError("universe must be 'india' or 'world'")
+    bench = benchmark or ("NIFTY_50" if uni == "india" else "ACWI")
+    use_local = uni == "world" and (currency or "usd").strip().lower() == "local"
+
+    inst: dict[str, Any] | None = None
+    if uni == "india" and instrument_id.startswith("SUB_"):
+        sub_payload = build_sub_industries_index_rrg_payload(benchmark=bench, min_stocks=1)
+        inst = next((i for i in sub_payload["instruments"] if i["id"] == instrument_id), None)
+    else:
+        boot = _load_json(INDIA_BOOTSTRAP_PATH if uni == "india" else WORLD_BOOTSTRAP_PATH)
+        inst = next((i for i in boot.get("instruments", []) if i.get("id") == instrument_id), None)
+
+    if not inst:
+        raise ValueError(f"Instrument '{instrument_id}' not found in '{uni}' universe")
+
+    pts = _completed_points(_extract_series(inst, tf, bench, use_local=use_local))
+    tail = pts[-max(1, min(tail_length, 30)):]
+    enriched = [
+        {**p, "quadrant": classify_quadrant(float(p["rsRatio"]), float(p["rsMomentum"]))}
+        for p in tail
+    ]
+    return {
+        "id": inst.get("id"),
+        "name": inst.get("name"),
+        "universe": uni,
+        "timeframe": tf,
+        "benchmark": bench,
+        "trailCount": len(enriched),
+        "trail": enriched,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="India & Global RRG Terminal MCP Server")
+    parser.add_argument(
+        "--transport",
+        choices=["stdio", "sse", "streamable-http"],
+        default="stdio",
+        help="MCP transport mode (default: stdio)",
+    )
+    parser.add_argument("--host", default="127.0.0.1", help="Host for HTTP/SSE transport")
+    parser.add_argument("--port", type=int, default=8788, help="Port for HTTP/SSE transport")
+    args = parser.parse_args()
+
+    if args.transport == "stdio":
+        mcp.run(transport="stdio")
+    else:
+        mcp.run(transport=args.transport, host=args.host, port=args.port)
+
+
 if __name__ == "__main__":
-    mcp.run()
+    main()
