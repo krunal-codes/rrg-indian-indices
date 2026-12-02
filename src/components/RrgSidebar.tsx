@@ -10,7 +10,6 @@ import type {
   Timeframe,
 } from '../types/rrg';
 import { getQuadrant, pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
-import { getTerminalIntelligence } from '../data/terminalData';
 import { IndiaFlag } from './IndiaFlag';
 
 interface RrgSidebarProps {
@@ -143,60 +142,6 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
       : activeTab === 'Stock'
         ? 'Search and add stocks'
         : 'Search and add ETFs';
-
-  const whaleResearchWatchlists = useMemo(() => {
-    if (universe !== 'india' || activeTab !== 'Index') return [];
-    const sectors = allInstruments.filter(
-      (i) => i.assetType === 'Index' && i.watchlist === 'Sectoral',
-    );
-    const nsdlSectors = getTerminalIntelligence().institutionalFlows.nsdlSectorFpi.sectors;
-    const inflowIds = new Set<string>();
-    const sustainedInflowIds = new Set<string>();
-    const outflowIds = new Set<string>();
-    for (const row of nsdlSectors) {
-      for (const id of row.matchedRrgIds) {
-        if (row.latestFortnightCr > 0) inflowIds.add(id);
-        if (row.latestFortnightCr > 0 && row.m3Cr > 0) sustainedInflowIds.add(id);
-        if (row.latestFortnightCr < 0 && row.m3Cr < 0) outflowIds.add(id);
-      }
-    }
-
-    const earlyAccum: string[] = [];
-    const sustainedLead: string[] = [];
-    const distrib: string[] = [];
-    const improvingNoFlow: string[] = [];
-    const inflowNoRs: string[] = [];
-    const crowdedLeading: string[] = [];
-
-    for (const s of sectors) {
-      const { endPoint: pt } = resolveSeriesWindow(
-        s.series[timeframe],
-        windowEndIndex,
-        0,
-      );
-      if (!pt) continue;
-      const q = getQuadrant(pt.rsRatio, pt.rsMomentum);
-      const hasInflow = inflowIds.has(s.id);
-      const hasSustained = sustainedInflowIds.has(s.id);
-      const hasOutflow = outflowIds.has(s.id);
-
-      if (q === 'Improving' && hasInflow) earlyAccum.push(s.id);
-      else if (q === 'Improving') improvingNoFlow.push(s.id);
-      if (q === 'Leading' && pt.rsRatio >= 103.5) crowdedLeading.push(s.id);
-      if (q === 'Leading' && hasSustained) sustainedLead.push(s.id);
-      if ((q === 'Weakening' || q === 'Lagging') && hasOutflow) distrib.push(s.id);
-      if ((q === 'Weakening' || q === 'Lagging') && hasInflow) inflowNoRs.push(s.id);
-    }
-
-    return [
-      { label: 'Potential early accumulation', ids: earlyAccum, note: 'Improving RS + positive latest NSDL fortnight FPI inflow' },
-      { label: 'Sustained institutional leadership', ids: sustainedLead, note: 'Leading RS + positive 1F & 3M NSDL FPI inflows' },
-      { label: 'Potential institutional distribution', ids: distrib, note: 'Weakening/Lagging RS + 1F & 3M NSDL FPI outflows' },
-      { label: 'Improving RS without inflows', ids: improvingNoFlow, note: 'Improving RS without positive latest NSDL inflow' },
-      { label: 'Inflows without improving RS', ids: inflowNoRs, note: 'Positive latest NSDL FPI inflow despite Weakening/Lagging RS' },
-      { label: 'Potentially crowded (RS ≥ 103.5)', ids: crowdedLeading, note: 'Stretched Leading; verify valuations/earnings in Sharpely/Trendlyne' },
-    ];
-  }, [universe, activeTab, allInstruments, timeframe, windowEndIndex]);
 
   return (
     <aside className="rrg-sidebar">
@@ -349,27 +294,6 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 </button>
               ))}
             </div>
-            {whaleResearchWatchlists.length > 0 && (
-              <div className="research-lens-box">
-                <div className="watchlist-title" style={{ marginBottom: 6 }}>
-                  Research Classifications (Non-Signal):
-                </div>
-                <div className="watchlist-chips">
-                  {whaleResearchWatchlists.map((w) => (
-                    <button
-                      key={w.label}
-                      type="button"
-                      className="watchlist-chip"
-                      disabled={w.ids.length === 0}
-                      title={`${w.note} (${w.ids.length} matched)`}
-                      onClick={() => onAddInstruments(w.ids)}
-                    >
-                      {w.label} ({w.ids.length})
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
             {onSaveCustomWatchlist && (
               <div className="custom-wl-box">
                 <div className="custom-wl-row">
