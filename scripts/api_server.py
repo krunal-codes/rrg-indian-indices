@@ -17,12 +17,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from generate_rrg_data import build_bootstrap_payload, refresh_official_prices  # noqa: E402
 from generate_terminal_intelligence import main as refresh_terminal  # noqa: E402
 from generate_world_rrg_data import build_world_bootstrap_payload, refresh_world_prices  # noqa: E402
+from risk_regime_engine import (  # noqa: E402
+    generate_risk_regime_payload,
+    recalculate_with_custom_config,
+)
 
 HOST = "127.0.0.1"
 PORT = 8787
 BOOTSTRAP_PATH = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
 WORLD_BOOTSTRAP_PATH = ROOT / "src" / "data" / "worldIndicesBootstrap.json"
 TERMINAL_PATH = ROOT / "src" / "data" / "terminalIntelligence.json"
+RISK_REGIME_PATH = ROOT / "src" / "data" / "riskRegimeData.json"
 
 
 class RrgApiHandler(BaseHTTPRequestHandler):
@@ -68,6 +73,14 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             )
             self._send_json(200, {"ok": True, "payload": payload})
             return
+        if self.path == "/api/risk-regime/data":
+            payload = (
+                json.loads(RISK_REGIME_PATH.read_text(encoding="utf-8"))
+                if RISK_REGIME_PATH.exists()
+                else generate_risk_regime_payload(refresh_cache=False)
+            )
+            self._send_json(200, {"ok": True, "payload": payload})
+            return
         self._send_json(404, {"ok": False, "error": "Not found"})
 
     def do_POST(self) -> None:  # noqa: N802
@@ -96,6 +109,26 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 self._send_json(200, {"ok": True, "terminal": term})
             except Exception as exc:
                 self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/risk-regime/refresh":
+            try:
+                payload = generate_risk_regime_payload(refresh_cache=True)
+                self._send_json(200, {"ok": True, "payload": payload})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/risk-regime/recalculate":
+            try:
+                body = self._read_json_body()
+                payload = recalculate_with_custom_config(
+                    custom_weights=body.get("weights"),
+                    thresholds=body.get("thresholds"),
+                )
+                self._send_json(200, {"ok": True, "payload": payload})
+            except Exception as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
             return
 
         self._send_json(404, {"ok": False, "error": "Not found"})

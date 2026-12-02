@@ -15,6 +15,7 @@ import { MacroFlowsDashboard } from './components/MacroFlowsDashboard';
 import { MarketRiskView } from './components/MarketRiskView';
 import { Nifty500PhaseView } from './components/Nifty500PhaseView';
 import { SectorRotationIntel } from './components/SectorRotationIntel';
+import { RiskRegimeModule } from './components/RiskRegimeModule';
 import {
   DEFAULT_IDS_BY_TYPE,
   WORLD_DEFAULT_IDS_BY_TYPE,
@@ -559,6 +560,13 @@ export function App() {
           </button>
           <button
             type="button"
+            className={`page-nav-btn ${activeModule === 'risk-regime' ? 'active' : ''}`}
+            onClick={() => setActiveModule('risk-regime')}
+          >
+            <span>Market Risk Regime</span>
+          </button>
+          <button
+            type="button"
             className={`page-nav-btn ${activeModule === 'world' ? 'active' : ''}`}
             onClick={() => {
               setIsAnimating(false);
@@ -597,16 +605,19 @@ export function App() {
           <span>
             {activeModule === 'india'
               ? 'Indian Equities, Indices, Gold & Silver BeES · INR · RRG-Style'
-              : activeModule === 'world'
-                ? `Global Macro Proxies & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
-                : activeModule === 'nifty500-phase'
-                  ? 'Nifty 500 Daily Price + 200-Day SMA · Automatic Market Phase Detector'
-                  : 'Ride the Whale · FPI Flows & Market Risk'}
+              : activeModule === 'risk-regime'
+                ? 'Indian Market Risk Regime · Monthly TRI Composite RRG (−8 to +8 Score)'
+                : activeModule === 'world'
+                  ? `Global Macro Proxies & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
+                  : activeModule === 'nifty500-phase'
+                    ? 'Nifty 500 Daily Price + 200-Day SMA · Automatic Market Phase Detector'
+                    : 'Ride the Whale · FPI Flows & Market Risk'}
           </span>
           <span className="topbar-dot">•</span>
           <span>Data through {bootstrap.asOfDate}</span>
         </div>
       </header>
+      {activeModule === 'risk-regime' && <RiskRegimeModule />}
       {activeModule === 'nifty500-phase' && <Nifty500PhaseView />}
       {activeModule === 'macro-flows' && <MacroFlowsDashboard />}
       {activeModule === 'market-risk' && <MarketRiskView />}

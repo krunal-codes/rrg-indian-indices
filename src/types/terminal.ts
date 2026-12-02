@@ -2,6 +2,7 @@ import type { Quadrant } from './rrg';
 
 export type TerminalModule =
   | 'india'
+  | 'risk-regime'
   | 'world'
   | 'nifty500-phase'
   | 'macro-flows'

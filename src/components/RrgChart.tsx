@@ -10,6 +10,8 @@ interface RrgChartProps {
   windowEndIndex: number;
   tailLength: number;
   svgRef: React.RefObject<SVGSVGElement | null>;
+  renderTooltipExtra?: (instrument: RrgInstrument, point: RrgPoint) => React.ReactNode;
+  onSelectInstrument?: (instrumentId: string) => void;
 }
 
 interface HoveredPoint {
@@ -94,6 +96,8 @@ export const RrgChart: React.FC<RrgChartProps> = ({
   windowEndIndex,
   tailLength,
   svgRef,
+  renderTooltipExtra,
+  onSelectInstrument,
 }) => {
   const [hovered, setHovered] = useState<HoveredPoint | null>(null);
   const [zoom, setZoom] = useState<ZoomBounds | null>(null);
@@ -447,6 +451,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                         <g
                           transform={`translate(${pt.x}, ${pt.y}) rotate(${angleDeg})`}
                           style={{ cursor: 'pointer' }}
+                          onClick={() => onSelectInstrument?.(instrument.id)}
                           onMouseEnter={() =>
                             setHovered({
                               instrument,
@@ -474,6 +479,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                           stroke="#ffffff"
                           strokeWidth={isHead ? 1.2 : 0.6}
                           style={{ cursor: 'pointer' }}
+                          onClick={() => onSelectInstrument?.(instrument.id)}
                           onMouseEnter={() =>
                             setHovered({
                               instrument,
@@ -614,6 +620,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             <span>RS-Momentum:</span>
             <strong>{hovered.point.rsMomentum.toFixed(2)}</strong>
           </div>
+          {renderTooltipExtra?.(hovered.instrument, hovered.point)}
         </div>
       )}
     </div>

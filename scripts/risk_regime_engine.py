@@ -698,8 +698,11 @@ def compute_timeframe_payload(
     daily_df: pd.DataFrame,
     timeframe: str = "monthly",
     thresholds: dict[str, int] | None = None,
+    baskets: list[dict[str, Any]] | None = None,
+    include_backtest: bool = True,
 ) -> dict[str, Any]:
     """Compute full 4-instrument Risk Regime RRG + scoring + constituents + history for 'monthly' or 'weekly'."""
+    active_baskets = baskets or DEFAULT_BASKETS
     freq = "ME" if timeframe == "monthly" else "W-FRI"
     all_cols = list(TRI_INDEX_SPECS.keys()) + ["GOLD_BEES_TR"]
     present_cols = [c for c in all_cols if c in daily_df.columns]
@@ -716,7 +719,7 @@ def compute_timeframe_payload(
     basket_contribs_map: dict[str, pd.DataFrame] = {}
     coverage_notes: list[str] = []
 
-    for b in DEFAULT_BASKETS:
+    for b in active_baskets:
         bid = b["id"]
         w_map = {c["id"]: float(c["weight"]) for c in b["constituents"]}
         if len(w_map) == 1 and bid == "GOLD_ETF":
@@ -738,7 +741,7 @@ def compute_timeframe_payload(
     # Run RRG-style math for each of the 4 instruments vs Nifty 50 TRI
     rrg_by_basket: dict[str, pd.DataFrame] = {}
     is_short_any = False
-    for b in DEFAULT_BASKETS:
+    for b in active_baskets:
         bid = b["id"]
         ratio_s, mom_s, is_short = compute_rrg_style_series(aligned_df[bid], aligned_df["NIFTY_50_TRI"])
         is_short_any = is_short_any or is_short
@@ -768,7 +771,7 @@ def compute_timeframe_payload(
         instruments_snap: dict[str, dict[str, Any]] = {}
         total_score = 0
 
-        for b in DEFAULT_BASKETS:
+        for b in active_baskets:
             bid = b["id"]
             dfb = rrg_by_basket[bid]
             row_b = dfb.loc[ts]
@@ -851,7 +854,7 @@ def compute_timeframe_payload(
     period_pos_by_iso = {str(pd.Timestamp(ts).date()): i for i, ts in enumerate(latest_period_aligned.index)}
     conf_pos_raw = period_pos_by_iso[cur_conf["isoDate"]]
 
-    for b in DEFAULT_BASKETS:
+    for b in active_baskets:
         bid = b["id"]
         pts: list[dict[str, Any]] = []
         for row in timeline:
@@ -993,7 +996,7 @@ def compute_timeframe_payload(
     }
 
     # Include full validation & backtest exclusively on monthly timeframe (strategic default)
-    if timeframe == "monthly":
+    if timeframe == "monthly" and include_backtest:
         all_df = aligned_df
         pos_map = {str(pd.Timestamp(ts).date()): i for i, ts in enumerate(all_df.index)}
         # Ensure all equity & gold cols exist in period_backtest_df
@@ -1005,11 +1008,56 @@ def compute_timeframe_payload(
         }).loc[all_df.index]
         in_sample = [r for r in confirmed_timeline if r["isoDate"] <= "2019-12-31"]
         out_sample = [r for r in confirmed_timeline if r["isoDate"] >= "2020-01-01"]
+
+        # Manufacturing vs Capital Goods overlap sensitivity test (setting Mfg=0%, rescaling remaining 5 Cyclicals to 100%)
+        dedup_baskets = []
+        for b in active_baskets:
+            if b["id"] == "CYCLICALS":
+                kept = [c for c in b["constituents"] if c["id"] != "NIFTY_INDIA_MANUFACTURING_TRI"]
+                kept_sum = sum(float(c["weight"]) for c in kept) or 1.0
+                dedup_baskets.append({
+                    **b,
+                    "constituents": [
+                        {**c, "weight": float(c["weight"]) / kept_sum}
+                        for c in kept
+                    ],
+                })
+            else:
+                dedup_baskets.append(b)
+        dedup_monthly = compute_timeframe_payload(
+            daily_df,
+            timeframe="monthly",
+            thresholds=thresholds,
+            baskets=dedup_baskets,
+            include_backtest=False,
+        )
+        dedup_by_iso = {r["isoDate"]: r for r in dedup_monthly["timeline"] if not r["isPartial"]}
+        common_isos = [r["isoDate"] for r in confirmed_timeline if r["isoDate"] in dedup_by_iso]
+        base_by_iso = {r["isoDate"]: r for r in confirmed_timeline}
+        same_reg = sum(1 for iso in common_isos if base_by_iso[iso]["regime"] == dedup_by_iso[iso]["regime"])
+        same_score = sum(1 for iso in common_isos if base_by_iso[iso]["totalScore"] == dedup_by_iso[iso]["totalScore"])
+        score_diffs = [abs(base_by_iso[iso]["totalScore"] - dedup_by_iso[iso]["totalScore"]) for iso in common_isos]
+        within_1pt = sum(1 for d in score_diffs if d <= 1)
+
+        overlap_sensitivity = {
+            "description": "Comparison of baseline Cyclical basket (20/20/15/15/15/15) vs removing Nifty India Manufacturing (15%) and proportionally rescaling Bank (23.5%), Auto (23.5%), Metal (17.6%), Realty (17.6%), CapGoods (17.6%).",
+            "monthsCompared": len(common_isos),
+            "regimeAgreementPct": round((same_reg / len(common_isos)) * 100.0, 1) if common_isos else None,
+            "exactScoreAgreementPct": round((same_score / len(common_isos)) * 100.0, 1) if common_isos else None,
+            "within1PointPct": round((within_1pt / len(common_isos)) * 100.0, 1) if common_isos else None,
+            "meanAbsScoreDiff": round(float(np.mean(score_diffs)), 3) if score_diffs else None,
+            "latestBaselineRegime": cur_conf["regime"],
+            "latestBaselineScore": cur_conf["totalScore"],
+            "latestDedupRegime": dedup_monthly["summary"]["regime"],
+            "latestDedupScore": dedup_monthly["summary"]["totalScore"],
+        }
+
         out_payload["backtest"] = {
             "fullSample": _evaluate_backtest_window(confirmed_timeline, bt_df, pos_map),
             "inSamplePre2020": _evaluate_backtest_window(in_sample, bt_df, pos_map),
             "outOfSamplePost2020": _evaluate_backtest_window(out_sample, bt_df, pos_map),
             "namedCycles": _evaluate_named_cycles(confirmed_timeline, bt_df, pos_map),
+            "overlapSensitivity": overlap_sensitivity,
             "methodologyNotes": [
                 "Computed strictly on completed monthly closes using official NSE TRI series + Gold BeES adjusted INR series (AMFI 105085 Mar 2007–Dec 2008 ÷ 100 split factor + Yahoo GOLDBEES.NS Jan 2009+; Silver excluded).",
                 "Zero parameter optimization: scoring (+2/+1/-1/-2) and thresholds (+5/+2/-1/-4) are fixed heuristic rules; In-Sample (pre-2020) vs Out-of-Sample (2020+) test generalizability.",
@@ -1019,6 +1067,50 @@ def compute_timeframe_payload(
         }
 
     return out_payload
+
+
+def recalculate_with_custom_config(
+    custom_weights: dict[str, dict[str, float]] | None = None,
+    thresholds: dict[str, int] | None = None,
+) -> dict[str, Any]:
+    """Recalculate Risk Regime payload for custom constituent weights / thresholds without overwriting defaults."""
+    daily_df = pd.read_csv(TRI_CACHE_PATH, parse_dates=["date"], index_col="date").sort_index()
+    baskets_cfg: list[dict[str, Any]] = []
+    for b in DEFAULT_BASKETS:
+        bid = b["id"]
+        overrides = (custom_weights or {}).get(bid, {})
+        new_cons = []
+        for c in b["constituents"]:
+            w_val = float(overrides.get(c["id"], c["weight"]))
+            new_cons.append({**c, "weight": w_val})
+        baskets_cfg.append({**b, "constituents": new_cons})
+
+    monthly = compute_timeframe_payload(
+        daily_df,
+        timeframe="monthly",
+        thresholds=thresholds,
+        baskets=baskets_cfg,
+        include_backtest=True,
+    )
+    weekly = compute_timeframe_payload(
+        daily_df,
+        timeframe="weekly",
+        thresholds=thresholds,
+        baskets=baskets_cfg,
+        include_backtest=False,
+    )
+    return {
+        "moduleName": "Indian Market Risk Regime",
+        "benchmark": "Nifty 50 TRI",
+        "silverExcludedNote": "Silver ETF is excluded from this module and score per user specification.",
+        "methodology": "Independent RRG-style approximation (10/30 SMA RS-Ratio, 9 SMA RS-Momentum vs Nifty 50 TRI). Custom configuration applied (defaults untouched).",
+        "asOfDate": monthly["latestDailyDataDate"],
+        "warnings": [],
+        "defaultBaskets": baskets_cfg,
+        "defaultThresholds": {**DEFAULT_THRESHOLDS, **(thresholds or {})},
+        "monthly": monthly,
+        "weekly": weekly,
+    }
 
 
 def generate_risk_regime_payload(refresh_cache: bool = False) -> dict[str, Any]:

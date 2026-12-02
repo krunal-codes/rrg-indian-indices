@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getQuadrant, resolveSeriesWindow } from '../src/types/rrg.ts';
+import { classifyScoreWithThresholds, computeSimulatedRegime } from '../src/data/riskRegimeHelpers.ts';
 
 test('getQuadrant classifies all four quadrants and 100.00 boundaries', () => {
   assert.equal(getQuadrant(100, 100), 'Leading');
@@ -83,4 +84,32 @@ test('resolveSeriesWindow does not jump short series into future before start da
   assert.equal(mar.slice.length, 1);
   assert.equal(mar.endPoint?.date, '31st Mar 2025');
   assert.equal(mar.endPoint?.price, 97.6);
+});
+
+test('risk regime simulation scores all 4 baskets correctly without silver and classifies -8..+8 thresholds', () => {
+  const thresholds = { riskOnMin: 5, mildRiskOnMin: 2, neutralMin: -1, mildRiskOffMin: -4 };
+  const allRiskOn = computeSimulatedRegime(
+    { RISK_APPETITE: 'Leading', CYCLICALS: 'Leading', DEFENSIVES: 'Lagging', GOLD_ETF: 'Lagging' },
+    thresholds,
+  );
+  assert.equal(allRiskOn.totalScore, 8);
+  assert.equal(allRiskOn.regime, 'Risk-On');
+
+  const allRiskOff = computeSimulatedRegime(
+    { RISK_APPETITE: 'Lagging', CYCLICALS: 'Lagging', DEFENSIVES: 'Leading', GOLD_ETF: 'Leading' },
+    thresholds,
+  );
+  assert.equal(allRiskOff.totalScore, -8);
+  assert.equal(allRiskOff.regime, 'Risk-Off');
+
+  assert.equal(classifyScoreWithThresholds(4, thresholds).regime, 'Mild Risk-On');
+  assert.equal(classifyScoreWithThresholds(0, thresholds).regime, 'Neutral / Mixed');
+  assert.equal(classifyScoreWithThresholds(-3, thresholds).regime, 'Mild Risk-Off');
+
+  const root = path.resolve(import.meta.dirname, '..');
+  const rr = JSON.parse(fs.readFileSync(path.join(root, 'src/data/riskRegimeData.json'), 'utf8'));
+  assert.equal(rr.monthly.instruments.length, 4);
+  assert.ok(!rr.monthly.instruments.some((i: { id: string }) => i.id.includes('SILVER')));
+  assert.equal(rr.monthly.summary.confirmedDate, '30th Nov 2026');
+  assert.ok(rr.monthly.backtest.fullSample.monthsAnalyzed >= 190);
 });
