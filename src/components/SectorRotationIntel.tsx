@@ -1,7 +1,7 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { getTerminalIntelligence } from '../data/terminalData';
 import riskRegimeRaw from '../data/riskRegimeData.json';
-import type { Quadrant } from '../types/rrg';
+import { getQuadrant, type Quadrant, type RrgInstrument } from '../types/rrg';
 import type { MarketRiskRegimeLabel, RiskRegimeDatasetPayload } from '../types/riskRegime';
 import type { SectorRotationRow } from '../types/terminal';
 
@@ -134,11 +134,13 @@ const Breadth4WTrend: React.FC<{
 };
 
 export const SectorRotationIntel: React.FC<{
+  instruments?: RrgInstrument[];
   onFocusInstrument: (id: string) => void;
   onDrillSectorStocks?: (sectorId: string) => void;
   onOpenRiskRegime?: () => void;
   onOpenMacroFlows?: () => void;
-}> = ({ onFocusInstrument, onDrillSectorStocks, onOpenRiskRegime, onOpenMacroFlows }) => {
+}> = ({ instruments = [], onFocusInstrument, onDrillSectorStocks, onOpenRiskRegime, onOpenMacroFlows }) => {
+  const [rotTimeframe, setRotTimeframe] = useState<'weekly' | 'monthly'>('weekly');
   const intel = useMemo(() => getTerminalIntelligence(), []);
   const canonicalRegime = useMemo(
     () => (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly.summary,
@@ -146,23 +148,118 @@ export const SectorRotationIntel: React.FC<{
   );
   const rot = intel.rotationIntelligence;
 
+  const monthlyData = useMemo(() => {
+    if (!rot || rot.sectors.length === 0) return { asOfDate: '', rows: [] as Array<SectorRotationRow & { monthly3mPct: number | null }> };
+    const instMap = new Map(instruments.map((i) => [i.id, i]));
+    const qOrder: Record<Quadrant, number> = { Leading: 0, Improving: 1, Weakening: 2, Lagging: 3 };
+    let latestMonthDate = '';
+
+    const mapped = rot.sectors.map((row) => {
+      const inst = instMap.get(row.id);
+      const pts = inst?.seriesByBenchmark?.['NIFTY_50']?.monthly ?? inst?.series?.monthly ?? [];
+      const completed = pts.filter((p) => !p.isPartial);
+      if (completed.length === 0) {
+        return { ...row, monthly3mPct: null as number | null };
+      }
+      const last = completed[completed.length - 1];
+      const prev = completed.length >= 2 ? completed[completed.length - 2] : null;
+      const prev3m = completed.length >= 4 ? completed[completed.length - 4] : null;
+      if (!latestMonthDate && last.date) latestMonthDate = last.date;
+
+      const q = getQuadrant(last.rsRatio, last.rsMomentum);
+      const prevQ = prev ? getQuadrant(prev.rsRatio, prev.rsMomentum) : q;
+      let streak = 1;
+      for (let i = completed.length - 2; i >= 0; i--) {
+        if (getQuadrant(completed[i].rsRatio, completed[i].rsMomentum) === q) streak++;
+        else break;
+      }
+      const transition = prevQ !== q ? `${prevQ} → ${q}` : `${q} (${streak}m)`;
+      const m1Pct = prev && prev.price && prev.price > 0 && last.price
+        ? Number((((last.price / prev.price) - 1) * 100).toFixed(1))
+        : null;
+      const m3Pct = prev3m && prev3m.price && prev3m.price > 0 && last.price
+        ? Number((((last.price / prev3m.price) - 1) * 100).toFixed(1))
+        : null;
+
+      const patterns: string[] = [];
+      if (prev) {
+        if ((q === 'Leading' || q === 'Improving') && last.rsMomentum < prev.rsMomentum - 0.3) {
+          patterns.push('Deteriorating');
+        } else if ((q === 'Weakening' || q === 'Lagging') && last.rsMomentum > prev.rsMomentum + 0.3) {
+          patterns.push('Hook');
+        }
+      }
+
+      return {
+        ...row,
+        quadrant: q,
+        transition,
+        patterns,
+        capWeight4wPct: m1Pct,
+        monthly3mPct: m3Pct,
+        _rsRatio: last.rsRatio,
+        _rsMomentum: last.rsMomentum,
+      };
+    });
+
+    mapped.sort((a, b) => {
+      const qa = qOrder[a.quadrant] ?? 9;
+      const qb = qOrder[b.quadrant] ?? 9;
+      if (qa !== qb) return qa - qb;
+      const ma = (a as { _rsMomentum?: number })._rsMomentum ?? 0;
+      const mb = (b as { _rsMomentum?: number })._rsMomentum ?? 0;
+      if (mb !== ma) return mb - ma;
+      const ra = (a as { _rsRatio?: number })._rsRatio ?? 0;
+      const rb = (b as { _rsRatio?: number })._rsRatio ?? 0;
+      return rb - ra;
+    });
+
+    return { asOfDate: latestMonthDate || canonicalRegime.confirmedDate, rows: mapped };
+  }, [rot, instruments, canonicalRegime.confirmedDate]);
+
   if (!rot || rot.sectors.length === 0) return null;
 
+  const isMonthly = rotTimeframe === 'monthly';
+  const activeRows = isMonthly ? monthlyData.rows : rot.sectors;
+  const periodLabel = isMonthly ? `Month ending ${monthlyData.asOfDate}` : `Week ending ${rot.asOfCompletedDate}`;
+
   return (
-    <section className="rotation-intel-card" aria-label="Weekly sector rotation">
+    <section className="rotation-intel-card" aria-label={isMonthly ? 'Monthly sector rotation' : 'Weekly sector rotation'}>
       {/* Header Row */}
       <div className="rotation-intel-head">
         <div>
           <div className="rot-title-row">
             <h2 className="rrg-title" style={{ fontSize: 18 }}>
-              Weekly Sector Rotation
+              {isMonthly ? 'Monthly Sector Rotation' : 'Weekly Sector Rotation'}
             </h2>
+            <div className="segmented-control" role="tablist" aria-label="Sector rotation timeframe" style={{ padding: 2 }}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!isMonthly}
+                className={`seg-btn ${!isMonthly ? 'active' : ''}`}
+                style={{ padding: '4px 10px', fontSize: 12 }}
+                onClick={() => setRotTimeframe('weekly')}
+              >
+                Weekly
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isMonthly}
+                className={`seg-btn ${isMonthly ? 'active' : ''}`}
+                style={{ padding: '4px 10px', fontSize: 12 }}
+                onClick={() => setRotTimeframe('monthly')}
+              >
+                Monthly
+              </button>
+            </div>
             <span className="basis-pill">vs {rot.benchmark}</span>
-            <span className="basis-pill">Week ending {rot.asOfCompletedDate}</span>
-            <span className="basis-pill">All ({rot.sectors.length})</span>
+            <span className="basis-pill">{periodLabel}</span>
+            <span className="basis-pill">All ({activeRows.length})</span>
           </div>
           <p className="terminal-subtitle" style={{ marginTop: 4 }}>
-            RRG-style weekly sector summary (completed candles). Click any row to plot on RRG above. Relative strength ≠ verified FPI flow.
+            RRG-style {isMonthly ? 'monthly' : 'weekly'} sector summary (completed candles). Click any row to plot on RRG above. Relative strength ≠ verified FPI flow.
           </p>
         </div>
 
@@ -202,15 +299,16 @@ export const SectorRotationIntel: React.FC<{
           <thead>
             <tr>
               <th>Sector / Asset</th>
-              <th>Weekly Status</th>
+              <th>{isMonthly ? 'Monthly Status' : 'Weekly Status'}</th>
               <th style={{ minWidth: 190 }}>Breadth (4W &gt;200D)</th>
-              <th>4W Return</th>
+              <th>{isMonthly ? '1M / 3M Return' : '4W Return'}</th>
               <th>Verified NSDL FPI</th>
             </tr>
           </thead>
           <tbody>
-            {rot.sectors.map((row: SectorRotationRow) => {
+            {activeRows.map((row) => {
               const alert = conciseAlert(row);
+              const m3 = (row as { monthly3mPct?: number | null }).monthly3mPct ?? null;
               return (
                 <tr
                   key={row.id}
@@ -271,6 +369,9 @@ export const SectorRotationIntel: React.FC<{
                       >
                         {fmtSigned(row.capWeight4wPct)}
                       </div>
+                      {isMonthly && m3 !== null && (
+                        <div className="rot-submeta">3M: {fmtSigned(m3)}</div>
+                      )}
                     </td>
 
                     <td

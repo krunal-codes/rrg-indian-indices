@@ -1260,6 +1260,7 @@ export function App() {
       {activeModule === 'india' && (
         <div className="rotation-intel-outer">
           <SectorRotationIntel
+            instruments={dataByUniverse.india.instruments}
             onFocusInstrument={handleAddInstrument}
             onDrillSectorStocks={handleDrillSectorStocks}
             onOpenRiskRegime={() => handleOpenModule('risk-regime')}
