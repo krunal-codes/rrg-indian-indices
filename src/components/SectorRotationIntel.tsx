@@ -76,7 +76,8 @@ const MiniCompass: React.FC<{ deg: number; speed: number }> = ({ deg, speed }) =
 
 export const SectorRotationIntel: React.FC<{
   onFocusInstrument: (id: string) => void;
-}> = ({ onFocusInstrument }) => {
+  onPlotMonthlyRegime?: () => void;
+}> = ({ onFocusInstrument, onPlotMonthlyRegime }) => {
   const intel = useMemo(() => getTerminalIntelligence(), []);
   const rot = intel.rotationIntelligence;
   const [filter, setFilter] = useState<ShortlistFilter>('shortlist');
@@ -157,7 +158,20 @@ export const SectorRotationIntel: React.FC<{
               <span className="regime-kicker">
                 Rotation Character ({rc.timeframe ?? 'Monthly RRG'} · {rc.asOfCompletedDate ?? ''})
               </span>
-              <span className="rot-verdict-badge">{rc.label}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <span className="rot-verdict-badge">{rc.label}</span>
+                {onPlotMonthlyRegime && (
+                  <button
+                    type="button"
+                    className="watchlist-chip"
+                    style={{ fontSize: 11, padding: '2px 8px' }}
+                    onClick={onPlotMonthlyRegime}
+                    title="Plot Midcap 150, Smallcap 250, Gold BeES, Silver BeES & FMCG on Monthly RRG vs Nifty 50"
+                  >
+                    Plot Monthly RRG ↗
+                  </button>
+                )}
+              </div>
             </div>
             <div className="rot-pulse-split">
               <div>

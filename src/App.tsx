@@ -440,6 +440,30 @@ export function App() {
     });
   };
 
+  const handlePlotMonthlyRegime = () => {
+    const ids = ['NIFTY_MIDCAP_150', 'NIFTY_SMALLCAP_250', 'GOLD_BEES', 'SILVER_BEES', 'NIFTY_FMCG'];
+    setIsAnimating(false);
+    setZoneFilter('All');
+    setUniverse('india');
+    setActiveModule('india');
+    setTabByUniverse((prev) => ({ ...prev, india: 'Index' }));
+    setBenchmarkByUniverse((prev) => ({ ...prev, india: 'NIFTY_50' }));
+    setTimeframeByUniverse((prev) => ({ ...prev, india: 'monthly' }));
+    setWindowEndIndex(999);
+    setSelectedByUniverse((prev) => ({
+      ...prev,
+      india: { ...prev.india, Index: ids },
+    }));
+    setCheckedByUniverse((prev) => {
+      const next = new Set(prev.india);
+      ids.forEach((id) => next.add(id));
+      return { ...prev, india: next };
+    });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const handleRefreshData = async () => {
     if (isRefreshing) return;
     setIsRefreshing(true);
@@ -942,7 +966,10 @@ export function App() {
       )}
       {activeModule === 'india' && (
         <div className="rotation-intel-outer">
-          <SectorRotationIntel onFocusInstrument={handleAddInstrument} />
+          <SectorRotationIntel
+            onFocusInstrument={handleAddInstrument}
+            onPlotMonthlyRegime={handlePlotMonthlyRegime}
+          />
         </div>
       )}
     </div>
