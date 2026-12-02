@@ -250,18 +250,12 @@ export const SectorRotationIntel: React.FC<{
                   </td>
 
                     <td className="rot-num-cell">
-                      {row.equalWeight4wPct !== null ? (
-                        <>
-                          <div className={row.equalWeight4wPct >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 700 }}>
-                            {fmtSigned(row.equalWeight4wPct)} <span className="rot-submeta">Eq-Wt</span>
-                          </div>
-                          <div className="rot-submeta">Cap {fmtSigned(row.capWeight4wPct)}</div>
-                        </>
-                      ) : (
-                        <div className={row.capWeight4wPct !== null && row.capWeight4wPct >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 700 }}>
-                          {fmtSigned(row.capWeight4wPct)}
-                        </div>
-                      )}
+                      <div
+                        className={row.capWeight4wPct !== null && row.capWeight4wPct >= 0 ? 'pos-text' : 'neg-text'}
+                        style={{ fontWeight: 700 }}
+                      >
+                        {fmtSigned(row.capWeight4wPct)}
+                      </div>
                     </td>
 
                     <td
