@@ -35,13 +35,19 @@ RISK_REGIME_PATH = ROOT / "src" / "data" / "riskRegimeData.json"
 _SCREENER_CACHE: dict[str, dict[str, Any]] = {}
 
 
-def _build_industry_equal_weight_series(
+def _build_group_equal_weight_series(
     df_stocks: pd.DataFrame,
     dfc: pd.DataFrame,
+    group_col: str = "Industry",
 ) -> dict[str, pd.Series]:
-    """Build synthetic base-100 daily equal-weight series for all 20 Nifty 500 industries."""
+    """Build synthetic base-100 daily equal-weight series for any grouping column (Industry or SubIndustry)."""
+    if group_col not in dfc.columns:
+        return {}
     out: dict[str, pd.Series] = {}
-    for ind_name, grp in dfc.groupby("Industry"):
+    for grp_name, grp in dfc.groupby(group_col):
+        label = str(grp_name).strip()
+        if not label:
+            continue
         syms = [f"{str(s).strip()}.NS" for s in grp["Symbol"].dropna().tolist() if f"{str(s).strip()}.NS" in df_stocks.columns]
         if not syms:
             continue
@@ -49,8 +55,73 @@ def _build_industry_equal_weight_series(
         rets = sub.pct_change(fill_method=None)
         mean_ret = rets.mean(axis=1, skipna=True).fillna(0.0)
         idx_series = (1.0 + mean_ret).cumprod() * 100.0
-        out[str(ind_name)] = idx_series
+        out[label] = idx_series
     return out
+
+
+def _score_synthetic_baskets(
+    series_map: dict[str, pd.Series],
+    df_stocks: pd.DataFrame,
+    df_indices: pd.DataFrame,
+    dfc: pd.DataFrame,
+    group_col: str,
+    group_label: str,
+    id_prefix: str,
+    timeframe: str,
+    benchmark: str,
+    target_quads: set[str],
+    min_stocks: int = 1,
+) -> list[dict[str, Any]]:
+    """Score synthetic equal-weight baskets on Weekly or Monthly RRG vs benchmark."""
+    if benchmark not in df_indices.columns:
+        return []
+    freq = "W-FRI" if timeframe == "weekly" else "ME"
+    latest_daily = pd.Timestamp(max(df_stocks.index[-1], df_indices.index[-1]))
+    bench_p = df_indices[benchmark].ffill(limit=3).resample(freq).last().dropna()
+    rows: list[dict[str, Any]] = []
+    for name, daily_s in sorted(series_map.items()):
+        sub_df = dfc[dfc[group_col] == name]
+        cnt = int(len(sub_df))
+        if cnt < min_stocks:
+            continue
+        ind_p = daily_s.ffill(limit=3).resample(freq).last().dropna()
+        ratio_s, mom_s, _ = compute_rrg_style_series(ind_p, bench_p)
+        valid = pd.DataFrame({"rsRatio": ratio_s, "rsMomentum": mom_s}).dropna()
+        completed = valid.loc[valid.index.normalize() <= latest_daily.normalize()]
+        if completed.empty:
+            continue
+        cur_idx = completed.index[-1]
+        r_val = round(float(completed["rsRatio"].iloc[-1]), 2)
+        m_val = round(float(completed["rsMomentum"].iloc[-1]), 2)
+        q = classify_quadrant(r_val, m_val)
+        if q not in target_quads:
+            continue
+        prev_q = (
+            classify_quadrant(
+                round(float(completed["rsRatio"].iloc[-2]), 2),
+                round(float(completed["rsMomentum"].iloc[-2]), 2),
+            )
+            if len(completed) >= 2
+            else q
+        )
+        parent_ind = str(sub_df["Industry"].mode().iloc[0]).strip() if group_col == "SubIndustry" and not sub_df.empty else name
+        row: dict[str, Any] = {
+            "id": f"{id_prefix}{slug_ticker(name)}",
+            "name": name,
+            "group": group_label,
+            "sourceType": "Synthetic Eq-Wt Basket",
+            "constituentCount": cnt,
+            "date": str(pd.Timestamp(cur_idx).date()),
+            "quadrant": q,
+            "prevQuadrant": prev_q,
+            "transition": f"{prev_q} → {q}" if prev_q != q else q,
+            "rsRatio": r_val,
+            "rsMomentum": m_val,
+        }
+        if group_col == "SubIndustry":
+            row["parentIndustry"] = parent_ind
+        rows.append(row)
+    return rows
 
 
 def _latest_completed_point(pts: list[dict]) -> dict | None:
@@ -109,46 +180,19 @@ def screen_sectors_and_industries(
     synthetic_rows: list[dict[str, Any]] = []
     if include_synthetic_industries:
         df_stocks, df_indices, dfc = _load_caches()
-        if benchmark in df_indices.columns:
-            ind_series = _build_industry_equal_weight_series(df_stocks, dfc)
-            freq = "W-FRI" if timeframe == "weekly" else "ME"
-            latest_daily = pd.Timestamp(max(df_stocks.index[-1], df_indices.index[-1]))
-            bench_p = df_indices[benchmark].ffill(limit=3).resample(freq).last().dropna()
-            for ind_name, daily_s in sorted(ind_series.items()):
-                ind_p = daily_s.ffill(limit=3).resample(freq).last().dropna()
-                ratio_s, mom_s, _ = compute_rrg_style_series(ind_p, bench_p)
-                valid = pd.DataFrame({"rsRatio": ratio_s, "rsMomentum": mom_s}).dropna()
-                completed = valid.loc[valid.index.normalize() <= latest_daily.normalize()]
-                if completed.empty:
-                    continue
-                cur_idx = completed.index[-1]
-                r_val = round(float(completed["rsRatio"].iloc[-1]), 2)
-                m_val = round(float(completed["rsMomentum"].iloc[-1]), 2)
-                q = classify_quadrant(r_val, m_val)
-                if q not in target_quads:
-                    continue
-                prev_q = (
-                    classify_quadrant(
-                        round(float(completed["rsRatio"].iloc[-2]), 2),
-                        round(float(completed["rsMomentum"].iloc[-2]), 2),
-                    )
-                    if len(completed) >= 2
-                    else q
-                )
-                cnt = int((dfc["Industry"] == ind_name).sum())
-                synthetic_rows.append({
-                    "id": f"IND_{slug_ticker(ind_name)}",
-                    "name": ind_name,
-                    "group": "Nifty 500 Industry (Eq-Wt)",
-                    "sourceType": "Synthetic Eq-Wt Basket",
-                    "constituentCount": cnt,
-                    "date": str(pd.Timestamp(cur_idx).date()),
-                    "quadrant": q,
-                    "prevQuadrant": prev_q,
-                    "transition": f"{prev_q} → {q}" if prev_q != q else q,
-                    "rsRatio": r_val,
-                    "rsMomentum": m_val,
-                })
+        ind_series = _build_group_equal_weight_series(df_stocks, dfc, group_col="Industry")
+        synthetic_rows = _score_synthetic_baskets(
+            ind_series,
+            df_stocks,
+            df_indices,
+            dfc,
+            group_col="Industry",
+            group_label="Nifty 500 Industry (Eq-Wt)",
+            id_prefix="IND_",
+            timeframe=timeframe,
+            benchmark=benchmark,
+            target_quads=target_quads,
+        )
 
     q_order = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3}
     official_rows.sort(key=lambda r: (q_order.get(r["quadrant"], 9), -r["rsMomentum"], -r["rsRatio"]))
@@ -228,6 +272,8 @@ def _compute_all_501_stocks_table(timeframe: str, benchmark: str) -> list[dict[s
             "yfTicker": sym,
             "name": str(rec["Company Name"]).strip(),
             "industry": str(rec["Industry"]).strip(),
+            "subIndustry": str(rec.get("SubIndustry") or rec["Industry"]).strip(),
+            "yahooSector": str(rec.get("YahooSector") or rec["Industry"]).strip(),
             "date": str(pd.Timestamp(completed.index[-1]).date()),
             "quadrant": q,
             "prevQuadrant": prev_q,
@@ -247,11 +293,49 @@ def _compute_all_501_stocks_table(timeframe: str, benchmark: str) -> list[dict[s
     return rows
 
 
+def screen_sub_industries(
+    timeframe: str = "weekly",
+    benchmark: str = "NIFTY_50",
+    quadrants: list[str] | None = None,
+    min_stocks: int = 1,
+) -> dict[str, Any]:
+    """Screen all 94 granular Nifty 500 Sub-Industries (Equal-Weight) on Weekly or Monthly RRG."""
+    if timeframe not in ("weekly", "monthly"):
+        raise ValueError("timeframe must be 'weekly' or 'monthly'")
+    target_quads = set(quadrants or ["Leading", "Improving", "Weakening", "Lagging"])
+    df_stocks, df_indices, dfc = _load_caches()
+    sub_series = _build_group_equal_weight_series(df_stocks, dfc, group_col="SubIndustry")
+    rows = _score_synthetic_baskets(
+        sub_series,
+        df_stocks,
+        df_indices,
+        dfc,
+        group_col="SubIndustry",
+        group_label="Nifty 500 Sub-Industry (Eq-Wt)",
+        id_prefix="SUB_",
+        timeframe=timeframe,
+        benchmark=benchmark,
+        target_quads=target_quads,
+        min_stocks=min_stocks,
+    )
+    q_order = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3}
+    rows.sort(key=lambda r: (q_order.get(r["quadrant"], 9), -r["rsMomentum"], -r["rsRatio"]))
+    return {
+        "timeframe": timeframe,
+        "benchmark": benchmark,
+        "quadrantsFilter": sorted(target_quads),
+        "minStocks": min_stocks,
+        "subIndustriesCount": len(rows),
+        "subIndustries": rows,
+    }
+
+
 def screen_nifty500_stocks(
     timeframe: str = "weekly",
     benchmark: str = "NIFTY_50",
     quadrants: list[str] | None = None,
     industry: str | None = None,
+    sub_industry: str | None = None,
     sector_id: str | None = None,
     above_200dma_only: bool = False,
     limit: int = 100,
@@ -269,10 +353,13 @@ def screen_nifty500_stocks(
     elif sector_id and sector_id in SECTOR_TO_INDUSTRIES:
         allowed_industries = set(SECTOR_TO_INDUSTRIES[sector_id])
 
+    sub_filter = sub_industry.strip() if sub_industry else None
+
     filtered = [
         r for r in all_rows
         if r["quadrant"] in target_quads
         and (allowed_industries is None or r["industry"] in allowed_industries)
+        and (sub_filter is None or r["subIndustry"] == sub_filter)
         and (not above_200dma_only or r["above200Dma"] is True)
     ]
 
@@ -281,18 +368,21 @@ def screen_nifty500_stocks(
         "benchmark": benchmark,
         "quadrantsFilter": sorted(target_quads),
         "industryFilter": sorted(allowed_industries) if allowed_industries else None,
+        "subIndustryFilter": sub_filter,
         "totalEvaluated": len(all_rows),
         "matchedCount": len(filtered),
         "stocks": filtered[:limit] if limit > 0 else filtered,
     }
 
 
-def build_industry_stocks_rrg_payload(industry_name: str, benchmark: str = "NIFTY_50") -> dict[str, Any]:
-    """Build full RrgInstrument[] payload (Weekly & Monthly only) for any of the 20 Nifty 500 industries."""
-    df_stocks, df_indices, dfc = _load_caches()
-    sub = dfc[dfc["Industry"] == industry_name]
-    if sub.empty:
-        raise ValueError(f"Unknown Nifty 500 industry: {industry_name}")
+def _build_group_stocks_rrg_payload(
+    sub: pd.DataFrame,
+    group_name: str,
+    field_key: str,
+    benchmark: str = "NIFTY_50",
+) -> dict[str, Any]:
+    """Build full RrgInstrument[] payload (Weekly & Monthly only) for a filtered DataFrame of Nifty 500 stocks."""
+    df_stocks, df_indices, _ = _load_caches()
 
     sym_pairs = [
         (f"{str(r['Symbol']).strip()}.NS", str(r["Company Name"]).strip())
@@ -338,7 +428,7 @@ def build_industry_stocks_rrg_payload(industry_name: str, benchmark: str = "NIFT
             "name": comp_name,
             "yfTicker": sym,
             "assetType": "Stock",
-            "watchlist": industry_name,
+            "watchlist": group_name,
             "currency": "INR",
             "returnBasis": "PR",
             "provider": "Yahoo Finance",
@@ -350,13 +440,33 @@ def build_industry_stocks_rrg_payload(industry_name: str, benchmark: str = "NIFT
         })
 
     return {
-        "industry": industry_name,
+        field_key: group_name,
         "defaultBenchmarkId": default_bench,
         "benchmarks": [],
         "stockCount": len(instruments),
         "timeframes": ["weekly", "monthly"],
         "instruments": instruments,
     }
+
+
+def build_industry_stocks_rrg_payload(industry_name: str, benchmark: str = "NIFTY_50") -> dict[str, Any]:
+    """Build full RrgInstrument[] payload (Weekly & Monthly only) for any of the 20 Nifty 500 industries."""
+    _, _, dfc = _load_caches()
+    sub = dfc[dfc["Industry"] == industry_name]
+    if sub.empty:
+        raise ValueError(f"Unknown Nifty 500 industry: {industry_name}")
+    return _build_group_stocks_rrg_payload(sub, industry_name, "industry", benchmark=benchmark)
+
+
+def build_sub_industry_stocks_rrg_payload(sub_industry_name: str, benchmark: str = "NIFTY_50") -> dict[str, Any]:
+    """Build full RrgInstrument[] payload (Weekly & Monthly only) for any of the 94 granular Nifty 500 sub-industries."""
+    _, _, dfc = _load_caches()
+    if "SubIndustry" not in dfc.columns:
+        raise ValueError("SubIndustry column not present in nifty500_constituents.csv")
+    sub = dfc[dfc["SubIndustry"] == sub_industry_name]
+    if sub.empty:
+        raise ValueError(f"Unknown Nifty 500 sub-industry: {sub_industry_name}")
+    return _build_group_stocks_rrg_payload(sub, sub_industry_name, "subIndustry", benchmark=benchmark)
 
 
 def find_top_down_leaders(
@@ -380,8 +490,17 @@ def find_top_down_leaders(
     )
 
     stocks_by_ind: dict[str, list[dict[str, Any]]] = {}
+    stocks_by_sub: dict[str, list[dict[str, Any]]] = {}
     for st in stocks_res["stocks"]:
         stocks_by_ind.setdefault(st["industry"], []).append(st)
+        stocks_by_sub.setdefault(st["subIndustry"], []).append(st)
+
+    sub_res = screen_sub_industries(
+        timeframe=timeframe,
+        benchmark=benchmark,
+        quadrants=target_q,
+        min_stocks=1,
+    )
 
     # Collect Leading/Improving stock buckets for every Leading/Improving official sector & synthetic industry
     official_leaders_with_stocks: list[dict[str, Any]] = []
@@ -415,6 +534,15 @@ def find_top_down_leaders(
         for ind_row in sec_res["nifty500Industries"]
     ]
 
+    sub_leaders = [
+        {
+            **sub_row,
+            "leadingImprovingStocksCount": len(stocks_by_sub.get(sub_row["name"], [])),
+            "stocks": stocks_by_sub.get(sub_row["name"], []),
+        }
+        for sub_row in sub_res["subIndustries"]
+    ]
+
     return {
         "timeframe": timeframe,
         "benchmark": benchmark,
@@ -423,6 +551,8 @@ def find_top_down_leaders(
         "officialLeaders": official_leaders_with_stocks,
         "syntheticIndustryLeadersCount": len(synthetic_leaders),
         "syntheticIndustryLeaders": synthetic_leaders,
+        "subIndustryLeadersCount": len(sub_leaders),
+        "subIndustryLeaders": sub_leaders,
         "allMatchingNifty500StocksCount": stocks_res["matchedCount"],
     }
 

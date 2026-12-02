@@ -20,6 +20,7 @@ from nifty500_screener import (  # noqa: E402
     find_top_down_leaders as _find_top_down_leaders,
     screen_nifty500_stocks as _screen_nifty500_stocks,
     screen_sectors_and_industries as _screen_sectors_and_industries,
+    screen_sub_industries as _screen_sub_industries,
 )
 
 TERMINAL_PATH = ROOT / "src" / "data" / "terminalIntelligence.json"
@@ -80,22 +81,41 @@ def screen_sectors_and_industries(
 
 
 @mcp.tool()
+def screen_sub_industries(
+    timeframe: str = "weekly",
+    benchmark: str = "NIFTY_50",
+    quadrants: list[str] | None = None,
+    min_stocks: int = 1,
+) -> dict[str, Any]:
+    """Screen all 94 granular Nifty 500 Sub-Industries (e.g. Aerospace & Defense, Capital Markets, Asset Management) on Weekly or Monthly RRG."""
+    tf = _validate_timeframe(timeframe)
+    return _screen_sub_industries(
+        timeframe=tf,
+        benchmark=benchmark,
+        quadrants=quadrants,
+        min_stocks=min_stocks,
+    )
+
+
+@mcp.tool()
 def screen_nifty500_stocks(
     timeframe: str = "weekly",
     benchmark: str = "NIFTY_50",
     quadrants: list[str] | None = None,
     industry: str | None = None,
+    sub_industry: str | None = None,
     sector_id: str | None = None,
     above_200dma_only: bool = False,
     limit: int = 100,
 ) -> dict[str, Any]:
-    """Screen all 501 Nifty 500 stocks by RRG quadrant, official NSE sector, or Nifty 500 industry on Weekly or Monthly timeframe."""
+    """Screen all 501 Nifty 500 stocks by RRG quadrant, official NSE sector, broad industry, or 94 granular sub-industries on Weekly or Monthly timeframe."""
     tf = _validate_timeframe(timeframe)
     return _screen_nifty500_stocks(
         timeframe=tf,
         benchmark=benchmark,
         quadrants=quadrants,
         industry=industry,
+        sub_industry=sub_industry,
         sector_id=sector_id,
         above_200dma_only=above_200dma_only,
         limit=limit,

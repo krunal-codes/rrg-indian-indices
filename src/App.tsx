@@ -471,12 +471,15 @@ export function App() {
     setActiveModule('india');
     setTabByUniverse((prev) => ({ ...prev, india: 'Stock' }));
     const isIndustry = sectorId.startsWith('ind:');
-    const displayLabel = isIndustry ? sectorId.slice(4) : sectorId;
+    const isSubIndustry = sectorId.startsWith('sub:');
+    const displayLabel = isIndustry || isSubIndustry ? sectorId.slice(4) : sectorId;
     setRefreshFeedback({ kind: 'success', text: `Loading ${displayLabel} constituent stocks (Weekly & Monthly)…` });
     try {
-      const url = isIndustry
-        ? `/api/india/industry-stocks?industry=${encodeURIComponent(displayLabel)}&benchmark=NIFTY_50`
-        : `/api/india/sector-stocks?sectorId=${encodeURIComponent(sectorId)}`;
+      const url = isSubIndustry
+        ? `/api/india/sub-industry-stocks?subIndustry=${encodeURIComponent(displayLabel)}&benchmark=NIFTY_50`
+        : isIndustry
+          ? `/api/india/industry-stocks?industry=${encodeURIComponent(displayLabel)}&benchmark=NIFTY_50`
+          : `/api/india/sector-stocks?sectorId=${encodeURIComponent(sectorId)}`;
       const resp = await fetch(url);
       const data = await resp.json();
       if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {

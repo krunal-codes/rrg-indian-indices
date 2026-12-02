@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { STOCK_QUICK_GROUPS, SUB_INDUSTRY_PRESETS, TOP_DOWN_PRESETS } from '../data/rrgData';
+import nifty500SubIndustries from '../data/nifty500SubIndustries.json';
 import type {
   AssetType,
   Quadrant,
@@ -238,13 +239,22 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                     }}
                   >
                     <option value="" disabled>
-                      Select sector (e.g. Nifty IT)...
+                      Select sector or sub-industry (94)...
                     </option>
-                    {NIFTY500_SECTOR_DRILL_OPTIONS.map((opt) => (
-                      <option key={opt.id} value={opt.id}>
-                        {opt.label}
-                      </option>
-                    ))}
+                    <optgroup label="NSE Sectors & Broad Industries">
+                      {NIFTY500_SECTOR_DRILL_OPTIONS.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label={`Granular Sub-Industries (${nifty500SubIndustries.length})`}>
+                      {nifty500SubIndustries.map((sub) => (
+                        <option key={sub.id} value={sub.id}>
+                          {sub.label}
+                        </option>
+                      ))}
+                    </optgroup>
                   </select>
                 </div>
               </div>

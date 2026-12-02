@@ -1,0 +1,566 @@
+[
+  {
+    "id": "sub:Banks - Regional",
+    "name": "Banks - Regional",
+    "count": 26,
+    "label": "Banks - Regional (26)"
+  },
+  {
+    "id": "sub:Auto Parts",
+    "name": "Auto Parts",
+    "count": 24,
+    "label": "Auto Parts (24)"
+  },
+  {
+    "id": "sub:Credit Services",
+    "name": "Credit Services",
+    "count": 24,
+    "label": "Credit Services (24)"
+  },
+  {
+    "id": "sub:Drug Manufacturers - Specialty & Generic",
+    "name": "Drug Manufacturers - Specialty & Generic",
+    "count": 24,
+    "label": "Drug Manufacturers - Specialty & Generic (24)"
+  },
+  {
+    "id": "sub:Information Technology Services",
+    "name": "Information Technology Services",
+    "count": 19,
+    "label": "Information Technology Services (19)"
+  },
+  {
+    "id": "sub:Specialty Industrial Machinery",
+    "name": "Specialty Industrial Machinery",
+    "count": 19,
+    "label": "Specialty Industrial Machinery (19)"
+  },
+  {
+    "id": "sub:Electrical Equipment & Parts",
+    "name": "Electrical Equipment & Parts",
+    "count": 18,
+    "label": "Electrical Equipment & Parts (18)"
+  },
+  {
+    "id": "sub:Steel",
+    "name": "Steel",
+    "count": 17,
+    "label": "Steel (17)"
+  },
+  {
+    "id": "sub:Specialty Chemicals",
+    "name": "Specialty Chemicals",
+    "count": 16,
+    "label": "Specialty Chemicals (16)"
+  },
+  {
+    "id": "sub:Auto Manufacturers",
+    "name": "Auto Manufacturers",
+    "count": 12,
+    "label": "Auto Manufacturers (12)"
+  },
+  {
+    "id": "sub:Engineering & Construction",
+    "name": "Engineering & Construction",
+    "count": 12,
+    "label": "Engineering & Construction (12)"
+  },
+  {
+    "id": "sub:Asset Management",
+    "name": "Asset Management",
+    "count": 11,
+    "label": "Asset Management (11)"
+  },
+  {
+    "id": "sub:Building Materials",
+    "name": "Building Materials",
+    "count": 11,
+    "label": "Building Materials (11)"
+  },
+  {
+    "id": "sub:Conglomerates",
+    "name": "Conglomerates",
+    "count": 9,
+    "label": "Conglomerates (9)"
+  },
+  {
+    "id": "sub:Household & Personal Products",
+    "name": "Household & Personal Products",
+    "count": 9,
+    "label": "Household & Personal Products (9)"
+  },
+  {
+    "id": "sub:Mortgage Finance",
+    "name": "Mortgage Finance",
+    "count": 9,
+    "label": "Mortgage Finance (9)"
+  },
+  {
+    "id": "sub:Oil & Gas Refining & Marketing",
+    "name": "Oil & Gas Refining & Marketing",
+    "count": 9,
+    "label": "Oil & Gas Refining & Marketing (9)"
+  },
+  {
+    "id": "sub:Packaged Foods",
+    "name": "Packaged Foods",
+    "count": 9,
+    "label": "Packaged Foods (9)"
+  },
+  {
+    "id": "sub:Aerospace & Defense",
+    "name": "Aerospace & Defense",
+    "count": 8,
+    "label": "Aerospace & Defense (8)"
+  },
+  {
+    "id": "sub:Agricultural Inputs",
+    "name": "Agricultural Inputs",
+    "count": 8,
+    "label": "Agricultural Inputs (8)"
+  },
+  {
+    "id": "sub:Capital Markets",
+    "name": "Capital Markets",
+    "count": 8,
+    "label": "Capital Markets (8)"
+  },
+  {
+    "id": "sub:Medical Care Facilities",
+    "name": "Medical Care Facilities",
+    "count": 8,
+    "label": "Medical Care Facilities (8)"
+  },
+  {
+    "id": "sub:Real Estate - Development",
+    "name": "Real Estate - Development",
+    "count": 8,
+    "label": "Real Estate - Development (8)"
+  },
+  {
+    "id": "sub:Utilities - Independent Power Producers",
+    "name": "Utilities - Independent Power Producers",
+    "count": 8,
+    "label": "Utilities - Independent Power Producers (8)"
+  },
+  {
+    "id": "sub:Insurance - Life",
+    "name": "Insurance - Life",
+    "count": 7,
+    "label": "Insurance - Life (7)"
+  },
+  {
+    "id": "sub:Telecom Services",
+    "name": "Telecom Services",
+    "count": 7,
+    "label": "Telecom Services (7)"
+  },
+  {
+    "id": "sub:Internet Retail",
+    "name": "Internet Retail",
+    "count": 6,
+    "label": "Internet Retail (6)"
+  },
+  {
+    "id": "sub:Utilities - Renewable",
+    "name": "Utilities - Renewable",
+    "count": 6,
+    "label": "Utilities - Renewable (6)"
+  },
+  {
+    "id": "sub:Building Products & Equipment",
+    "name": "Building Products & Equipment",
+    "count": 5,
+    "label": "Building Products & Equipment (5)"
+  },
+  {
+    "id": "sub:Metal Fabrication",
+    "name": "Metal Fabrication",
+    "count": 5,
+    "label": "Metal Fabrication (5)"
+  },
+  {
+    "id": "sub:Other Industrial Metals & Mining",
+    "name": "Other Industrial Metals & Mining",
+    "count": 5,
+    "label": "Other Industrial Metals & Mining (5)"
+  },
+  {
+    "id": "sub:Software - Application",
+    "name": "Software - Application",
+    "count": 5,
+    "label": "Software - Application (5)"
+  },
+  {
+    "id": "sub:Biotechnology",
+    "name": "Biotechnology",
+    "count": 4,
+    "label": "Biotechnology (4)"
+  },
+  {
+    "id": "sub:Chemicals",
+    "name": "Chemicals",
+    "count": 4,
+    "label": "Chemicals (4)"
+  },
+  {
+    "id": "sub:Communication Equipment",
+    "name": "Communication Equipment",
+    "count": 4,
+    "label": "Communication Equipment (4)"
+  },
+  {
+    "id": "sub:Diagnostics & Research",
+    "name": "Diagnostics & Research",
+    "count": 4,
+    "label": "Diagnostics & Research (4)"
+  },
+  {
+    "id": "sub:Farm & Heavy Construction Machinery",
+    "name": "Farm & Heavy Construction Machinery",
+    "count": 4,
+    "label": "Farm & Heavy Construction Machinery (4)"
+  },
+  {
+    "id": "sub:Furnishings, Fixtures & Appliances",
+    "name": "Furnishings, Fixtures & Appliances",
+    "count": 4,
+    "label": "Furnishings, Fixtures & Appliances (4)"
+  },
+  {
+    "id": "sub:Marine Shipping",
+    "name": "Marine Shipping",
+    "count": 4,
+    "label": "Marine Shipping (4)"
+  },
+  {
+    "id": "sub:Software - Infrastructure",
+    "name": "Software - Infrastructure",
+    "count": 4,
+    "label": "Software - Infrastructure (4)"
+  },
+  {
+    "id": "sub:Textile Manufacturing",
+    "name": "Textile Manufacturing",
+    "count": 4,
+    "label": "Textile Manufacturing (4)"
+  },
+  {
+    "id": "sub:Utilities - Regulated Electric",
+    "name": "Utilities - Regulated Electric",
+    "count": 4,
+    "label": "Utilities - Regulated Electric (4)"
+  },
+  {
+    "id": "sub:Utilities - Regulated Gas",
+    "name": "Utilities - Regulated Gas",
+    "count": 4,
+    "label": "Utilities - Regulated Gas (4)"
+  },
+  {
+    "id": "sub:Aluminum",
+    "name": "Aluminum",
+    "count": 3,
+    "label": "Aluminum (3)"
+  },
+  {
+    "id": "sub:Beverages - Wineries & Distilleries",
+    "name": "Beverages - Wineries & Distilleries",
+    "count": 3,
+    "label": "Beverages - Wineries & Distilleries (3)"
+  },
+  {
+    "id": "sub:Electronic Components",
+    "name": "Electronic Components",
+    "count": 3,
+    "label": "Electronic Components (3)"
+  },
+  {
+    "id": "sub:Financial Data & Stock Exchanges",
+    "name": "Financial Data & Stock Exchanges",
+    "count": 3,
+    "label": "Financial Data & Stock Exchanges (3)"
+  },
+  {
+    "id": "sub:Lodging",
+    "name": "Lodging",
+    "count": 3,
+    "label": "Lodging (3)"
+  },
+  {
+    "id": "sub:Luxury Goods",
+    "name": "Luxury Goods",
+    "count": 3,
+    "label": "Luxury Goods (3)"
+  },
+  {
+    "id": "sub:Railroads",
+    "name": "Railroads",
+    "count": 3,
+    "label": "Railroads (3)"
+  },
+  {
+    "id": "sub:Realty",
+    "name": "Realty",
+    "count": 3,
+    "label": "Realty (3)"
+  },
+  {
+    "id": "sub:Solar",
+    "name": "Solar",
+    "count": 3,
+    "label": "Solar (3)"
+  },
+  {
+    "id": "sub:Thermal Coal",
+    "name": "Thermal Coal",
+    "count": 3,
+    "label": "Thermal Coal (3)"
+  },
+  {
+    "id": "sub:Broadcasting",
+    "name": "Broadcasting",
+    "count": 2,
+    "label": "Broadcasting (2)"
+  },
+  {
+    "id": "sub:Consumer Electronics",
+    "name": "Consumer Electronics",
+    "count": 2,
+    "label": "Consumer Electronics (2)"
+  },
+  {
+    "id": "sub:Drug Manufacturers - General",
+    "name": "Drug Manufacturers - General",
+    "count": 2,
+    "label": "Drug Manufacturers - General (2)"
+  },
+  {
+    "id": "sub:Entertainment",
+    "name": "Entertainment",
+    "count": 2,
+    "label": "Entertainment (2)"
+  },
+  {
+    "id": "sub:Financial Conglomerates",
+    "name": "Financial Conglomerates",
+    "count": 2,
+    "label": "Financial Conglomerates (2)"
+  },
+  {
+    "id": "sub:Health Information Services",
+    "name": "Health Information Services",
+    "count": 2,
+    "label": "Health Information Services (2)"
+  },
+  {
+    "id": "sub:Insurance - Diversified",
+    "name": "Insurance - Diversified",
+    "count": 2,
+    "label": "Insurance - Diversified (2)"
+  },
+  {
+    "id": "sub:Medical Instruments & Supplies",
+    "name": "Medical Instruments & Supplies",
+    "count": 2,
+    "label": "Medical Instruments & Supplies (2)"
+  },
+  {
+    "id": "sub:Oil & Gas Integrated",
+    "name": "Oil & Gas Integrated",
+    "count": 2,
+    "label": "Oil & Gas Integrated (2)"
+  },
+  {
+    "id": "sub:Real Estate - Diversified",
+    "name": "Real Estate - Diversified",
+    "count": 2,
+    "label": "Real Estate - Diversified (2)"
+  },
+  {
+    "id": "sub:Restaurants",
+    "name": "Restaurants",
+    "count": 2,
+    "label": "Restaurants (2)"
+  },
+  {
+    "id": "sub:Tobacco",
+    "name": "Tobacco",
+    "count": 2,
+    "label": "Tobacco (2)"
+  },
+  {
+    "id": "sub:Tools & Accessories",
+    "name": "Tools & Accessories",
+    "count": 2,
+    "label": "Tools & Accessories (2)"
+  },
+  {
+    "id": "sub:Travel Services",
+    "name": "Travel Services",
+    "count": 2,
+    "label": "Travel Services (2)"
+  },
+  {
+    "id": "sub:Advertising Agencies",
+    "name": "Advertising Agencies",
+    "count": 1,
+    "label": "Advertising Agencies (1)"
+  },
+  {
+    "id": "sub:Airlines",
+    "name": "Airlines",
+    "count": 1,
+    "label": "Airlines (1)"
+  },
+  {
+    "id": "sub:Airports & Air Services",
+    "name": "Airports & Air Services",
+    "count": 1,
+    "label": "Airports & Air Services (1)"
+  },
+  {
+    "id": "sub:Apparel Manufacturing",
+    "name": "Apparel Manufacturing",
+    "count": 1,
+    "label": "Apparel Manufacturing (1)"
+  },
+  {
+    "id": "sub:Apparel Retail",
+    "name": "Apparel Retail",
+    "count": 1,
+    "label": "Apparel Retail (1)"
+  },
+  {
+    "id": "sub:Auto & Truck Dealerships",
+    "name": "Auto & Truck Dealerships",
+    "count": 1,
+    "label": "Auto & Truck Dealerships (1)"
+  },
+  {
+    "id": "sub:Beverages - Brewers",
+    "name": "Beverages - Brewers",
+    "count": 1,
+    "label": "Beverages - Brewers (1)"
+  },
+  {
+    "id": "sub:Beverages - Non-Alcoholic",
+    "name": "Beverages - Non-Alcoholic",
+    "count": 1,
+    "label": "Beverages - Non-Alcoholic (1)"
+  },
+  {
+    "id": "sub:Business Equipment & Supplies",
+    "name": "Business Equipment & Supplies",
+    "count": 1,
+    "label": "Business Equipment & Supplies (1)"
+  },
+  {
+    "id": "sub:Coking Coal",
+    "name": "Coking Coal",
+    "count": 1,
+    "label": "Coking Coal (1)"
+  },
+  {
+    "id": "sub:Computer Hardware",
+    "name": "Computer Hardware",
+    "count": 1,
+    "label": "Computer Hardware (1)"
+  },
+  {
+    "id": "sub:Confectioners",
+    "name": "Confectioners",
+    "count": 1,
+    "label": "Confectioners (1)"
+  },
+  {
+    "id": "sub:Copper",
+    "name": "Copper",
+    "count": 1,
+    "label": "Copper (1)"
+  },
+  {
+    "id": "sub:Department Stores",
+    "name": "Department Stores",
+    "count": 1,
+    "label": "Department Stores (1)"
+  },
+  {
+    "id": "sub:Discount Stores",
+    "name": "Discount Stores",
+    "count": 1,
+    "label": "Discount Stores (1)"
+  },
+  {
+    "id": "sub:Education & Training Services",
+    "name": "Education & Training Services",
+    "count": 1,
+    "label": "Education & Training Services (1)"
+  },
+  {
+    "id": "sub:Footwear & Accessories",
+    "name": "Footwear & Accessories",
+    "count": 1,
+    "label": "Footwear & Accessories (1)"
+  },
+  {
+    "id": "sub:Infrastructure Operations",
+    "name": "Infrastructure Operations",
+    "count": 1,
+    "label": "Infrastructure Operations (1)"
+  },
+  {
+    "id": "sub:Insurance - Reinsurance",
+    "name": "Insurance - Reinsurance",
+    "count": 1,
+    "label": "Insurance - Reinsurance (1)"
+  },
+  {
+    "id": "sub:Insurance Brokers",
+    "name": "Insurance Brokers",
+    "count": 1,
+    "label": "Insurance Brokers (1)"
+  },
+  {
+    "id": "sub:Integrated Freight & Logistics",
+    "name": "Integrated Freight & Logistics",
+    "count": 1,
+    "label": "Integrated Freight & Logistics (1)"
+  },
+  {
+    "id": "sub:Internet Content & Information",
+    "name": "Internet Content & Information",
+    "count": 1,
+    "label": "Internet Content & Information (1)"
+  },
+  {
+    "id": "sub:Oil & Gas Equipment & Services",
+    "name": "Oil & Gas Equipment & Services",
+    "count": 1,
+    "label": "Oil & Gas Equipment & Services (1)"
+  },
+  {
+    "id": "sub:Other Precious Metals & Mining",
+    "name": "Other Precious Metals & Mining",
+    "count": 1,
+    "label": "Other Precious Metals & Mining (1)"
+  },
+  {
+    "id": "sub:Real Estate Services",
+    "name": "Real Estate Services",
+    "count": 1,
+    "label": "Real Estate Services (1)"
+  },
+  {
+    "id": "sub:Resorts & Casinos",
+    "name": "Resorts & Casinos",
+    "count": 1,
+    "label": "Resorts & Casinos (1)"
+  },
+  {
+    "id": "sub:Specialty Business Services",
+    "name": "Specialty Business Services",
+    "count": 1,
+    "label": "Specialty Business Services (1)"
+  }
+]
