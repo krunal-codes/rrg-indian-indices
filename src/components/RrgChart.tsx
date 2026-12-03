@@ -14,6 +14,10 @@ interface RrgChartProps {
   onSelectInstrument?: (instrumentId: string) => void;
   selectedId?: string | null;
   pinnedIds?: Set<string>;
+  /** Pin (100, 100) dead-center with a stable symmetric scale for radar-style replay. */
+  symmetricBounds?: boolean;
+  /** Draw concentric data-space distance rings (e.g. [2, 5, 8]) around (100, 100). */
+  convictionRings?: number[];
 }
 
 interface HoveredPoint {
@@ -132,6 +136,8 @@ export const RrgChart: React.FC<RrgChartProps> = ({
   onSelectInstrument,
   selectedId,
   pinnedIds,
+  symmetricBounds = false,
+  convictionRings,
 }) => {
   const [hovered, setHovered] = useState<HoveredPoint | null>(null);
   const [zoom, setZoom] = useState<ZoomBounds | null>(null);
@@ -162,6 +168,24 @@ export const RrgChart: React.FC<RrgChartProps> = ({
   }, [instruments, visibleIds, timeframe, windowEndIndex, tailLength]);
 
   const autoBounds = useMemo<ZoomBounds>(() => {
+    if (symmetricBounds) {
+      let halfX = 11;
+      let halfY = 7;
+      const allPts = visibleSeries.flatMap((s) => s.points);
+      if (allPts.length > 0) {
+        const maxDx = Math.max(...allPts.map((p) => Math.abs(p.rsRatio - 100)));
+        const maxDy = Math.max(...allPts.map((p) => Math.abs(p.rsMomentum - 100)));
+        halfX = Math.max(11, Math.ceil((maxDx + 1.2) * 2) / 2);
+        halfY = Math.max(7, Math.ceil((maxDy + 0.9) * 2) / 2);
+      }
+      return {
+        minX: 100 - halfX,
+        maxX: 100 + halfX,
+        minY: 100 - halfY,
+        maxY: 100 + halfY,
+      };
+    }
+
     let minX = 93.5;
     let maxX = 108;
     let minY = 95;
@@ -194,7 +218,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
     }
 
     return { minX, maxX, minY, maxY };
-  }, [visibleSeries]);
+  }, [visibleSeries, symmetricBounds]);
 
   const bounds = zoom ?? autoBounds;
 
@@ -389,6 +413,63 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             strokeWidth={1.1}
           />
 
+          {/* Concentric Conviction Rings around (100, 100) */}
+          {convictionRings && convictionRings.length > 0 && (() => {
+            const pxPerUnitX = PLOT_W / (bounds.maxX - bounds.minX);
+            const pxPerUnitY = PLOT_H / (bounds.maxY - bounds.minY);
+            const sortedRings = [...convictionRings].sort((a, b) => b - a);
+            const minRing = sortedRings[sortedRings.length - 1];
+            return (
+              <g className="rrg-conviction-rings" pointerEvents="none">
+                {sortedRings.map((r) => {
+                  const rx = r * pxPerUnitX;
+                  const ry = r * pxPerUnitY;
+                  const isInner = r === minRing;
+                  return (
+                    <g key={`ring-${r}`}>
+                      <ellipse
+                        cx={centerX}
+                        cy={centerY}
+                        rx={rx}
+                        ry={ry}
+                        fill={isInner ? 'rgba(148, 163, 184, 0.09)' : 'none'}
+                        stroke="var(--chart-axis)"
+                        strokeOpacity={isInner ? 0.55 : 0.35}
+                        strokeWidth={isInner ? 1.1 : 0.9}
+                        strokeDasharray="3 3"
+                      />
+                      <text
+                        x={centerX + 4}
+                        y={Math.max(MARGIN.top + 10, centerY - ry + 11)}
+                        fontSize="9.5"
+                        fontWeight="600"
+                        fill="var(--text-muted)"
+                        opacity={0.78}
+                      >
+                        {isInner ? `Neutral r≤${r}` : `r=${r}`}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })()}
+
+          {/* Radial tether from (100, 100) to hovered point */}
+          {convictionRings && hovered && (
+            <line
+              x1={centerX}
+              y1={centerY}
+              x2={hovered.cx}
+              y2={hovered.cy}
+              stroke={hovered.instrument.color}
+              strokeWidth={1.25}
+              strokeDasharray="4 3"
+              opacity={0.65}
+              pointerEvents="none"
+            />
+          )}
+
           {/* Quadrant corner labels */}
           <text x={MARGIN.left + 12} y={MARGIN.top + 22} className="quadrant-label q-improving">
             Improving
@@ -533,8 +614,13 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                         <circle
                           cx={pt.x}
                           cy={pt.y}
-                          r={isHead ? 5.2 : 3}
+                          r={isHead ? 5.2 : convictionRings ? 2.4 + (idx / Math.max(1, coords.length - 1)) * 1.4 : 3}
                           fill={instrument.color}
+                          fillOpacity={
+                            convictionRings && !isHead
+                              ? 0.35 + (idx / Math.max(1, coords.length - 1)) * 0.65
+                              : 1
+                          }
                           stroke="var(--bg-card)"
                           strokeWidth={isHead ? 1.2 : 0.6}
                           style={{ cursor: 'pointer' }}
@@ -698,6 +784,16 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                 {dMom !== null ? ` (${dMom >= 0 ? '+' : ''}${dMom.toFixed(2)})` : ''}
               </strong>
             </div>
+            {convictionRings && (() => {
+              const dist = Math.hypot(hovered.point.rsRatio - 100, hovered.point.rsMomentum - 100);
+              const tier = dist <= (convictionRings[0] ?? 2) ? 'Low / Neutral' : dist >= (convictionRings[convictionRings.length - 1] ?? 8) ? 'High Conviction' : 'Moderate';
+              return (
+                <div className="rrg-tooltip-row">
+                  <span>Conviction (r):</span>
+                  <strong>{dist.toFixed(2)} ({tier})</strong>
+                </div>
+              );
+            })()}
             {renderTooltipExtra?.(hovered.instrument, hovered.point)}
           </div>
         );

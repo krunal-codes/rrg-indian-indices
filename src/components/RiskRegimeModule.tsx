@@ -742,6 +742,8 @@ export const RiskRegimeModule: React.FC<{
             tailLength={trailLength}
             svgRef={svgRef}
             onSelectInstrument={toggleExpandBasket}
+            symmetricBounds
+            convictionRings={[2, 5, 8]}
             renderTooltipExtra={(inst, pt) => {
               const meta = pointMetaByInstDate.get(`${inst.id}::${pt.date}`);
               if (!meta) return null;
