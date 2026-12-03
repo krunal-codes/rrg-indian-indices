@@ -2879,9 +2879,13 @@ body {
 }
 .risk-chart-breakdown-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 16px;
   align-items: start;
+}
+.risk-chart-breakdown-grid .rrg-chart-svg-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
 }
 .risk-basket-legend {
   display: flex;
@@ -3648,13 +3652,6 @@ body {
 }
 
 /* === Stage 4: Remaining Modules (Risk Regime, Phase, Stress & Breadth, Macro & Flows) === */
-@media (min-width: 1101px) {
-  .risk-chart-breakdown-grid > :first-child {
-    position: sticky;
-    top: 16px;
-    align-self: start;
-  }
-}
 
 [data-theme="dark"] .terminal-card,
 [data-theme="dark"] .terminal-section,
