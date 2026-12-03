@@ -2880,20 +2880,34 @@ body {
 .risk-chart-breakdown-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 12px;
   align-items: start;
 }
 .risk-chart-breakdown-grid .rrg-chart-svg-wrap {
-  max-width: 960px;
+  max-width: 680px;
   margin: 0 auto;
 }
+.risk-chart-breakdown-grid .rrg-svg {
+  max-height: 430px;
+  width: 100%;
+  height: auto;
+}
+.risk-chart-breakdown-grid .risk-replay-bar {
+  max-width: 680px;
+  margin: 8px auto 0;
+}
 .risk-breadth-strip {
-  max-width: 960px;
-  margin: 12px auto 0;
-  padding: 10px 14px;
+  max-width: 680px;
+  margin: 10px auto 0;
+  padding: 8px 12px;
   border-radius: 10px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
+}
+.risk-breadth-svg {
+  max-height: 82px;
+  width: 100%;
+  display: block;
 }
 .risk-breadth-head {
   display: flex;
