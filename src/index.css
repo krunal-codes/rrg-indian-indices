@@ -2887,6 +2887,36 @@ body {
   max-width: 960px;
   margin: 0 auto;
 }
+.risk-breadth-strip {
+  max-width: 960px;
+  margin: 12px auto 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+.risk-breadth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+.risk-breadth-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.risk-breadth-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .risk-basket-legend {
   display: flex;
   flex-wrap: wrap;

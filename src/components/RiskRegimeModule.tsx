@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { SlidersHorizontal, RotateCcw, ChevronDown, ChevronRight, RefreshCw, AlertTriangle } from 'lucide-react';
 import { RrgChart } from './RrgChart';
+import { getTerminalIntelligence } from '../data/terminalData';
 import riskRegimeRaw from '../data/riskRegimeData.json';
 import {
   applyThresholdsToTimeline,
@@ -791,6 +792,124 @@ export const RiskRegimeModule: React.FC<{
               Latest Confirmed
             </button>
           </div>
+
+          {/* Synchronized Nifty 500 >200-DMA Breadth Strip */}
+          {(() => {
+            const rawSeries = getTerminalIntelligence().marketRisk.breadth.byIndex?.NIFTY_500?.series ?? [];
+            if (rawSeries.length === 0 || reEvaluatedTimeline.length === 0) return null;
+            const firstBreadthDate = rawSeries[0].date;
+            let bPtr = 0;
+            const aligned = reEvaluatedTimeline.map((row) => {
+              if (row.isoDate < firstBreadthDate) return null;
+              while (bPtr + 1 < rawSeries.length && rawSeries[bPtr + 1].date <= row.isoDate) {
+                bPtr++;
+              }
+              const pt = rawSeries[bPtr];
+              if (!pt || pt.evaluatedCount <= 0) return null;
+              return {
+                isoDate: row.isoDate,
+                date: row.date,
+                pct: (pt.aboveCount / pt.evaluatedCount) * 100,
+                aboveCount: pt.aboveCount,
+                evaluatedCount: pt.evaluatedCount,
+              };
+            });
+            const activeB = aligned[replayIdx] ?? null;
+            const zoneText = activeB
+              ? activeB.pct < 20
+                ? 'Deep Oversold'
+                : activeB.pct < 40
+                  ? 'Weak'
+                  : activeB.pct < 60
+                    ? 'Neutral'
+                    : activeB.pct < 80
+                      ? 'Healthy'
+                      : 'Extended'
+              : 'Unavailable';
+            const zoneCls = activeB
+              ? activeB.pct < 20
+                ? 'badge-leading'
+                : activeB.pct < 40
+                  ? 'badge-lagging'
+                  : activeB.pct < 60
+                    ? 'badge-weakening'
+                    : 'badge-leading'
+              : '';
+
+            const W = 960;
+            const H = 104;
+            const PAD = { l: 38, r: 16, t: 10, b: 20 };
+            const PW = W - PAD.l - PAD.r;
+            const PH = H - PAD.t - PAD.b;
+            const n = reEvaluatedTimeline.length;
+            const toX = (i: number) => PAD.l + (n > 1 ? (i / (n - 1)) * PW : PW / 2);
+            const toY = (pct: number) => PAD.t + ((100 - Math.max(0, Math.min(100, pct))) / 100) * PH;
+            const validPts = aligned
+              .map((b, idx) => (b ? `${toX(idx).toFixed(1)},${toY(b.pct).toFixed(1)}` : null))
+              .filter((x): x is string => x !== null);
+            const cursorX = toX(replayIdx);
+            const firstValidIdx = aligned.findIndex((b) => b !== null);
+
+            return (
+              <div className="risk-breadth-strip" aria-label="Synchronized Nifty 500 200-DMA breadth">
+                <div className="risk-breadth-head">
+                  <div>
+                    <strong>Nifty 500 &gt;200-DMA Breadth</strong>
+                    <span className="terminal-subtitle" style={{ marginLeft: 8 }}>
+                      Synced to {activeReplayRow.date}
+                    </span>
+                  </div>
+                  <div className="risk-breadth-readout">
+                    {activeB ? (
+                      <>
+                        <strong style={{ fontSize: 13.5 }}>{activeB.pct.toFixed(1)}%</strong>
+                        <span className="terminal-subtitle">
+                          ({activeB.aboveCount} / {activeB.evaluatedCount} stocks &gt;200D)
+                        </span>
+                        <span className={`quadrant-badge ${zoneCls}`}>{zoneText}</span>
+                      </>
+                    ) : (
+                      <span className="terminal-subtitle">Unavailable pre-Sep 2016</span>
+                    )}
+                  </div>
+                </div>
+                <svg viewBox={`0 0 ${W} ${H}`} className="risk-breadth-svg" role="img" aria-label="Nifty 500 percent above 200-DMA aligned to replay timeline">
+                  <rect x={PAD.l} y={toY(20)} width={PW} height={Math.max(0, toY(0) - toY(20))} fill="var(--sem-leading-bg)" />
+                  <line x1={PAD.l} x2={W - PAD.r} y1={toY(50)} y2={toY(50)} stroke="var(--chart-axis)" strokeDasharray="3 3" strokeWidth={0.9} />
+                  <line x1={PAD.l} x2={W - PAD.r} y1={toY(20)} y2={toY(20)} stroke="var(--sem-leading)" strokeDasharray="3 3" strokeWidth={0.9} />
+                  <text x={PAD.l - 6} y={toY(80) + 3} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">80%</text>
+                  <text x={PAD.l - 6} y={toY(50) + 3} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">50%</text>
+                  <text x={PAD.l - 6} y={toY(20) + 3} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">20%</text>
+                  {firstValidIdx > 0 && (
+                    <text x={PAD.l + 8} y={toY(50) - 6} fontSize="10" fill="var(--text-muted)">
+                      Breadth history starts Sep 2016
+                    </text>
+                  )}
+                  {validPts.length >= 2 && (
+                    <polyline
+                      fill="none"
+                      stroke="var(--accent-blue)"
+                      strokeWidth="1.8"
+                      strokeLinejoin="round"
+                      strokeLinecap="round"
+                      points={validPts.join(' ')}
+                    />
+                  )}
+                  <line x1={cursorX} x2={cursorX} y1={PAD.t} y2={H - PAD.b} stroke="var(--text-primary)" strokeWidth={1.3} strokeDasharray="2 2" />
+                  {activeB && (
+                    <circle
+                      cx={cursorX}
+                      cy={toY(activeB.pct)}
+                      r={4}
+                      fill="var(--accent-blue)"
+                      stroke="var(--bg-card)"
+                      strokeWidth={1.5}
+                    />
+                  )}
+                </svg>
+              </div>
+            );
+          })()}
         </section>
 
         {/* Section D: Basket Breakdown & Expandable Constituent Drilldown */}
