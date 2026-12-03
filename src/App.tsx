@@ -1,10 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ChevronLeft,
+  ChevronRight,
   Download,
   FileSpreadsheet,
   Filter,
   Info,
+  Maximize2,
+  Minimize2,
+  Moon,
   RefreshCw,
+  Search,
+  Sun,
   Wand2,
   X,
 } from 'lucide-react';
@@ -16,8 +23,11 @@ import { MarketRiskView } from './components/MarketRiskView';
 import { Nifty500PhaseView } from './components/Nifty500PhaseView';
 import { SectorRotationIntel } from './components/SectorRotationIntel';
 import { RiskRegimeModule } from './components/RiskRegimeModule';
+import { CommandPalette } from './components/CommandPalette';
+import { SectorInspectorCard } from './components/SectorInspectorCard';
 import {
   DEFAULT_IDS_BY_TYPE,
+  TOP_DOWN_PRESETS,
   WORLD_DEFAULT_IDS_BY_TYPE,
   getBootstrapData,
   getWorldBootstrapData,
@@ -151,6 +161,39 @@ export function App() {
   const [showAllLegend, setShowAllLegend] = useState<boolean>(false);
   const [showInfo, setShowInfo] = useState<boolean>(false);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
+  const [playbackSpeed, setPlaybackSpeed] = useState<0.5 | 1 | 2>(1);
+  const [displayMode, setDisplayMode] = useState<'All' | 'Emerging' | 'Leading' | 'Improving' | 'Weakening' | 'Lagging'>('All');
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [inspectedId, setInspectedId] = useState<string | null>(null);
+  const [cmdOpen, setCmdOpen] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined' && window.localStorage.getItem('rrg-theme') === 'dark') {
+      return 'dark';
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('rrg-theme', theme);
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((v) => !v);
+      } else if (e.key === 'Escape' && isFullscreen) {
+        setIsFullscreen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFullscreen]);
 
   const [tabByUniverse, setTabByUniverse] = useState<
     Record<RrgUniverse, AssetType>
@@ -291,7 +334,6 @@ export function App() {
   }, [selectedInstruments, activeInstruments, timeframe, effectiveWindowEndIndex, bootstrap.asOfDate]);
 
   const zoneFilteredInstruments = useMemo(() => {
-    if (zoneFilter === 'All') return selectedInstruments;
     return selectedInstruments.filter((inst) => {
       const { endPoint: pt } = resolveSeriesWindow(
         inst.series[timeframe],
@@ -299,9 +341,18 @@ export function App() {
         0,
         currentEndDate,
       );
-      return pt ? getQuadrant(pt.rsRatio, pt.rsMomentum) === zoneFilter : false;
+      const q = pt ? getQuadrant(pt.rsRatio, pt.rsMomentum) : null;
+      if (zoneFilter !== 'All' && q !== zoneFilter) return false;
+      if (displayMode !== 'All') {
+        if (!pt || !q) return false;
+        if (displayMode === 'Emerging') {
+          return q === 'Improving' || (q === 'Leading' && pt.rsRatio < 103.0);
+        }
+        return q === displayMode;
+      }
+      return true;
     });
-  }, [selectedInstruments, zoneFilter, timeframe, effectiveWindowEndIndex, currentEndDate]);
+  }, [selectedInstruments, zoneFilter, displayMode, timeframe, effectiveWindowEndIndex, currentEndDate]);
 
   const visibleIds = useMemo(() => {
     const allowed = new Set(zoneFilteredInstruments.map((i) => i.id));
@@ -311,6 +362,7 @@ export function App() {
   // Historic animation playback
   useEffect(() => {
     if (!isAnimating) return;
+    const ms = Math.round(220 / playbackSpeed);
     const timer = window.setInterval(() => {
       setWindowEndIndex((prev) => {
         if (prev >= maxWindowIndex) {
@@ -319,9 +371,9 @@ export function App() {
         }
         return prev + 1;
       });
-    }, 180);
+    }, ms);
     return () => window.clearInterval(timer);
-  }, [isAnimating, maxWindowIndex]);
+  }, [isAnimating, maxWindowIndex, playbackSpeed]);
 
   const handleAnimateClick = () => {
     if (isAnimating) {
@@ -632,18 +684,63 @@ export function App() {
     const rr = (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly;
     const latestFii = [...ti.institutionalFlows.fiiDiiDaily].reverse().find((r) => r.category.includes('FII'));
     const latestDii = [...ti.institutionalFlows.fiiDiiDaily].reverse().find((r) => r.category.includes('DII'));
+    const indiaVixCard = ti.marketRisk.indianStress.find((s) => s.id === 'INDIA_VIX');
+    const regimeHist = rr.timeline ?? [];
+    const regimeSpark = regimeHist.slice(-10).map((h) => h.totalScore);
+    const prevRegimeScore = rr.summary.previousScore ?? null;
+    const phaseSeries = ti.nifty500Phase?.series ?? [];
+    const phaseSpark = phaseSeries.slice(-12).map((p) => p.close);
+    const breadthSeries = ti.marketRisk.breadth.byIndex?.NIFTY_500?.series ?? [];
+    const breadthSpark = breadthSeries
+      .slice(-12)
+      .map((p) => (p.evaluatedCount > 0 ? (p.aboveCount / p.evaluatedCount) * 100 : NaN))
+      .filter((v) => Number.isFinite(v));
+    const fiiSpark = ti.institutionalFlows.fiiDiiDaily
+      .filter((r) => r.category.includes('FII'))
+      .slice(-10)
+      .map((r) => r.netValueCr)
+      .filter((v) => Number.isFinite(v));
     return {
       regime: rr.summary.regime,
       regimeScore: rr.summary.totalScore,
+      prevRegimeScore,
+      regimeSpark,
       phase: ti.nifty500Phase?.currentPhase ?? 'Unavailable',
+      phaseClose: ti.nifty500Phase?.latestClose ?? null,
+      phaseDist200: ti.nifty500Phase?.latestDist200Pct ?? null,
+      phaseSpark,
       stressRegime: ti.marketRisk.regimeLabel,
-      vix: rr.confirmations.marketVolatility.latestValue,
+      vix: indiaVixCard?.value ?? rr.confirmations.marketVolatility.latestValue,
+      vixDate: indiaVixCard?.observationDate ?? ti.asOfDate,
       breadthPct: rr.confirmations.marketBreadth.pctAbove200Dma,
       breadthDelta: rr.confirmations.marketBreadth.delta4wPct,
+      breadthSpark,
       fiiCr: latestFii?.netValueCr ?? null,
       diiCr: latestDii?.netValueCr ?? null,
+      fiiDate: latestFii?.date ?? ti.asOfDate,
+      fiiSpark,
     };
   }, []);
+
+  const renderMiniSparkline = (vals: number[], stroke: string) => {
+    const clean = (vals ?? []).filter((v) => Number.isFinite(v));
+    if (clean.length < 2) return null;
+    const min = Math.min(...clean);
+    const max = Math.max(...clean);
+    const span = max - min || 1;
+    const pts = clean
+      .map((v, idx) => {
+        const x = 2 + (idx / (clean.length - 1)) * 48;
+        const y = 22 - ((v - min) / span) * 18;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(' ');
+    return (
+      <svg width="52" height="24" viewBox="0 0 52 24" className="pulse-spark" aria-hidden="true">
+        <polyline fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" points={pts} />
+      </svg>
+    );
+  };
 
   const handleRefreshData = async () => {
     if (isRefreshing) return;
@@ -781,85 +878,208 @@ export function App() {
             <span>World RRG</span>
           </button>
         </nav>
-        <div className="topbar-meta">
-          <span>
-            {activeModule === 'india'
-              ? 'Indian Equities, Indices & Precious Metals · INR · RRG-Style'
-              : activeModule === 'risk-regime'
-                ? 'Indian Market Risk Regime · Monthly TRI Composite (−8 to +8 Score)'
-                : activeModule === 'world'
-                  ? `Global Macro & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
-                  : activeModule === 'nifty500-phase'
-                    ? 'Nifty 500 Daily Structure vs 200-Day SMA'
-                    : activeModule === 'market-risk'
-                      ? 'Stress Triggers, 10Y Breadth & Valuations'
-                      : 'Institutional FPI Cash Flows & Liquidity'}
-          </span>
-          <span className="topbar-dot">•</span>
-          <span>Data through {bootstrap.asOfDate}</span>
+        <div className="topbar-actions-group">
+          <div className="topbar-meta">
+            <span>
+              {activeModule === 'india'
+                ? 'Indian Equities, Indices & Precious Metals · INR · RRG-Style'
+                : activeModule === 'risk-regime'
+                  ? 'Indian Market Risk Regime · Monthly TRI Composite (−8 to +8 Score)'
+                  : activeModule === 'world'
+                    ? `Global Macro & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
+                    : activeModule === 'nifty500-phase'
+                      ? 'Nifty 500 Daily Structure vs 200-Day SMA'
+                      : activeModule === 'market-risk'
+                        ? 'Stress Triggers, 10Y Breadth & Valuations'
+                        : 'Institutional FPI Cash Flows & Liquidity'}
+            </span>
+            <span className="topbar-dot">•</span>
+            <span>Data through {bootstrap.asOfDate}</span>
+          </div>
+          <button
+            type="button"
+            className="cmd-trigger-btn"
+            onClick={() => setCmdOpen(true)}
+            title="Open Command Palette (⌘K / Ctrl+K)"
+          >
+            <Search size={13} />
+            <span>Search</span>
+            <kbd className="cmd-kbd">⌘K</kbd>
+          </button>
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+          >
+            {theme === 'light' ? <Moon size={13} /> : <Sun size={13} />}
+            <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
+          </button>
         </div>
       </header>
 
-      {/* Connected SaaS Live Pulse Ribbon — Single Source of Truth across all modules */}
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onOpenModule={handleOpenModule}
+        indiaInstruments={dataByUniverse.india.instruments}
+        onFocusIndiaInstrument={handleAddInstrument}
+        onDrillSubIndustry={handleDrillSectorStocks}
+      />
+
+      {/* 5-Second Market Intelligence Strip */}
       <div className="saas-pulse-ribbon" role="navigation" aria-label="Connected live market context">
         <button
           type="button"
           className={`saas-pulse-item ${activeModule === 'risk-regime' ? 'active' : ''}`}
           onClick={() => handleOpenModule('risk-regime')}
+          title="4-Instrument Monthly Risk Regime (-8..+8)"
         >
-          <span className="saas-pulse-k">Risk Regime</span>
-          <strong className="saas-pulse-v">
-            {pulseSummary.regime} ({pulseSummary.regimeScore > 0 ? `+${pulseSummary.regimeScore}` : pulseSummary.regimeScore}/8)
-          </strong>
+          <div className="saas-pulse-main">
+            <span className="saas-pulse-k">Risk Regime</span>
+            <strong className="saas-pulse-v">
+              {pulseSummary.regime} ({pulseSummary.regimeScore > 0 ? `+${pulseSummary.regimeScore}` : pulseSummary.regimeScore}/8)
+            </strong>
+            <span className="saas-pulse-sub">
+              {pulseSummary.prevRegimeScore !== null
+                ? `Prev: ${pulseSummary.prevRegimeScore > 0 ? `+${pulseSummary.prevRegimeScore}` : pulseSummary.prevRegimeScore}/8`
+                : 'Monthly confirmed'}
+            </span>
+          </div>
+          {renderMiniSparkline(pulseSummary.regimeSpark, 'var(--sem-leading)')}
         </button>
 
         <button
           type="button"
           className={`saas-pulse-item ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
           onClick={() => handleOpenModule('nifty500-phase')}
+          title="Nifty 500 Daily Structure vs 200-DMA"
         >
-          <span className="saas-pulse-k">Nifty 500 Phase</span>
-          <strong className="saas-pulse-v">{pulseSummary.phase}</strong>
+          <div className="saas-pulse-main">
+            <span className="saas-pulse-k">Nifty 500 Phase</span>
+            <strong className="saas-pulse-v">{pulseSummary.phase}</strong>
+            <span className="saas-pulse-sub">
+              {pulseSummary.phaseClose ? `${Math.round(pulseSummary.phaseClose).toLocaleString('en-IN')}` : '—'}
+              {pulseSummary.phaseDist200 !== null ? ` · ${pulseSummary.phaseDist200 >= 0 ? '+' : ''}${pulseSummary.phaseDist200.toFixed(1)}% 200D` : ''}
+            </span>
+          </div>
+          {renderMiniSparkline(pulseSummary.phaseSpark, 'var(--sem-leading)')}
         </button>
 
         <button
           type="button"
           className={`saas-pulse-item ${activeModule === 'market-risk' ? 'active' : ''}`}
           onClick={() => handleOpenModule('market-risk')}
+          title={`India VIX as of ${pulseSummary.vixDate}`}
         >
-          <span className="saas-pulse-k">Stress &amp; VIX</span>
-          <strong className="saas-pulse-v">
-            India VIX {pulseSummary.vix ?? '—'} · {pulseSummary.stressRegime}
-          </strong>
+          <div className="saas-pulse-main">
+            <span className="saas-pulse-k">India VIX &amp; Stress</span>
+            <strong className="saas-pulse-v">
+              {pulseSummary.vix ?? '—'} · {pulseSummary.stressRegime}
+            </strong>
+            <span className="saas-pulse-sub">As of {pulseSummary.vixDate}</span>
+          </div>
         </button>
 
         <button
           type="button"
           className={`saas-pulse-item ${activeModule === 'market-risk' ? 'active' : ''}`}
           onClick={() => handleOpenModule('market-risk')}
+          title="Nifty 500 % of stocks above 200-Day SMA"
         >
-          <span className="saas-pulse-k">200D Breadth</span>
-          <strong className="saas-pulse-v">
-            {pulseSummary.breadthPct !== null ? `${pulseSummary.breadthPct}%` : '—'}
-            {pulseSummary.breadthDelta !== null
-              ? ` (${pulseSummary.breadthDelta >= 0 ? '+' : ''}${pulseSummary.breadthDelta}% 4W)`
-              : ''}
-          </strong>
+          <div className="saas-pulse-main">
+            <span className="saas-pulse-k">Nifty 500 &gt;200D</span>
+            <strong className="saas-pulse-v">
+              {pulseSummary.breadthPct !== null ? `${pulseSummary.breadthPct}%` : '—'}
+              {pulseSummary.breadthDelta !== null
+                ? ` (${pulseSummary.breadthDelta >= 0 ? '+' : ''}${pulseSummary.breadthDelta}% 4W)`
+                : ''}
+            </strong>
+            <span className="saas-pulse-sub">4-week breadth trend</span>
+          </div>
+          {renderMiniSparkline(pulseSummary.breadthSpark, 'var(--sem-improving)')}
         </button>
 
         <button
           type="button"
           className={`saas-pulse-item ${activeModule === 'macro-flows' ? 'active' : ''}`}
           onClick={() => handleOpenModule('macro-flows')}
+          title="Latest NSE Cash Institutional FII vs DII Net"
         >
-          <span className="saas-pulse-k">NSE Cash (FII / DII)</span>
-          <strong className="saas-pulse-v">
-            {pulseSummary.fiiCr !== null ? `${pulseSummary.fiiCr >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pulseSummary.fiiCr)).toLocaleString('en-IN')}` : '—'}
-            {' / '}
-            {pulseSummary.diiCr !== null ? `${pulseSummary.diiCr >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pulseSummary.diiCr)).toLocaleString('en-IN')} Cr` : '—'}
-          </strong>
+          <div className="saas-pulse-main">
+            <span className="saas-pulse-k">NSE Cash (FII / DII)</span>
+            <strong className="saas-pulse-v">
+              {pulseSummary.fiiCr !== null ? `${pulseSummary.fiiCr >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pulseSummary.fiiCr)).toLocaleString('en-IN')}` : '—'}
+              {' / '}
+              {pulseSummary.diiCr !== null ? `${pulseSummary.diiCr >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pulseSummary.diiCr)).toLocaleString('en-IN')} Cr` : '—'}
+            </strong>
+            <span className="saas-pulse-sub">Session {pulseSummary.fiiDate}</span>
+          </div>
+          {renderMiniSparkline(pulseSummary.fiiSpark, 'var(--sem-leading)')}
         </button>
       </div>
+
+      {activeModule === 'india' && (
+        <div className="journey-bar" role="navigation" aria-label="Top-down investment funnel">
+          <div className="journey-steps">
+            <button type="button" className="journey-step-btn" onClick={() => handleOpenModule('risk-regime')}>
+              1. Environment
+            </button>
+            <span className="journey-sep">›</span>
+            <button
+              type="button"
+              className={`journey-step-btn ${activeTab === 'Index' && selectedIds.includes('GOLD_BEES') ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('Index');
+                if (TOP_DOWN_PRESETS[0]) handleReplaceSelection(TOP_DOWN_PRESETS[0].ids);
+              }}
+            >
+              2. Equity vs Gold
+            </button>
+            <span className="journey-sep">›</span>
+            <button
+              type="button"
+              className={`journey-step-btn ${activeTab === 'Index' && selectedIds.length === 2 && selectedIds.includes('NIFTY_MIDCAP_150') ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('Index');
+                if (TOP_DOWN_PRESETS[1]) handleReplaceSelection(TOP_DOWN_PRESETS[1].ids);
+              }}
+            >
+              3. Mid vs Small
+            </button>
+            <span className="journey-sep">›</span>
+            <button
+              type="button"
+              className={`journey-step-btn ${activeTab === 'Index' && !selectedIds.every((id) => id.startsWith('SUB_')) && !selectedIds.includes('GOLD_BEES') && selectedIds.length !== 2 ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('Index');
+                handleReplaceSelection([...DEFAULT_IDS_BY_TYPE.Index]);
+              }}
+            >
+              4. Sectors
+            </button>
+            <span className="journey-sep">›</span>
+            <button
+              type="button"
+              className={`journey-step-btn ${activeTab === 'Index' && selectedIds.length > 0 && selectedIds.every((id) => id.startsWith('SUB_')) ? 'active' : ''}`}
+              onClick={handleLoadSubIndustriesIndex}
+            >
+              5. 94 Sub-Industries
+            </button>
+            <span className="journey-sep">›</span>
+            <button
+              type="button"
+              className={`journey-step-btn ${activeTab === 'Stock' ? 'active' : ''}`}
+              onClick={() => setActiveTab('Stock')}
+            >
+              6. Stocks
+            </button>
+          </div>
+          <div className="journey-meta">
+            Benchmark: <strong>{benchmark.name}</strong> · {timeframe === 'weekly' ? 'Weekly' : 'Monthly'} · 10/30 SMA + 9 SMA
+          </div>
+        </div>
+      )}
 
       {activeModule === 'risk-regime' && (
         <RiskRegimeModule
@@ -885,7 +1105,7 @@ export function App() {
       {(activeModule === 'india' || activeModule === 'world') && (
       <div className="rrg-layout">
         {/* Left Main Card */}
-        <main className="rrg-main-card">
+        <main className={`rrg-main-card ${isFullscreen ? 'rrg-fullscreen' : ''}`}>
           {/* Header Row */}
           <div className="rrg-header-row">
             <div className="rrg-title-group">
@@ -1091,13 +1311,57 @@ export function App() {
             </div>
 
             <div className="action-buttons">
+              <div className="playback-controls-group">
+                <button
+                  type="button"
+                  className="playback-step-btn"
+                  title="Step backward 1 period"
+                  aria-label="Step backward"
+                  onClick={() => {
+                    setIsAnimating(false);
+                    setWindowEndIndex((prev) => Math.max(Math.min(Math.max(1, tailLength), maxWindowIndex), prev - 1));
+                  }}
+                >
+                  <ChevronLeft size={13} />
+                </button>
+                <button
+                  type="button"
+                  className="animate-btn"
+                  onClick={handleAnimateClick}
+                >
+                  <span>{isAnimating ? 'Pause' : 'Play'}</span>
+                  {isAnimating ? <X size={14} /> : <Wand2 size={14} />}
+                </button>
+                <button
+                  type="button"
+                  className="playback-step-btn"
+                  title="Step forward 1 period"
+                  aria-label="Step forward"
+                  onClick={() => {
+                    setIsAnimating(false);
+                    setWindowEndIndex((prev) => Math.min(maxWindowIndex, prev + 1));
+                  }}
+                >
+                  <ChevronRight size={13} />
+                </button>
+                <button
+                  type="button"
+                  className="playback-speed-btn"
+                  title="Cycle playback speed"
+                  onClick={() => setPlaybackSpeed((s) => (s === 1 ? 2 : s === 2 ? 0.5 : 1))}
+                >
+                  {playbackSpeed}×
+                </button>
+              </div>
+
               <button
                 type="button"
-                className="animate-btn"
-                onClick={handleAnimateClick}
+                className="icon-action-btn"
+                title={isFullscreen ? 'Exit Fullscreen (Esc)' : 'Fullscreen RRG'}
+                aria-label={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen RRG'}
+                onClick={() => setIsFullscreen((v) => !v)}
               >
-                <span>{isAnimating ? 'Cancel' : 'Animate'}</span>
-                {isAnimating ? <X size={14} /> : <Wand2 size={14} />}
+                {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
               </button>
 
               <button
@@ -1164,6 +1428,25 @@ export function App() {
             </div>
           </div>
 
+          {/* Display Mode Filter Pills */}
+          <div className="mode-pills-row">
+            <div className="mode-pills" role="group" aria-label="RRG display modes">
+              {(['All', 'Emerging', 'Leading', 'Improving', 'Weakening', 'Lagging'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`mode-pill ${displayMode === mode ? 'active' : ''}`}
+                  onClick={() => setDisplayMode(mode)}
+                >
+                  {mode === 'All' ? `All (${selectedInstruments.length})` : mode}
+                </button>
+              ))}
+            </div>
+            <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>
+              Hover trail to isolate · Click point to inspect
+            </span>
+          </div>
+
           {/* RRG Chart */}
           <RrgChart
             instruments={zoneFilteredInstruments}
@@ -1172,6 +1455,8 @@ export function App() {
             windowEndIndex={effectiveWindowEndIndex}
             tailLength={tailLength}
             svgRef={svgRef}
+            selectedId={inspectedId}
+            onSelectInstrument={(id) => setInspectedId((cur) => (cur === id ? null : id))}
           />
 
           {/* Interactive Legend */}
@@ -1236,7 +1521,22 @@ export function App() {
         </main>
 
         {/* Right Sidebar */}
-        <RrgSidebar
+        <div className="rrg-sidebar-col">
+          {inspectedId && (() => {
+            const inst = activeInstruments.find((i) => i.id === inspectedId);
+            if (!inst) return null;
+            return (
+              <SectorInspectorCard
+                instrument={inst}
+                timeframe={timeframe}
+                windowEndIndex={effectiveWindowEndIndex}
+                refEndDate={currentEndDate}
+                onClose={() => setInspectedId(null)}
+                onDrillStocks={universe === 'india' ? handleDrillSectorStocks : undefined}
+              />
+            );
+          })()}
+          <RrgSidebar
           universe={universe}
           activeTab={activeTab}
           onTabChange={setActiveTab}
@@ -1255,6 +1555,7 @@ export function App() {
           onDrillSectorStocks={universe === 'india' ? handleDrillSectorStocks : undefined}
           onLoadSubIndustriesIndex={universe === 'india' ? handleLoadSubIndustriesIndex : undefined}
         />
+        </div>
       </div>
       )}
       {activeModule === 'india' && (

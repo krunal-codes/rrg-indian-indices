@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import type { RrgInstrument, RrgPoint, Timeframe } from '../types/rrg';
-import { pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
+import { getQuadrant, pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
 
 interface RrgChartProps {
   instruments: RrgInstrument[];
@@ -12,6 +12,8 @@ interface RrgChartProps {
   svgRef: React.RefObject<SVGSVGElement | null>;
   renderTooltipExtra?: (instrument: RrgInstrument, point: RrgPoint) => React.ReactNode;
   onSelectInstrument?: (instrumentId: string) => void;
+  selectedId?: string | null;
+  pinnedIds?: Set<string>;
 }
 
 interface HoveredPoint {
@@ -89,6 +91,36 @@ function pickTickStep(span: number, plotPx: number, targetCellPx = 56): number {
   return bestStep;
 }
 
+function resolveLabelPositions(
+  heads: Array<{ id: string; x: number; y: number; text: string }>,
+): Record<string, { x: number; y: number }> {
+  const boxes = heads.map((h) => ({
+    id: h.id,
+    x: Math.max(MARGIN.left + 32, Math.min(MARGIN.left + PLOT_W - 32, h.x)),
+    y: Math.max(MARGIN.top + 16, Math.min(MARGIN.top + PLOT_H - 8, h.y - 11)),
+    w: Math.max(44, h.text.length * 6.4 + 10),
+    h: 15,
+  }));
+  for (let pass = 0; pass < 8; pass++) {
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i];
+        const b = boxes[j];
+        const overlapX = Math.abs(a.x - b.x) < (a.w + b.w) * 0.5;
+        const overlapY = Math.abs(a.y - b.y) < (a.h + b.h) * 0.52;
+        if (overlapX && overlapY) {
+          const pushY = a.y <= b.y ? -7 : 7;
+          a.y = Math.max(MARGIN.top + 14, Math.min(MARGIN.top + PLOT_H - 8, a.y + pushY));
+          b.y = Math.max(MARGIN.top + 14, Math.min(MARGIN.top + PLOT_H - 8, b.y - pushY));
+        }
+      }
+    }
+  }
+  const out: Record<string, { x: number; y: number }> = {};
+  for (const b of boxes) out[b.id] = { x: b.x, y: b.y };
+  return out;
+}
+
 export const RrgChart: React.FC<RrgChartProps> = ({
   instruments,
   visibleIds,
@@ -98,6 +130,8 @@ export const RrgChart: React.FC<RrgChartProps> = ({
   svgRef,
   renderTooltipExtra,
   onSelectInstrument,
+  selectedId,
+  pinnedIds,
 }) => {
   const [hovered, setHovered] = useState<HoveredPoint | null>(null);
   const [zoom, setZoom] = useState<ZoomBounds | null>(null);
@@ -270,7 +304,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
         </defs>
 
         {/* Chart background */}
-        <rect x={0} y={0} width={CHART_WIDTH} height={CHART_HEIGHT} fill="#ffffff" />
+        <rect x={0} y={0} width={CHART_WIDTH} height={CHART_HEIGHT} fill="var(--bg-card)" />
 
         {/* Quadrant background fills clipped to plot area */}
         <g clipPath={`url(#${clipId})`}>
@@ -280,7 +314,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             y={MARGIN.top}
             width={Math.max(0, centerX - MARGIN.left)}
             height={Math.max(0, centerY - MARGIN.top)}
-            fill="rgba(59, 130, 246, 0.08)"
+            fill="var(--sem-improving-bg)"
           />
           {/* Leading (Top-Right) */}
           <rect
@@ -288,7 +322,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             y={MARGIN.top}
             width={Math.max(0, MARGIN.left + PLOT_W - centerX)}
             height={Math.max(0, centerY - MARGIN.top)}
-            fill="rgba(34, 197, 94, 0.08)"
+            fill="var(--sem-leading-bg)"
           />
           {/* Lagging (Bottom-Left) */}
           <rect
@@ -296,7 +330,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             y={centerY}
             width={Math.max(0, centerX - MARGIN.left)}
             height={Math.max(0, MARGIN.top + PLOT_H - centerY)}
-            fill="rgba(239, 68, 68, 0.08)"
+            fill="var(--sem-lagging-bg)"
           />
           {/* Weakening (Bottom-Right) */}
           <rect
@@ -304,7 +338,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             y={centerY}
             width={Math.max(0, MARGIN.left + PLOT_W - centerX)}
             height={Math.max(0, MARGIN.top + PLOT_H - centerY)}
-            fill="rgba(234, 179, 8, 0.10)"
+            fill="var(--sem-weakening-bg)"
           />
 
           {/* Gridlines */}
@@ -317,7 +351,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                 y1={MARGIN.top}
                 x2={x}
                 y2={MARGIN.top + PLOT_H}
-                stroke="#e5e7eb"
+                stroke="var(--chart-grid)"
                 strokeWidth={0.75}
               />
             );
@@ -331,7 +365,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                 y1={y}
                 x2={MARGIN.left + PLOT_W}
                 y2={y}
-                stroke="#e5e7eb"
+                stroke="var(--chart-grid)"
                 strokeWidth={0.75}
               />
             );
@@ -343,16 +377,16 @@ export const RrgChart: React.FC<RrgChartProps> = ({
             y1={MARGIN.top}
             x2={centerX}
             y2={MARGIN.top + PLOT_H}
-            stroke="#6b7280"
-            strokeWidth={1}
+            stroke="var(--chart-axis)"
+            strokeWidth={1.1}
           />
           <line
             x1={MARGIN.left}
             y1={centerY}
             x2={MARGIN.left + PLOT_W}
             y2={centerY}
-            stroke="#6b7280"
-            strokeWidth={1}
+            stroke="var(--chart-axis)"
+            strokeWidth={1.1}
           />
 
           {/* Quadrant corner labels */}
@@ -398,32 +432,57 @@ export const RrgChart: React.FC<RrgChartProps> = ({
           </g>
 
           {/* RRG Series Trails & Markers */}
-          {visibleSeries.map(({ instrument, points }) => {
-            const coords = points.map((p) => ({
-              x: scaleX(p.rsRatio),
-              y: scaleY(p.rsMomentum),
-              raw: p,
-            }));
-            const pathD = toSmoothSplinePath(coords);
-            const head = coords[coords.length - 1];
-            const isDimmed = hovered !== null && hovered.instrument.id !== instrument.id;
+          {(() => {
+            const seriesCoords = visibleSeries.map(({ instrument, points }) => {
+              const coords = points.map((p) => ({
+                x: scaleX(p.rsRatio),
+                y: scaleY(p.rsMomentum),
+                raw: p,
+              }));
+              return { instrument, coords, head: coords[coords.length - 1] };
+            });
+            const labelPos = resolveLabelPositions(
+              seriesCoords.map((sc) => ({
+                id: sc.instrument.id,
+                x: sc.head.x,
+                y: sc.head.y,
+                text: sc.instrument.shortCode,
+              })),
+            );
 
-            return (
-              <g
-                key={instrument.id}
-                style={{
-                  opacity: isDimmed ? 0.18 : 1,
-                  transition: 'opacity 150ms ease',
-                }}
-              >
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke={instrument.color}
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+            return seriesCoords.map(({ instrument, coords, head }) => {
+              const pathD = toSmoothSplinePath(coords);
+              const isSelected = selectedId === instrument.id || pinnedIds?.has(instrument.id);
+              const isDimmed = hovered !== null && hovered.instrument.id !== instrument.id && !pinnedIds?.has(instrument.id);
+              const lbl = labelPos[instrument.id] ?? { x: head.x, y: head.y - 10 };
+
+              return (
+                <g
+                  key={instrument.id}
+                  style={{
+                    opacity: isDimmed ? 0.16 : 1,
+                    transition: 'opacity 150ms ease',
+                  }}
+                >
+                  <path
+                    d={pathD}
+                    fill="none"
+                    stroke={instrument.color}
+                    strokeWidth={hovered?.instrument.id === instrument.id || isSelected ? 3 : 2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => onSelectInstrument?.(instrument.id)}
+                    onMouseEnter={() =>
+                      setHovered({
+                        instrument,
+                        point: head.raw,
+                        cx: head.x,
+                        cy: head.y,
+                      })
+                    }
+                    onMouseLeave={() => setHovered(null)}
+                  />
 
                 {coords.map((pt, idx) => {
                   const isHead = idx === coords.length - 1;
@@ -465,7 +524,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                           <polygon
                             points="7,0 -5,-4.6 -2.6,0 -5,4.6"
                             fill={instrument.color}
-                            stroke="#ffffff"
+                            stroke="var(--bg-card)"
                             strokeWidth={1}
                             strokeLinejoin="round"
                           />
@@ -476,7 +535,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                           cy={pt.y}
                           r={isHead ? 5.2 : 3}
                           fill={instrument.color}
-                          stroke="#ffffff"
+                          stroke="var(--bg-card)"
                           strokeWidth={isHead ? 1.2 : 0.6}
                           style={{ cursor: 'pointer' }}
                           onClick={() => onSelectInstrument?.(instrument.id)}
@@ -495,17 +554,17 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                   );
                 })}
 
-                {/* Head Label */}
+                {/* Head Label (collision-avoided) */}
                 <text
-                  x={head.x}
-                  y={head.y - 10}
+                  x={lbl.x}
+                  y={lbl.y}
                   textAnchor="middle"
                   fill={instrument.color}
                   fontSize="11"
-                  fontWeight="600"
+                  fontWeight="700"
                   pointerEvents="none"
                   paintOrder="stroke"
-                  stroke="#ffffff"
+                  stroke="var(--bg-card)"
                   strokeWidth={3.5}
                   strokeLinejoin="round"
                 >
@@ -513,7 +572,8 @@ export const RrgChart: React.FC<RrgChartProps> = ({
                 </text>
               </g>
             );
-          })}
+          });
+          })()}
 
           {/* Drag-to-zoom selection rectangle */}
           {dragBox && (
@@ -598,30 +658,50 @@ export const RrgChart: React.FC<RrgChartProps> = ({
       </svg>
 
       {/* Floating Tooltip */}
-      {hovered && (
-        <div
-          className="rrg-tooltip"
-          style={{
-            left: `${(hovered.cx / CHART_WIDTH) * 100}%`,
-            top: `${(hovered.cy / CHART_HEIGHT) * 100}%`,
-            borderColor: hovered.instrument.color,
-          }}
-        >
-          <div className="rrg-tooltip-date">
-            {hovered.instrument.shortCode} · {hovered.point.date}
-            {hovered.point.isPartial ? ' (Partial)' : ''}
+      {hovered && (() => {
+        const sEntry = visibleSeries.find((s) => s.instrument.id === hovered.instrument.id);
+        const pts = sEntry?.points ?? [];
+        const ptIdx = pts.findIndex((p) => p.date === hovered.point.date);
+        const prevPt = ptIdx > 0 ? pts[ptIdx - 1] : null;
+        const curQ = getQuadrant(hovered.point.rsRatio, hovered.point.rsMomentum);
+        const prevQ = prevPt ? getQuadrant(prevPt.rsRatio, prevPt.rsMomentum) : curQ;
+        const dRatio = prevPt ? hovered.point.rsRatio - prevPt.rsRatio : null;
+        const dMom = prevPt ? hovered.point.rsMomentum - prevPt.rsMomentum : null;
+        return (
+          <div
+            className="rrg-tooltip"
+            style={{
+              left: `${(hovered.cx / CHART_WIDTH) * 100}%`,
+              top: `${(hovered.cy / CHART_HEIGHT) * 100}%`,
+              borderColor: hovered.instrument.color,
+              background: 'var(--bg-elevated)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <div className="rrg-tooltip-date" style={{ color: 'var(--text-primary)' }}>
+              {hovered.instrument.shortCode} · {curQ}{prevQ !== curQ ? ` (${prevQ} → ${curQ})` : ''}
+            </div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 }}>
+              {hovered.point.date}{hovered.point.isPartial ? ' (Partial)' : ''}
+            </div>
+            <div className="rrg-tooltip-row">
+              <span>RS-Ratio:</span>
+              <strong>
+                {hovered.point.rsRatio.toFixed(2)}
+                {dRatio !== null ? ` (${dRatio >= 0 ? '+' : ''}${dRatio.toFixed(2)})` : ''}
+              </strong>
+            </div>
+            <div className="rrg-tooltip-row">
+              <span>RS-Momentum:</span>
+              <strong>
+                {hovered.point.rsMomentum.toFixed(2)}
+                {dMom !== null ? ` (${dMom >= 0 ? '+' : ''}${dMom.toFixed(2)})` : ''}
+              </strong>
+            </div>
+            {renderTooltipExtra?.(hovered.instrument, hovered.point)}
           </div>
-          <div className="rrg-tooltip-row">
-            <span>RS-Ratio:</span>
-            <strong>{hovered.point.rsRatio.toFixed(2)}</strong>
-          </div>
-          <div className="rrg-tooltip-row">
-            <span>RS-Momentum:</span>
-            <strong>{hovered.point.rsMomentum.toFixed(2)}</strong>
-          </div>
-          {renderTooltipExtra?.(hovered.instrument, hovered.point)}
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 };

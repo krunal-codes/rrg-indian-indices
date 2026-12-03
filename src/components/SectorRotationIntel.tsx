@@ -142,6 +142,9 @@ export const SectorRotationIntel: React.FC<{
   onOpenMacroFlows?: () => void;
 }> = ({ instruments = [], onFocusInstrument, onDrillSectorStocks, onOpenRiskRegime, onOpenMacroFlows }) => {
   const [rotTimeframe, setRotTimeframe] = useState<'weekly' | 'monthly'>('weekly');
+  const [viewMode, setViewMode] = useState<'detailed' | 'compact' | 'heatmap'>('detailed');
+  const [searchText, setSearchText] = useState('');
+  const [quadFilter, setQuadFilter] = useState<'All' | Quadrant>('All');
   const intel = useMemo(() => getTerminalIntelligence(), []);
   const canonicalRegime = useMemo(
     () => (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly.summary,
@@ -221,7 +224,24 @@ export const SectorRotationIntel: React.FC<{
   if (!rot || rot.sectors.length === 0) return null;
 
   const isMonthly = rotTimeframe === 'monthly';
-  const activeRows = isMonthly ? monthlyData.rows : rot.sectors;
+  const baseRows = isMonthly ? monthlyData.rows : rot.sectors;
+  const activeRows = useMemo(() => {
+    const q = searchText.trim().toLowerCase();
+    return baseRows.filter((row) => {
+      if (quadFilter !== 'All' && row.quadrant !== quadFilter) return false;
+      if (q && !row.name.toLowerCase().includes(q) && !(row.nsdlSector || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [baseRows, searchText, quadFilter]);
+  const maxAbsFpi = useMemo(() => {
+    let m = 1;
+    for (const r of baseRows) {
+      if (r.nsdlLatest1FCr !== null && r.nsdlLatest1FCr !== undefined) {
+        m = Math.max(m, Math.abs(r.nsdlLatest1FCr));
+      }
+    }
+    return m;
+  }, [baseRows]);
   const periodLabel = isMonthly ? `Month ending ${monthlyData.asOfDate}` : `Week ending ${rot.asOfCompletedDate}`;
 
   return (
@@ -294,7 +314,77 @@ export const SectorRotationIntel: React.FC<{
         </div>
       </div>
 
-      {/* Single Unified 5-Column Table */}
+      {/* Filter & View Mode Toolbar */}
+      <div className="rot-toolbar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+          <input
+            type="text"
+            className="rot-search-input"
+            placeholder="Filter sectors or NSDL category..."
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            aria-label="Filter sector rotation"
+          />
+          <div className="mode-pills">
+            {(['All', 'Leading', 'Improving', 'Weakening', 'Lagging'] as const).map((q) => (
+              <button
+                key={q}
+                type="button"
+                className={`mode-pill ${quadFilter === q ? 'active' : ''}`}
+                onClick={() => setQuadFilter(q)}
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="segmented-control" role="tablist" aria-label="Sector rotation view mode" style={{ padding: 2 }}>
+          {([
+            { id: 'detailed', label: 'Detailed' },
+            { id: 'compact', label: 'Compact' },
+            { id: 'heatmap', label: 'Heatmap' },
+          ] as const).map((vm) => (
+            <button
+              key={vm.id}
+              type="button"
+              role="tab"
+              aria-selected={viewMode === vm.id}
+              className={`seg-btn ${viewMode === vm.id ? 'active' : ''}`}
+              style={{ padding: '4px 10px', fontSize: 11.5 }}
+              onClick={() => setViewMode(vm.id)}
+            >
+              {vm.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {viewMode === 'heatmap' ? (
+        <div className="rot-heatmap-grid">
+          {activeRows.map((row) => {
+            const bVal = isMonthly ? (row.pctAbove200DmaMonthly ?? row.pctAbove200Dma) : row.pctAbove200Dma;
+            return (
+              <button
+                key={row.id}
+                type="button"
+                className={`rot-heat-tile q-${row.quadrant}`}
+                onClick={() => onFocusInstrument(row.id)}
+                title={`Click to plot ${row.name} on RRG above`}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                  <strong style={{ fontSize: 12.5, color: 'var(--text-primary)' }}>{row.name}</strong>
+                  <span className={`quadrant-badge ${QUADRANT_BADGE[row.quadrant]}`}>{row.quadrant}</span>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontSize: 11.5, color: 'var(--text-secondary)' }}>
+                  <span>{isMonthly ? '1M' : '4W'}: <strong className={row.capWeight4wPct !== null && row.capWeight4wPct >= 0 ? 'pos-text' : 'neg-text'}>{fmtSigned(row.capWeight4wPct)}</strong></span>
+                  <span>&gt;200D: <strong>{bVal !== null && bVal !== undefined ? `${Math.round(bVal)}%` : 'ETF'}</strong></span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+      /* Single Unified 5-Column Table */
       <div className="table-scroll" style={{ marginTop: 12 }}>
         <table className="rrg-table rotation-table">
           <thead>
@@ -342,23 +432,27 @@ export const SectorRotationIntel: React.FC<{
                       <span className={`quadrant-badge ${QUADRANT_BADGE[row.quadrant]}`}>
                         {row.quadrant}
                       </span>
-                      {alert && (
+                      {viewMode === 'detailed' && alert && (
                         <span className={`rot-pat-pill ${alert.cls}`}>
                           {alert.label}
                         </span>
                       )}
                     </div>
-                    <div className="rot-submeta">{row.transition}</div>
+                    {viewMode === 'detailed' && <div className="rot-submeta">{row.transition}</div>}
                   </td>
 
                   <td>
                     {(isMonthly ? (row.pctAbove200DmaMonthly ?? row.pctAbove200Dma) : row.pctAbove200Dma) !== null ? (
-                      <Breadth4WTrend
-                        latest={(isMonthly ? (row.pctAbove200DmaMonthly ?? row.pctAbove200Dma) : row.pctAbove200Dma) as number}
-                        pts={isMonthly ? (row.pctAbove200Dma4m ?? row.pctAbove200Dma4w) : row.pctAbove200Dma4w}
-                        delta4w={isMonthly ? (row.pctAbove200DmaDelta4m ?? row.pctAbove200DmaDelta4w) : row.pctAbove200DmaDelta4w}
-                        labelPrefix={isMonthly ? 'Monthly' : 'Weekly'}
-                      />
+                      viewMode === 'compact' ? (
+                        <strong>{Math.round((isMonthly ? (row.pctAbove200DmaMonthly ?? row.pctAbove200Dma) : row.pctAbove200Dma) as number)}%</strong>
+                      ) : (
+                        <Breadth4WTrend
+                          latest={(isMonthly ? (row.pctAbove200DmaMonthly ?? row.pctAbove200Dma) : row.pctAbove200Dma) as number}
+                          pts={isMonthly ? (row.pctAbove200Dma4m ?? row.pctAbove200Dma4w) : row.pctAbove200Dma4w}
+                          delta4w={isMonthly ? (row.pctAbove200DmaDelta4m ?? row.pctAbove200DmaDelta4w) : row.pctAbove200DmaDelta4w}
+                          labelPrefix={isMonthly ? 'Monthly' : 'Weekly'}
+                        />
+                      )
                     ) : (
                       <span className="rot-submeta">Single-Asset ETF</span>
                     )}
@@ -371,7 +465,7 @@ export const SectorRotationIntel: React.FC<{
                       >
                         {fmtSigned(row.capWeight4wPct)}
                       </div>
-                      {isMonthly && m3 !== null && (
+                      {viewMode === 'detailed' && isMonthly && m3 !== null && (
                         <div className="rot-submeta">3M: {fmtSigned(m3)}</div>
                       )}
                     </td>
@@ -380,16 +474,33 @@ export const SectorRotationIntel: React.FC<{
                       className="rot-num-cell"
                       title={
                         row.nsdlSector
-                          ? `NSDL Sector: ${row.nsdlSector} (${row.nsdlLatestPeriod ?? ''})`
-                          : 'NSDL reports verified FPI flows for equity sectors only'
+                          ? `Broad NSDL Category: ${row.nsdlSector} (${row.nsdlLatestPeriod ?? ''}) — category-level attribution`
+                          : 'NSDL reports verified FPI flows for broad equity categories only'
                       }
                     >
                       {row.nsdlSector ? (
                         <>
-                          <div className={row.nsdlLatest1FCr !== null && row.nsdlLatest1FCr >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 700 }}>
-                            {fmtInrCr(row.nsdlLatest1FCr)} Cr
+                          <div className="div-fpi-wrap">
+                            <div className="div-fpi-track" aria-hidden="true">
+                              {row.nsdlLatest1FCr !== null && row.nsdlLatest1FCr !== undefined && (
+                                <div
+                                  className={row.nsdlLatest1FCr >= 0 ? 'div-fpi-pos' : 'div-fpi-neg'}
+                                  style={{ width: `${Math.min(48, Math.round((Math.abs(row.nsdlLatest1FCr) / maxAbsFpi) * 48))}%` }}
+                                />
+                              )}
+                            </div>
+                            <span className={row.nsdlLatest1FCr !== null && row.nsdlLatest1FCr >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 700 }}>
+                              {fmtInrCr(row.nsdlLatest1FCr)} Cr
+                            </span>
                           </div>
-                          <div className="rot-submeta">3M: {fmtInrCr(row.nsdlM3Cr)} Cr</div>
+                          {viewMode === 'detailed' && (
+                            <div className="rot-submeta">
+                              3M: {fmtInrCr(row.nsdlM3Cr)} Cr
+                              <span className="attrib-chip" title={`Broad NSDL category: ${row.nsdlSector}`}>
+                                {row.nsdlSector}
+                              </span>
+                            </div>
+                          )}
                         </>
                       ) : (
                         <span className="rot-submeta">—</span>
@@ -401,6 +512,7 @@ export const SectorRotationIntel: React.FC<{
             </tbody>
           </table>
         </div>
+      )}
     </section>
   );
 };
