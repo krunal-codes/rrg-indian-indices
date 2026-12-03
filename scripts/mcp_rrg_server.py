@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 from typing import Any
@@ -50,6 +51,10 @@ Recommended Top-Down Workflow:
 5. Drill into Nifty 500 stocks: call screen_nifty500_stocks(sub_industry=..., timeframe='weekly'|'monthly') or find_top_down_leaders().
 6. For global macro context: call screen_world_rrg(timeframe='monthly', benchmark='ACWI').
 Note: Only 'weekly' and 'monthly' timeframes are supported for RRG; daily RRG is intentionally disabled.
+Signal Indicators (included on RRG rows and Market Risk Regime):
+- convictionRadius: Euclidean distance from (100, 100), i.e. hypot(rsRatio - 100, rsMomentum - 100). <=2 is Low/Neutral, 2-5 Moderate, 5-8 Strong, >8 High Conviction.
+- isCurlUp: True when transitioning directly from Lagging -> Improving (early-stage inflection).
+- isEarlyInflection: True when in Improving with rsMomentum > 100 and rsRatio < 100.
 """.strip()
 
 mcp = MCPServer("India-RRG-Terminal", instructions=SERVER_INSTRUCTIONS)
@@ -88,6 +93,25 @@ def _extract_series(
     if benchmark in by_b and timeframe in by_b[benchmark]:
         return by_b[benchmark][timeframe]
     return (inst.get("series") or {}).get(timeframe, [])
+
+
+def _rrg_signal_metrics(rs_ratio: float, rs_momentum: float, prev_q: str, cur_q: str) -> dict[str, Any]:
+    radius = round(math.hypot(rs_ratio - 100.0, rs_momentum - 100.0), 2)
+    tier = (
+        "Low / Neutral"
+        if radius <= 2.0
+        else "Moderate"
+        if radius <= 5.0
+        else "Strong"
+        if radius <= 8.0
+        else "High Conviction"
+    )
+    return {
+        "convictionRadius": radius,
+        "convictionTier": tier,
+        "isCurlUp": prev_q == "Lagging" and cur_q == "Improving",
+        "isEarlyInflection": cur_q == "Improving" and rs_momentum > 100.0 and rs_ratio < 100.0,
+    }
 
 
 def _score_bootstrap_instruments(
@@ -135,6 +159,7 @@ def _score_bootstrap_instruments(
             "rsRatio": r_val,
             "rsMomentum": m_val,
             "price": last.get("price"),
+            **_rrg_signal_metrics(r_val, m_val, prev_q, q),
         })
     q_order = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3}
     rows.sort(key=lambda r: (q_order.get(r["quadrant"], 9), -r["rsMomentum"], -r["rsRatio"]))
@@ -149,14 +174,44 @@ def get_terminal_guide() -> str:
 
 @mcp.tool()
 def get_market_risk_regime(timeframe: str = "monthly") -> dict[str, Any]:
-    """Get the current India Market Risk Regime (Risk-On / Mild Risk-On / Neutral / Risk-Off, -8..+8) for weekly or monthly timeframe."""
+    """Get the current India Market Risk Regime (Risk-On / Mild Risk-On / Neutral / Risk-Off, -8..+8) with convictionRadius & early-inflection curl-up flags."""
     tf = _validate_timeframe(timeframe)
     data = _load_json(RISK_REGIME_PATH)
     tf_block = data.get(tf) or {}
+    summary = dict(tf_block.get("summary") or {})
+    timeline = [r for r in (tf_block.get("timeline") or []) if not r.get("isPartial")]
+    latest = timeline[-1] if timeline else (tf_block.get("timeline") or [{}])[-1]
+    inst_map = latest.get("instruments") or {}
+    conviction_by_basket = {}
+    pro_risk_improving = []
+    pro_risk_curl_up = []
+    for bid, bval in inst_map.items():
+        sig = _rrg_signal_metrics(
+            float(bval.get("rsRatio", 100.0)),
+            float(bval.get("rsMomentum", 100.0)),
+            str(bval.get("prevQuadrant") or bval.get("quadrant") or ""),
+            str(bval.get("quadrant") or ""),
+        )
+        conviction_by_basket[bid] = {
+            "quadrant": bval.get("quadrant"),
+            "prevQuadrant": bval.get("prevQuadrant"),
+            **sig,
+        }
+        if bid in ("RISK_APPETITE", "CYCLICALS") and bval.get("quadrant") == "Improving":
+            pro_risk_improving.append(bid)
+            if sig["isCurlUp"]:
+                pro_risk_curl_up.append(bid)
     return {
         "timeframe": tf,
-        "summary": tf_block.get("summary", {}),
-        "asOf": data.get("asOf"),
+        "summary": summary,
+        "inflectionSignal": {
+            "proRiskImproving": pro_risk_improving,
+            "proRiskCurlUp": pro_risk_curl_up,
+            "bothProRiskImproving": len(pro_risk_improving) == 2,
+            "hasEarlyInflection": len(pro_risk_improving) > 0,
+            "convictionByBasket": conviction_by_basket,
+        },
+        "asOf": data.get("asOfDate") or data.get("asOf"),
     }
 
 

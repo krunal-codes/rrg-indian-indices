@@ -314,12 +314,20 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                 <td className="col-num">
                   {rsMomentum.toFixed(2)} <span className="dir-arrow">{momDir}</span>
                 </td>
-                <td className="col-num transition-cell" title={`Prev: ${prevQuadrant}`}>
+                <td className="col-num transition-cell" title={`Prev: ${prevQuadrant} · Conviction r=${Math.hypot(rsRatio - 100, rsMomentum - 100).toFixed(1)}`}>
+                  {prevQuadrant === 'Lagging' && quadrant === 'Improving' && (
+                    <span className="quadrant-badge badge-improving" style={{ marginRight: 5, fontSize: 10, padding: '1px 5px' }}>
+                      Curl-Up
+                    </span>
+                  )}
                   {transitionDate === '—' ? (
                     <span className="muted-dash">{quadrant}</span>
                   ) : (
                     <span>{prevQuadrant.slice(0, 4)}→{quadrant.slice(0, 4)} ({transitionDate})</span>
                   )}
+                  <span className="muted-dash" style={{ marginLeft: 5, fontSize: 11 }}>
+                    r={Math.hypot(rsRatio - 100, rsMomentum - 100).toFixed(1)}
+                  </span>
                 </td>
                 <td className="col-num">
                   {formatPrice(price, universe, currencyMode, instrument.currency)}

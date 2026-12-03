@@ -1456,6 +1456,7 @@ export function App() {
             tailLength={tailLength}
             svgRef={svgRef}
             selectedId={inspectedId}
+            convictionRings={[2, 5, 8]}
             onSelectInstrument={(id) => setInspectedId((cur) => (cur === id ? null : id))}
           />
 

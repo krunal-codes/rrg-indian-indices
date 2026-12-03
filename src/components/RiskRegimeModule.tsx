@@ -713,9 +713,36 @@ export const RiskRegimeModule: React.FC<{
               <h3 className="rrg-title" style={{ fontSize: 17 }}>
                 4-Instrument Risk Regime RRG
               </h3>
-              <p className="terminal-subtitle" style={{ marginTop: 2 }}>
-                Replay Date: <strong>{activeReplayRow.date}</strong>{activeReplayRow.isPartial ? ' (Provisional)' : ''} ·{' '}
-                Regime: <strong>{activeReplayRow.regime} ({fmtSignedInt(activeReplayRow.totalScore)}/8)</strong> · Click any point to inspect constituents
+              <p className="terminal-subtitle" style={{ marginTop: 2, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span>
+                  Replay Date: <strong>{activeReplayRow.date}</strong>{activeReplayRow.isPartial ? ' (Provisional)' : ''} ·{' '}
+                  Regime: <strong>{activeReplayRow.regime} ({fmtSignedInt(activeReplayRow.totalScore)}/8)</strong> · Click any point to inspect constituents
+                </span>
+                {(() => {
+                  const ra = activeReplayRow.instruments.RISK_APPETITE;
+                  const cyc = activeReplayRow.instruments.CYCLICALS;
+                  const raImp = ra?.quadrant === 'Improving';
+                  const cycImp = cyc?.quadrant === 'Improving';
+                  const isCurl =
+                    (raImp && ra?.prevQuadrant === 'Lagging') ||
+                    (cycImp && cyc?.prevQuadrant === 'Lagging');
+                  if (raImp && cycImp) {
+                    return (
+                      <span className="quadrant-badge badge-improving" title="Both Risk Appetite & Cyclicals are in Improving (early-stage inflection zone)">
+                        {isCurl ? 'Curl-Up: Both Pro-Risk Improving' : 'Inflection: Both Pro-Risk Improving'}
+                      </span>
+                    );
+                  }
+                  if (raImp || cycImp) {
+                    const who = raImp ? 'Risk Appetite' : 'Cyclicals';
+                    return (
+                      <span className="quadrant-badge badge-improving" title={`${who} is in Improving`}>
+                        {isCurl ? `Curl-Up: ${who} Improving` : `Early Watch: ${who} Improving`}
+                      </span>
+                    );
+                  }
+                  return null;
+                })()}
               </p>
             </div>
             <div className="risk-basket-legend">
