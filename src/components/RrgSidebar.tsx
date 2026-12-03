@@ -248,28 +248,35 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         ) : (
           <div className="watchlist-section">
             {universe === 'india' && activeTab === 'Index' && onReplaceSelection && (
-              <div style={{ marginBottom: 10 }}>
-                <div className="watchlist-title">Top-Down Funnel:</div>
-                <div className="watchlist-chips">
-                  {TOP_DOWN_PRESETS.map((p) => (
-                    <button
-                      key={p.label}
-                      type="button"
-                      className="watchlist-chip"
-                      title={p.note}
-                      onClick={() => onReplaceSelection(p.ids)}
-                    >
-                      {p.label}
-                    </button>
-                  ))}
+              <div style={{ marginBottom: 12 }}>
+                <div className="watchlist-title">Top-Down Funnel</div>
+                <div className="funnel-steps">
+                  {TOP_DOWN_PRESETS.map((p, idx) => {
+                    const cleanLabel = p.label.replace(/^\d+\.\s*/, '');
+                    return (
+                      <button
+                        key={p.label}
+                        type="button"
+                        className="funnel-step-btn"
+                        title={p.note}
+                        onClick={() => onReplaceSelection(p.ids)}
+                      >
+                        <span className="funnel-step-num">{idx + 1}</span>
+                        <span className="funnel-step-label">{cleanLabel}</span>
+                        <span className="funnel-step-arrow" aria-hidden="true">→</span>
+                      </button>
+                    );
+                  })}
                   {onLoadSubIndustriesIndex && (
                     <button
                       type="button"
-                      className="watchlist-chip"
+                      className="funnel-step-btn"
                       title="Load all 94 granular Nifty 500 Sub-Industries onto Index RRG (Weekly & Monthly)"
                       onClick={onLoadSubIndustriesIndex}
                     >
-                      3. Sub-Industries (All 94)
+                      <span className="funnel-step-num">3</span>
+                      <span className="funnel-step-label">Sub-Industries (All 94)</span>
+                      <span className="funnel-step-arrow" aria-hidden="true">→</span>
                     </button>
                   )}
                 </div>
@@ -279,21 +286,37 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
               {universe === 'world'
                 ? 'Quickly load by category:'
                 : activeTab === 'Index'
-                  ? 'Add all by NSE index family:'
+                  ? 'Add NSE Index Family'
                   : 'Quickly add from your watchlists:'}
             </div>
-            <div className="watchlist-chips">
-              {chips.map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  className="watchlist-chip"
-                  onClick={() => onAddWatchlist(chip)}
-                >
-                  {chip}
-                </button>
-              ))}
-            </div>
+            {universe === 'india' && activeTab === 'Index' ? (
+              <div className="nse-family-grid">
+                {chips.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    className="nse-family-btn"
+                    title={`Add all ${chip} indices to the chart`}
+                    onClick={() => onAddWatchlist(chip)}
+                  >
+                    + {chip}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="watchlist-chips">
+                {chips.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    className="watchlist-chip"
+                    onClick={() => onAddWatchlist(chip)}
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            )}
             {onSaveCustomWatchlist && (
               <div className="custom-wl-box">
                 <div className="custom-wl-row">
