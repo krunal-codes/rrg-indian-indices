@@ -2884,7 +2884,7 @@ body {
   align-items: start;
 }
 .risk-chart-breakdown-grid .rrg-chart-svg-wrap {
-  max-width: 1120px;
+  max-width: 960px;
   margin: 0 auto;
 }
 .risk-basket-legend {
