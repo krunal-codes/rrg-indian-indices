@@ -839,18 +839,37 @@ export const RiskRegimeModule: React.FC<{
               : '';
 
             const W = 960;
-            const H = 104;
-            const PAD = { l: 38, r: 16, t: 10, b: 20 };
+            const H = 168;
+            const PAD = { l: 42, r: 18, t: 14, b: 22 };
             const PW = W - PAD.l - PAD.r;
             const PH = H - PAD.t - PAD.b;
             const n = reEvaluatedTimeline.length;
             const toX = (i: number) => PAD.l + (n > 1 ? (i / (n - 1)) * PW : PW / 2);
             const toY = (pct: number) => PAD.t + ((100 - Math.max(0, Math.min(100, pct))) / 100) * PH;
-            const validPts = aligned
-              .map((b, idx) => (b ? `${toX(idx).toFixed(1)},${toY(b.pct).toFixed(1)}` : null))
-              .filter((x): x is string => x !== null);
+            const validEntries = aligned
+              .map((b, idx) => (b ? { idx, x: toX(idx), y: toY(b.pct), b } : null))
+              .filter((x): x is { idx: number; x: number; y: number; b: NonNullable<typeof aligned[number]> } => x !== null);
+            const linePath = validEntries
+              .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
+              .join(' ');
+            const areaPath =
+              validEntries.length >= 2
+                ? `${linePath} L ${validEntries[validEntries.length - 1].x.toFixed(1)} ${toY(0).toFixed(1)} L ${validEntries[0].x.toFixed(1)} ${toY(0).toFixed(1)} Z`
+                : '';
             const cursorX = toX(replayIdx);
             const firstValidIdx = aligned.findIndex((b) => b !== null);
+            const y20 = toY(20);
+            const y50 = toY(50);
+            const y80 = toY(80);
+            const yearTicks: Array<{ idx: number; year: string }> = [];
+            let lastYr = '';
+            reEvaluatedTimeline.forEach((row, idx) => {
+              const yr = row.isoDate.slice(0, 4);
+              if (yr !== lastYr && Number(yr) % 2 === 0 && row.isoDate.slice(5, 7) === '01') {
+                yearTicks.push({ idx, year: yr });
+                lastYr = yr;
+              }
+            });
 
             return (
               <div className="risk-breadth-strip" aria-label="Synchronized Nifty 500 200-DMA breadth">
@@ -876,37 +895,81 @@ export const RiskRegimeModule: React.FC<{
                   </div>
                 </div>
                 <svg viewBox={`0 0 ${W} ${H}`} className="risk-breadth-svg" role="img" aria-label="Nifty 500 percent above 200-DMA aligned to replay timeline">
-                  <rect x={PAD.l} y={toY(20)} width={PW} height={Math.max(0, toY(0) - toY(20))} fill="var(--sem-leading-bg)" />
-                  <line x1={PAD.l} x2={W - PAD.r} y1={toY(50)} y2={toY(50)} stroke="var(--chart-axis)" strokeDasharray="3 3" strokeWidth={0.9} />
-                  <line x1={PAD.l} x2={W - PAD.r} y1={toY(20)} y2={toY(20)} stroke="var(--sem-leading)" strokeDasharray="3 3" strokeWidth={0.9} />
-                  <text x={PAD.l - 6} y={toY(80) + 3} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">80%</text>
-                  <text x={PAD.l - 6} y={toY(50) + 3} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">50%</text>
-                  <text x={PAD.l - 6} y={toY(20) + 3} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">20%</text>
+                  <defs>
+                    <linearGradient id="risk-breadth-area-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#0d6efd" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#0d6efd" stopOpacity="0.02" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* >80% Extended Zone Shading */}
+                  <rect x={PAD.l} y={PAD.t} width={PW} height={Math.max(0, y80 - PAD.t)} fill="rgba(245, 158, 11, 0.10)" />
+                  <line x1={PAD.l} x2={W - PAD.r} y1={y80} y2={y80} stroke="#d97706" strokeDasharray="4 4" strokeWidth={1.1} />
+                  <text x={W - PAD.r - 6} y={y80 - 4} textAnchor="end" fontSize="10" fontWeight="700" fill="#d97706">
+                    &gt;80% Extended
+                  </text>
+
+                  {/* <20% Deep Oversold Accumulation Zone Shading */}
+                  <rect x={PAD.l} y={y20} width={PW} height={Math.max(0, toY(0) - y20)} fill="rgba(16, 185, 129, 0.13)" />
+                  <line x1={PAD.l} x2={W - PAD.r} y1={y20} y2={y20} stroke="#059669" strokeDasharray="5 3" strokeWidth={1.2} />
+                  <text x={W - PAD.r - 6} y={y20 + 13} textAnchor="end" fontSize="10" fontWeight="700" fill="#059669">
+                    &lt;20% Deep Oversold
+                  </text>
+
+                  {/* 50% Midline & Baseline */}
+                  <line x1={PAD.l} x2={W - PAD.r} y1={y50} y2={y50} stroke="var(--chart-axis)" strokeDasharray="3 4" strokeWidth={0.9} opacity={0.65} />
+                  <line x1={PAD.l} x2={W - PAD.r} y1={toY(0)} y2={toY(0)} stroke="var(--border-subtle)" strokeWidth={1} />
+
+                  {/* Y-axis Labels */}
+                  <text x={PAD.l - 7} y={toY(100) + 4} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">100%</text>
+                  <text x={PAD.l - 7} y={y80 + 3.5} textAnchor="end" fontSize="10" fontWeight="600" fill="#d97706">80%</text>
+                  <text x={PAD.l - 7} y={y50 + 3.5} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">50%</text>
+                  <text x={PAD.l - 7} y={y20 + 3.5} textAnchor="end" fontSize="10" fontWeight="600" fill="#059669">20%</text>
+                  <text x={PAD.l - 7} y={toY(0) + 3} textAnchor="end" fontSize="9.5" fill="var(--text-muted)">0%</text>
+
+                  {/* X-axis Year Ticks */}
+                  {yearTicks.map((t) => (
+                    <g key={t.year}>
+                      <line x1={toX(t.idx)} x2={toX(t.idx)} y1={toY(0)} y2={toY(0) + 4} stroke="var(--chart-axis)" opacity={0.6} />
+                      <text x={toX(t.idx)} y={H - 5} textAnchor="middle" fontSize="9.5" fill="var(--text-muted)">
+                        {t.year}
+                      </text>
+                    </g>
+                  ))}
+
                   {firstValidIdx > 0 && (
-                    <text x={PAD.l + 8} y={toY(50) - 6} fontSize="10" fill="var(--text-muted)">
+                    <text x={PAD.l + 10} y={y50 - 6} fontSize="10.5" fill="var(--text-muted)">
                       Breadth history starts Sep 2016
                     </text>
                   )}
-                  {validPts.length >= 2 && (
-                    <polyline
+
+                  {/* Area + Line */}
+                  {areaPath && <path d={areaPath} fill="url(#risk-breadth-area-grad)" />}
+                  {linePath && (
+                    <path
+                      d={linePath}
                       fill="none"
-                      stroke="var(--accent-blue)"
-                      strokeWidth="1.8"
+                      stroke="#0d6efd"
+                      strokeWidth="2"
                       strokeLinejoin="round"
                       strokeLinecap="round"
-                      points={validPts.join(' ')}
                     />
                   )}
-                  <line x1={cursorX} x2={cursorX} y1={PAD.t} y2={H - PAD.b} stroke="var(--text-primary)" strokeWidth={1.3} strokeDasharray="2 2" />
+
+                  {/* Synced Replay Cursor */}
+                  <line x1={cursorX} x2={cursorX} y1={PAD.t} y2={toY(0)} stroke="var(--text-primary)" strokeWidth={1.3} strokeDasharray="3 2" opacity={0.85} />
                   {activeB && (
-                    <circle
-                      cx={cursorX}
-                      cy={toY(activeB.pct)}
-                      r={4}
-                      fill="var(--accent-blue)"
-                      stroke="var(--bg-card)"
-                      strokeWidth={1.5}
-                    />
+                    <>
+                      <circle cx={cursorX} cy={toY(activeB.pct)} r={7.5} fill="#0d6efd" fillOpacity={0.2} />
+                      <circle
+                        cx={cursorX}
+                        cy={toY(activeB.pct)}
+                        r={4.2}
+                        fill="#0d6efd"
+                        stroke="var(--bg-card)"
+                        strokeWidth={1.6}
+                      />
+                    </>
                   )}
                 </svg>
               </div>
