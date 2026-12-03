@@ -311,7 +311,7 @@ export const MarketBreadthChart: React.FC<{
           strokeWidth={1.3}
           strokeDasharray="5 3"
         />
-        <text x={w - pad.right - 6} y={yLow - 5} textAnchor="end" fontSize="10.5" fontWeight="700" fill="#047857">
+        <text x={w - pad.right - 6} y={yLow + 14} textAnchor="end" fontSize="10.5" fontWeight="700" fill="#047857">
           &lt;20% Deep Oversold (Accumulation Zone{unit === 'count' ? ` · ${Math.round(thresholdLow)}` : ''})
         </text>
 
@@ -384,7 +384,7 @@ export const MarketBreadthChart: React.FC<{
               cy={activeY}
               r={4.5}
               fill={activePct < 20 ? '#059669' : '#0d6efd'}
-              stroke="#ffffff"
+              stroke="var(--bg-card)"
               strokeWidth={2}
             />
             <rect

@@ -3647,6 +3647,199 @@ body {
   color: var(--text-primary);
 }
 
+/* === Stage 4: Remaining Modules (Risk Regime, Phase, Stress & Breadth, Macro & Flows) === */
+@media (min-width: 1101px) {
+  .risk-chart-breakdown-grid > :first-child {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+}
+
+[data-theme="dark"] .terminal-card,
+[data-theme="dark"] .terminal-section,
+[data-theme="dark"] .macro-card,
+[data-theme="dark"] .flows-panel,
+[data-theme="dark"] .breadth-panel,
+[data-theme="dark"] .risk-regime-topbar,
+[data-theme="dark"] .risk-gauge-card,
+[data-theme="dark"] .risk-config-drawer,
+[data-theme="dark"] .risk-sim-box,
+[data-theme="dark"] .phase-hero-banner,
+[data-theme="dark"] .phase-stage-card {
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .risk-interpretation-bar,
+[data-theme="dark"] .risk-replay-bar,
+[data-theme="dark"] .risk-methodology-notes,
+[data-theme="dark"] .risk-weight-box,
+[data-theme="dark"] .risk-timeline-bars,
+[data-theme="dark"] .breadth-insight-pill,
+[data-theme="dark"] .terminal-drawer-btn,
+[data-theme="dark"] .risk-q-btn {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .risk-kpi-grid > div,
+[data-theme="dark"] .risk-conf-grid > div,
+[data-theme="dark"] .risk-bt-metrics > div,
+[data-theme="dark"] .phase-kpi-grid > div {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .terminal-title,
+[data-theme="dark"] .macro-val,
+[data-theme="dark"] .macro-name,
+[data-theme="dark"] .phase-stage-pct,
+[data-theme="dark"] .risk-explanation-text {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .terminal-subtitle,
+[data-theme="dark"] .macro-units,
+[data-theme="dark"] .macro-foot,
+[data-theme="dark"] .phase-stage-sub,
+[data-theme="dark"] .breadth-chart-subtitle,
+[data-theme="dark"] .breadth-footnote {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .breadth-svg text,
+[data-theme="dark"] .macro-svg text {
+  fill: var(--text-muted);
+}
+
+/* Segmented pills across all 5 modules (USD/Local, Weekly/Monthly, 3m-18m, 6M-10Y, 1F-1Y) */
+[data-theme="dark"] .currency-toggle {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+[data-theme="dark"] .currency-btn {
+  background: transparent;
+  color: var(--text-secondary);
+}
+[data-theme="dark"] .currency-btn.active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+/* Stress & Breadth + Regime Banner */
+[data-theme="dark"] .regime-banner,
+[data-theme="dark"] .stress-card {
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .regime-india-box {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .regime-headline,
+[data-theme="dark"] .stress-name,
+[data-theme="dark"] .stress-val {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .regime-kicker {
+  color: var(--text-muted);
+}
+
+/* Nifty 500 Phase dark surfaces */
+[data-theme="dark"] .phase-hero-banner.phase-trending,
+[data-theme="dark"] .phase-stage-card.is-active.phase-trending {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.45);
+}
+[data-theme="dark"] .phase-hero-banner.phase-sideways,
+[data-theme="dark"] .phase-stage-card.is-active.phase-sideways {
+  background: rgba(96, 165, 250, 0.12);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+[data-theme="dark"] .phase-hero-banner.phase-distribution,
+[data-theme="dark"] .phase-stage-card.is-active.phase-distribution {
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+[data-theme="dark"] .phase-hero-banner.phase-downtrend,
+[data-theme="dark"] .phase-stage-card.is-active.phase-downtrend {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+/* Risk Regime dark text & callouts */
+[data-theme="dark"] .risk-provisional-note,
+[data-theme="dark"] .risk-sim-output {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .risk-kpi-grid > div strong,
+[data-theme="dark"] .risk-conf-grid > div strong,
+[data-theme="dark"] .risk-bt-metrics > div strong,
+[data-theme="dark"] .risk-sim-label,
+[data-theme="dark"] .risk-gauge-head {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .risk-row-expanded td {
+  background: var(--bg-subtle) !important;
+  color: var(--text-primary);
+}
+
+/* Macro & Flows dark cards, charts & NSDL radar */
+[data-theme="dark"] .fpi-pulse-card,
+[data-theme="dark"] .fpi-spotlight-card {
+  background: var(--bg-card);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .fpi-pulse-card svg,
+[data-theme="dark"] .fpi-spotlight-card svg,
+[data-theme="dark"] .fpi-pulse-grid svg,
+[data-theme="dark"] .flows-panel svg,
+[data-theme="dark"] .breadth-svg {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  border-radius: 6px;
+}
+[data-theme="dark"] .fpi-pulse-card svg text,
+[data-theme="dark"] .fpi-spotlight-card svg text {
+  fill: var(--text-muted);
+}
+[data-theme="dark"] .fpi-mini-kpi {
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+}
+[data-theme="dark"] .fpi-mini-kpi strong,
+[data-theme="dark"] .fpi-bar-label-text,
+[data-theme="dark"] .fpi-bar-val {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .fpi-bar-row {
+  background: transparent;
+  border-color: var(--border-subtle);
+}
+[data-theme="dark"] .fpi-bar-row.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-blue);
+}
+
+/* Keep World/India RRG tables compact at 1440px */
+@media (min-width: 1101px) {
+  .rrg-table thead th,
+  .rrg-table tbody th,
+  .rrg-table tbody td {
+    padding: 10px 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

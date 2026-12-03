@@ -247,7 +247,7 @@ export const Nifty500PhaseView: React.FC<{
             </div>
             <div className="regime-india-box">
               <div className="regime-kicker">Action Context (Ride the Whale)</div>
-              <p style={{ margin: '6px 0 0', fontSize: 12.8, lineHeight: 1.5, color: '#1e293b' }}>
+              <p style={{ margin: '6px 0 0', fontSize: 12.8, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
                 {curMeta.actionNote}
               </p>
             </div>
@@ -380,7 +380,7 @@ export const Nifty500PhaseView: React.FC<{
                     />
                     <rect
                       x={x1}
-                      y={pad.top}
+                      y={pad.top - 7}
                       width={bw}
                       height={5}
                       fill={PHASE_META[sp.phase].ribbonColor}
@@ -439,11 +439,11 @@ export const Nifty500PhaseView: React.FC<{
                 strokeLinecap="round"
               />
 
-              {/* Nifty 500 Daily Close (Deep Obsidian Ink) */}
+              {/* Nifty 500 Daily Close */}
               <path
                 d={closePath}
                 fill="none"
-                stroke="#090d16"
+                stroke="var(--text-primary)"
                 strokeWidth={range === '10Y' ? 1.7 : 2.1}
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -465,7 +465,7 @@ export const Nifty500PhaseView: React.FC<{
                     cy={activeY}
                     r={4.5}
                     fill={PHASE_META[activePt.phase].color}
-                    stroke="#ffffff"
+                    stroke="var(--bg-card)"
                     strokeWidth={2}
                   />
                   <rect

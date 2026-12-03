@@ -861,7 +861,7 @@ export const RiskRegimeModule: React.FC<{
 
                       {isOpen && (
                         <tr className="risk-constituents-drawer-row">
-                          <td colSpan={7} style={{ padding: '8px 12px 12px', background: '#f8fafc', textAlign: 'left' }}>
+                          <td colSpan={7} style={{ padding: '8px 12px 12px', background: 'var(--bg-subtle)', textAlign: 'left' }}>
                             <div className="risk-constituents-header">
                               <strong>Constituent Attribution ({activePayload.summary.confirmedDate} confirmed):</strong> {inst.purpose}
                             </div>
@@ -983,7 +983,7 @@ export const RiskRegimeModule: React.FC<{
                 {simResult.regime} · {fmtSignedInt(simResult.totalScore)}/8
               </span>
             </div>
-            <p style={{ marginTop: 8, fontSize: 12.5, lineHeight: 1.45, color: '#1e293b' }}>
+            <p style={{ marginTop: 8, fontSize: 12.5, lineHeight: 1.45, color: 'var(--text-secondary)' }}>
               {simResult.explanation}
             </p>
             <div className="rot-submeta" style={{ marginTop: 6 }}>
