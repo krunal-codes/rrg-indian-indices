@@ -125,6 +125,29 @@ export const Nifty500PhaseView: React.FC<{
     return data.series.slice(-RANGE_DAYS[range]);
   }, [data, range]);
 
+  const alignedBreadth = useMemo(() => {
+    const raw = intel.marketRisk?.breadth?.byIndex?.NIFTY_500?.series ?? [];
+    if (raw.length === 0 || visiblePoints.length === 0) {
+      return visiblePoints.map(() => null);
+    }
+    const firstDate = raw[0].date;
+    let ptr = 0;
+    return visiblePoints.map((pt) => {
+      if (pt.date < firstDate) return null;
+      while (ptr + 1 < raw.length && raw[ptr + 1].date <= pt.date) {
+        ptr++;
+      }
+      const b = raw[ptr];
+      if (!b || b.evaluatedCount <= 0) return null;
+      return {
+        date: b.date,
+        pct: (b.aboveCount / b.evaluatedCount) * 100,
+        aboveCount: b.aboveCount,
+        evaluatedCount: b.evaluatedCount,
+      };
+    });
+  }, [intel, visiblePoints]);
+
   const phaseSpans = useMemo(() => {
     const spans: Array<{ phase: MarketPhaseName; startIdx: number; endIdx: number }> = [];
     for (let i = 0; i < visiblePoints.length; i++) {
@@ -194,13 +217,36 @@ export const Nifty500PhaseView: React.FC<{
 
   const xTicks = buildTimeTicks(visiblePoints, range);
   const activePt = hoverIdx !== null && visiblePoints[hoverIdx] ? visiblePoints[hoverIdx] : null;
+  const activeBreadth =
+    hoverIdx !== null && alignedBreadth[hoverIdx]
+      ? alignedBreadth[hoverIdx]
+      : alignedBreadth[alignedBreadth.length - 1] ?? null;
   const activeX = hoverIdx !== null ? toX(hoverIdx) : 0;
   const activeY = activePt ? toY(activePt.close) : 0;
-  const tooltipW = 246;
-  const tooltipH = 78;
+  const tooltipW = 258;
+  const tooltipH = 94;
   const tooltipX =
     activeX + 12 + tooltipW > w - pad.right ? Math.max(pad.left, activeX - tooltipW - 12) : activeX + 12;
   const tooltipY = Math.max(pad.top, Math.min(pad.top + ph - tooltipH, activeY - tooltipH / 2));
+
+  // Synchronized Breadth SVG dimensions (shares exact pad.left / pad.right for 1:1 X alignment)
+  const hb = 172;
+  const padB = { top: 14, right: pad.right, bottom: 26, left: pad.left };
+  const phB = hb - padB.top - padB.bottom;
+  const toYB = (pct: number) => padB.top + ((100 - Math.max(0, Math.min(100, pct))) / 100) * phB;
+  const breadthValidPts = alignedBreadth
+    .map((b, idx) => (b ? { idx, x: toX(idx), y: toYB(b.pct), b } : null))
+    .filter((v): v is { idx: number; x: number; y: number; b: NonNullable<typeof alignedBreadth[number]> } => v !== null);
+  const breadthLinePath = breadthValidPts
+    .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`)
+    .join(' ');
+  const breadthAreaPath =
+    breadthValidPts.length >= 2
+      ? `${breadthLinePath} L ${breadthValidPts[breadthValidPts.length - 1].x.toFixed(1)} ${toYB(0).toFixed(1)} L ${breadthValidPts[0].x.toFixed(1)} ${toYB(0).toFixed(1)} Z`
+      : '';
+  const yB20 = toYB(20);
+  const yB50 = toYB(50);
+  const yB80 = toYB(80);
 
   return (
     <div className="terminal-page">
@@ -356,7 +402,7 @@ export const Nifty500PhaseView: React.FC<{
             <svg
               viewBox={`0 0 ${w} ${h}`}
               className="breadth-svg"
-              style={{ marginTop: 10, maxHeight: 375 }}
+              style={{ marginTop: 10, maxHeight: 'none', height: 'auto' }}
               role="img"
               aria-label={`Nifty 500 daily price and 200-day SMA with detected market phases over ${range}`}
               onMouseLeave={() => setHoverIdx(null)}
@@ -489,6 +535,9 @@ export const Nifty500PhaseView: React.FC<{
                   <text x={tooltipX + 10} y={tooltipY + 67} fontSize="10" fill="#cbd5e1">
                     52W High Dist: {activePt.dd52Pct.toFixed(1)}% · 3M: {activePt.ret63Pct >= 0 ? '+' : ''}{activePt.ret63Pct.toFixed(1)}%
                   </text>
+                  <text x={tooltipX + 10} y={tooltipY + 83} fontSize="10.5" fontWeight="600" fill="#93c5fd">
+                    &gt;200D Breadth: {activeBreadth ? `${activeBreadth.pct.toFixed(1)}% (${activeBreadth.aboveCount}/${activeBreadth.evaluatedCount})` : 'N/A'}
+                  </text>
                 </g>
               )}
 
@@ -507,6 +556,138 @@ export const Nifty500PhaseView: React.FC<{
                 }}
               />
             </svg>
+
+            {/* Synchronized Nifty 500 >200-DMA Breadth Chart */}
+            {breadthValidPts.length > 0 && (
+              <div className="phase-synced-breadth" style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border-subtle)' }}>
+                <div className="risk-breadth-head" style={{ marginBottom: 6 }}>
+                  <div>
+                    <strong style={{ fontSize: 13.5 }}>Nifty 500 &gt;200-DMA Breadth (Synced)</strong>
+                    <span className="terminal-subtitle" style={{ marginLeft: 8 }}>
+                      {activePt ? formatFullDate(activePt.date) : formatFullDate(visiblePoints[visiblePoints.length - 1].date)}
+                    </span>
+                  </div>
+                  <div className="risk-breadth-readout">
+                    {activeBreadth ? (
+                      <>
+                        <strong style={{ fontSize: 13.5 }}>{activeBreadth.pct.toFixed(1)}%</strong>
+                        <span className="terminal-subtitle">
+                          ({activeBreadth.aboveCount} / {activeBreadth.evaluatedCount} stocks &gt;200D)
+                        </span>
+                        <span
+                          className={`quadrant-badge ${
+                            activeBreadth.pct < 20
+                              ? 'badge-leading'
+                              : activeBreadth.pct < 40
+                                ? 'badge-lagging'
+                                : activeBreadth.pct < 60
+                                  ? 'badge-weakening'
+                                  : 'badge-leading'
+                          }`}
+                        >
+                          {activeBreadth.pct < 20
+                            ? 'Deep Oversold'
+                            : activeBreadth.pct < 40
+                              ? 'Weak'
+                              : activeBreadth.pct < 60
+                                ? 'Neutral'
+                                : activeBreadth.pct < 80
+                                  ? 'Healthy'
+                                  : 'Extended'}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="terminal-subtitle">Unavailable for selected date</span>
+                    )}
+                  </div>
+                </div>
+
+                <svg
+                  viewBox={`0 0 ${w} ${hb}`}
+                  className="breadth-svg"
+                  style={{ maxHeight: 'none', height: 'auto' }}
+                  role="img"
+                  aria-label={`Synchronized Nifty 500 >200-DMA breadth over ${range}`}
+                  onMouseLeave={() => setHoverIdx(null)}
+                >
+                  <defs>
+                    <linearGradient id="phase-breadth-area-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#0d6efd" stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#0d6efd" stopOpacity="0.02" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* >80% Extended Zone */}
+                  <rect x={padB.left} y={padB.top} width={pw} height={Math.max(0, yB80 - padB.top)} fill="rgba(245, 158, 11, 0.10)" />
+                  <line x1={padB.left} x2={w - padB.right} y1={yB80} y2={yB80} stroke="#d97706" strokeDasharray="4 4" strokeWidth={1.1} />
+                  <text x={w - padB.right - 6} y={yB80 - 4} textAnchor="end" fontSize="10" fontWeight="700" fill="#d97706">
+                    &gt;80% Extended
+                  </text>
+
+                  {/* <20% Deep Oversold Zone */}
+                  <rect x={padB.left} y={yB20} width={pw} height={Math.max(0, toYB(0) - yB20)} fill="rgba(16, 185, 129, 0.13)" />
+                  <line x1={padB.left} x2={w - padB.right} y1={yB20} y2={yB20} stroke="#059669" strokeDasharray="5 3" strokeWidth={1.2} />
+                  <text x={w - padB.right - 6} y={yB20 + 13} textAnchor="end" fontSize="10" fontWeight="700" fill="#059669">
+                    &lt;20% Deep Oversold
+                  </text>
+
+                  {/* 50% Midline & Baseline */}
+                  <line x1={padB.left} x2={w - padB.right} y1={yB50} y2={yB50} stroke="var(--chart-axis)" strokeDasharray="3 4" strokeWidth={0.9} opacity={0.65} />
+                  <line x1={padB.left} x2={w - padB.right} y1={toYB(0)} y2={toYB(0)} stroke="var(--border-subtle)" strokeWidth={1} />
+
+                  {/* Y-axis Ticks */}
+                  <text x={padB.left - 8} y={toYB(100) + 4} textAnchor="end" fontSize="10" fill="#64748b">100%</text>
+                  <text x={padB.left - 8} y={yB80 + 3.5} textAnchor="end" fontSize="10" fontWeight="600" fill="#d97706">80%</text>
+                  <text x={padB.left - 8} y={yB50 + 3.5} textAnchor="end" fontSize="10" fill="#64748b">50%</text>
+                  <text x={padB.left - 8} y={yB20 + 3.5} textAnchor="end" fontSize="10" fontWeight="600" fill="#059669">20%</text>
+                  <text x={padB.left - 8} y={toYB(0) + 3} textAnchor="end" fontSize="10" fill="#64748b">0%</text>
+
+                  {/* Shared X-Axis Ticks */}
+                  {xTicks.map((t) => (
+                    <g key={`bx-${t.idx}-${t.label}`}>
+                      <line x1={toX(t.idx)} x2={toX(t.idx)} y1={toYB(0)} y2={toYB(0) + 4} stroke="#94a3b8" />
+                      <text x={toX(t.idx)} y={hb - 6} textAnchor="middle" fontSize="10.5" fill="#64748b">
+                        {t.label}
+                      </text>
+                    </g>
+                  ))}
+
+                  {/* Breadth Area + Line */}
+                  {breadthAreaPath && <path d={breadthAreaPath} fill="url(#phase-breadth-area-grad)" />}
+                  {breadthLinePath && (
+                    <path d={breadthLinePath} fill="none" stroke="#0d6efd" strokeWidth={1.9} strokeLinejoin="round" strokeLinecap="round" />
+                  )}
+
+                  {/* Synced Hover Crosshair */}
+                  {activePt && (
+                    <g pointerEvents="none">
+                      <line x1={activeX} x2={activeX} y1={padB.top} y2={toYB(0)} stroke="#64748b" strokeDasharray="3 3" />
+                      {activeBreadth && (
+                        <>
+                          <circle cx={activeX} cy={toYB(activeBreadth.pct)} r={7} fill="#0d6efd" fillOpacity={0.2} />
+                          <circle cx={activeX} cy={toYB(activeBreadth.pct)} r={4} fill="#0d6efd" stroke="var(--bg-card)" strokeWidth={1.6} />
+                        </>
+                      )}
+                    </g>
+                  )}
+
+                  <rect
+                    x={padB.left}
+                    y={padB.top}
+                    width={pw}
+                    height={phB}
+                    fill="transparent"
+                    style={{ cursor: 'crosshair' }}
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                      const idx = Math.round(relX * (visiblePoints.length - 1));
+                      setHoverIdx(idx);
+                    }}
+                  />
+                </svg>
+              </div>
+            )}
 
             <div className="breadth-legend" style={{ marginTop: 10 }}>
               <span className="breadth-legend-item">
