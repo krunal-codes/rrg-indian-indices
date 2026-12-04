@@ -406,8 +406,60 @@ def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
     return monthly_2026, daily_mtd
 
 
+def _fetch_moneycontrol_cash_fii_dii() -> list[dict]:
+    """Fetch up to 30 trading days of Cash Market (Equity-only, excludes F&O & Debt) FII & DII flows."""
+    url = "https://www.moneycontrol.com/markets/fii-dii-data/cash/"
+    try:
+        r = requests.get(
+            url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                )
+            },
+            timeout=12,
+        )
+        if r.status_code != 200:
+            return []
+        soup = BeautifulSoup(r.text, "html.parser")
+        nd = soup.find("script", id="__NEXT_DATA__")
+        if not nd or not nd.string:
+            return []
+        pp = json.loads(nd.string).get("props", {}).get("pageProps", {})
+        rows = pp.get("FiiDiiData", {}).get("fiiDiiData", [])
+        out: list[dict] = []
+        for item in rows:
+            iso = str(item.get("date", "")).strip()
+            if not iso:
+                continue
+            try:
+                dt_str = pd.to_datetime(iso).strftime("%d-%b-%Y")
+            except Exception:
+                continue
+            def _num(val: object) -> float:
+                return float(str(val or "0").replace(",", "").strip())
+            out.append({
+                "date": dt_str,
+                "category": "FII/FPI",
+                "buyValueCr": _num(item.get("fiiPurchase")),
+                "sellValueCr": _num(item.get("fiiSales")),
+                "netValueCr": _num(item.get("fiiNet")),
+            })
+            out.append({
+                "date": dt_str,
+                "category": "DII",
+                "buyValueCr": _num(item.get("diiPurchase")),
+                "sellValueCr": _num(item.get("diiSale")),
+                "netValueCr": _num(item.get("diiNet")),
+            })
+        return out
+    except Exception:
+        return []
+
+
 def _fetch_nse_fii_dii(sess: requests.Session | None) -> tuple[list[dict], list[dict]]:
-    records: list[dict] = []
+    records: list[dict] = _fetch_moneycontrol_cash_fii_dii()
     if sess is not None:
         try:
             r = sess.get("https://www.nseindia.com/api/fiidiiTradeReact", timeout=12)
@@ -1194,7 +1246,7 @@ def main() -> None:
             {"name": "India Monthly GST Collections & Consensus Earnings Growth", "status": "Unavailable Free", "note": "PIB monthly GST notes / Trendlyne & Sharpely tools."},
         ],
         "institutionalFlows": {
-            "fiiDiiDaily": fii_hist[-10:],
+            "fiiDiiDaily": fii_hist[-60:],
             "cumulativeHorizons": fii_horizons,
             "nsdlSectorFpi": nsdl_sector_fpi,
             "nsdlMonthly2026": nsdl_monthly_2026,

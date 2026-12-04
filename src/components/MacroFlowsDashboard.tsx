@@ -164,6 +164,100 @@ const DivergingColumnSvg: React.FC<{
   );
 };
 
+/** Side-by-side 30-session Cash Equity Net FPI vs Net DII paired column chart */
+const CashEquityComparisonChart: React.FC<{ rows: IndiaFiiDiiRow[] }> = ({ rows }) => {
+  const byDate = useMemo(() => {
+    const map = new Map<
+      string,
+      { date: string; fiiNet: number; fiiBuy: number; fiiSell: number; diiNet: number; diiBuy: number; diiSell: number }
+    >();
+    for (const r of rows) {
+      const entry = map.get(r.date) ?? {
+        date: r.date,
+        fiiNet: 0,
+        fiiBuy: 0,
+        fiiSell: 0,
+        diiNet: 0,
+        diiBuy: 0,
+        diiSell: 0,
+      };
+      if (r.category.includes('FII')) {
+        entry.fiiNet = r.netValueCr;
+        entry.fiiBuy = r.buyValueCr;
+        entry.fiiSell = r.sellValueCr;
+      } else if (r.category.includes('DII')) {
+        entry.diiNet = r.netValueCr;
+        entry.diiBuy = r.buyValueCr;
+        entry.diiSell = r.sellValueCr;
+      }
+      map.set(r.date, entry);
+    }
+    return Array.from(map.values()).slice(-30);
+  }, [rows]);
+
+  if (byDate.length === 0) return <div className="empty-state">Cash Equity FPI vs DII data unavailable.</div>;
+
+  const w = 940;
+  const h = 210;
+  const pad = { top: 18, right: 16, bottom: 28, left: 54 };
+  const pw = w - pad.left - pad.right;
+  const ph = h - pad.top - pad.bottom;
+
+  const maxAbs = Math.max(100, ...byDate.flatMap((d) => [Math.abs(d.fiiNet), Math.abs(d.diiNet)]));
+  const zeroY = pad.top + ph / 2;
+  const slot = pw / byDate.length;
+  const subW = Math.max(3, Math.min(11, slot * 0.36));
+  const toY = (v: number) => zeroY - (v / maxAbs) * (ph / 2);
+  const labelEvery = byDate.length > 16 ? 4 : 2;
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="breadth-svg" style={{ maxHeight: 215 }} role="img" aria-label="Side-by-side 30-session Net FPI vs Net DII cash equity flows">
+      <line x1={pad.left} x2={w - pad.right} y1={pad.top} y2={pad.top} stroke="var(--border-subtle)" strokeDasharray="3 3" />
+      <line x1={pad.left} x2={w - pad.right} y1={zeroY} y2={zeroY} stroke="var(--chart-axis)" strokeWidth={1.1} />
+      <line x1={pad.left} x2={w - pad.right} y1={pad.top + ph} y2={pad.top + ph} stroke="var(--border-subtle)" strokeDasharray="3 3" />
+      <text x={pad.left - 6} y={pad.top + 4} textAnchor="end" fontSize="10" fill="#059669">{fmtCompactCr(maxAbs)}</text>
+      <text x={pad.left - 6} y={zeroY + 3.5} textAnchor="end" fontSize="10" fill="var(--text-muted)">0</text>
+      <text x={pad.left - 6} y={pad.top + ph + 3} textAnchor="end" fontSize="10" fill="#dc2626">{fmtCompactCr(-maxAbs)}</text>
+      {byDate.map((d, idx) => {
+        const cx = pad.left + idx * slot + slot / 2;
+        const yFii = toY(d.fiiNet);
+        const yDii = toY(d.diiNet);
+        const combined = d.fiiNet + d.diiNet;
+        const tip = `${d.date} (Cash Equity Only)\nFPI Net: ${fmtInrCr(d.fiiNet)} Cr (Buy ${d.fiiBuy.toLocaleString('en-IN')} / Sell ${d.fiiSell.toLocaleString('en-IN')})\nDII Net: ${fmtInrCr(d.diiNet)} Cr (Buy ${d.diiBuy.toLocaleString('en-IN')} / Sell ${d.diiSell.toLocaleString('en-IN')})\nCombined Net: ${fmtInrCr(combined)} Cr`;
+        return (
+          <g key={d.date}>
+            <rect
+              x={cx - subW - 0.8}
+              y={Math.min(zeroY, yFii)}
+              width={subW}
+              height={Math.max(1.5, Math.abs(yFii - zeroY))}
+              rx={1.5}
+              fill={d.fiiNet >= 0 ? '#1677ff' : '#ef4444'}
+            >
+              <title>{tip}</title>
+            </rect>
+            <rect
+              x={cx + 0.8}
+              y={Math.min(zeroY, yDii)}
+              width={subW}
+              height={Math.max(1.5, Math.abs(yDii - zeroY))}
+              rx={1.5}
+              fill={d.diiNet >= 0 ? '#10b981' : '#f59e0b'}
+            >
+              <title>{tip}</title>
+            </rect>
+            {((idx % labelEvery === 0 && idx <= byDate.length - 3) || idx === byDate.length - 1) && (
+              <text x={cx} y={h - 8} textAnchor="middle" fontSize="9.5" fill="var(--text-muted)">
+                {d.date.slice(0, 6)}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
 /** Recent NSE FII vs DII Net Cash paired column chart */
 const NseFiiDiiChart: React.FC<{ rows: IndiaFiiDiiRow[] }> = ({ rows }) => {
   const byDate = useMemo(() => {
@@ -464,6 +558,106 @@ export const MacroFlowsDashboard: React.FC<{
             <DivergingColumnSvg points={monthlyChartPts} ariaLabel="2026 monthly net FPI cash equity trend" />
           </div>
         </div>
+
+        {/* 1B. Side-by-Side Net FPI vs Net DII Cash Equity Comparison (Excludes F&O & Debt) */}
+        {(() => {
+          const h1w = flows.cumulativeHorizons.find((h) => h.horizon === '1W');
+          const h1m = flows.cumulativeHorizons.find((h) => h.horizon === '1M');
+          const fiiRows = flows.fiiDiiDaily.filter((r) => r.category.includes('FII'));
+          const diiRows = flows.fiiDiiDaily.filter((r) => r.category.includes('DII'));
+          const totFii = fiiRows.reduce((a, r) => a + r.netValueCr, 0);
+          const totDii = diiRows.reduce((a, r) => a + r.netValueCr, 0);
+          const sessCount = Math.max(fiiRows.length, diiRows.length);
+          const buckets = [
+            {
+              label: '1W (5 Sessions)',
+              fii: h1w?.fiiNetCr ?? null,
+              dii: h1w?.diiNetCr ?? null,
+            },
+            {
+              label: '1M (21 Sessions)',
+              fii: h1m?.fiiNetCr ?? null,
+              dii: h1m?.diiNetCr ?? null,
+            },
+            {
+              label: `${sessCount}-Session Total`,
+              fii: sessCount > 0 ? totFii : null,
+              dii: sessCount > 0 ? totDii : null,
+            },
+          ];
+
+          return (
+            <div className="flows-panel" style={{ marginBottom: 16 }}>
+              <div className="portfolio-bar" style={{ marginBottom: 10 }}>
+                <div>
+                  <h3>Side-by-Side Cash Equity Flows: Net FPI vs Net DII</h3>
+                  <p className="terminal-subtitle">
+                    Equity Cash Market only (Buy minus Sell; strictly excludes F&amp;O and Debt) across the last {sessCount} trading sessions.
+                  </p>
+                </div>
+                <div className="breadth-legend" style={{ margin: 0 }}>
+                  <span className="breadth-legend-item">
+                    <span className="breadth-legend-swatch" style={{ background: '#1677ff' }} />
+                    FPI Net Buy
+                  </span>
+                  <span className="breadth-legend-item">
+                    <span className="breadth-legend-swatch" style={{ background: '#ef4444' }} />
+                    FPI Net Sell
+                  </span>
+                  <span className="breadth-legend-item">
+                    <span className="breadth-legend-swatch" style={{ background: '#10b981' }} />
+                    DII Net Buy
+                  </span>
+                  <span className="breadth-legend-item">
+                    <span className="breadth-legend-swatch" style={{ background: '#f59e0b' }} />
+                    DII Net Sell
+                  </span>
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, marginBottom: 12 }}>
+                {buckets.map((b) => {
+                  const combined = b.fii !== null && b.dii !== null ? b.fii + b.dii : null;
+                  return (
+                    <div
+                      key={b.label}
+                      style={{
+                        background: 'var(--bg-subtle)',
+                        border: '1px solid var(--border-subtle)',
+                        borderRadius: 10,
+                        padding: '10px 12px',
+                      }}
+                    >
+                      <span className="macro-group">{b.label}</span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, marginTop: 4, fontSize: 12.5 }}>
+                        <span>
+                          Net FPI:{' '}
+                          <strong className={b.fii !== null && b.fii >= 0 ? 'pos-text' : 'neg-text'}>
+                            {b.fii !== null ? `${fmtInrCr(b.fii)} Cr` : '—'}
+                          </strong>
+                        </span>
+                        <span>
+                          Net DII:{' '}
+                          <strong className={b.dii !== null && b.dii >= 0 ? 'pos-text' : 'neg-text'}>
+                            {b.dii !== null ? `${fmtInrCr(b.dii)} Cr` : '—'}
+                          </strong>
+                        </span>
+                      </div>
+                      <span className="macro-units" style={{ marginTop: 3 }}>
+                        Combined Net:{' '}
+                        <strong className={combined !== null && combined >= 0 ? 'pos-text' : 'neg-text'}>
+                          {combined !== null ? `${fmtInrCr(combined)} Cr` : '—'}
+                        </strong>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <CashEquityComparisonChart rows={flows.fiiDiiDaily} />
+            </div>
+          );
+        })()}
 
         {/* 2. Visual Sector-Wise FPI Flow Radar + Selected Sector Drilldown */}
         <div className="flows-panel" style={{ marginBottom: 16 }}>
