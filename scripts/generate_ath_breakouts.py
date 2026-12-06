@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 import pandas as pd
+import yfinance as yf
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -15,9 +16,32 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from rrg_math import classify_quadrant, compute_rrg_style_series  # noqa: E402
 
 STOCKS_500_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
+STOCKS_500_UNADJ_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_unadj_daily.csv.gz"
 INDIA_INDICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "official_daily_prices.csv.gz"
 CONSTITUENTS_CSV = ROOT / "data" / "nifty500_constituents.csv"
 OUT_JSON = ROOT / "src" / "data" / "athBreakouts.json"
+
+
+def _ensure_unadjusted_cache(symbols: list[str], start: str = "2015-12-01") -> pd.DataFrame:
+    """Download and cache unadjusted Close (auto_adjust=False) for all Nifty 500 stocks."""
+    if STOCKS_500_UNADJ_CACHE.exists():
+        return pd.read_csv(STOCKS_500_UNADJ_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+    chunks: list[pd.DataFrame] = []
+    batch_size = 100
+    for i in range(0, len(symbols), batch_size):
+        batch = symbols[i : i + batch_size]
+        raw = yf.download(batch, start=start, auto_adjust=False, progress=False, threads=True)
+        if raw.empty:
+            continue
+        close_df = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(columns={"Close": batch[0]})
+        chunks.append(close_df)
+    if not chunks:
+        raise RuntimeError("Failed to download unadjusted Close prices from yfinance")
+    df_unadj = pd.concat(chunks, axis=1).sort_index()
+    df_unadj.index.name = "Date"
+    STOCKS_500_UNADJ_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    df_unadj.to_csv(STOCKS_500_UNADJ_CACHE, compression="gzip")
+    return df_unadj.ffill(limit=3)
 
 
 def build_ath_breakouts_payload() -> dict:
@@ -28,7 +52,8 @@ def build_ath_breakouts_payload() -> dict:
     if not CONSTITUENTS_CSV.exists():
         raise FileNotFoundError(f"Missing {CONSTITUENTS_CSV}")
 
-    df_stocks = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+    df_stocks_adj = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+    df_stocks = _ensure_unadjusted_cache(list(df_stocks_adj.columns))
     df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
     bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
     bench_weekly = bench_daily.resample("W-FRI").last().dropna()
@@ -107,8 +132,12 @@ def build_ath_breakouts_payload() -> dict:
 
         counts[bucket] += 1
 
-        # Compute Weekly & Monthly RRG vs Nifty 50
-        s_weekly = s_daily.resample("W-FRI").last().dropna()
+        # Compute Weekly & Monthly RRG vs Nifty 50 using Total-Return (Adj Close) series
+        s_adj = pd.to_numeric(df_stocks_adj[sym], errors="coerce").dropna() if sym in df_stocks_adj.columns else s_daily
+        s_weekly = s_adj.resample("W-FRI").last().dropna()
+        s_m_adj = s_adj.resample("ME").last().dropna()
+        if last_dt.day < 25 and len(s_m_adj) > 1:
+            s_m_adj = s_m_adj.iloc[:-1]
         w_r, w_m, _ = compute_rrg_style_series(s_weekly, bench_weekly)
         w_quad = "Lagging"
         w_curl = False
@@ -122,7 +151,7 @@ def build_ath_breakouts_payload() -> dict:
                 prev_wq = classify_quadrant(float(w_r.iloc[-2]), float(w_m.iloc[-2]))
                 w_curl = prev_wq == "Lagging" and w_quad == "Improving"
 
-        m_r, m_m, _ = compute_rrg_style_series(s_m, bench_monthly)
+        m_r, m_m, _ = compute_rrg_style_series(s_m_adj, bench_monthly)
         m_quad = "Lagging"
         if not m_r.empty and not m_m.empty:
             m_quad = classify_quadrant(float(m_r.iloc[-1]), float(m_m.iloc[-1]))
