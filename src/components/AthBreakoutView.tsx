@@ -8,7 +8,7 @@ const payload = athRaw as AthBreakoutsPayload;
 
 type BucketTab = 'latest_breakout' | 'all_3m' | 'near_ath_coil';
 type RrgAlignFilter = 'all' | 'monthly_bull' | 'weekly_bull';
-type SortKey = 'consolidationMonths' | 'pctAbovePriorAth' | 'priorAth' | 'currentPrice';
+type SortKey = 'consolidationMonths' | 'pctAbovePriorAth' | 'volumeRatio12m' | 'priorAth' | 'currentPrice';
 
 const QUAD_BADGE_CLASS: Record<Quadrant, string> = {
   Leading: 'badge-leading',
@@ -64,6 +64,7 @@ const MonthlyAthSparkline: React.FC<{ pts: number[]; priorAth: number; isBreakou
 export const AthBreakoutView: React.FC = () => {
   const [bucketTab, setBucketTab] = useState<BucketTab>('latest_breakout');
   const [minMonths, setMinMonths] = useState<number>(6);
+  const [minVolRatio, setMinVolRatio] = useState<number>(1.2);
   const [rrgAlign, setRrgAlign] = useState<RrgAlignFilter>('all');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
   const [search, setSearch] = useState<string>('');
@@ -87,6 +88,7 @@ export const AthBreakoutView: React.FC = () => {
         return s.bucket === 'near_ath_coil';
       })
       .filter((s) => s.consolidationMonths >= minMonths)
+      .filter((s) => (s.volumeRatio12m ?? 1) >= minVolRatio)
       .filter((s) => (sectorFilter === 'ALL' ? true : s.sector === sectorFilter))
       .filter((s) => {
         if (rrgAlign === 'monthly_bull') {
@@ -105,8 +107,12 @@ export const AthBreakoutView: React.FC = () => {
           s.sector.toLowerCase().includes(q) ||
           s.subIndustry.toLowerCase().includes(q),
       )
-      .sort((a, b) => (sortAsc ? a[sortKey] - b[sortKey] : b[sortKey] - a[sortKey]));
-  }, [bucketTab, minMonths, sectorFilter, rrgAlign, search, sortKey, sortAsc]);
+      .sort((a, b) => {
+        const av = a[sortKey] ?? 0;
+        const bv = b[sortKey] ?? 0;
+        return sortAsc ? av - bv : bv - av;
+      });
+  }, [bucketTab, minMonths, minVolRatio, sectorFilter, rrgAlign, search, sortKey, sortAsc]);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) setSortAsc((v) => !v);
@@ -198,6 +204,25 @@ export const AthBreakoutView: React.FC = () => {
                   onClick={() => setMinMonths(m)}
                 >
                   ≥ {m}M{m >= 12 ? ` (${m / 12}Y+)` : ''}
+                </button>
+              ))}
+
+              <span className="terminal-subtitle" style={{ marginLeft: 8, marginRight: 4 }}>Monthly Vol:</span>
+              {[
+                { val: 0, label: 'All' },
+                { val: 1.0, label: '≥1.0x' },
+                { val: 1.2, label: '≥1.2x' },
+                { val: 1.5, label: '≥1.5x' },
+                { val: 2.0, label: '≥2.0x' },
+              ].map((opt) => (
+                <button
+                  key={opt.label}
+                  type="button"
+                  className={`currency-btn ${minVolRatio === opt.val ? 'active' : ''}`}
+                  style={{ padding: '4px 9px', borderRadius: 6, border: '1px solid var(--border-subtle)' }}
+                  onClick={() => setMinVolRatio(opt.val)}
+                >
+                  {opt.label}
                 </button>
               ))}
 
@@ -295,6 +320,12 @@ export const AthBreakoutView: React.FC = () => {
                     <span className="sort-icon">{renderSortIcon('pctAbovePriorAth')}</span>
                   </button>
                 </th>
+                <th>
+                  <button type="button" className="sort-btn" onClick={() => toggleSort('volumeRatio12m')}>
+                    <span>Vol vs 12M</span>
+                    <span className="sort-icon">{renderSortIcon('volumeRatio12m')}</span>
+                  </button>
+                </th>
                 <th style={{ textAlign: 'left' }}>Monthly / Weekly RRG</th>
                 <th style={{ textAlign: 'left' }}>24M vs ATH Line</th>
               </tr>
@@ -302,8 +333,8 @@ export const AthBreakoutView: React.FC = () => {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8} style={{ textAlign: 'center', padding: 24, color: 'var(--text-muted)' }}>
-                    No stocks match the current consolidation &amp; RRG filters.
+                  <td colSpan={9} style={{ textAlign: 'center', padding: 24, color: 'var(--text-muted)' }}>
+                    No stocks match the current consolidation, volume &amp; RRG filters.
                   </td>
                 </tr>
               ) : (
@@ -334,6 +365,11 @@ export const AthBreakoutView: React.FC = () => {
                     <td style={{ fontWeight: 700 }}>₹{s.currentPrice.toLocaleString('en-IN')}</td>
                     <td className={s.pctAbovePriorAth >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 700 }}>
                       {s.pctAbovePriorAth >= 0 ? '+' : ''}{s.pctAbovePriorAth.toFixed(2)}%
+                    </td>
+                    <td>
+                      <span className={`quadrant-badge ${(s.volumeRatio12m ?? 1) >= 1.5 ? 'badge-leading' : (s.volumeRatio12m ?? 1) >= 1.2 ? 'badge-improving' : 'badge-weakening'}`}>
+                        {(s.volumeRatio12m ?? 1).toFixed(2)}x
+                      </span>
                     </td>
                     <td style={{ textAlign: 'left' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>

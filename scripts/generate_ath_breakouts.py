@@ -17,31 +17,42 @@ from rrg_math import classify_quadrant, compute_rrg_style_series  # noqa: E402
 
 STOCKS_500_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
 STOCKS_500_UNADJ_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_unadj_daily.csv.gz"
+STOCKS_500_VOL_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_volume_daily.csv.gz"
 INDIA_INDICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "official_daily_prices.csv.gz"
 CONSTITUENTS_CSV = ROOT / "data" / "nifty500_constituents.csv"
 OUT_JSON = ROOT / "src" / "data" / "athBreakouts.json"
 
 
-def _ensure_unadjusted_cache(symbols: list[str], start: str = "2015-12-01") -> pd.DataFrame:
-    """Download and cache unadjusted Close (auto_adjust=False) for all Nifty 500 stocks."""
-    if STOCKS_500_UNADJ_CACHE.exists():
-        return pd.read_csv(STOCKS_500_UNADJ_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
-    chunks: list[pd.DataFrame] = []
+def _ensure_unadjusted_and_volume_caches(symbols: list[str], start: str = "2015-12-01") -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Download and cache unadjusted Close and daily Volume (auto_adjust=False) for all Nifty 500 stocks."""
+    if STOCKS_500_UNADJ_CACHE.exists() and STOCKS_500_VOL_CACHE.exists():
+        df_c = pd.read_csv(STOCKS_500_UNADJ_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+        df_v = pd.read_csv(STOCKS_500_VOL_CACHE, parse_dates=["Date"], index_col="Date").sort_index().fillna(0.0)
+        return df_c, df_v
+    close_chunks: list[pd.DataFrame] = []
+    vol_chunks: list[pd.DataFrame] = []
     batch_size = 100
     for i in range(0, len(symbols), batch_size):
         batch = symbols[i : i + batch_size]
         raw = yf.download(batch, start=start, auto_adjust=False, progress=False, threads=True)
         if raw.empty:
             continue
-        close_df = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(columns={"Close": batch[0]})
-        chunks.append(close_df)
-    if not chunks:
-        raise RuntimeError("Failed to download unadjusted Close prices from yfinance")
-    df_unadj = pd.concat(chunks, axis=1).sort_index()
+        if isinstance(raw.columns, pd.MultiIndex):
+            close_chunks.append(raw["Close"])
+            vol_chunks.append(raw["Volume"])
+        else:
+            close_chunks.append(raw[["Close"]].rename(columns={"Close": batch[0]}))
+            vol_chunks.append(raw[["Volume"]].rename(columns={"Volume": batch[0]}))
+    if not close_chunks:
+        raise RuntimeError("Failed to download unadjusted Close & Volume from yfinance")
+    df_unadj = pd.concat(close_chunks, axis=1).sort_index()
     df_unadj.index.name = "Date"
+    df_vol = pd.concat(vol_chunks, axis=1).sort_index()
+    df_vol.index.name = "Date"
     STOCKS_500_UNADJ_CACHE.parent.mkdir(parents=True, exist_ok=True)
     df_unadj.to_csv(STOCKS_500_UNADJ_CACHE, compression="gzip")
-    return df_unadj.ffill(limit=3)
+    df_vol.to_csv(STOCKS_500_VOL_CACHE, compression="gzip")
+    return df_unadj.ffill(limit=3), df_vol.fillna(0.0)
 
 
 def build_ath_breakouts_payload() -> dict:
@@ -53,7 +64,7 @@ def build_ath_breakouts_payload() -> dict:
         raise FileNotFoundError(f"Missing {CONSTITUENTS_CSV}")
 
     df_stocks_adj = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
-    df_stocks = _ensure_unadjusted_cache(list(df_stocks_adj.columns))
+    df_stocks, df_vol = _ensure_unadjusted_and_volume_caches(list(df_stocks_adj.columns))
     df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
     bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
     bench_weekly = bench_daily.resample("W-FRI").last().dropna()
@@ -62,6 +73,8 @@ def build_ath_breakouts_payload() -> dict:
     last_dt = df_stocks.index.max()
     m_all = df_stocks.resample("ME").last()
     m_comp = m_all.iloc[:-1] if last_dt.day < 25 else m_all
+    v_all = df_vol.resample("ME").sum()
+    v_comp = v_all.iloc[:-1] if last_dt.day < 25 else v_all
     latest_completed_month = str(m_comp.index[-1].date())[:7]
 
     meta_df = pd.read_csv(CONSTITUENTS_CSV)
@@ -92,6 +105,7 @@ def build_ath_breakouts_payload() -> dict:
         bucket = None
         bo_month = None
         bo_close = None
+        bo_idx = None
         prior_ath = None
         prior_ath_month = None
         consolidation_months = 0
@@ -110,6 +124,7 @@ def build_ath_breakouts_payload() -> dict:
                 bucket = "latest_breakout" if offset == 0 else "recent_breakout"
                 bo_month = str(s_m.index[idx].date())[:7]
                 bo_close = round(c_val, 2)
+                bo_idx = s_m.index[idx]
                 prior_ath = round(p_ath, 2)
                 prior_ath_month = str(prior.index[p_pos].date())[:7]
                 consolidation_months = gap
@@ -123,12 +138,25 @@ def build_ath_breakouts_payload() -> dict:
             pct_diff = (c_val / ath - 1.0) * 100.0 if ath > 0 else -999.0
             if gap >= 6 and -6.0 <= pct_diff <= 0.0:
                 bucket = "near_ath_coil"
+                bo_idx = s_m.index[-1]
                 prior_ath = round(ath, 2)
                 prior_ath_month = str(s_m.index[ath_pos].date())[:7]
                 consolidation_months = gap
 
         if bucket is None or prior_ath is None or prior_ath <= 0:
             continue
+
+        # Monthly Volume Ratio vs trailing 12-month average monthly volume
+        vol_ratio = 1.0
+        if sym in v_comp.columns and bo_idx is not None and bo_idx in v_comp.index:
+            sv = pd.to_numeric(v_comp[sym], errors="coerce").dropna()
+            sv_pos = sv.index.get_loc(bo_idx)
+            if isinstance(sv_pos, int) and sv_pos >= 3:
+                cur_vol = float(sv.iloc[sv_pos])
+                prev_vols = sv.iloc[max(0, sv_pos - 12) : sv_pos]
+                prev_vols = prev_vols[prev_vols > 0]
+                if not prev_vols.empty and float(prev_vols.mean()) > 0:
+                    vol_ratio = round(cur_vol / float(prev_vols.mean()), 2)
 
         counts[bucket] += 1
 
@@ -171,6 +199,8 @@ def build_ath_breakouts_payload() -> dict:
             "consolidationMonths": consolidation_months,
             "currentPrice": cur_price,
             "pctAbovePriorAth": round((cur_price / prior_ath - 1.0) * 100.0, 2),
+            "volumeRatio12m": vol_ratio,
+            "isHighVolume": vol_ratio >= 1.2,
             "weeklyRrgQuadrant": w_quad,
             "monthlyRrgQuadrant": m_quad,
             "isWeeklyCurlUp": w_curl,

@@ -523,19 +523,24 @@ def screen_stage2_stocks(
 def screen_monthly_ath_breakouts(
     bucket: str = "latest_breakout",
     min_consolidation_months: int = 6,
+    min_volume_ratio: float = 1.2,
     rrg_timeframe: str | None = None,
     rrg_quadrants: list[str] | None = None,
     sector: str | None = None,
     limit: int = 50,
 ) -> dict[str, Any]:
-    """Screen Nifty 500 Monthly All-Time High (ATH) Breakouts after >=6M consolidation (Siddharth Bhanushali style)."""
+    """Screen Nifty 500 Monthly All-Time High (ATH) Breakouts after >=6M consolidation & high monthly volume."""
     data = _load_json(ATH_BREAKOUT_PATH)
     rows = data.get("stocks", [])
     if bucket == "all_3m":
         rows = [r for r in rows if r.get("bucket") in ("latest_breakout", "recent_breakout")]
     elif bucket:
         rows = [r for r in rows if r.get("bucket") == bucket]
-    rows = [r for r in rows if int(r.get("consolidationMonths", 0)) >= min_consolidation_months]
+    rows = [
+        r for r in rows
+        if int(r.get("consolidationMonths", 0)) >= min_consolidation_months
+        and float(r.get("volumeRatio12m", 1.0)) >= min_volume_ratio
+    ]
     if rrg_quadrants:
         qset = set(rrg_quadrants)
         q_key = "monthlyRrgQuadrant" if rrg_timeframe == "monthly" else "weeklyRrgQuadrant"

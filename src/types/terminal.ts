@@ -25,6 +25,8 @@ export interface AthBreakoutStockRow {
   consolidationMonths: number;
   currentPrice: number;
   pctAbovePriorAth: number;
+  volumeRatio12m?: number;
+  isHighVolume?: boolean;
   weeklyRrgQuadrant: Quadrant;
   monthlyRrgQuadrant: Quadrant;
   isWeeklyCurlUp: boolean;
