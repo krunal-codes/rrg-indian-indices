@@ -36,8 +36,9 @@ def _classify_stage(
     slope200: float,
     hi52: float,
     lo52: float,
+    prev_stage: str | None = None,
 ) -> str:
-    """Transparent Weinstein Stage 1-4 rule-based classifier."""
+    """Transparent Weinstein Stage 1-4 rule-based classifier with Stage 2 pullback hysteresis."""
     if (
         close > sma200
         and close > sma150
@@ -46,6 +47,9 @@ def _classify_stage(
         and close >= lo52 * 1.25
         and close >= hi52 * 0.75
     ):
+        return "Stage 2"
+    # Stay in Stage 2 during normal pullbacks as long as primary 200-DMA uptrend structure holds
+    if prev_stage == "Stage 2" and close > sma200 and sma50 > sma200 and slope200 > 0.0:
         return "Stage 2"
     if close < sma200 and slope200 < 0.0 and (close < sma50 or sma50 < sma200):
         return "Stage 4"
@@ -103,6 +107,7 @@ def build_stage2_payload() -> dict:
         # Classify trailing window up to 252 days to compute consecutive days in Stage 2
         tail_idx = valid_idx[-252:]
         stages_tail: list[str] = []
+        prev_st: str | None = None
         for dt in tail_idx:
             st = _classify_stage(
                 float(s.loc[dt]),
@@ -112,8 +117,10 @@ def build_stage2_payload() -> dict:
                 float(slope200.loc[dt]),
                 float(hi52.loc[dt]),
                 float(lo52.loc[dt]),
+                prev_stage=prev_st,
             )
             stages_tail.append(st)
+            prev_st = st
 
         cur_stage = stages_tail[-1]
         stage_counts[cur_stage] = stage_counts.get(cur_stage, 0) + 1
@@ -303,6 +310,7 @@ def _analyze_stock_series(
 
     tail_idx = valid_idx[-252:]
     stages_tail: list[str] = []
+    prev_st: str | None = None
     for dt in tail_idx:
         st = _classify_stage(
             float(s.loc[dt]),
@@ -312,8 +320,10 @@ def _analyze_stock_series(
             float(slope200.loc[dt]),
             float(hi52.loc[dt]),
             float(lo52.loc[dt]),
+            prev_stage=prev_st,
         )
         stages_tail.append(st)
+        prev_st = st
 
     cur_stage = stages_tail[-1]
     days_in_s2 = 0
