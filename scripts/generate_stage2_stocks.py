@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Generate Stage 1-4 + Weekly RRG classification for all Nifty 500 constituents."""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+import sys
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from rrg_math import classify_quadrant, compute_rrg_style_series  # noqa: E402
+
+STOCKS_500_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
+INDIA_INDICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "official_daily_prices.csv.gz"
+CONSTITUENTS_CSV = ROOT / "data" / "nifty500_constituents.csv"
+OUT_JSON = ROOT / "src" / "data" / "stage2Stocks.json"
+
+
+def _classify_stage(
+    close: float,
+    sma50: float,
+    sma150: float,
+    sma200: float,
+    slope200: float,
+    hi52: float,
+    lo52: float,
+) -> str:
+    """Transparent Weinstein Stage 1-4 rule-based classifier."""
+    if (
+        close > sma200
+        and close > sma150
+        and sma50 > sma150
+        and slope200 > 0.0
+        and close >= lo52 * 1.25
+        and close >= hi52 * 0.75
+    ):
+        return "Stage 2"
+    if close < sma200 and slope200 < 0.0 and (close < sma50 or sma50 < sma200):
+        return "Stage 4"
+    if (close < sma50 and close >= sma200 * 0.96) or (close >= sma200 and slope200 <= 0.15 and close < hi52 * 0.92):
+        return "Stage 3"
+    return "Stage 1"
+
+
+def build_stage2_payload() -> dict:
+    if not STOCKS_500_CACHE.exists():
+        raise FileNotFoundError(f"Missing {STOCKS_500_CACHE}")
+    if not INDIA_INDICES_CACHE.exists():
+        raise FileNotFoundError(f"Missing {INDIA_INDICES_CACHE}")
+    if not CONSTITUENTS_CSV.exists():
+        raise FileNotFoundError(f"Missing {CONSTITUENTS_CSV}")
+
+    df_stocks = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+    df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
+    bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
+    bench_weekly = bench_daily.resample("W-FRI").last().dropna()
+
+    meta_df = pd.read_csv(CONSTITUENTS_CSV)
+    meta_map: dict[str, dict[str, str]] = {}
+    for _, r in meta_df.iterrows():
+        sym = str(r.get("Symbol", "")).strip()
+        if not sym:
+            continue
+        meta_map[sym] = {
+            "name": str(r.get("Company Name", sym)).strip(),
+            "sector": str(r.get("Industry", "Other")).strip(),
+            "subIndustry": str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or r.get("Industry", "Other")).strip(),
+        }
+
+    stocks_out: list[dict] = []
+    stage_counts = {"Stage 1": 0, "Stage 2": 0, "Stage 3": 0, "Stage 4": 0}
+    latest_date = ""
+
+    for sym in df_stocks.columns:
+        s = pd.to_numeric(df_stocks[sym], errors="coerce").dropna()
+        if len(s) < 252:
+            continue
+        sma50 = s.rolling(50).mean()
+        sma150 = s.rolling(150).mean()
+        sma200 = s.rolling(200).mean()
+        slope200 = (sma200 / sma200.shift(20) - 1.0) * 100.0
+        hi52 = s.rolling(252, min_periods=200).max()
+        lo52 = s.rolling(252, min_periods=200).min()
+
+        valid_idx = s.index[sma200.notna() & slope200.notna() & hi52.notna() & lo52.notna()]
+        if len(valid_idx) == 0:
+            continue
+
+        # Classify trailing window up to 252 days to compute consecutive days in Stage 2
+        tail_idx = valid_idx[-252:]
+        stages_tail: list[str] = []
+        for dt in tail_idx:
+            st = _classify_stage(
+                float(s.loc[dt]),
+                float(sma50.loc[dt]),
+                float(sma150.loc[dt]),
+                float(sma200.loc[dt]),
+                float(slope200.loc[dt]),
+                float(hi52.loc[dt]),
+                float(lo52.loc[dt]),
+            )
+            stages_tail.append(st)
+
+        cur_stage = stages_tail[-1]
+        stage_counts[cur_stage] = stage_counts.get(cur_stage, 0) + 1
+        days_in_s2 = 0
+        if cur_stage == "Stage 2":
+            for st in reversed(stages_tail):
+                if st == "Stage 2":
+                    days_in_s2 += 1
+                else:
+                    break
+
+        last_dt = tail_idx[-1]
+        dt_str = str(pd.Timestamp(last_dt).date())
+        if dt_str > latest_date:
+            latest_date = dt_str
+
+        c_now = float(s.iloc[-1])
+        c_prev = float(s.iloc[-2]) if len(s) >= 2 else c_now
+        c_1m = float(s.iloc[-22]) if len(s) >= 22 else c_now
+        s200_now = float(sma200.iloc[-1])
+        hi_now = float(hi52.iloc[-1])
+
+        # Weekly RRG vs Nifty 50
+        s_weekly = s.resample("W-FRI").last().dropna()
+        rs_r_s, rs_m_s, _ = compute_rrg_style_series(s_weekly, bench_weekly)
+        quad = "Lagging"
+        prev_quad = "Lagging"
+        rs_ratio = 100.0
+        rs_mom = 100.0
+        conv_r = 0.0
+        if not rs_r_s.empty and not rs_m_s.empty:
+            rs_ratio = round(float(rs_r_s.iloc[-1]), 2)
+            rs_mom = round(float(rs_m_s.iloc[-1]), 2)
+            quad = classify_quadrant(rs_ratio, rs_mom)
+            if len(rs_r_s) >= 2 and len(rs_m_s) >= 2:
+                prev_quad = classify_quadrant(
+                    float(rs_r_s.iloc[-2]),
+                    float(rs_m_s.iloc[-2]),
+                )
+            else:
+                prev_quad = quad
+            conv_r = round(math.hypot(rs_ratio - 100.0, rs_mom - 100.0), 2)
+
+        clean_sym = str(sym).replace(".NS", "").strip()
+        info = meta_map.get(clean_sym, {"name": clean_sym, "sector": "Other", "subIndustry": "Other"})
+        stocks_out.append({
+            "symbol": clean_sym,
+            "name": info["name"],
+            "sector": info["sector"],
+            "subIndustry": info["subIndustry"],
+            "stage": cur_stage,
+            "daysInStage2": days_in_s2,
+            "price": round(c_now, 2),
+            "change1dPct": round((c_now / c_prev - 1.0) * 100.0, 2) if c_prev > 0 else 0.0,
+            "ret1mPct": round((c_now / c_1m - 1.0) * 100.0, 2) if c_1m > 0 else 0.0,
+            "dist200Pct": round((c_now / s200_now - 1.0) * 100.0, 2) if s200_now > 0 else 0.0,
+            "slope200Pct": round(float(slope200.iloc[-1]), 2),
+            "dd52Pct": round((c_now / hi_now - 1.0) * 100.0, 2) if hi_now > 0 else 0.0,
+            "rrgQuadrant": quad,
+            "prevRrgQuadrant": prev_quad,
+            "isCurlUp": prev_quad == "Lagging" and quad == "Improving",
+            "rsRatio": rs_ratio,
+            "rsMomentum": rs_mom,
+            "convictionRadius": conv_r,
+        })
+
+    stocks_out.sort(key=lambda x: (0 if x["stage"] == "Stage 2" else 1, x["daysInStage2"] if x["stage"] == "Stage 2" else 9999, -x["rsMomentum"]))
+    return {
+        "asOfDate": latest_date,
+        "universe": "Nifty 500",
+        "benchmark": "NIFTY_50",
+        "totalStocks": len(stocks_out),
+        "stageCounts": stage_counts,
+        "stocks": stocks_out,
+    }
+
+
+def main() -> None:
+    payload = build_stage2_payload()
+    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_JSON.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    print(f"Wrote {OUT_JSON} ({payload['totalStocks']} stocks, counts={payload['stageCounts']}, asOf={payload['asOfDate']})")
+
+
+if __name__ == "__main__":
+    main()

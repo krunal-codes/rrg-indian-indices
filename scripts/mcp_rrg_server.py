@@ -38,6 +38,7 @@ from rrg_math import classify_quadrant  # noqa: E402
 
 TERMINAL_PATH = ROOT / "src" / "data" / "terminalIntelligence.json"
 RISK_REGIME_PATH = ROOT / "src" / "data" / "riskRegimeData.json"
+STAGE2_PATH = ROOT / "src" / "data" / "stage2Stocks.json"
 INDIA_BOOTSTRAP_PATH = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
 WORLD_BOOTSTRAP_PATH = ROOT / "src" / "data" / "worldIndicesBootstrap.json"
 
@@ -480,6 +481,40 @@ def screen_world_rrg(
         "asOfDate": boot.get("asOfDate"),
         "count": len(rows),
         "instruments": rows,
+    }
+
+
+@mcp.tool()
+def screen_stage2_stocks(
+    stage: str = "Stage 2",
+    rrg_quadrants: list[str] | None = None,
+    sector: str | None = None,
+    max_days_in_stage2: int | None = None,
+    curl_up_only: bool = False,
+    limit: int = 50,
+) -> dict[str, Any]:
+    """Screen Nifty 500 stocks by Weinstein Stage (Stage 1..4) intersected with Weekly RRG quadrant & Curl-Up."""
+    data = _load_json(STAGE2_PATH)
+    rows = data.get("stocks", [])
+    if stage:
+        rows = [r for r in rows if r.get("stage") == stage]
+    if rrg_quadrants:
+        qset = set(rrg_quadrants)
+        rows = [r for r in rows if r.get("rrgQuadrant") in qset]
+    if sector:
+        sec_low = sector.strip().lower()
+        rows = [r for r in rows if sec_low in str(r.get("sector", "")).lower()]
+    if max_days_in_stage2 is not None:
+        rows = [r for r in rows if int(r.get("daysInStage2", 9999)) <= max_days_in_stage2]
+    if curl_up_only:
+        rows = [r for r in rows if r.get("isCurlUp")]
+    capped = rows[:max(1, min(limit, 200))]
+    return {
+        "asOfDate": data.get("asOfDate"),
+        "stageFilter": stage,
+        "stageCounts": data.get("stageCounts", {}),
+        "matchedCount": len(rows),
+        "stocks": capped,
     }
 
 

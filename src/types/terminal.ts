@@ -5,8 +5,41 @@ export type TerminalModule =
   | 'risk-regime'
   | 'world'
   | 'nifty500-phase'
+  | 'stage2'
   | 'macro-flows'
   | 'market-risk';
+
+export type WeinsteinStage = 'Stage 1' | 'Stage 2' | 'Stage 3' | 'Stage 4';
+
+export interface Stage2StockRow {
+  symbol: string;
+  name: string;
+  sector: string;
+  subIndustry: string;
+  stage: WeinsteinStage;
+  daysInStage2: number;
+  price: number;
+  change1dPct: number;
+  ret1mPct: number;
+  dist200Pct: number;
+  slope200Pct: number;
+  dd52Pct: number;
+  rrgQuadrant: Quadrant;
+  prevRrgQuadrant: Quadrant;
+  isCurlUp: boolean;
+  rsRatio: number;
+  rsMomentum: number;
+  convictionRadius: number;
+}
+
+export interface Stage2StocksPayload {
+  asOfDate: string;
+  universe: string;
+  benchmark: string;
+  totalStocks: number;
+  stageCounts: Record<WeinsteinStage, number>;
+  stocks: Stage2StockRow[];
+}
 
 export type MarketPhaseName =
   | 'Trending Market'
