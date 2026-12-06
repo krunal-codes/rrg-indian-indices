@@ -70,6 +70,17 @@ const STAGE_ORDER: MarketPhaseName[] = [
 ];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FULL_MONTH_NUM: Record<string, string> = {
+  January: '01', February: '02', March: '03', April: '04', May: '05', June: '06',
+  July: '07', August: '08', September: '09', October: '10', November: '11', December: '12',
+};
+
+function formatCroreSigned(v: number): string {
+  const abs = Math.abs(v);
+  const sign = v >= 0 ? '+' : '−';
+  if (abs >= 10000) return `${sign}₹${(abs / 1000).toFixed(1)}k`;
+  return `${sign}₹${Math.round(abs).toLocaleString('en-IN')}`;
+}
 
 function formatFullDate(isoDate: string): string {
   const [y, m, d] = isoDate.split('-');
@@ -247,6 +258,46 @@ export const Nifty500PhaseView: React.FC<{
   const yB20 = toYB(20);
   const yB50 = toYB(50);
   const yB80 = toYB(80);
+
+  // Synchronized Monthly Combined Net FPI + DII Cash Equity Flow (Jan 2025 – Dec 2026)
+  const monthlyCashRows = intel.institutionalFlows?.monthlyCashComparison ?? [];
+  const flowByYm = new Map<string, (typeof monthlyCashRows)[number]>();
+  for (const row of monthlyCashRows) {
+    const [mName, yr] = row.month.split(' ');
+    const mm = FULL_MONTH_NUM[mName];
+    if (mm && yr) flowByYm.set(`${yr}-${mm}`, row);
+  }
+  const monthSpans: Array<{
+    ym: string;
+    startIdx: number;
+    endIdx: number;
+    row: (typeof monthlyCashRows)[number];
+  }> = [];
+  if (flowByYm.size > 0) {
+    let curYm = '';
+    let startIdx = 0;
+    for (let i = 0; i < visiblePoints.length; i++) {
+      const ym = visiblePoints[i].date.slice(0, 7);
+      if (ym !== curYm) {
+        if (curYm && flowByYm.has(curYm)) {
+          monthSpans.push({ ym: curYm, startIdx, endIdx: i - 1, row: flowByYm.get(curYm)! });
+        }
+        curYm = ym;
+        startIdx = i;
+      }
+    }
+    if (curYm && flowByYm.has(curYm)) {
+      monthSpans.push({ ym: curYm, startIdx, endIdx: visiblePoints.length - 1, row: flowByYm.get(curYm)! });
+    }
+  }
+  const activeYm = (activePt ?? visiblePoints[visiblePoints.length - 1]).date.slice(0, 7);
+  const activeFlow = flowByYm.get(activeYm) ?? monthSpans.at(-1)?.row ?? null;
+  const hf = 160;
+  const padF = { top: 14, right: pad.right, bottom: 26, left: pad.left };
+  const phF = hf - padF.top - padF.bottom;
+  const maxAbsFlow = Math.max(5000, ...monthSpans.map((m) => Math.abs(m.row.combinedNetCr)));
+  const zeroYF = padF.top + phF / 2;
+  const toYF = (v: number) => zeroYF - (v / maxAbsFlow) * (phF / 2);
 
   return (
     <div className="terminal-page">
@@ -676,6 +727,131 @@ export const Nifty500PhaseView: React.FC<{
                     y={padB.top}
                     width={pw}
                     height={phB}
+                    fill="transparent"
+                    style={{ cursor: 'crosshair' }}
+                    onMouseMove={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                      const idx = Math.round(relX * (visiblePoints.length - 1));
+                      setHoverIdx(idx);
+                    }}
+                  />
+                </svg>
+              </div>
+            )}
+
+            {/* 3. Synchronized Combined Net FPI + DII Cash Equity Flow (Monthly) */}
+            {monthSpans.length > 0 && (
+              <div className="phase-synced-flows" style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border-subtle)' }}>
+                <div className="risk-breadth-head" style={{ marginBottom: 6, flexWrap: 'wrap', gap: 8 }}>
+                  <div>
+                    <strong style={{ fontSize: 13.5 }}>Combined Net Cash Equity Flow: FPI + DII (Synced Monthly)</strong>
+                    <span className="terminal-subtitle" style={{ marginLeft: 8 }}>
+                      {activeFlow ? `${activeFlow.month}${activeFlow.isPartial ? ' (MTD)' : ''}` : 'Excludes F&O & Debt'}
+                    </span>
+                  </div>
+                  <div className="risk-breadth-readout" style={{ flexWrap: 'wrap' }}>
+                    {activeFlow ? (
+                      <>
+                        <span className="terminal-subtitle">
+                          FPI:{' '}
+                          <strong className={activeFlow.fiiNetCr >= 0 ? 'pos-text' : 'neg-text'}>
+                            {formatCroreSigned(activeFlow.fiiNetCr)} Cr
+                          </strong>
+                        </span>
+                        <span className="terminal-subtitle">
+                          DII:{' '}
+                          <strong className={activeFlow.diiNetCr >= 0 ? 'pos-text' : 'neg-text'}>
+                            {formatCroreSigned(activeFlow.diiNetCr)} Cr
+                          </strong>
+                        </span>
+                        <strong style={{ fontSize: 13.5 }} className={activeFlow.combinedNetCr >= 0 ? 'pos-text' : 'neg-text'}>
+                          Net: {formatCroreSigned(activeFlow.combinedNetCr)} Cr
+                        </strong>
+                        <span className={`quadrant-badge ${activeFlow.combinedNetCr >= 0 ? 'badge-leading' : 'badge-lagging'}`}>
+                          {activeFlow.combinedNetCr >= 0 ? 'Net Addition' : 'Net Removal'}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="terminal-subtitle">Flow history starts Jan 2025</span>
+                    )}
+                  </div>
+                </div>
+
+                <svg
+                  viewBox={`0 0 ${w} ${hf}`}
+                  className="breadth-svg"
+                  style={{ maxHeight: 'none', height: 'auto' }}
+                  role="img"
+                  aria-label={`Synchronized combined net FPI plus DII cash equity flows over ${range}`}
+                  onMouseLeave={() => setHoverIdx(null)}
+                >
+                  <line x1={padF.left} x2={w - padF.right} y1={padF.top} y2={padF.top} stroke="var(--border-subtle)" strokeDasharray="3 3" />
+                  <line x1={padF.left} x2={w - padF.right} y1={zeroYF} y2={zeroYF} stroke="var(--chart-axis)" strokeWidth={1.1} />
+                  <line x1={padF.left} x2={w - padF.right} y1={padF.top + phF} y2={padF.top + phF} stroke="var(--border-subtle)" strokeDasharray="3 3" />
+
+                  <text x={padF.left - 8} y={padF.top + 4} textAnchor="end" fontSize="10" fill="#059669">
+                    {formatCroreSigned(maxAbsFlow)}
+                  </text>
+                  <text x={padF.left - 8} y={zeroYF + 3.5} textAnchor="end" fontSize="10" fill="#64748b">
+                    0
+                  </text>
+                  <text x={padF.left - 8} y={padF.top + phF + 3} textAnchor="end" fontSize="10" fill="#dc2626">
+                    {formatCroreSigned(-maxAbsFlow)}
+                  </text>
+
+                  {monthSpans[0].startIdx > 10 && (
+                    <text x={padF.left + 10} y={zeroYF - 8} fontSize="10.5" fill="var(--text-muted)">
+                      Combined Cash FPI + DII monthly history starts Jan 2025
+                    </text>
+                  )}
+
+                  {monthSpans.map((sp) => {
+                    const x1 = toX(sp.startIdx);
+                    const x2 = toX(sp.endIdx);
+                    const bw = Math.max(4, x2 - x1 - 2);
+                    const bx = x1 + 1;
+                    const yVal = toYF(sp.row.combinedNetCr);
+                    const isPos = sp.row.combinedNetCr >= 0;
+                    const isHoveredMonth = sp.ym === activeYm && activePt !== null;
+                    return (
+                      <rect
+                        key={sp.ym}
+                        x={bx}
+                        y={Math.min(zeroYF, yVal)}
+                        width={bw}
+                        height={Math.max(2, Math.abs(yVal - zeroYF))}
+                        rx={2}
+                        fill={isPos ? '#10b981' : '#ef4444'}
+                        fillOpacity={isHoveredMonth ? 1 : 0.82}
+                        stroke={isHoveredMonth ? 'var(--text-primary)' : 'none'}
+                        strokeWidth={isHoveredMonth ? 1 : 0}
+                      >
+                        <title>{`${sp.row.month}${sp.row.isPartial ? ' (MTD)' : ''}\nFPI Net: ${formatCroreSigned(sp.row.fiiNetCr)} Cr\nDII Net: ${formatCroreSigned(sp.row.diiNetCr)} Cr\nCombined (FPI + DII): ${formatCroreSigned(sp.row.combinedNetCr)} Cr`}</title>
+                      </rect>
+                    );
+                  })}
+
+                  {/* Shared X-Axis Ticks */}
+                  {xTicks.map((t) => (
+                    <g key={`fx-${t.idx}-${t.label}`}>
+                      <line x1={toX(t.idx)} x2={toX(t.idx)} y1={padF.top + phF} y2={padF.top + phF + 4} stroke="#94a3b8" />
+                      <text x={toX(t.idx)} y={hf - 6} textAnchor="middle" fontSize="10.5" fill="#64748b">
+                        {t.label}
+                      </text>
+                    </g>
+                  ))}
+
+                  {/* Synced Hover Crosshair */}
+                  {activePt && (
+                    <line x1={activeX} x2={activeX} y1={padF.top} y2={padF.top + phF} stroke="#64748b" strokeDasharray="3 3" pointerEvents="none" />
+                  )}
+
+                  <rect
+                    x={padF.left}
+                    y={padF.top}
+                    width={pw}
+                    height={phF}
                     fill="transparent"
                     style={{ cursor: 'crosshair' }}
                     onMouseMove={(e) => {
