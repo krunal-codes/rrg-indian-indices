@@ -153,7 +153,7 @@ export const AthBreakoutView: React.FC = () => {
           <div>
             <h1 className="rrg-title">Monthly All-Time High (ATH) Breakout Screener</h1>
             <p className="terminal-subtitle">
-              Siddharth Bhanushali-style monthly breakout scan across Nifty 500 ({payload.historyStartMonth} → {payload.latestCompletedMonth}): flags stocks breaking a multi-month/multi-year ATH close after ≥6 months of consolidation.
+              Siddharth Bhanushali-style monthly breakout scan across Nifty Total Market &amp; liquid NSE equities ({payload.historyStartMonth} → {payload.latestCompletedMonth}): flags stocks breaking a multi-month/multi-year ATH close after ≥6 months of consolidation.
             </p>
           </div>
           <button type="button" className="watchlist-chip" onClick={handleExportCsv}>

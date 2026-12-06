@@ -15,6 +15,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from rrg_math import classify_quadrant, compute_rrg_style_series  # noqa: E402
 
+EXPANDED_ADJ_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nse_expanded_adj_daily.csv.gz"
+EXPANDED_UNADJ_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nse_expanded_unadj_daily.csv.gz"
+EXPANDED_VOL_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nse_expanded_vol_daily.csv.gz"
+EXPANDED_CONSTITUENTS_CSV = ROOT / "data" / "nse_expanded_constituents.csv"
 STOCKS_500_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
 STOCKS_500_UNADJ_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_unadj_daily.csv.gz"
 STOCKS_500_VOL_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_volume_daily.csv.gz"
@@ -56,15 +60,22 @@ def _ensure_unadjusted_and_volume_caches(symbols: list[str], start: str = "2015-
 
 
 def build_ath_breakouts_payload() -> dict:
-    if not STOCKS_500_CACHE.exists():
-        raise FileNotFoundError(f"Missing {STOCKS_500_CACHE}")
+    use_expanded = EXPANDED_ADJ_CACHE.exists() and EXPANDED_UNADJ_CACHE.exists() and EXPANDED_VOL_CACHE.exists()
+    adj_path = EXPANDED_ADJ_CACHE if use_expanded else STOCKS_500_CACHE
+    meta_csv = EXPANDED_CONSTITUENTS_CSV if EXPANDED_CONSTITUENTS_CSV.exists() else CONSTITUENTS_CSV
+    if not adj_path.exists():
+        raise FileNotFoundError(f"Missing {adj_path}")
     if not INDIA_INDICES_CACHE.exists():
         raise FileNotFoundError(f"Missing {INDIA_INDICES_CACHE}")
-    if not CONSTITUENTS_CSV.exists():
-        raise FileNotFoundError(f"Missing {CONSTITUENTS_CSV}")
+    if not meta_csv.exists():
+        raise FileNotFoundError(f"Missing {meta_csv}")
 
-    df_stocks_adj = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
-    df_stocks, df_vol = _ensure_unadjusted_and_volume_caches(list(df_stocks_adj.columns))
+    df_stocks_adj = pd.read_csv(adj_path, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+    if use_expanded:
+        df_stocks = pd.read_csv(EXPANDED_UNADJ_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+        df_vol = pd.read_csv(EXPANDED_VOL_CACHE, parse_dates=["Date"], index_col="Date").sort_index().fillna(0.0)
+    else:
+        df_stocks, df_vol = _ensure_unadjusted_and_volume_caches(list(df_stocks_adj.columns))
     df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
     bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
     bench_weekly = bench_daily.resample("W-FRI").last().dropna()
@@ -77,7 +88,7 @@ def build_ath_breakouts_payload() -> dict:
     v_comp = v_all.iloc[:-1] if last_dt.day < 25 else v_all
     latest_completed_month = str(m_comp.index[-1].date())[:7]
 
-    meta_df = pd.read_csv(CONSTITUENTS_CSV)
+    meta_df = pd.read_csv(meta_csv)
     meta_map: dict[str, dict[str, str]] = {}
     for _, r in meta_df.iterrows():
         sym = str(r.get("Symbol", "")).strip()

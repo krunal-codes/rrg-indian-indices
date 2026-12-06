@@ -180,9 +180,9 @@ export const Stage2View: React.FC = () => {
       <div className="terminal-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">Nifty 500 Stage 2 Screener (Weinstein Stage + Weekly RRG)</h1>
+            <h1 className="rrg-title">NSE Stage 2 Screener (Weinstein Stage + Weekly RRG)</h1>
             <p className="terminal-subtitle">
-              Separates absolute trend structure (Stage 1–4) from RRG rotation so you only pick uptrending stocks rotating into Improving / Leading. Data through <strong>{payload.asOfDate}</strong> ({payload.totalStocks} stocks).
+              Separates absolute trend structure (Stage 1–4) from RRG rotation across Nifty Total Market &amp; liquid NSE equities. Data through <strong>{payload.asOfDate}</strong> ({payload.totalStocks} stocks).
             </p>
           </div>
           <button type="button" className="watchlist-chip" onClick={handleExportCsv}>
@@ -253,7 +253,7 @@ export const Stage2View: React.FC = () => {
                   }}
                 >
                   <X size={13} />
-                  <span>Back to Nifty 500</span>
+                  <span>Back to All ({defaultPayload.totalStocks})</span>
                 </button>
               )}
             </div>

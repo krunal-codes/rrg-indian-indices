@@ -20,6 +20,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from rrg_math import classify_quadrant, compute_rrg_style_series  # noqa: E402
 
+EXPANDED_ADJ_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nse_expanded_adj_daily.csv.gz"
+EXPANDED_CONSTITUENTS_CSV = ROOT / "data" / "nse_expanded_constituents.csv"
 STOCKS_500_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "nifty500_stocks_daily.csv.gz"
 INDIA_INDICES_CACHE = ROOT / "rrg-indian-indices" / "data" / "processed" / "official_daily_prices.csv.gz"
 CONSTITUENTS_CSV = ROOT / "data" / "nifty500_constituents.csv"
@@ -53,19 +55,21 @@ def _classify_stage(
 
 
 def build_stage2_payload() -> dict:
-    if not STOCKS_500_CACHE.exists():
-        raise FileNotFoundError(f"Missing {STOCKS_500_CACHE}")
+    stocks_cache = EXPANDED_ADJ_CACHE if EXPANDED_ADJ_CACHE.exists() else STOCKS_500_CACHE
+    meta_csv = EXPANDED_CONSTITUENTS_CSV if EXPANDED_CONSTITUENTS_CSV.exists() else CONSTITUENTS_CSV
+    if not stocks_cache.exists():
+        raise FileNotFoundError(f"Missing {stocks_cache}")
     if not INDIA_INDICES_CACHE.exists():
         raise FileNotFoundError(f"Missing {INDIA_INDICES_CACHE}")
-    if not CONSTITUENTS_CSV.exists():
-        raise FileNotFoundError(f"Missing {CONSTITUENTS_CSV}")
+    if not meta_csv.exists():
+        raise FileNotFoundError(f"Missing {meta_csv}")
 
-    df_stocks = pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+    df_stocks = pd.read_csv(stocks_cache, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
     df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
     bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
     bench_weekly = bench_daily.resample("W-FRI").last().dropna()
 
-    meta_df = pd.read_csv(CONSTITUENTS_CSV)
+    meta_df = pd.read_csv(meta_csv)
     meta_map: dict[str, dict[str, str]] = {}
     for _, r in meta_df.iterrows():
         sym = str(r.get("Symbol", "")).strip()
@@ -235,34 +239,43 @@ def build_stage2_payload() -> dict:
     }
 
 
-def extract_symbols_from_screener_url(url: str) -> list[str]:
-    """Fetch a public Screener.in screen URL and extract NSE/BSE company symbols."""
+def extract_symbols_from_screener_url(url: str, max_pages: int = 20) -> list[str]:
+    """Fetch all pages of a public Screener.in screen URL and extract NSE/BSE company symbols."""
     clean_url = (url or "").strip()
     if not clean_url.startswith("https://www.screener.in/"):
         raise ValueError("URL must start with https://www.screener.in/")
-    r = requests.get(
-        clean_url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-            )
-        },
-        timeout=15,
-    )
-    if r.status_code != 200:
-        raise RuntimeError(f"Screener.in returned HTTP {r.status_code} (make sure the screen is public)")
-    soup = BeautifulSoup(r.text, "html.parser")
+    base_url = clean_url.split("?")[0]
+    hdrs = {
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        )
+    }
     syms: list[str] = []
     seen: set[str] = set()
-    for a in soup.select("table.data-table a[href*='/company/']"):
-        href = str(a.get("href") or "")
-        m = re.search(r"/company/([^/]+)/", href)
-        if m:
-            sym = m.group(1).strip().upper()
-            if sym and sym not in seen:
-                seen.add(sym)
-                syms.append(sym)
+    for page in range(1, max_pages + 1):
+        page_url = f"{base_url}?page={page}"
+        r = requests.get(page_url, headers=hdrs, timeout=15)
+        if r.status_code != 200:
+            if page == 1:
+                raise RuntimeError(f"Screener.in returned HTTP {r.status_code} (make sure the screen is public)")
+            break
+        soup = BeautifulSoup(r.text, "html.parser")
+        new_on_page = 0
+        for a in soup.select("table.data-table a[href*='/company/']"):
+            href = str(a.get("href") or "")
+            m = re.search(r"/company/([^/]+)/", href)
+            if m:
+                sym = m.group(1).strip().upper()
+                if sym and sym not in seen:
+                    seen.add(sym)
+                    syms.append(sym)
+                    new_on_page += 1
+        if new_on_page == 0:
+            break
+        has_next = any("next" in (a.get_text(strip=True).lower()) for a in soup.select(".pagination a, a[href*='page=']"))
+        if not has_next:
+            break
     return syms
 
 
@@ -419,57 +432,81 @@ def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str |
         if sym and sym not in seen:
             seen.add(sym)
             clean_syms.append(sym)
-    clean_syms = clean_syms[:60]
+    clean_syms = clean_syms[:500]
     if not clean_syms:
         raise ValueError("Provide at least one NSE symbol or a valid public Screener.in screen URL.")
 
-    df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
-    bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
-    bench_weekly = bench_daily.resample("W-FRI").last().dropna()
-
-    meta_map: dict[str, dict[str, str]] = {}
-    if CONSTITUENTS_CSV.exists():
-        meta_df = pd.read_csv(CONSTITUENTS_CSV)
-        for _, r in meta_df.iterrows():
-            sym = str(r.get("Symbol", "")).strip().upper()
-            if sym:
-                meta_map[sym] = {
-                    "name": str(r.get("Company Name", sym)).strip(),
-                    "sector": str(r.get("Industry", "Custom")).strip(),
-                    "subIndustry": str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or "Custom").strip(),
-                }
-
-    tickers = [f"{s}.NS" for s in clean_syms]
-    raw_dl = yf.download(tickers, period="3y", auto_adjust=False, progress=False, threads=True)
-    if raw_dl.empty:
-        raise RuntimeError("No price data returned from Yahoo Finance for those symbols.")
-
-    if isinstance(raw_dl.columns, pd.MultiIndex):
-        adj_df = raw_dl["Adj Close"]
-        close_df = raw_dl["Close"]
-    else:
-        t0 = tickers[0]
-        adj_df = raw_dl[["Adj Close"]].rename(columns={"Adj Close": t0})
-        close_df = raw_dl[["Close"]].rename(columns={"Close": t0})
+    # Fast path: serve any symbols already in local stage2Stocks.json without hitting yfinance
+    cached_by_sym: dict[str, dict] = {}
+    if OUT_JSON.exists():
+        try:
+            cached_payload = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+            for row in cached_payload.get("stocks", []):
+                cached_by_sym[str(row.get("symbol", "")).upper()] = row
+        except Exception:
+            pass
 
     results: list[dict] = []
+    to_fetch: list[str] = []
+    for sym in clean_syms:
+        if sym in cached_by_sym:
+            results.append(cached_by_sym[sym])
+        else:
+            to_fetch.append(sym)
+
     missing: list[str] = []
     stage_counts = {"Stage 1": 0, "Stage 2": 0, "Stage 3": 0, "Stage 4": 0}
-    latest_date = ""
-    for sym in clean_syms:
-        t = f"{sym}.NS"
-        if t not in adj_df.columns:
-            missing.append(sym)
-            continue
-        info = meta_map.get(sym, {"name": sym, "sector": "Custom / Screener.in", "subIndustry": "Custom"})
-        row = _analyze_stock_series(sym, adj_df[t], bench_weekly, info, s_unadj=close_df[t] if t in close_df.columns else None)
-        if not row:
-            missing.append(sym)
-            continue
-        if row["asOfDate"] > latest_date:
-            latest_date = row["asOfDate"]
-        stage_counts[row["stage"]] = stage_counts.get(row["stage"], 0) + 1
-        results.append(row)
+    latest_date = str(cached_payload.get("asOfDate", "")) if OUT_JSON.exists() else ""
+
+    if to_fetch:
+        df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
+        bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
+        bench_weekly = bench_daily.resample("W-FRI").last().dropna()
+
+        meta_map: dict[str, dict[str, str]] = {}
+        if CONSTITUENTS_CSV.exists():
+            meta_df = pd.read_csv(CONSTITUENTS_CSV)
+            for _, r in meta_df.iterrows():
+                sym = str(r.get("Symbol", "")).strip().upper()
+                if sym:
+                    meta_map[sym] = {
+                        "name": str(r.get("Company Name", sym)).strip(),
+                        "sector": str(r.get("Industry", "Custom")).strip(),
+                        "subIndustry": str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or "Custom").strip(),
+                    }
+
+        for i in range(0, len(to_fetch), 100):
+            batch_syms = to_fetch[i : i + 100]
+            ticker_map = {sym: (f"{sym}.BO" if sym.isdigit() else f"{sym}.NS") for sym in batch_syms}
+            tickers = list(ticker_map.values())
+            raw_dl = yf.download(tickers, period="3y", auto_adjust=False, progress=False, threads=True)
+            if raw_dl.empty:
+                missing.extend(batch_syms)
+                continue
+            if isinstance(raw_dl.columns, pd.MultiIndex):
+                adj_df = raw_dl["Adj Close"]
+                close_df = raw_dl["Close"]
+            else:
+                t0 = tickers[0]
+                adj_df = raw_dl[["Adj Close"]].rename(columns={"Adj Close": t0})
+                close_df = raw_dl[["Close"]].rename(columns={"Close": t0})
+
+            for sym in batch_syms:
+                t = ticker_map[sym]
+                if t not in adj_df.columns:
+                    missing.append(sym)
+                    continue
+                info = meta_map.get(sym, {"name": sym, "sector": "Custom / Screener.in", "subIndustry": "Custom"})
+                row = _analyze_stock_series(sym, adj_df[t], bench_weekly, info, s_unadj=close_df[t] if t in close_df.columns else None)
+                if not row:
+                    missing.append(sym)
+                    continue
+                if row["asOfDate"] > latest_date:
+                    latest_date = row["asOfDate"]
+                results.append(row)
+
+    for r in results:
+        stage_counts[r["stage"]] = stage_counts.get(r["stage"], 0) + 1
 
     results.sort(key=lambda x: (0 if x["isCleanStage2"] else 1 if x["stage"] == "Stage 2" else 2, x["daysInStage2"] if x["stage"] == "Stage 2" else 9999, -x["rsMomentum"]))
     return {
