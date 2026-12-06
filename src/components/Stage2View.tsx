@@ -1,10 +1,10 @@
-import React, { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, Download, Search } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Download, Search, Sparkles, Upload, X } from 'lucide-react';
 import stage2Raw from '../data/stage2Stocks.json';
 import type { Quadrant } from '../types/rrg';
 import type { Stage2StockRow, Stage2StocksPayload, WeinsteinStage } from '../types/terminal';
 
-const payload = stage2Raw as Stage2StocksPayload;
+const defaultPayload = stage2Raw as Stage2StocksPayload;
 
 type RrgFilter = 'All' | Quadrant | 'Curl-Up';
 type SortKey = 'daysInStage2' | 'smoothnessR2' | 'dist200Pct' | 'dd52Pct' | 'ret1mPct' | 'rsRatio' | 'rsMomentum' | 'convictionRadius';
@@ -24,6 +24,14 @@ const QUAD_BADGE_CLASS: Record<Quadrant, string> = {
 };
 
 export const Stage2View: React.FC = () => {
+  const [customPayload, setCustomPayload] = useState<Stage2StocksPayload | null>(null);
+  const [customInput, setCustomInput] = useState<string>('');
+  const [isCheckingCustom, setIsCheckingCustom] = useState<boolean>(false);
+  const [customError, setCustomError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const payload = customPayload ?? defaultPayload;
+
   const [stageTab, setStageTab] = useState<WeinsteinStage>('Stage 2');
   const [rrgFilter, setRrgFilter] = useState<RrgFilter>('All');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
@@ -33,13 +41,79 @@ export const Stage2View: React.FC = () => {
   const [sortKey, setSortKey] = useState<SortKey>('daysInStage2');
   const [sortAsc, setSortAsc] = useState<boolean>(true);
 
+  const runCustomCheck = async (syms: string[], screenerUrl?: string) => {
+    setIsCheckingCustom(true);
+    setCustomError(null);
+    try {
+      const res = await fetch('/api/india/check-custom-stocks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ symbols: syms, screenerUrl }),
+      });
+      const body = await res.json();
+      if (!res.ok || !body.ok) {
+        throw new Error(body.error || `HTTP ${res.status}`);
+      }
+      setCustomPayload(body.payload as Stage2StocksPayload);
+      setSectorFilter('ALL');
+      setCleanOnly(false);
+    } catch (err) {
+      setCustomError(err instanceof Error ? err.message : 'Failed to check custom stocks');
+    } finally {
+      setIsCheckingCustom(false);
+    }
+  };
+
+  const handleCheckCustomSubmit = () => {
+    const trimmed = customInput.trim();
+    if (!trimmed) return;
+    if (trimmed.startsWith('https://www.screener.in/')) {
+      void runCustomCheck([], trimmed);
+    } else {
+      const syms = trimmed
+        .split(/[\s,;]+/)
+        .map((s) => s.trim().toUpperCase())
+        .filter(Boolean);
+      void runCustomCheck(syms);
+    }
+  };
+
+  const handleCsvUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const text = String(reader.result || '');
+      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      if (lines.length < 2) return;
+      const headers = lines[0].split(',').map((h) => h.replace(/"/g, '').trim().toLowerCase());
+      const symColIdx = headers.findIndex((h) => h.includes('nse') || h === 'symbol' || h.includes('ticker'));
+      const syms: string[] = [];
+      for (const line of lines.slice(1)) {
+        const cols = line.split(',').map((c) => c.replace(/"/g, '').trim());
+        const candidate = symColIdx >= 0 ? cols[symColIdx] : cols[0];
+        if (candidate && /^[A-Z0-9&_-]{2,20}$/i.test(candidate)) {
+          syms.push(candidate.toUpperCase());
+        }
+      }
+      if (syms.length > 0) {
+        setCustomInput(syms.join(', '));
+        void runCustomCheck(syms);
+      } else {
+        setCustomError('Could not find NSE symbols in that CSV (try pasting symbols directly).');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
   const sectors = useMemo(() => {
     const set = new Set<string>();
     for (const s of payload.stocks) {
       if (s.sector) set.add(s.sector);
     }
     return Array.from(set).sort();
-  }, []);
+  }, [payload.stocks]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -66,7 +140,7 @@ export const Stage2View: React.FC = () => {
         const bv = b[sortKey] ?? 0;
         return sortAsc ? av - bv : bv - av;
       });
-  }, [stageTab, sectorFilter, rrgFilter, cleanOnly, freshOnly, search, sortKey, sortAsc]);
+  }, [payload.stocks, stageTab, sectorFilter, rrgFilter, cleanOnly, freshOnly, search, sortKey, sortAsc]);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -115,6 +189,85 @@ export const Stage2View: React.FC = () => {
             <Download size={13} />
             <span>Export CSV ({filtered.length})</span>
           </button>
+        </div>
+
+        {/* Screener.in Fundamental -> Stage 2 Checker */}
+        <div className="flows-panel" style={{ marginBottom: 14, padding: '12px 14px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: '1 1 380px' }}>
+              <Sparkles size={15} style={{ color: 'var(--accent-blue)', flexShrink: 0 }} />
+              <input
+                type="text"
+                value={customInput}
+                onChange={(e) => setCustomInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleCheckCustomSubmit();
+                }}
+                placeholder="Paste Screener.in symbols (e.g. APARINDS, KEI, PRESTIGE) or public screener.in/screens/... URL"
+                aria-label="Paste Screener.in symbols or URL"
+                style={{
+                  flex: 1,
+                  padding: '7px 11px',
+                  borderRadius: 8,
+                  border: '1px solid var(--border-subtle)',
+                  background: 'var(--bg-card)',
+                  color: 'var(--text-primary)',
+                  fontSize: 12.5,
+                }}
+              />
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="refresh-btn"
+                onClick={handleCheckCustomSubmit}
+                disabled={isCheckingCustom || !customInput.trim()}
+              >
+                <span>{isCheckingCustom ? 'Checking…' : 'Check Stage 2 & RRG'}</span>
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".csv"
+                style={{ display: 'none' }}
+                onChange={handleCsvUpload}
+              />
+              <button
+                type="button"
+                className="watchlist-chip"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isCheckingCustom}
+                title="Upload exported Screener.in CSV"
+              >
+                <Upload size={13} />
+                <span>Import CSV</span>
+              </button>
+              {customPayload && (
+                <button
+                  type="button"
+                  className="watchlist-chip"
+                  onClick={() => {
+                    setCustomPayload(null);
+                    setCustomError(null);
+                    setCleanOnly(true);
+                  }}
+                >
+                  <X size={13} />
+                  <span>Back to Nifty 500</span>
+                </button>
+              )}
+            </div>
+          </div>
+          {customError && (
+            <div className="neg-text" style={{ fontSize: 12, marginTop: 6 }}>
+              {customError}
+            </div>
+          )}
+          {customPayload && (
+            <div className="terminal-subtitle" style={{ marginTop: 6 }}>
+              Showing live check for <strong>{customPayload.totalStocks}</strong> Screener.in / custom symbols (as of {customPayload.asOfDate}). Switch between Stage 1–4 tabs above to inspect every stock.
+            </div>
+          )}
         </div>
 
         {/* Stage 1-4 Tabs */}

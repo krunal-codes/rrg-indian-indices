@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from generate_rrg_data import build_bootstrap_payload, refresh_official_prices  # noqa: E402
+from generate_stage2_stocks import analyze_custom_symbols  # noqa: E402
 from generate_terminal_intelligence import main as refresh_terminal  # noqa: E402
 from generate_world_rrg_data import build_world_bootstrap_payload, refresh_world_prices  # noqa: E402
 from risk_regime_engine import (  # noqa: E402
@@ -179,12 +180,14 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 min_stocks = int((qs.get("minStocks") or ["1"])[0])
             except ValueError:
                 min_stocks = 1
+            parent_industry = (qs.get("parentIndustry") or [""])[0].strip() or None
             try:
                 result = screen_sub_industries(
                     timeframe=timeframe,
                     benchmark=benchmark,
                     quadrants=quadrants,
                     min_stocks=min_stocks,
+                    parent_industry=parent_industry,
                 )
                 self._send_json(200, {"ok": True, **result})
             except Exception as exc:
@@ -199,12 +202,15 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             benchmark = (qs.get("benchmark") or ["NIFTY_50"])[0].strip() or "NIFTY_50"
             quad_raw = (qs.get("quadrants") or [""])[0].strip()
             quadrants = [q.strip() for q in quad_raw.split(",") if q.strip()] if quad_raw else None
+            groups_raw = (qs.get("groups") or [""])[0].strip()
+            groups = [g.strip() for g in groups_raw.split(",") if g.strip()] if groups_raw else None
             include_synth = (qs.get("includeSynthetic") or ["true"])[0].strip().lower() != "false"
             try:
                 result = screen_sectors_and_industries(
                     timeframe=timeframe,
                     benchmark=benchmark,
                     quadrants=quadrants,
+                    groups=groups,
                     include_synthetic_industries=include_synth,
                 )
                 self._send_json(200, {"ok": True, **result})
@@ -252,11 +258,14 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             benchmark = (qs.get("benchmark") or ["NIFTY_50"])[0].strip() or "NIFTY_50"
             quad_raw = (qs.get("quadrants") or [""])[0].strip()
             quadrants = [q.strip() for q in quad_raw.split(",") if q.strip()] if quad_raw else None
+            groups_raw = (qs.get("groups") or [""])[0].strip()
+            groups = [g.strip() for g in groups_raw.split(",") if g.strip()] if groups_raw else None
             try:
                 result = find_top_down_leaders(
                     timeframe=timeframe,
                     benchmark=benchmark,
                     quadrants=quadrants,
+                    groups=groups,
                 )
                 self._send_json(200, {"ok": True, **result})
             except Exception as exc:
@@ -306,6 +315,18 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 payload = recalculate_with_custom_config(
                     custom_weights=body.get("weights"),
                     thresholds=body.get("thresholds"),
+                )
+                self._send_json(200, {"ok": True, "payload": payload})
+            except Exception as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/india/check-custom-stocks":
+            try:
+                body = self._read_json_body()
+                payload = analyze_custom_symbols(
+                    symbols=body.get("symbols") or [],
+                    screener_url=body.get("screenerUrl"),
                 )
                 self._send_json(200, {"ok": True, "payload": payload})
             except Exception as exc:

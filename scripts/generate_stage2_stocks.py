@@ -6,10 +6,14 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+import re
 import sys
 
 import numpy as np
 import pandas as pd
+import requests
+import yfinance as yf
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -228,6 +232,253 @@ def build_stage2_payload() -> dict:
         "totalStocks": len(stocks_out),
         "stageCounts": stage_counts,
         "stocks": stocks_out,
+    }
+
+
+def extract_symbols_from_screener_url(url: str) -> list[str]:
+    """Fetch a public Screener.in screen URL and extract NSE/BSE company symbols."""
+    clean_url = (url or "").strip()
+    if not clean_url.startswith("https://www.screener.in/"):
+        raise ValueError("URL must start with https://www.screener.in/")
+    r = requests.get(
+        clean_url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            )
+        },
+        timeout=15,
+    )
+    if r.status_code != 200:
+        raise RuntimeError(f"Screener.in returned HTTP {r.status_code} (make sure the screen is public)")
+    soup = BeautifulSoup(r.text, "html.parser")
+    syms: list[str] = []
+    seen: set[str] = set()
+    for a in soup.select("table.data-table a[href*='/company/']"):
+        href = str(a.get("href") or "")
+        m = re.search(r"/company/([^/]+)/", href)
+        if m:
+            sym = m.group(1).strip().upper()
+            if sym and sym not in seen:
+                seen.add(sym)
+                syms.append(sym)
+    return syms
+
+
+def _analyze_stock_series(
+    clean_sym: str,
+    s_adj: pd.Series,
+    bench_weekly: pd.Series,
+    info: dict[str, str],
+    s_unadj: pd.Series | None = None,
+) -> dict | None:
+    """Compute Weinstein Stage 1-4, 200-DMA Respect, and Weekly RRG for one stock."""
+    s = pd.to_numeric(s_adj, errors="coerce").dropna()
+    if len(s) < 252:
+        return None
+    sma50 = s.rolling(50).mean()
+    sma150 = s.rolling(150).mean()
+    sma200 = s.rolling(200).mean()
+    slope200 = (sma200 / sma200.shift(20) - 1.0) * 100.0
+    hi52 = s.rolling(252, min_periods=200).max()
+    lo52 = s.rolling(252, min_periods=200).min()
+
+    valid_idx = s.index[sma200.notna() & slope200.notna() & hi52.notna() & lo52.notna()]
+    if len(valid_idx) == 0:
+        return None
+
+    tail_idx = valid_idx[-252:]
+    stages_tail: list[str] = []
+    for dt in tail_idx:
+        st = _classify_stage(
+            float(s.loc[dt]),
+            float(sma50.loc[dt]),
+            float(sma150.loc[dt]),
+            float(sma200.loc[dt]),
+            float(slope200.loc[dt]),
+            float(hi52.loc[dt]),
+            float(lo52.loc[dt]),
+        )
+        stages_tail.append(st)
+
+    cur_stage = stages_tail[-1]
+    days_in_s2 = 0
+    if cur_stage == "Stage 2":
+        for st in reversed(stages_tail):
+            if st == "Stage 2":
+                days_in_s2 += 1
+            else:
+                break
+
+    c_now = float(s.iloc[-1])
+    c_prev = float(s.iloc[-2]) if len(s) >= 2 else c_now
+    c_1m = float(s.iloc[-22]) if len(s) >= 22 else c_now
+    s200_now = float(sma200.iloc[-1])
+    hi_now = float(hi52.iloc[-1])
+    dist200_now = round((c_now / s200_now - 1.0) * 100.0, 2) if s200_now > 0 else 0.0
+    ret1m_now = round((c_now / c_1m - 1.0) * 100.0, 2) if c_1m > 0 else 0.0
+    dd52_now = round((c_now / hi_now - 1.0) * 100.0, 2) if hi_now > 0 else 0.0
+    slope200_20_now = round(float(slope200.iloc[-1]), 2)
+
+    win_120 = min(120, len(valid_idx))
+    idx_120 = valid_idx[-win_120:]
+    above_flag = (s.loc[idx_120] > sma200.loc[idx_120]).astype(int).values
+    crosses_200 = int((above_flag[1:] != above_flag[:-1]).sum()) if len(above_flag) >= 2 else 0
+    s200_60_val = float(sma200.iloc[-61]) if len(sma200) >= 61 and pd.notna(sma200.iloc[-61]) else s200_now
+    slope200_60 = round((s200_now / s200_60_val - 1.0) * 100.0, 2) if s200_60_val > 0 else 0.0
+
+    y_log = np.log(s.loc[idx_120].values.astype(float))
+    x_seq = np.arange(len(y_log), dtype=float)
+    if len(y_log) >= 20 and np.std(y_log) > 1e-9:
+        corr = float(np.corrcoef(x_seq, y_log)[0, 1])
+        smooth_r2 = round(max(0.0, corr * corr), 2) if corr > 0 else 0.0
+    else:
+        smooth_r2 = 0.0
+
+    is_smooth_trend = (
+        cur_stage == "Stage 2"
+        and crosses_200 <= 2
+        and dist200_now >= 5.0
+        and slope200_60 >= 1.5
+        and smooth_r2 >= 0.45
+    )
+    is_base_breakout = (
+        cur_stage == "Stage 2"
+        and dist200_now >= 10.0
+        and slope200_20_now >= 0.8
+        and dd52_now >= -8.0
+        and ret1m_now >= 12.0
+    )
+    is_clean_s2 = is_smooth_trend or is_base_breakout
+    clean_s2_type = (
+        "Smooth Trend"
+        if is_smooth_trend
+        else "Base Breakout"
+        if is_base_breakout
+        else None
+    )
+
+    s_weekly = s.resample("W-FRI").last().dropna()
+    rs_r_s, rs_m_s, _ = compute_rrg_style_series(s_weekly, bench_weekly)
+    quad = "Lagging"
+    prev_quad = "Lagging"
+    rs_ratio = 100.0
+    rs_mom = 100.0
+    conv_r = 0.0
+    if not rs_r_s.empty and not rs_m_s.empty:
+        rs_ratio = round(float(rs_r_s.iloc[-1]), 2)
+        rs_mom = round(float(rs_m_s.iloc[-1]), 2)
+        quad = classify_quadrant(rs_ratio, rs_mom)
+        if len(rs_r_s) >= 2 and len(rs_m_s) >= 2:
+            prev_quad = classify_quadrant(float(rs_r_s.iloc[-2]), float(rs_m_s.iloc[-2]))
+        else:
+            prev_quad = quad
+        conv_r = round(math.hypot(rs_ratio - 100.0, rs_mom - 100.0), 2)
+
+    display_price = round(float(s_unadj.dropna().iloc[-1]), 2) if s_unadj is not None and not s_unadj.dropna().empty else round(c_now, 2)
+
+    return {
+        "symbol": clean_sym,
+        "name": info["name"],
+        "sector": info["sector"],
+        "subIndustry": info["subIndustry"],
+        "stage": cur_stage,
+        "daysInStage2": days_in_s2,
+        "price": display_price,
+        "change1dPct": round((c_now / c_prev - 1.0) * 100.0, 2) if c_prev > 0 else 0.0,
+        "ret1mPct": ret1m_now,
+        "dist200Pct": dist200_now,
+        "slope200Pct": slope200_20_now,
+        "slope200_60dPct": slope200_60,
+        "crosses200_120d": crosses_200,
+        "smoothnessR2": smooth_r2,
+        "isCleanStage2": is_clean_s2,
+        "cleanStage2Type": clean_s2_type,
+        "dd52Pct": dd52_now,
+        "rrgQuadrant": quad,
+        "prevRrgQuadrant": prev_quad,
+        "isCurlUp": prev_quad == "Lagging" and quad == "Improving",
+        "rsRatio": rs_ratio,
+        "rsMomentum": rs_mom,
+        "convictionRadius": conv_r,
+        "asOfDate": str(pd.Timestamp(tail_idx[-1]).date()),
+    }
+
+
+def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str | None = None) -> dict:
+    """Live Stage 1-4 + 200-DMA Respect + Weekly RRG check for any list of NSE symbols or Screener.in URL."""
+    raw_syms: list[str] = list(symbols or [])
+    if screener_url and screener_url.strip():
+        raw_syms.extend(extract_symbols_from_screener_url(screener_url))
+
+    clean_syms: list[str] = []
+    seen: set[str] = set()
+    for s in raw_syms:
+        sym = re.sub(r"[^A-Z0-9&_-]", "", str(s).strip().upper().replace(".NS", ""))
+        if sym and sym not in seen:
+            seen.add(sym)
+            clean_syms.append(sym)
+    clean_syms = clean_syms[:60]
+    if not clean_syms:
+        raise ValueError("Provide at least one NSE symbol or a valid public Screener.in screen URL.")
+
+    df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
+    bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
+    bench_weekly = bench_daily.resample("W-FRI").last().dropna()
+
+    meta_map: dict[str, dict[str, str]] = {}
+    if CONSTITUENTS_CSV.exists():
+        meta_df = pd.read_csv(CONSTITUENTS_CSV)
+        for _, r in meta_df.iterrows():
+            sym = str(r.get("Symbol", "")).strip().upper()
+            if sym:
+                meta_map[sym] = {
+                    "name": str(r.get("Company Name", sym)).strip(),
+                    "sector": str(r.get("Industry", "Custom")).strip(),
+                    "subIndustry": str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or "Custom").strip(),
+                }
+
+    tickers = [f"{s}.NS" for s in clean_syms]
+    raw_dl = yf.download(tickers, period="3y", auto_adjust=False, progress=False, threads=True)
+    if raw_dl.empty:
+        raise RuntimeError("No price data returned from Yahoo Finance for those symbols.")
+
+    if isinstance(raw_dl.columns, pd.MultiIndex):
+        adj_df = raw_dl["Adj Close"]
+        close_df = raw_dl["Close"]
+    else:
+        t0 = tickers[0]
+        adj_df = raw_dl[["Adj Close"]].rename(columns={"Adj Close": t0})
+        close_df = raw_dl[["Close"]].rename(columns={"Close": t0})
+
+    results: list[dict] = []
+    missing: list[str] = []
+    stage_counts = {"Stage 1": 0, "Stage 2": 0, "Stage 3": 0, "Stage 4": 0}
+    latest_date = ""
+    for sym in clean_syms:
+        t = f"{sym}.NS"
+        if t not in adj_df.columns:
+            missing.append(sym)
+            continue
+        info = meta_map.get(sym, {"name": sym, "sector": "Custom / Screener.in", "subIndustry": "Custom"})
+        row = _analyze_stock_series(sym, adj_df[t], bench_weekly, info, s_unadj=close_df[t] if t in close_df.columns else None)
+        if not row:
+            missing.append(sym)
+            continue
+        if row["asOfDate"] > latest_date:
+            latest_date = row["asOfDate"]
+        stage_counts[row["stage"]] = stage_counts.get(row["stage"], 0) + 1
+        results.append(row)
+
+    results.sort(key=lambda x: (0 if x["isCleanStage2"] else 1 if x["stage"] == "Stage 2" else 2, x["daysInStage2"] if x["stage"] == "Stage 2" else 9999, -x["rsMomentum"]))
+    return {
+        "asOfDate": latest_date,
+        "requested": len(clean_syms),
+        "totalStocks": len(results),
+        "missingSymbols": missing,
+        "stageCounts": stage_counts,
+        "stocks": results,
     }
 
 

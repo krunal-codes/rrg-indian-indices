@@ -27,6 +27,7 @@ except ImportError:  # pragma: no cover - fallback for mcp < 2.0
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from generate_stage2_stocks import analyze_custom_symbols  # noqa: E402
 from nifty500_screener import (  # noqa: E402
     build_sub_industries_index_rrg_payload,
     find_top_down_leaders as _find_top_down_leaders,
@@ -520,6 +521,15 @@ def screen_stage2_stocks(
         "matchedCount": len(rows),
         "stocks": capped,
     }
+
+
+@mcp.tool()
+def check_stocks_stage2_and_rrg(
+    symbols: list[str] | None = None,
+    screener_url: str | None = None,
+) -> dict[str, Any]:
+    """Check any list of NSE symbols (e.g. from Screener.in) or a public Screener.in URL for Stage 1-4, 200-DMA Respect & Weekly RRG."""
+    return analyze_custom_symbols(symbols=symbols or [], screener_url=screener_url)
 
 
 @mcp.tool()
