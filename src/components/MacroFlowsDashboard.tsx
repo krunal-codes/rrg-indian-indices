@@ -8,6 +8,7 @@ import type {
   IndiaFiiDiiRow,
   MacroIndicator,
   MacroSeriesPoint,
+  MonthlyCashComparisonRow,
   NsdlDailyMtdRow,
   NsdlMonthlyRow,
   NsdlSectorFpiRow,
@@ -164,38 +165,54 @@ const DivergingColumnSvg: React.FC<{
   );
 };
 
-/** Side-by-side 30-session Cash Equity Net FPI vs Net DII paired column chart */
-const CashEquityComparisonChart: React.FC<{ rows: IndiaFiiDiiRow[] }> = ({ rows }) => {
-  const byDate = useMemo(() => {
+/** Side-by-side 30-session / 24-month Cash Equity Net FPI vs Net DII paired column chart (or Combined Net FPI + DII) */
+const CashEquityComparisonChart: React.FC<{
+  rows: IndiaFiiDiiRow[];
+  monthlyRows?: MonthlyCashComparisonRow[];
+  granularity: 'daily' | 'monthly';
+  mode: 'paired' | 'combined';
+}> = ({ rows, monthlyRows = [], granularity, mode }) => {
+  const dailyEntries = useMemo(() => {
     const map = new Map<
       string,
-      { date: string; fiiNet: number; fiiBuy: number; fiiSell: number; diiNet: number; diiBuy: number; diiSell: number }
+      { label: string; fullLabel: string; fiiNet: number; diiNet: number; detailFii: string; detailDii: string }
     >();
     for (const r of rows) {
       const entry = map.get(r.date) ?? {
-        date: r.date,
+        label: r.date.slice(0, 6),
+        fullLabel: r.date,
         fiiNet: 0,
-        fiiBuy: 0,
-        fiiSell: 0,
         diiNet: 0,
-        diiBuy: 0,
-        diiSell: 0,
+        detailFii: '',
+        detailDii: '',
       };
       if (r.category.includes('FII')) {
         entry.fiiNet = r.netValueCr;
-        entry.fiiBuy = r.buyValueCr;
-        entry.fiiSell = r.sellValueCr;
+        entry.detailFii = ` (Buy ${r.buyValueCr.toLocaleString('en-IN')} / Sell ${r.sellValueCr.toLocaleString('en-IN')})`;
       } else if (r.category.includes('DII')) {
         entry.diiNet = r.netValueCr;
-        entry.diiBuy = r.buyValueCr;
-        entry.diiSell = r.sellValueCr;
+        entry.detailDii = ` (Buy ${r.buyValueCr.toLocaleString('en-IN')} / Sell ${r.sellValueCr.toLocaleString('en-IN')})`;
       }
       map.set(r.date, entry);
     }
     return Array.from(map.values()).slice(-30);
   }, [rows]);
 
-  if (byDate.length === 0) return <div className="empty-state">Cash Equity FPI vs DII data unavailable.</div>;
+  const byPeriod = useMemo(() => {
+    if (granularity === 'monthly') {
+      return monthlyRows.map((m) => ({
+        label: m.shortLabel,
+        fullLabel: m.isPartial ? `${m.month} (MTD)` : m.month,
+        fiiNet: m.fiiNetCr,
+        diiNet: m.diiNetCr,
+        detailFii: '',
+        detailDii: '',
+      }));
+    }
+    return dailyEntries;
+  }, [granularity, monthlyRows, dailyEntries]);
+
+  if (byPeriod.length === 0) return <div className="empty-state">Cash Equity FPI vs DII data unavailable.</div>;
 
   const w = 940;
   const h = 210;
@@ -203,52 +220,84 @@ const CashEquityComparisonChart: React.FC<{ rows: IndiaFiiDiiRow[] }> = ({ rows 
   const pw = w - pad.left - pad.right;
   const ph = h - pad.top - pad.bottom;
 
-  const maxAbs = Math.max(100, ...byDate.flatMap((d) => [Math.abs(d.fiiNet), Math.abs(d.diiNet)]));
+  const maxAbs =
+    mode === 'combined'
+      ? Math.max(100, ...byPeriod.map((d) => Math.abs(d.fiiNet + d.diiNet)))
+      : Math.max(100, ...byPeriod.flatMap((d) => [Math.abs(d.fiiNet), Math.abs(d.diiNet)]));
   const zeroY = pad.top + ph / 2;
-  const slot = pw / byDate.length;
-  const subW = Math.max(3, Math.min(11, slot * 0.36));
+  const slot = pw / byPeriod.length;
+  const subW = Math.max(3, Math.min(13, slot * 0.36));
+  const singleW = Math.max(6, Math.min(24, slot * 0.64));
   const toY = (v: number) => zeroY - (v / maxAbs) * (ph / 2);
-  const labelEvery = byDate.length > 16 ? 4 : 2;
+  const labelEvery = byPeriod.length > 16 ? 4 : 2;
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="breadth-svg" style={{ maxHeight: 215 }} role="img" aria-label="Side-by-side 30-session Net FPI vs Net DII cash equity flows">
+    <svg viewBox={`0 0 ${w} ${h}`} className="breadth-svg" style={{ maxHeight: 215 }} role="img" aria-label={mode === 'combined' ? 'Combined Net Institutional Cash Equity (FPI + DII)' : 'Side-by-side Net FPI vs Net DII cash equity flows'}>
       <line x1={pad.left} x2={w - pad.right} y1={pad.top} y2={pad.top} stroke="var(--border-subtle)" strokeDasharray="3 3" />
       <line x1={pad.left} x2={w - pad.right} y1={zeroY} y2={zeroY} stroke="var(--chart-axis)" strokeWidth={1.1} />
       <line x1={pad.left} x2={w - pad.right} y1={pad.top + ph} y2={pad.top + ph} stroke="var(--border-subtle)" strokeDasharray="3 3" />
       <text x={pad.left - 6} y={pad.top + 4} textAnchor="end" fontSize="10" fill="#059669">{fmtCompactCr(maxAbs)}</text>
       <text x={pad.left - 6} y={zeroY + 3.5} textAnchor="end" fontSize="10" fill="var(--text-muted)">0</text>
       <text x={pad.left - 6} y={pad.top + ph + 3} textAnchor="end" fontSize="10" fill="#dc2626">{fmtCompactCr(-maxAbs)}</text>
-      {byDate.map((d, idx) => {
+      {byPeriod.map((d, idx) => {
         const cx = pad.left + idx * slot + slot / 2;
         const yFii = toY(d.fiiNet);
         const yDii = toY(d.diiNet);
         const combined = d.fiiNet + d.diiNet;
-        const tip = `${d.date} (Cash Equity Only)\nFPI Net: ${fmtInrCr(d.fiiNet)} Cr (Buy ${d.fiiBuy.toLocaleString('en-IN')} / Sell ${d.fiiSell.toLocaleString('en-IN')})\nDII Net: ${fmtInrCr(d.diiNet)} Cr (Buy ${d.diiBuy.toLocaleString('en-IN')} / Sell ${d.diiSell.toLocaleString('en-IN')})\nCombined Net: ${fmtInrCr(combined)} Cr`;
+        const yComb = toY(combined);
+        const status =
+          d.fiiNet >= 0 && d.diiNet >= 0
+            ? 'Both Buying'
+            : d.fiiNet < 0 && d.diiNet < 0
+              ? 'Both Selling'
+              : d.fiiNet < 0 && d.diiNet >= 0
+                ? combined >= 0
+                  ? 'DII Absorbed FPI Selling'
+                  : 'Partial DII Absorption'
+                : combined >= 0
+                  ? 'FPI Absorbed DII Selling'
+                  : 'Partial FPI Absorption';
+        const tip = `${d.fullLabel} (Cash Equity Only · ${status})\nFPI Net: ${fmtInrCr(d.fiiNet)} Cr${d.detailFii}\nDII Net: ${fmtInrCr(d.diiNet)} Cr${d.detailDii}\nCombined Net (FPI + DII): ${fmtInrCr(combined)} Cr`;
         return (
-          <g key={d.date}>
-            <rect
-              x={cx - subW - 0.8}
-              y={Math.min(zeroY, yFii)}
-              width={subW}
-              height={Math.max(1.5, Math.abs(yFii - zeroY))}
-              rx={1.5}
-              fill={d.fiiNet >= 0 ? '#1677ff' : '#ef4444'}
-            >
-              <title>{tip}</title>
-            </rect>
-            <rect
-              x={cx + 0.8}
-              y={Math.min(zeroY, yDii)}
-              width={subW}
-              height={Math.max(1.5, Math.abs(yDii - zeroY))}
-              rx={1.5}
-              fill={d.diiNet >= 0 ? '#10b981' : '#f59e0b'}
-            >
-              <title>{tip}</title>
-            </rect>
-            {((idx % labelEvery === 0 && idx <= byDate.length - 3) || idx === byDate.length - 1) && (
+          <g key={`${d.fullLabel}-${idx}`}>
+            {mode === 'combined' ? (
+              <rect
+                x={cx - singleW / 2}
+                y={Math.min(zeroY, yComb)}
+                width={singleW}
+                height={Math.max(1.5, Math.abs(yComb - zeroY))}
+                rx={2}
+                fill={combined >= 0 ? '#10b981' : '#ef4444'}
+              >
+                <title>{tip}</title>
+              </rect>
+            ) : (
+              <>
+                <rect
+                  x={cx - subW - 0.8}
+                  y={Math.min(zeroY, yFii)}
+                  width={subW}
+                  height={Math.max(1.5, Math.abs(yFii - zeroY))}
+                  rx={1.5}
+                  fill={d.fiiNet >= 0 ? '#1677ff' : '#ef4444'}
+                >
+                  <title>{tip}</title>
+                </rect>
+                <rect
+                  x={cx + 0.8}
+                  y={Math.min(zeroY, yDii)}
+                  width={subW}
+                  height={Math.max(1.5, Math.abs(yDii - zeroY))}
+                  rx={1.5}
+                  fill={d.diiNet >= 0 ? '#10b981' : '#f59e0b'}
+                >
+                  <title>{tip}</title>
+                </rect>
+              </>
+            )}
+            {((idx % labelEvery === 0 && idx <= byPeriod.length - 3) || idx === byPeriod.length - 1) && (
               <text x={cx} y={h - 8} textAnchor="middle" fontSize="9.5" fill="var(--text-muted)">
-                {d.date.slice(0, 6)}
+                {d.label}
               </text>
             )}
           </g>
@@ -400,6 +449,8 @@ export const MacroFlowsDashboard: React.FC<{
   const indiaBoot = useMemo(() => getBootstrapData(), []);
 
   const [sortCol, setSortCol] = useState<'latestFortnightCr' | 'm1Cr' | 'm3Cr' | 'm6Cr' | 'y1Cr'>('latestFortnightCr');
+  const [cashGranularity, setCashGranularity] = useState<'daily' | 'monthly'>('monthly');
+  const [cashViewMode, setCashViewMode] = useState<'paired' | 'combined'>('combined');
   const [selectedSector, setSelectedSector] = useState<string>(
     () => data.institutionalFlows.nsdlSectorFpi.sectors[0]?.sector ?? '',
   );
@@ -561,6 +612,10 @@ export const MacroFlowsDashboard: React.FC<{
 
         {/* 1B. Side-by-Side Net FPI vs Net DII Cash Equity Comparison (Excludes F&O & Debt) */}
         {(() => {
+          const monthlyRows = flows.monthlyCashComparison ?? [];
+          const hasMonthly = monthlyRows.length > 0;
+          const activeGran = cashGranularity === 'monthly' && hasMonthly ? 'monthly' : 'daily';
+
           const h1w = flows.cumulativeHorizons.find((h) => h.horizon === '1W');
           const h1m = flows.cumulativeHorizons.find((h) => h.horizon === '1M');
           const fiiRows = flows.fiiDiiDaily.filter((r) => r.category.includes('FII'));
@@ -568,23 +623,51 @@ export const MacroFlowsDashboard: React.FC<{
           const totFii = fiiRows.reduce((a, r) => a + r.netValueCr, 0);
           const totDii = diiRows.reduce((a, r) => a + r.netValueCr, 0);
           const sessCount = Math.max(fiiRows.length, diiRows.length);
-          const buckets = [
-            {
-              label: '1W (5 Sessions)',
-              fii: h1w?.fiiNetCr ?? null,
-              dii: h1w?.diiNetCr ?? null,
-            },
-            {
-              label: '1M (21 Sessions)',
-              fii: h1m?.fiiNetCr ?? null,
-              dii: h1m?.diiNetCr ?? null,
-            },
-            {
-              label: `${sessCount}-Session Total`,
-              fii: sessCount > 0 ? totFii : null,
-              dii: sessCount > 0 ? totDii : null,
-            },
-          ];
+
+          const m2026 = monthlyRows.filter((m) => m.month.endsWith('2026'));
+          const m2025 = monthlyRows.filter((m) => m.month.endsWith('2025'));
+          const lastFullMonth = [...monthlyRows].reverse().find((m) => !m.isPartial) ?? monthlyRows.at(-1);
+          const sumM = (arr: MonthlyCashComparisonRow[]) => ({
+            fii: arr.reduce((a, x) => a + x.fiiNetCr, 0),
+            dii: arr.reduce((a, x) => a + x.diiNetCr, 0),
+          });
+
+          const buckets =
+            activeGran === 'monthly'
+              ? [
+                  {
+                    label: lastFullMonth ? `${lastFullMonth.month} (Latest Full)` : 'Latest Month',
+                    fii: lastFullMonth?.fiiNetCr ?? null,
+                    dii: lastFullMonth?.diiNetCr ?? null,
+                  },
+                  {
+                    label: `2026 YTD (${m2026.length}M)`,
+                    fii: m2026.length ? sumM(m2026).fii : null,
+                    dii: m2026.length ? sumM(m2026).dii : null,
+                  },
+                  {
+                    label: `2025 Full Year (${m2025.length}M)`,
+                    fii: m2025.length ? sumM(m2025).fii : null,
+                    dii: m2025.length ? sumM(m2025).dii : null,
+                  },
+                ]
+              : [
+                  {
+                    label: '1W (5 Sessions)',
+                    fii: h1w?.fiiNetCr ?? null,
+                    dii: h1w?.diiNetCr ?? null,
+                  },
+                  {
+                    label: '1M (21 Sessions)',
+                    fii: h1m?.fiiNetCr ?? null,
+                    dii: h1m?.diiNetCr ?? null,
+                  },
+                  {
+                    label: `${sessCount}-Session Total`,
+                    fii: sessCount > 0 ? totFii : null,
+                    dii: sessCount > 0 ? totDii : null,
+                  },
+                ];
 
           return (
             <div className="flows-panel" style={{ marginBottom: 16 }}>
@@ -592,26 +675,78 @@ export const MacroFlowsDashboard: React.FC<{
                 <div>
                   <h3>Side-by-Side Cash Equity Flows: Net FPI vs Net DII</h3>
                   <p className="terminal-subtitle">
-                    Equity Cash Market only (Buy minus Sell; strictly excludes F&amp;O and Debt) across the last {sessCount} trading sessions.
+                    Equity Cash Market only (Buy minus Sell; strictly excludes F&amp;O and Debt) across{' '}
+                    {activeGran === 'monthly' ? `${monthlyRows.length} months (Jan 2025–Dec 2026)` : `the last ${sessCount} trading sessions`}.
                   </p>
                 </div>
-                <div className="breadth-legend" style={{ margin: 0 }}>
-                  <span className="breadth-legend-item">
-                    <span className="breadth-legend-swatch" style={{ background: '#1677ff' }} />
-                    FPI Net Buy
-                  </span>
-                  <span className="breadth-legend-item">
-                    <span className="breadth-legend-swatch" style={{ background: '#ef4444' }} />
-                    FPI Net Sell
-                  </span>
-                  <span className="breadth-legend-item">
-                    <span className="breadth-legend-swatch" style={{ background: '#10b981' }} />
-                    DII Net Buy
-                  </span>
-                  <span className="breadth-legend-item">
-                    <span className="breadth-legend-swatch" style={{ background: '#f59e0b' }} />
-                    DII Net Sell
-                  </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  {hasMonthly && (
+                    <div className="currency-toggle" role="group" aria-label="Cash equity timeframe">
+                      <button
+                        type="button"
+                        className={`currency-btn ${activeGran === 'monthly' ? 'active' : ''}`}
+                        onClick={() => setCashGranularity('monthly')}
+                      >
+                        Monthly (24M)
+                      </button>
+                      <button
+                        type="button"
+                        className={`currency-btn ${activeGran === 'daily' ? 'active' : ''}`}
+                        onClick={() => setCashGranularity('daily')}
+                      >
+                        Daily (30D)
+                      </button>
+                    </div>
+                  )}
+                  <div className="currency-toggle" role="group" aria-label="Cash equity chart view">
+                    <button
+                      type="button"
+                      className={`currency-btn ${cashViewMode === 'paired' ? 'active' : ''}`}
+                      onClick={() => setCashViewMode('paired')}
+                    >
+                      Side-by-Side
+                    </button>
+                    <button
+                      type="button"
+                      className={`currency-btn ${cashViewMode === 'combined' ? 'active' : ''}`}
+                      onClick={() => setCashViewMode('combined')}
+                    >
+                      Combined Net (FPI + DII)
+                    </button>
+                  </div>
+                  <div className="breadth-legend" style={{ margin: 0 }}>
+                    {cashViewMode === 'combined' ? (
+                      <>
+                        <span className="breadth-legend-item">
+                          <span className="breadth-legend-swatch" style={{ background: '#10b981' }} />
+                          Net Inflow / Absorbed (+)
+                        </span>
+                        <span className="breadth-legend-item">
+                          <span className="breadth-legend-swatch" style={{ background: '#ef4444' }} />
+                          Net Outflow (−)
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="breadth-legend-item">
+                          <span className="breadth-legend-swatch" style={{ background: '#1677ff' }} />
+                          FPI Net Buy
+                        </span>
+                        <span className="breadth-legend-item">
+                          <span className="breadth-legend-swatch" style={{ background: '#ef4444' }} />
+                          FPI Net Sell
+                        </span>
+                        <span className="breadth-legend-item">
+                          <span className="breadth-legend-swatch" style={{ background: '#10b981' }} />
+                          DII Net Buy
+                        </span>
+                        <span className="breadth-legend-item">
+                          <span className="breadth-legend-swatch" style={{ background: '#f59e0b' }} />
+                          DII Net Sell
+                        </span>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -654,7 +789,12 @@ export const MacroFlowsDashboard: React.FC<{
                 })}
               </div>
 
-              <CashEquityComparisonChart rows={flows.fiiDiiDaily} />
+              <CashEquityComparisonChart
+                rows={flows.fiiDiiDaily}
+                monthlyRows={monthlyRows}
+                granularity={activeGran}
+                mode={cashViewMode}
+              />
             </div>
           );
         })()}

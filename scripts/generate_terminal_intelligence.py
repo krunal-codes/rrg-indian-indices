@@ -406,6 +406,66 @@ def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
     return monthly_2026, daily_mtd
 
 
+def _fetch_monthly_cash_fii_dii() -> list[dict]:
+    """Fetch 24-month Cash Market (Equity-only, excludes F&O & Debt) FII Net & DII Net flows."""
+    url = "https://fiianddiidata.com/fii-dii-monthly-data/"
+    try:
+        r = requests.get(
+            url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                )
+            },
+            timeout=12,
+        )
+        if r.status_code != 200:
+            return []
+        soup = BeautifulSoup(r.text, "html.parser")
+        parsed: list[dict] = []
+        month_order = {
+            "January": 1, "February": 2, "March": 3, "April": 4,
+            "May": 5, "June": 6, "July": 7, "August": 8,
+            "September": 9, "October": 10, "November": 11, "December": 12,
+        }
+        for tbl in soup.find_all("table"):
+            for tr in tbl.find_all("tr")[1:]:
+                cells = [td.get_text(strip=True) for td in tr.find_all(["th", "td"])]
+                if len(cells) < 3:
+                    continue
+                raw_label = cells[0]
+                if "total" in raw_label.lower():
+                    continue
+                is_partial = "(" in raw_label
+                clean_label = raw_label.split("(")[0].strip()
+                parts = clean_label.split()
+                if len(parts) != 2 or parts[0] not in month_order or not parts[1].isdigit():
+                    continue
+                m_num = month_order[parts[0]]
+                y_num = int(parts[1])
+                try:
+                    fii_net = float(cells[1].replace(",", "").replace("+", "").strip())
+                    dii_net = float(cells[2].replace(",", "").replace("+", "").strip())
+                except Exception:
+                    continue
+                parsed.append({
+                    "_sort": (y_num, m_num),
+                    "month": clean_label,
+                    "shortLabel": f"{parts[0][:3]} {parts[1][2:]}",
+                    "fiiNetCr": round(fii_net, 2),
+                    "diiNetCr": round(dii_net, 2),
+                    "combinedNetCr": round(fii_net + dii_net, 2),
+                    "isPartial": is_partial,
+                })
+        parsed.sort(key=lambda x: x["_sort"])
+        for row in parsed:
+            row.pop("_sort", None)
+        return parsed
+    except Exception:
+        return []
+
+
 def _fetch_moneycontrol_cash_fii_dii() -> list[dict]:
     """Fetch up to 30 trading days of Cash Market (Equity-only, excludes F&O & Debt) FII & DII flows."""
     url = "https://www.moneycontrol.com/markets/fii-dii-data/cash/"
@@ -1248,6 +1308,7 @@ def main() -> None:
         "institutionalFlows": {
             "fiiDiiDaily": fii_hist[-60:],
             "cumulativeHorizons": fii_horizons,
+            "monthlyCashComparison": _fetch_monthly_cash_fii_dii(),
             "nsdlSectorFpi": nsdl_sector_fpi,
             "nsdlMonthly2026": nsdl_monthly_2026,
             "nsdlDailyMtd": nsdl_daily_mtd,

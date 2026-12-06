@@ -263,6 +263,15 @@ export interface PillarAssessment {
   detail: string;
 }
 
+export interface MonthlyCashComparisonRow {
+  month: string;
+  shortLabel: string;
+  fiiNetCr: number;
+  diiNetCr: number;
+  combinedNetCr: number;
+  isPartial?: boolean;
+}
+
 export interface TerminalIntelligencePayload {
   asOfDate: string;
   indicators: MacroIndicator[];
@@ -270,6 +279,7 @@ export interface TerminalIntelligencePayload {
   institutionalFlows: {
     fiiDiiDaily: IndiaFiiDiiRow[];
     cumulativeHorizons: FlowHorizon[];
+    monthlyCashComparison?: MonthlyCashComparisonRow[];
     nsdlSectorFpi: NsdlSectorFpiSummary;
     nsdlMonthly2026: NsdlMonthlyRow[];
     nsdlDailyMtd: NsdlDailyMtdRow[];
