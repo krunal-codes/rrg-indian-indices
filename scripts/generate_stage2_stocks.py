@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 import sys
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,6 +127,31 @@ def build_stage2_payload() -> dict:
         c_1m = float(s.iloc[-22]) if len(s) >= 22 else c_now
         s200_now = float(sma200.iloc[-1])
         hi_now = float(hi52.iloc[-1])
+        dist200_now = round((c_now / s200_now - 1.0) * 100.0, 2) if s200_now > 0 else 0.0
+
+        # 200-DMA Respect & Trend Smoothness over last 120 trading days (~6M)
+        win_120 = min(120, len(valid_idx))
+        idx_120 = valid_idx[-win_120:]
+        above_flag = (s.loc[idx_120] > sma200.loc[idx_120]).astype(int).values
+        crosses_200 = int((above_flag[1:] != above_flag[:-1]).sum()) if len(above_flag) >= 2 else 0
+        s200_60_val = float(sma200.iloc[-61]) if len(sma200) >= 61 and pd.notna(sma200.iloc[-61]) else s200_now
+        slope200_60 = round((s200_now / s200_60_val - 1.0) * 100.0, 2) if s200_60_val > 0 else 0.0
+
+        y_log = np.log(s.loc[idx_120].values.astype(float))
+        x_seq = np.arange(len(y_log), dtype=float)
+        if len(y_log) >= 20 and np.std(y_log) > 1e-9:
+            corr = float(np.corrcoef(x_seq, y_log)[0, 1])
+            smooth_r2 = round(max(0.0, corr * corr), 2) if corr > 0 else 0.0
+        else:
+            smooth_r2 = 0.0
+
+        is_clean_s2 = (
+            cur_stage == "Stage 2"
+            and crosses_200 <= 2
+            and dist200_now >= 5.0
+            and slope200_60 >= 1.5
+            and smooth_r2 >= 0.45
+        )
 
         # Weekly RRG vs Nifty 50
         s_weekly = s.resample("W-FRI").last().dropna()
@@ -160,8 +186,12 @@ def build_stage2_payload() -> dict:
             "price": round(c_now, 2),
             "change1dPct": round((c_now / c_prev - 1.0) * 100.0, 2) if c_prev > 0 else 0.0,
             "ret1mPct": round((c_now / c_1m - 1.0) * 100.0, 2) if c_1m > 0 else 0.0,
-            "dist200Pct": round((c_now / s200_now - 1.0) * 100.0, 2) if s200_now > 0 else 0.0,
+            "dist200Pct": dist200_now,
             "slope200Pct": round(float(slope200.iloc[-1]), 2),
+            "slope200_60dPct": slope200_60,
+            "crosses200_120d": crosses_200,
+            "smoothnessR2": smooth_r2,
+            "isCleanStage2": is_clean_s2,
             "dd52Pct": round((c_now / hi_now - 1.0) * 100.0, 2) if hi_now > 0 else 0.0,
             "rrgQuadrant": quad,
             "prevRrgQuadrant": prev_quad,

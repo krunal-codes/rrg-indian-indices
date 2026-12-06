@@ -59,6 +59,10 @@ export interface Stage2StockRow {
   ret1mPct: number;
   dist200Pct: number;
   slope200Pct: number;
+  slope200_60dPct?: number;
+  crosses200_120d?: number;
+  smoothnessR2?: number;
+  isCleanStage2?: boolean;
   dd52Pct: number;
   rrgQuadrant: Quadrant;
   prevRrgQuadrant: Quadrant;
@@ -90,6 +94,10 @@ export interface Nifty500PhasePoint {
   sma50: number;
   dist200Pct: number;
   slope200Pct: number;
+  slope200_60dPct?: number;
+  crosses200_120d?: number;
+  smoothnessR2?: number;
+  isCleanStage2?: boolean;
   dd52Pct: number;
   ret63Pct: number;
   phase: MarketPhaseName;

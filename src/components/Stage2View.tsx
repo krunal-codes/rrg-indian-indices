@@ -7,7 +7,7 @@ import type { Stage2StockRow, Stage2StocksPayload, WeinsteinStage } from '../typ
 const payload = stage2Raw as Stage2StocksPayload;
 
 type RrgFilter = 'All' | Quadrant | 'Curl-Up';
-type SortKey = 'daysInStage2' | 'dist200Pct' | 'dd52Pct' | 'ret1mPct' | 'rsRatio' | 'rsMomentum' | 'convictionRadius';
+type SortKey = 'daysInStage2' | 'smoothnessR2' | 'dist200Pct' | 'dd52Pct' | 'ret1mPct' | 'rsRatio' | 'rsMomentum' | 'convictionRadius';
 
 const STAGE_TABS: Array<{ id: WeinsteinStage; label: string; desc: string }> = [
   { id: 'Stage 2', label: 'Stage 2 (Uptrend)', desc: 'Price > 150 & 200-DMA, 50 > 150-DMA, rising 200-DMA, within 25% of 52W high' },
@@ -27,6 +27,7 @@ export const Stage2View: React.FC = () => {
   const [stageTab, setStageTab] = useState<WeinsteinStage>('Stage 2');
   const [rrgFilter, setRrgFilter] = useState<RrgFilter>('All');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
+  const [cleanOnly, setCleanOnly] = useState<boolean>(true);
   const [freshOnly, setFreshOnly] = useState<boolean>(false);
   const [search, setSearch] = useState<string>('');
   const [sortKey, setSortKey] = useState<SortKey>('daysInStage2');
@@ -50,6 +51,7 @@ export const Stage2View: React.FC = () => {
         if (rrgFilter === 'Curl-Up') return s.isCurlUp;
         return s.rrgQuadrant === rrgFilter;
       })
+      .filter((s) => (cleanOnly && stageTab === 'Stage 2' ? Boolean(s.isCleanStage2) : true))
       .filter((s) => (freshOnly && stageTab === 'Stage 2' ? s.daysInStage2 <= 30 : true))
       .filter(
         (s) =>
@@ -60,11 +62,11 @@ export const Stage2View: React.FC = () => {
           s.subIndustry.toLowerCase().includes(q),
       )
       .sort((a, b) => {
-        const av = a[sortKey];
-        const bv = b[sortKey];
+        const av = a[sortKey] ?? 0;
+        const bv = b[sortKey] ?? 0;
         return sortAsc ? av - bv : bv - av;
       });
-  }, [stageTab, sectorFilter, rrgFilter, freshOnly, search, sortKey, sortAsc]);
+  }, [stageTab, sectorFilter, rrgFilter, cleanOnly, freshOnly, search, sortKey, sortAsc]);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -159,14 +161,24 @@ export const Stage2View: React.FC = () => {
                 </button>
               ))}
               {stageTab === 'Stage 2' && (
-                <button
-                  type="button"
-                  className={`watchlist-chip ${freshOnly ? 'active-chip' : ''}`}
-                  onClick={() => setFreshOnly((v) => !v)}
-                  title="Show only stocks that entered Stage 2 within the last 30 trading days"
-                >
-                  Fresh S2 (≤30d)
-                </button>
+                <>
+                  <button
+                    type="button"
+                    className={`watchlist-chip ${cleanOnly ? 'active-chip' : ''}`}
+                    onClick={() => setCleanOnly((v) => !v)}
+                    title="Smooth 200-DMA-respected trends only: <=2 crosses across 200-DMA in 6M, >=5% above 200-DMA, rising 60D 200-DMA slope, R^2 >= 0.45"
+                  >
+                    200-DMA Respected ({payload.stocks.filter((x) => x.isCleanStage2).length})
+                  </button>
+                  <button
+                    type="button"
+                    className={`watchlist-chip ${freshOnly ? 'active-chip' : ''}`}
+                    onClick={() => setFreshOnly((v) => !v)}
+                    title="Show only stocks that entered Stage 2 within the last 30 trading days"
+                  >
+                    Fresh S2 (≤30d)
+                  </button>
+                </>
               )}
             </div>
 
@@ -236,6 +248,12 @@ export const Stage2View: React.FC = () => {
                   </button>
                 </th>
                 <th>
+                  <button type="button" className="sort-btn" onClick={() => toggleSort('smoothnessR2')}>
+                    <span>Smooth R² / x200</span>
+                    <span className="sort-icon">{renderSortIcon('smoothnessR2')}</span>
+                  </button>
+                </th>
+                <th>
                   <button type="button" className="sort-btn" onClick={() => toggleSort('dist200Pct')}>
                     <span>vs 200D</span>
                     <span className="sort-icon">{renderSortIcon('dist200Pct')}</span>
@@ -259,7 +277,7 @@ export const Stage2View: React.FC = () => {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: 'center', padding: 24, color: 'var(--text-muted)' }}>
+                  <td colSpan={10} style={{ textAlign: 'center', padding: 24, color: 'var(--text-muted)' }}>
                     No stocks match the current Stage + RRG filters.
                   </td>
                 </tr>
@@ -291,6 +309,14 @@ export const Stage2View: React.FC = () => {
                       ) : (
                         <span className="muted-dash">—</span>
                       )}
+                    </td>
+                    <td>
+                      <span className={`quadrant-badge ${(s.smoothnessR2 ?? 0) >= 0.65 ? 'badge-leading' : (s.smoothnessR2 ?? 0) >= 0.45 ? 'badge-improving' : 'badge-lagging'}`}>
+                        {(s.smoothnessR2 ?? 0).toFixed(2)}
+                      </span>
+                      <span className="muted-dash" style={{ marginLeft: 5, fontSize: 11 }} title="200-DMA crosses in last 120 trading days">
+                        {s.crosses200_120d ?? 0}x
+                      </span>
                     </td>
                     <td className={s.dist200Pct >= 0 ? 'pos-text' : 'neg-text'}>
                       {s.dist200Pct >= 0 ? '+' : ''}{s.dist200Pct.toFixed(1)}%

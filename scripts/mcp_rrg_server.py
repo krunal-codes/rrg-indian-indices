@@ -488,17 +488,20 @@ def screen_world_rrg(
 @mcp.tool()
 def screen_stage2_stocks(
     stage: str = "Stage 2",
+    clean_only: bool = True,
     rrg_quadrants: list[str] | None = None,
     sector: str | None = None,
     max_days_in_stage2: int | None = None,
     curl_up_only: bool = False,
     limit: int = 50,
 ) -> dict[str, Any]:
-    """Screen Nifty 500 stocks by Weinstein Stage (Stage 1..4) intersected with Weekly RRG quadrant & Curl-Up."""
+    """Screen Nifty 500 stocks by Weinstein Stage (Stage 1..4) intersected with 200-DMA Respect smoothness & Weekly RRG."""
     data = _load_json(STAGE2_PATH)
     rows = data.get("stocks", [])
     if stage:
         rows = [r for r in rows if r.get("stage") == stage]
+    if clean_only and stage == "Stage 2":
+        rows = [r for r in rows if r.get("isCleanStage2")]
     if rrg_quadrants:
         qset = set(rrg_quadrants)
         rows = [r for r in rows if r.get("rrgQuadrant") in qset]
