@@ -63,6 +63,7 @@ export interface Stage2StockRow {
   crosses200_120d?: number;
   smoothnessR2?: number;
   isCleanStage2?: boolean;
+  cleanStage2Type?: 'Smooth Trend' | 'Base Breakout' | null;
   dd52Pct: number;
   rrgQuadrant: Quadrant;
   prevRrgQuadrant: Quadrant;
@@ -98,6 +99,7 @@ export interface Nifty500PhasePoint {
   crosses200_120d?: number;
   smoothnessR2?: number;
   isCleanStage2?: boolean;
+  cleanStage2Type?: 'Smooth Trend' | 'Base Breakout' | null;
   dd52Pct: number;
   ret63Pct: number;
   phase: MarketPhaseName;

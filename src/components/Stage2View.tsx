@@ -311,12 +311,17 @@ export const Stage2View: React.FC = () => {
                       )}
                     </td>
                     <td>
-                      <span className={`quadrant-badge ${(s.smoothnessR2 ?? 0) >= 0.65 ? 'badge-leading' : (s.smoothnessR2 ?? 0) >= 0.45 ? 'badge-improving' : 'badge-lagging'}`}>
+                      <span className={`quadrant-badge ${(s.smoothnessR2 ?? 0) >= 0.65 ? 'badge-leading' : (s.smoothnessR2 ?? 0) >= 0.45 ? 'badge-improving' : 'badge-weakening'}`}>
                         {(s.smoothnessR2 ?? 0).toFixed(2)}
                       </span>
                       <span className="muted-dash" style={{ marginLeft: 5, fontSize: 11 }} title="200-DMA crosses in last 120 trading days">
                         {s.crosses200_120d ?? 0}x
                       </span>
+                      {s.cleanStage2Type === 'Base Breakout' && (
+                        <span className="quadrant-badge badge-improving" style={{ marginLeft: 5, fontSize: 10 }}>
+                          Base BO
+                        </span>
+                      )}
                     </td>
                     <td className={s.dist200Pct >= 0 ? 'pos-text' : 'neg-text'}>
                       {s.dist200Pct >= 0 ? '+' : ''}{s.dist200Pct.toFixed(1)}%

@@ -128,6 +128,9 @@ def build_stage2_payload() -> dict:
         s200_now = float(sma200.iloc[-1])
         hi_now = float(hi52.iloc[-1])
         dist200_now = round((c_now / s200_now - 1.0) * 100.0, 2) if s200_now > 0 else 0.0
+        ret1m_now = round((c_now / c_1m - 1.0) * 100.0, 2) if c_1m > 0 else 0.0
+        dd52_now = round((c_now / hi_now - 1.0) * 100.0, 2) if hi_now > 0 else 0.0
+        slope200_20_now = round(float(slope200.iloc[-1]), 2)
 
         # 200-DMA Respect & Trend Smoothness over last 120 trading days (~6M)
         win_120 = min(120, len(valid_idx))
@@ -145,12 +148,27 @@ def build_stage2_payload() -> dict:
         else:
             smooth_r2 = 0.0
 
-        is_clean_s2 = (
+        is_smooth_trend = (
             cur_stage == "Stage 2"
             and crosses_200 <= 2
             and dist200_now >= 5.0
             and slope200_60 >= 1.5
             and smooth_r2 >= 0.45
+        )
+        is_base_breakout = (
+            cur_stage == "Stage 2"
+            and dist200_now >= 10.0
+            and slope200_20_now >= 0.8
+            and dd52_now >= -8.0
+            and ret1m_now >= 12.0
+        )
+        is_clean_s2 = is_smooth_trend or is_base_breakout
+        clean_s2_type = (
+            "Smooth Trend"
+            if is_smooth_trend
+            else "Base Breakout"
+            if is_base_breakout
+            else None
         )
 
         # Weekly RRG vs Nifty 50
@@ -192,7 +210,8 @@ def build_stage2_payload() -> dict:
             "crosses200_120d": crosses_200,
             "smoothnessR2": smooth_r2,
             "isCleanStage2": is_clean_s2,
-            "dd52Pct": round((c_now / hi_now - 1.0) * 100.0, 2) if hi_now > 0 else 0.0,
+            "cleanStage2Type": clean_s2_type,
+            "dd52Pct": dd52_now,
             "rrgQuadrant": quad,
             "prevRrgQuadrant": prev_quad,
             "isCurlUp": prev_quad == "Lagging" and quad == "Improving",
