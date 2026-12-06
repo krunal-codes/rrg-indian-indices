@@ -124,6 +124,37 @@ def _score_synthetic_baskets(
     return rows
 
 
+_ALLOWED_INDEX_GROUPS = {
+    "sectoral": "Sectoral",
+    "thematic": "Thematic",
+    "broad market": "Broad Market",
+    "broad_market": "Broad Market",
+    "strategy": "Strategy",
+}
+
+
+def _normalize_groups(groups: list[str] | None) -> set[str]:
+    if not groups:
+        return {"Sectoral", "Thematic", "Broad Market", "Strategy"}
+    normalized: set[str] = set()
+    for raw in groups:
+        key = (raw or "").strip().lower()
+        if key not in _ALLOWED_INDEX_GROUPS:
+            raise ValueError(
+                f"Unsupported group '{raw}'. Allowed groups: Sectoral, Thematic, Broad Market, Strategy."
+            )
+        normalized.add(_ALLOWED_INDEX_GROUPS[key])
+    return normalized
+
+
+def _group_rows(rows: list[dict[str, Any]], field: str) -> dict[str, list[dict[str, Any]]]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        bucket = str(row.get(field) or "Unknown")
+        grouped.setdefault(bucket, []).append(row)
+    return grouped
+
+
 def _latest_completed_point(pts: list[dict]) -> dict | None:
     completed = [p for p in pts if not p.get("isPartial")]
     return completed[-1] if completed else (pts[-1] if pts else None)
@@ -138,12 +169,14 @@ def screen_sectors_and_industries(
     timeframe: str = "weekly",
     benchmark: str = "NIFTY_50",
     quadrants: list[str] | None = None,
+    groups: list[str] | None = None,
     include_synthetic_industries: bool = True,
 ) -> dict[str, Any]:
-    """Screen official NSE Sectoral/Thematic indices and synthetic 20 Nifty 500 industries."""
+    """Screen official NSE indices (Sectoral, Thematic, Broad Market, Strategy) and synthetic 20 Nifty 500 industries."""
     if timeframe not in ("weekly", "monthly"):
         raise ValueError("timeframe must be 'weekly' or 'monthly'")
     target_quads = set(quadrants or ["Leading", "Improving", "Weakening", "Lagging"])
+    target_groups = _normalize_groups(groups)
 
     boot = json.loads(BOOTSTRAP_INDIA_PATH.read_text(encoding="utf-8"))
     official_rows: list[dict[str, Any]] = []
@@ -153,7 +186,7 @@ def screen_sectors_and_industries(
         if inst.get("id") == benchmark:
             continue
         wl = inst.get("watchlist", "")
-        if wl not in ("Sectoral", "Thematic", "Broad Market", "Strategy"):
+        if wl not in target_groups:
             continue
         pts = inst.get("seriesByBenchmark", {}).get(benchmark, {}).get(timeframe) or inst.get("series", {}).get(timeframe, [])
         cur = _latest_completed_point(pts)
@@ -201,8 +234,11 @@ def screen_sectors_and_industries(
         "timeframe": timeframe,
         "benchmark": benchmark,
         "quadrantsFilter": sorted(target_quads),
+        "groupsFilter": sorted(target_groups),
         "officialIndicesCount": len(official_rows),
         "officialIndices": official_rows,
+        "byGroup": _group_rows(official_rows, "group"),
+        "byQuadrant": _group_rows(official_rows, "quadrant"),
         "nifty500IndustriesCount": len(synthetic_rows),
         "nifty500Industries": synthetic_rows,
     }
@@ -298,8 +334,9 @@ def screen_sub_industries(
     benchmark: str = "NIFTY_50",
     quadrants: list[str] | None = None,
     min_stocks: int = 1,
+    parent_industry: str | None = None,
 ) -> dict[str, Any]:
-    """Screen all 94 granular Nifty 500 Sub-Industries (Equal-Weight) on Weekly or Monthly RRG."""
+    """Screen all 94 granular Nifty 500 Sub-Industries (Equal-Weight) on Weekly or Monthly RRG, grouped by parentIndustry and quadrant."""
     if timeframe not in ("weekly", "monthly"):
         raise ValueError("timeframe must be 'weekly' or 'monthly'")
     target_quads = set(quadrants or ["Leading", "Improving", "Weakening", "Lagging"])
@@ -318,15 +355,21 @@ def screen_sub_industries(
         target_quads=target_quads,
         min_stocks=min_stocks,
     )
+    if parent_industry:
+        target_parent = parent_industry.strip().lower()
+        rows = [r for r in rows if (r.get("parentIndustry") or "").strip().lower() == target_parent]
     q_order = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3}
     rows.sort(key=lambda r: (q_order.get(r["quadrant"], 9), -r["rsMomentum"], -r["rsRatio"]))
     return {
         "timeframe": timeframe,
         "benchmark": benchmark,
         "quadrantsFilter": sorted(target_quads),
+        "parentIndustryFilter": parent_industry,
         "minStocks": min_stocks,
         "subIndustriesCount": len(rows),
         "subIndustries": rows,
+        "byParentIndustry": _group_rows(rows, "parentIndustry"),
+        "byQuadrant": _group_rows(rows, "quadrant"),
     }
 
 
@@ -553,6 +596,7 @@ def find_top_down_leaders(
     timeframe: str = "weekly",
     benchmark: str = "NIFTY_50",
     quadrants: list[str] | None = None,
+    groups: list[str] | None = None,
 ) -> dict[str, Any]:
     """One-shot AI/MCP workflow: find Leading/Improving official sectors + synthetic industries, then Leading/Improving stocks inside them."""
     target_q = quadrants or ["Leading", "Improving"]
@@ -560,6 +604,7 @@ def find_top_down_leaders(
         timeframe=timeframe,
         benchmark=benchmark,
         quadrants=target_q,
+        groups=groups,
         include_synthetic_industries=True,
     )
     stocks_res = screen_nifty500_stocks(
