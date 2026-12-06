@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown, Download, Search, Sparkles, Upload, X } from 'lucide-react';
 import stage2Raw from '../data/stage2Stocks.json';
 import type { Quadrant } from '../types/rrg';
@@ -38,6 +38,8 @@ export const Stage2View: React.FC = () => {
   const [cleanOnly, setCleanOnly] = useState<boolean>(true);
   const [freshOnly, setFreshOnly] = useState<boolean>(false);
   const [search, setSearch] = useState<string>('');
+  const deferredSearch = useDeferredValue(search);
+  const [displayLimit, setDisplayLimit] = useState<number>(100);
   const [sortKey, setSortKey] = useState<SortKey>('daysInStage2');
   const [sortAsc, setSortAsc] = useState<boolean>(true);
 
@@ -116,7 +118,7 @@ export const Stage2View: React.FC = () => {
   }, [payload.stocks]);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = deferredSearch.trim().toLowerCase();
     return payload.stocks
       .filter((s) => s.stage === stageTab)
       .filter((s) => (sectorFilter === 'ALL' ? true : s.sector === sectorFilter))
@@ -140,7 +142,9 @@ export const Stage2View: React.FC = () => {
         const bv = b[sortKey] ?? 0;
         return sortAsc ? av - bv : bv - av;
       });
-  }, [payload.stocks, stageTab, sectorFilter, rrgFilter, cleanOnly, freshOnly, search, sortKey, sortAsc]);
+  }, [payload.stocks, stageTab, sectorFilter, rrgFilter, cleanOnly, freshOnly, deferredSearch, sortKey, sortAsc]);
+
+  const visibleRows = useMemo(() => filtered.slice(0, displayLimit), [filtered, displayLimit]);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -435,7 +439,7 @@ export const Stage2View: React.FC = () => {
                   </td>
                 </tr>
               ) : (
-                filtered.map((s) => (
+                visibleRows.map((s) => (
                   <tr key={s.symbol}>
                     <td style={{ textAlign: 'left' }}>
                       <div style={{ fontWeight: 700 }}>{s.symbol}</div>
@@ -504,6 +508,21 @@ export const Stage2View: React.FC = () => {
             </tbody>
           </table>
         </div>
+        {filtered.length > visibleRows.length && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10, fontSize: 12.5, color: 'var(--text-muted)' }}>
+            <span>
+              Showing <strong>{visibleRows.length}</strong> of <strong>{filtered.length}</strong> matching stocks (CSV export includes all {filtered.length}).
+            </span>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button type="button" className="watchlist-chip" onClick={() => setDisplayLimit((n) => n + 150)}>
+                Show +150 more
+              </button>
+              <button type="button" className="watchlist-chip" onClick={() => setDisplayLimit(filtered.length)}>
+                Show All ({filtered.length})
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

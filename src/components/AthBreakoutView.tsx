@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useDeferredValue, useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown, Download, Search } from 'lucide-react';
 import athRaw from '../data/athBreakouts.json';
 import type { Quadrant } from '../types/rrg';
@@ -68,6 +68,7 @@ export const AthBreakoutView: React.FC = () => {
   const [rrgAlign, setRrgAlign] = useState<RrgAlignFilter>('all');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
   const [search, setSearch] = useState<string>('');
+  const deferredSearch = useDeferredValue(search);
   const [sortKey, setSortKey] = useState<SortKey>('consolidationMonths');
   const [sortAsc, setSortAsc] = useState<boolean>(false);
 
@@ -80,7 +81,7 @@ export const AthBreakoutView: React.FC = () => {
   }, []);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = deferredSearch.trim().toLowerCase();
     return payload.stocks
       .filter((s) => {
         if (bucketTab === 'latest_breakout') return s.bucket === 'latest_breakout';
@@ -112,7 +113,7 @@ export const AthBreakoutView: React.FC = () => {
         const bv = b[sortKey] ?? 0;
         return sortAsc ? av - bv : bv - av;
       });
-  }, [bucketTab, minMonths, minVolRatio, sectorFilter, rrgAlign, search, sortKey, sortAsc]);
+  }, [bucketTab, minMonths, minVolRatio, sectorFilter, rrgAlign, deferredSearch, sortKey, sortAsc]);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) setSortAsc((v) => !v);

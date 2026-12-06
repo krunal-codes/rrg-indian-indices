@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -18,15 +18,28 @@ import {
 import { RrgChart } from './components/RrgChart';
 import { RrgSidebar } from './components/RrgSidebar';
 import { RrgTable } from './components/RrgTable';
-import { MacroFlowsDashboard } from './components/MacroFlowsDashboard';
-import { MarketRiskView } from './components/MarketRiskView';
-import { Nifty500PhaseView } from './components/Nifty500PhaseView';
-import { Stage2View } from './components/Stage2View';
-import { AthBreakoutView } from './components/AthBreakoutView';
 import { SectorRotationIntel } from './components/SectorRotationIntel';
-import { RiskRegimeModule } from './components/RiskRegimeModule';
 import { CommandPalette } from './components/CommandPalette';
 import { SectorInspectorCard } from './components/SectorInspectorCard';
+
+const MacroFlowsDashboard = lazy(() =>
+  import('./components/MacroFlowsDashboard').then((m) => ({ default: m.MacroFlowsDashboard })),
+);
+const MarketRiskView = lazy(() =>
+  import('./components/MarketRiskView').then((m) => ({ default: m.MarketRiskView })),
+);
+const Nifty500PhaseView = lazy(() =>
+  import('./components/Nifty500PhaseView').then((m) => ({ default: m.Nifty500PhaseView })),
+);
+const Stage2View = lazy(() =>
+  import('./components/Stage2View').then((m) => ({ default: m.Stage2View })),
+);
+const AthBreakoutView = lazy(() =>
+  import('./components/AthBreakoutView').then((m) => ({ default: m.AthBreakoutView })),
+);
+const RiskRegimeModule = lazy(() =>
+  import('./components/RiskRegimeModule').then((m) => ({ default: m.RiskRegimeModule })),
+);
 import {
   DEFAULT_IDS_BY_TYPE,
   TOP_DOWN_PRESETS,
@@ -825,45 +838,10 @@ export function App() {
         <nav className="rrg-page-nav" aria-label="Terminal Modules">
           <button
             type="button"
-            className={`page-nav-btn ${activeModule === 'india' ? 'active' : ''}`}
-            onClick={() => {
-              setIsAnimating(false);
-              setZoneFilter('All');
-              setRefreshFeedback(null);
-              setUniverse('india');
-              setActiveModule('india');
-            }}
-          >
-            <span aria-hidden="true">🇮🇳</span>
-            <span>India RRG</span>
-          </button>
-          <button
-            type="button"
             className={`page-nav-btn ${activeModule === 'risk-regime' ? 'active' : ''}`}
             onClick={() => setActiveModule('risk-regime')}
           >
             <span>Risk Regime</span>
-          </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
-            onClick={() => setActiveModule('nifty500-phase')}
-          >
-            <span>Nifty 500 Phase</span>
-          </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'stage2' ? 'active' : ''}`}
-            onClick={() => setActiveModule('stage2')}
-          >
-            <span>Stage 2</span>
-          </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'ath-breakout' ? 'active' : ''}`}
-            onClick={() => setActiveModule('ath-breakout')}
-          >
-            <span>ATH Breakout</span>
           </button>
           <button
             type="button"
@@ -879,6 +857,29 @@ export function App() {
           >
             <span>Macro &amp; Flows</span>
           </button>
+          <span className="nav-group-divider" aria-hidden="true" />
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
+            onClick={() => setActiveModule('nifty500-phase')}
+          >
+            <span>Nifty 500 Phase</span>
+          </button>
+          <span className="nav-group-divider" aria-hidden="true" />
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'india' ? 'active' : ''}`}
+            onClick={() => {
+              setIsAnimating(false);
+              setZoneFilter('All');
+              setRefreshFeedback(null);
+              setUniverse('india');
+              setActiveModule('india');
+            }}
+          >
+            <span aria-hidden="true">🇮🇳</span>
+            <span>India RRG</span>
+          </button>
           <button
             type="button"
             className={`page-nav-btn ${activeModule === 'world' ? 'active' : ''}`}
@@ -892,6 +893,21 @@ export function App() {
           >
             <span aria-hidden="true">🌐</span>
             <span>World RRG</span>
+          </button>
+          <span className="nav-group-divider" aria-hidden="true" />
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'stage2' ? 'active' : ''}`}
+            onClick={() => setActiveModule('stage2')}
+          >
+            <span>Stage 2</span>
+          </button>
+          <button
+            type="button"
+            className={`page-nav-btn ${activeModule === 'ath-breakout' ? 'active' : ''}`}
+            onClick={() => setActiveModule('ath-breakout')}
+          >
+            <span>ATH Breakout</span>
           </button>
         </nav>
         <div className="topbar-actions-group">
@@ -1101,6 +1117,7 @@ export function App() {
         </div>
       )}
 
+      <Suspense fallback={<div className="terminal-page"><div className="module-skeleton">Loading intelligence module…</div></div>}>
       {activeModule === 'risk-regime' && (
         <RiskRegimeModule
           onOpenNifty500Phase={() => handleOpenModule('nifty500-phase')}
@@ -1124,6 +1141,7 @@ export function App() {
           onOpenNifty500Phase={() => handleOpenModule('nifty500-phase')}
         />
       )}
+      </Suspense>
       {(activeModule === 'india' || activeModule === 'world') && (
       <div className="rrg-layout">
         {/* Left Main Card */}

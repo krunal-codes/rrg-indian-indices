@@ -12,8 +12,6 @@ import sys
 import numpy as np
 import pandas as pd
 import requests
-import yfinance as yf
-from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -248,6 +246,8 @@ def build_stage2_payload() -> dict:
 
 def extract_symbols_from_screener_url(url: str, max_pages: int = 20) -> list[str]:
     """Fetch all pages of a public Screener.in screen URL and extract NSE/BSE company symbols."""
+    from bs4 import BeautifulSoup
+
     clean_url = (url or "").strip()
     if not clean_url.startswith("https://www.screener.in/"):
         raise ValueError("URL must start with https://www.screener.in/")
@@ -469,6 +469,8 @@ def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str |
     latest_date = str(cached_payload.get("asOfDate", "")) if OUT_JSON.exists() else ""
 
     if to_fetch:
+        import yfinance as yf
+
         df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
         bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
         bench_weekly = bench_daily.resample("W-FRI").last().dropna()
