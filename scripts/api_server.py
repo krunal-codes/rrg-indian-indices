@@ -15,8 +15,9 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from generate_ath_breakouts import main as refresh_ath_breakouts  # noqa: E402
 from generate_rrg_data import build_bootstrap_payload, refresh_official_prices  # noqa: E402
-from generate_stage2_stocks import analyze_custom_symbols  # noqa: E402
+from generate_stage2_stocks import analyze_custom_symbols, main as refresh_stage2  # noqa: E402
 from generate_terminal_intelligence import main as refresh_terminal  # noqa: E402
 from generate_world_rrg_data import build_world_bootstrap_payload, refresh_world_prices  # noqa: E402
 from risk_regime_engine import (  # noqa: E402
@@ -274,6 +275,70 @@ class RrgApiHandler(BaseHTTPRequestHandler):
         self._send_json(404, {"ok": False, "error": "Not found"})
 
     def do_POST(self) -> None:  # noqa: N802
+        if self.path == "/api/refresh-all":
+            steps: list[dict[str, object]] = []
+            all_warnings: list[str] = []
+            payloads: dict[str, object] = {}
+
+            try:
+                daily, warnings = refresh_official_prices()
+                india_payload = build_bootstrap_payload(daily)
+                payloads["india"] = india_payload
+                all_warnings.extend(warnings)
+                steps.append({"id": "india", "label": "India RRG", "ok": True, "asOfDate": india_payload.get("asOfDate")})
+            except Exception as exc:
+                steps.append({"id": "india", "label": "India RRG", "ok": False, "error": str(exc)})
+
+            try:
+                daily_w, warnings_w = refresh_world_prices()
+                world_payload = build_world_bootstrap_payload(daily_w)
+                payloads["world"] = world_payload
+                all_warnings.extend(warnings_w)
+                steps.append({"id": "world", "label": "World RRG", "ok": True, "asOfDate": world_payload.get("asOfDate")})
+            except Exception as exc:
+                steps.append({"id": "world", "label": "World RRG", "ok": False, "error": str(exc)})
+
+            try:
+                rr_payload = generate_risk_regime_payload(refresh_cache=True)
+                steps.append({"id": "riskRegime", "label": "Risk Regime", "ok": True, "asOfDate": rr_payload.get("asOfDate")})
+            except Exception as exc:
+                steps.append({"id": "riskRegime", "label": "Risk Regime", "ok": False, "error": str(exc)})
+
+            try:
+                refresh_terminal()
+                term = json.loads(TERMINAL_PATH.read_text(encoding="utf-8"))
+                steps.append({"id": "terminal", "label": "Macro, Breadth & Phase", "ok": True, "asOfDate": term.get("asOfDate")})
+            except Exception as exc:
+                steps.append({"id": "terminal", "label": "Macro, Breadth & Phase", "ok": False, "error": str(exc)})
+
+            try:
+                refresh_stage2()
+                s2 = json.loads((ROOT / "src" / "data" / "stage2Stocks.json").read_text(encoding="utf-8"))
+                steps.append({"id": "stage2", "label": "Stage 2 Screener", "ok": True, "asOfDate": s2.get("asOfDate")})
+            except Exception as exc:
+                steps.append({"id": "stage2", "label": "Stage 2 Screener", "ok": False, "error": str(exc)})
+
+            try:
+                refresh_ath_breakouts()
+                ath = json.loads((ROOT / "src" / "data" / "athBreakouts.json").read_text(encoding="utf-8"))
+                steps.append({"id": "athBreakouts", "label": "ATH Breakout", "ok": True, "asOfDate": ath.get("asOfDate")})
+            except Exception as exc:
+                steps.append({"id": "athBreakouts", "label": "ATH Breakout", "ok": False, "error": str(exc)})
+
+            ok_count = sum(1 for s in steps if s.get("ok"))
+            self._send_json(
+                200 if ok_count > 0 else 500,
+                {
+                    "ok": ok_count > 0,
+                    "refreshedCount": ok_count,
+                    "totalSteps": len(steps),
+                    "steps": steps,
+                    "warnings": all_warnings,
+                    "payloads": payloads,
+                },
+            )
+            return
+
         if self.path == "/api/refresh":
             try:
                 daily, warnings = refresh_official_prices()

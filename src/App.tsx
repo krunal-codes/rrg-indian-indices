@@ -95,6 +95,7 @@ export function App() {
       : bootstrap.benchmarks;
 
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [isRefreshingAll, setIsRefreshingAll] = useState<boolean>(false);
   const [refreshFeedback, setRefreshFeedback] = useState<{
     kind: 'success' | 'error';
     text: string;
@@ -789,6 +790,49 @@ export function App() {
     }
   };
 
+  const handleRefreshAllData = async () => {
+    if (isRefreshing || isRefreshingAll) return;
+    setIsRefreshingAll(true);
+    setRefreshFeedback({
+      kind: 'success',
+      text: 'Refreshing all 6 datasets (India RRG, World RRG, Risk Regime, Macro/Breadth, Stage 2, ATH Breakout)…',
+    });
+    try {
+      const resp = await fetch('/api/refresh-all', { method: 'POST' });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || `Refresh failed (HTTP ${resp.status})`);
+      }
+      if (data.payloads?.india || data.payloads?.world) {
+        setDataByUniverse((prev) => ({
+          india: data.payloads.india ?? prev.india,
+          world: data.payloads.world ?? prev.world,
+        }));
+      }
+      const failed = Array.isArray(data.steps) ? data.steps.filter((s: { ok: boolean }) => !s.ok) : [];
+      const warnText =
+        Array.isArray(data.warnings) && data.warnings.length > 0
+          ? ` (${data.warnings.length} partial warnings)`
+          : '';
+      const latestDate = data.payloads?.india?.asOfDate || data.payloads?.world?.asOfDate || bootstrap.asOfDate;
+      setRefreshFeedback({
+        kind: failed.length === 0 ? 'success' : 'error',
+        text:
+          failed.length === 0
+            ? `All ${data.refreshedCount}/${data.totalSteps} datasets refreshed through ${latestDate}${warnText}.`
+            : `Refreshed ${data.refreshedCount}/${data.totalSteps} datasets (${failed.map((f: { label: string }) => f.label).join(', ')} failed).`,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Refresh failed';
+      setRefreshFeedback({
+        kind: 'error',
+        text: `${msg}. Make sure the local refresh server is running.`,
+      });
+    } finally {
+      setIsRefreshingAll(false);
+    }
+  };
+
   const handleDownloadSnapshot = () => {
     const svgEl = svgRef.current;
     if (!svgEl) return;
@@ -932,6 +976,20 @@ export function App() {
             <span className="topbar-dot">•</span>
             <span>Data through {bootstrap.asOfDate}</span>
           </div>
+          <button
+            type="button"
+            className="refresh-all-btn"
+            onClick={handleRefreshAllData}
+            disabled={isRefreshing || isRefreshingAll}
+            title="Refresh all datasets (India RRG, World RRG, Risk Regime, Macro/Breadth, Stage 2, ATH Breakout)"
+          >
+            <RefreshCw
+              size={13}
+              className={isRefreshingAll ? 'spin' : undefined}
+              aria-hidden="true"
+            />
+            <span>{isRefreshingAll ? 'Refreshing all…' : 'Refresh All'}</span>
+          </button>
           <button
             type="button"
             className="cmd-trigger-btn"
@@ -1117,6 +1175,22 @@ export function App() {
         </div>
       )}
 
+      {refreshFeedback && (
+        <div className="global-refresh-banner-wrap">
+          <div className={`refresh-banner ${refreshFeedback.kind}`} role="status">
+            <span>{refreshFeedback.text}</span>
+            <button
+              type="button"
+              className="refresh-banner-close"
+              aria-label="Dismiss refresh status"
+              onClick={() => setRefreshFeedback(null)}
+            >
+              <X size={13} />
+            </button>
+          </div>
+        </div>
+      )}
+
       <Suspense fallback={<div className="terminal-page"><div className="module-skeleton">Loading intelligence module…</div></div>}>
       {activeModule === 'risk-regime' && (
         <RiskRegimeModule
@@ -1234,22 +1308,6 @@ export function App() {
           </div>
 
           {/* Controls Row 1: Benchmark, Tail length, Include partial candles */}
-          {refreshFeedback && (
-            <div
-              className={`refresh-banner ${refreshFeedback.kind}`}
-              role="status"
-            >
-              <span>{refreshFeedback.text}</span>
-              <button
-                type="button"
-                className="refresh-banner-close"
-                aria-label="Dismiss refresh status"
-                onClick={() => setRefreshFeedback(null)}
-              >
-                <X size={13} />
-              </button>
-            </div>
-          )}
           <div className="controls-row-1">
             <div className="control-block benchmark-block">
               <label htmlFor="benchmark-select" className="control-label">
