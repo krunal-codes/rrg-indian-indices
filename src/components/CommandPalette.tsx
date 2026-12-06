@@ -44,6 +44,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       { id: 'mod-risk-regime', label: 'Market Risk Regime (-8..+8)', kind: 'Module', onSelect: () => onOpenModule('risk-regime') },
       { id: 'mod-phase', label: 'Nifty 500 Market Phase', kind: 'Module', onSelect: () => onOpenModule('nifty500-phase') },
       { id: 'mod-stage2', label: 'Stage 2 Stocks (Nifty 500)', kind: 'Module', onSelect: () => onOpenModule('stage2') },
+      { id: 'mod-ath', label: 'Monthly ATH Breakout (Nifty 500)', kind: 'Module', onSelect: () => onOpenModule('ath-breakout') },
       { id: 'mod-risk', label: 'Stress & Breadth', kind: 'Module', onSelect: () => onOpenModule('market-risk') },
       { id: 'mod-flows', label: 'Macro & FPI Flows', kind: 'Module', onSelect: () => onOpenModule('macro-flows') },
       { id: 'mod-world', label: 'World RRG (Global Macro)', kind: 'Module', onSelect: () => onOpenModule('world') },

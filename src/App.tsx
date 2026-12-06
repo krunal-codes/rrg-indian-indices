@@ -22,6 +22,7 @@ import { MacroFlowsDashboard } from './components/MacroFlowsDashboard';
 import { MarketRiskView } from './components/MarketRiskView';
 import { Nifty500PhaseView } from './components/Nifty500PhaseView';
 import { Stage2View } from './components/Stage2View';
+import { AthBreakoutView } from './components/AthBreakoutView';
 import { SectorRotationIntel } from './components/SectorRotationIntel';
 import { RiskRegimeModule } from './components/RiskRegimeModule';
 import { CommandPalette } from './components/CommandPalette';
@@ -859,6 +860,13 @@ export function App() {
           </button>
           <button
             type="button"
+            className={`page-nav-btn ${activeModule === 'ath-breakout' ? 'active' : ''}`}
+            onClick={() => setActiveModule('ath-breakout')}
+          >
+            <span>ATH Breakout</span>
+          </button>
+          <button
+            type="button"
             className={`page-nav-btn ${activeModule === 'market-risk' ? 'active' : ''}`}
             onClick={() => setActiveModule('market-risk')}
           >
@@ -899,7 +907,9 @@ export function App() {
                       ? 'Nifty 500 Daily Structure vs 200-Day SMA'
                       : activeModule === 'stage2'
                         ? 'Nifty 500 Weinstein Stage 1–4 + Weekly RRG'
-                        : activeModule === 'market-risk'
+                        : activeModule === 'ath-breakout'
+                          ? 'Nifty 500 Monthly All-Time High Breakout (≥6M Base)'
+                          : activeModule === 'market-risk'
                           ? 'Stress Triggers, 10Y Breadth & Valuations'
                           : 'Institutional FPI & DII Cash Equity Flows'}
             </span>
@@ -1104,6 +1114,7 @@ export function App() {
         />
       )}
       {activeModule === 'stage2' && <Stage2View />}
+      {activeModule === 'ath-breakout' && <AthBreakoutView />}
       {activeModule === 'macro-flows' && (
         <MacroFlowsDashboard onJumpToIndiaSector={handleJumpToIndiaSector} />
       )}

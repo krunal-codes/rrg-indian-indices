@@ -39,6 +39,7 @@ from rrg_math import classify_quadrant  # noqa: E402
 TERMINAL_PATH = ROOT / "src" / "data" / "terminalIntelligence.json"
 RISK_REGIME_PATH = ROOT / "src" / "data" / "riskRegimeData.json"
 STAGE2_PATH = ROOT / "src" / "data" / "stage2Stocks.json"
+ATH_BREAKOUT_PATH = ROOT / "src" / "data" / "athBreakouts.json"
 INDIA_BOOTSTRAP_PATH = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
 WORLD_BOOTSTRAP_PATH = ROOT / "src" / "data" / "worldIndicesBootstrap.json"
 
@@ -513,6 +514,42 @@ def screen_stage2_stocks(
         "asOfDate": data.get("asOfDate"),
         "stageFilter": stage,
         "stageCounts": data.get("stageCounts", {}),
+        "matchedCount": len(rows),
+        "stocks": capped,
+    }
+
+
+@mcp.tool()
+def screen_monthly_ath_breakouts(
+    bucket: str = "latest_breakout",
+    min_consolidation_months: int = 6,
+    rrg_timeframe: str | None = None,
+    rrg_quadrants: list[str] | None = None,
+    sector: str | None = None,
+    limit: int = 50,
+) -> dict[str, Any]:
+    """Screen Nifty 500 Monthly All-Time High (ATH) Breakouts after >=6M consolidation (Siddharth Bhanushali style)."""
+    data = _load_json(ATH_BREAKOUT_PATH)
+    rows = data.get("stocks", [])
+    if bucket == "all_3m":
+        rows = [r for r in rows if r.get("bucket") in ("latest_breakout", "recent_breakout")]
+    elif bucket:
+        rows = [r for r in rows if r.get("bucket") == bucket]
+    rows = [r for r in rows if int(r.get("consolidationMonths", 0)) >= min_consolidation_months]
+    if rrg_quadrants:
+        qset = set(rrg_quadrants)
+        q_key = "monthlyRrgQuadrant" if rrg_timeframe == "monthly" else "weeklyRrgQuadrant"
+        rows = [r for r in rows if r.get(q_key) in qset]
+    if sector:
+        sec_low = sector.strip().lower()
+        rows = [r for r in rows if sec_low in str(r.get("sector", "")).lower()]
+    capped = rows[:max(1, min(limit, 200))]
+    return {
+        "asOfDate": data.get("asOfDate"),
+        "latestCompletedMonth": data.get("latestCompletedMonth"),
+        "bucket": bucket,
+        "minConsolidationMonths": min_consolidation_months,
+        "counts": data.get("counts", {}),
         "matchedCount": len(rows),
         "stocks": capped,
     }

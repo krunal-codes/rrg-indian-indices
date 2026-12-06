@@ -6,8 +6,42 @@ export type TerminalModule =
   | 'world'
   | 'nifty500-phase'
   | 'stage2'
+  | 'ath-breakout'
   | 'macro-flows'
   | 'market-risk';
+
+export type AthBreakoutBucket = 'latest_breakout' | 'recent_breakout' | 'near_ath_coil';
+
+export interface AthBreakoutStockRow {
+  symbol: string;
+  name: string;
+  sector: string;
+  subIndustry: string;
+  bucket: AthBreakoutBucket;
+  breakoutMonth: string | null;
+  breakoutClose: number | null;
+  priorAth: number;
+  priorAthMonth: string;
+  consolidationMonths: number;
+  currentPrice: number;
+  pctAbovePriorAth: number;
+  weeklyRrgQuadrant: Quadrant;
+  monthlyRrgQuadrant: Quadrant;
+  isWeeklyCurlUp: boolean;
+  rsRatio: number;
+  rsMomentum: number;
+  sparklineMonthly: number[];
+}
+
+export interface AthBreakoutsPayload {
+  asOfDate: string;
+  latestCompletedMonth: string;
+  historyStartMonth: string;
+  universe: string;
+  minConsolidationMonths: number;
+  counts: Record<AthBreakoutBucket, number>;
+  stocks: AthBreakoutStockRow[];
+}
 
 export type WeinsteinStage = 'Stage 1' | 'Stage 2' | 'Stage 3' | 'Stage 4';
 
