@@ -1,0 +1,11 @@
+{
+  "purpose": "Phase-one browser feasibility sample; not a dashboard feed",
+  "source": "Visible Trendlyne stock overview pages in the user-authenticated in-app browser",
+  "scoreAsOf": null,
+  "note": "fetchedAt is retrieval time. No independent provider score update timestamp was exposed. Three stocks do not establish sustained batch reliability or provider permission.",
+  "stocks": [
+    {"symbol":"INFY","durability":70,"valuation":42.5,"momentum":55.9,"sourceUrl":"https://trendlyne.com/equity/630/INFY/infosys-ltd/","fetchedAt":"2026-12-08T16:21:39.695Z","status":"available"},
+    {"symbol":"RELIANCE","durability":50,"valuation":45,"momentum":50.8,"sourceUrl":"https://trendlyne.com/equity/1127/RELIANCE/reliance-industries-ltd/","fetchedAt":"2026-12-08T16:21:45.601Z","status":"available"},
+    {"symbol":"DLF","durability":70,"valuation":27.8,"momentum":61.1,"sourceUrl":"https://trendlyne.com/equity/337/DLF/dlf-ltd/","fetchedAt":"2026-12-08T16:22:00.847Z","status":"available"}
+  ]
+}

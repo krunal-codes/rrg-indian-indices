@@ -1,14 +1,13 @@
 import type { Quadrant } from './rrg';
 
 export type TerminalModule =
+  | 'market-overview'
   | 'india'
-  | 'risk-regime'
   | 'world'
-  | 'nifty500-phase'
   | 'stage2'
+  | 'saved-stocks'
   | 'ath-breakout'
-  | 'macro-flows'
-  | 'market-risk';
+  | 'macro-flows';
 
 export type AthBreakoutBucket = 'latest_breakout' | 'recent_breakout' | 'near_ath_coil';
 
@@ -33,6 +32,7 @@ export interface AthBreakoutStockRow {
   rsRatio: number;
   rsMomentum: number;
   sparklineMonthly: number[];
+  athTrend?: { points: Array<{ date: string; close: number }>; source: string } | null;
 }
 
 export interface AthBreakoutsPayload {
@@ -47,12 +47,31 @@ export interface AthBreakoutsPayload {
 
 export type WeinsteinStage = 'Stage 1' | 'Stage 2' | 'Stage 3' | 'Stage 4';
 
+export interface StockTrend1y {
+  priceBasis: 'adjusted' | 'unadjusted';
+  source: string;
+  points: Array<{ date: string; close: number; sma200: number | null }>;
+}
+
 export interface Stage2StockRow {
+  savedDataAsOf?: string;
+  savedAt?: string;
+  volumeSignal?: VolumeSignal | null;
+  above200Sma?: boolean | null;
+  daysAbove200Sma?: number | null;
+  above200SmaSince?: string | null;
+  above200SmaStartKnown?: boolean;
+  above200SmaAsOf?: string | null;
+  marketCapCr?: number | null;
+  marketCapAsOf?: string | null;
+  marketCapSource?: string | null;
+  marketCapSourceUrl?: string | null;
+  trend1y?: StockTrend1y | null;
   symbol: string;
   name: string;
   sector: string;
   subIndustry: string;
-  stage: WeinsteinStage;
+  stage: WeinsteinStage | 'Unavailable';
   daysInStage2: number;
   price: number;
   change1dPct: number;
@@ -73,7 +92,33 @@ export interface Stage2StockRow {
   convictionRadius: number;
 }
 
+export interface VolumeSpike {
+  date: string;
+  ratio: number;
+  volume: number;
+  sessionsAgo: number;
+  direction: 'Up' | 'Down' | 'Flat' | 'Unavailable';
+  priceChangePct: number | null;
+}
+
+export interface VolumeSignal {
+  asOfDate: string;
+  source: string;
+  sourceAsOf: string | null;
+  latestRatio: number | null;
+  windowComplete: boolean;
+  recentSpike: VolumeSpike | null;
+  spikes1y: VolumeSpike[];
+}
+
 export interface Stage2StocksPayload {
+  listSource?: string;
+  listSourceUrl?: string;
+  listTitle?: string;
+  listImportedAt?: string;
+  listImportedCount?: number;
+  listDvmCount?: number;
+  missingSymbols?: string[];
   asOfDate: string;
   universe: string;
   benchmark: string;
@@ -343,6 +388,9 @@ export interface PillarAssessment {
 }
 
 export interface MonthlyCashComparisonRow {
+  monthIso?: string;
+  sourceUrl?: string;
+  observedThrough?: string;
   month: string;
   shortLabel: string;
   fiiNetCr: number;

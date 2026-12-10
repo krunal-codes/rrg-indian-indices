@@ -1,0 +1,140 @@
+benchmark:
+  name: Nifty Total Market
+  ticker: NIFTY_TOTAL_MARKET
+  label: Indian equity market
+
+# Equity-index universe published across the NSE Indices broad-market,
+# sectoral, thematic and strategy families. Stable internal tickers are
+# generated from these names by the loader.
+groups:
+  Broad Market:
+    - Nifty 50
+    - Nifty Next 50
+    - Nifty 100
+    - Nifty Next 100
+    - Nifty 200
+    - Nifty 500
+    - Nifty500 Multicap 50:25:25
+    - Nifty500 LargeMidSmall Equal-Cap Weighted
+    - Nifty Midcap 150
+    - Nifty Midcap 50
+    - Nifty Midcap Select
+    - Nifty Midcap 100
+    - Nifty Smallcap 500
+    - Nifty Smallcap 250
+    - Nifty Smallcap 50
+    - Nifty Smallcap 100
+    - Nifty Microcap 250
+    - Nifty LargeMidcap 250
+    - Nifty MidSmallcap 400
+    - Nifty MidSmallcap400 50:50
+    - Nifty India FPI 150
+  Sectoral:
+    - Nifty Auto
+    - Nifty Bank
+    - Nifty Capital Goods
+    - Nifty Cement
+    - Nifty Chemicals
+    - Nifty Commercial & Transport Services
+    - Nifty Construction
+    - Nifty Consumer Durables
+    - Nifty Consumer Services
+    - Nifty Financial Services
+    - Nifty Financial Services 25/50
+    - Nifty Financial Services Ex Bank
+    - Nifty FMCG
+    - Nifty Healthcare
+    - Nifty Hospitals
+    - Nifty Housing Finance
+    - Nifty Insurance
+    - Nifty IT
+    - Nifty Media
+    - Nifty Metal
+    - Nifty NBFC
+    - Nifty Oil & Gas
+    - Nifty Pharma
+    - Nifty Power
+    - Nifty Private Bank
+    - Nifty PSU Bank
+    - Nifty Realty
+    - Nifty REITs & Realty
+    - Nifty Retail
+    - Nifty Telecommunications
+    - Nifty500 Healthcare
+    - Nifty MidSmall Financial Services
+    - Nifty MidSmall Healthcare
+    - Nifty MidSmall IT & Telecom
+  Thematic:
+    - Nifty AI Catalysts
+    - Nifty Capital Markets
+    - Nifty Commodities
+    - Nifty Conglomerate 50
+    - Nifty Core Housing
+    - Nifty CPSE
+    - Nifty Energy
+    - Nifty EV & New Age Automotive
+    - Nifty Housing
+    - Nifty India Consumption
+    - Nifty India Defence
+    - Nifty India Defence Equal Weight
+    - Nifty India Digital
+    - Nifty India Infrastructure & Logistics
+    - Nifty India Internet
+    - Nifty India Manufacturing
+    - Nifty India New Age Consumption
+    - Nifty India Railways PSU
+    - Nifty India Tourism
+    - Nifty Infrastructure
+    - Nifty IPO
+    - Nifty MNC
+    - Nifty Mobility
+    - Nifty PSE
+    - Nifty Rural
+    - Nifty Services Sector
+    - Nifty Transportation & Logistics
+    - Nifty100 ESG
+    - Nifty100 Enhanced ESG
+    - Nifty100 ESG Sector Leaders
+    - Nifty500 Multicap India Manufacturing 50:30:20
+    - Nifty500 Multicap Infrastructure 50:30:20
+  Strategy:
+    - Nifty50 Equal Weight
+    - Nifty50 Value 20
+    - Nifty200 Value 30
+    - Nifty200 Quality 30
+    - Nifty500 Flexicap Quality 30
+    - Nifty500 Value 50
+    - Nifty500 Equal Weight
+    - Nifty500 Growth 50
+    - Nifty500 Low Volatility 50
+    - Nifty500 Momentum 50
+    - Nifty500 Quality 50
+    - Nifty500 Multifactor MQVLv 50
+    - Nifty Dividend Opportunities 50
+    - Nifty Alpha 50
+    - Nifty High Beta 50
+    - Nifty Low Volatility 50
+  Alternative Assets:
+    - Gold BeES
+    - Silver BeES
+
+yahoo_symbols:
+  Gold BeES: "GOLDBEES.NS"
+  Silver BeES: "SILVERBEES.NS"
+  Nifty 50: "^NSEI"
+  Nifty Bank: "^NSEBANK"
+  Nifty 100: "^CNX100"
+  Nifty 200: "^CNX200"
+  Nifty Midcap 50: "^NSEMDCP50"
+  Nifty Auto: "^CNXAUTO"
+  Nifty Energy: "^CNXENERGY"
+  Nifty FMCG: "^CNXFMCG"
+  Nifty IT: "^CNXIT"
+  Nifty Media: "^CNXMEDIA"
+  Nifty Metal: "^CNXMETAL"
+  Nifty Pharma: "^CNXPHARMA"
+  Nifty PSU Bank: "^CNXPSUBANK"
+  Nifty Realty: "^CNXREALTY"
+  Nifty Infrastructure: "^CNXINFRA"
+  Nifty India Consumption: "^CNXCONSUM"
+  Nifty Services Sector: "^CNXSERVICE"

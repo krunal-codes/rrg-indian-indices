@@ -1,8 +1,10 @@
-import React, { useMemo, useRef, useState } from 'react';
-import { SlidersHorizontal, RotateCcw, ChevronDown, ChevronRight, RefreshCw, AlertTriangle } from 'lucide-react';
+import { findPointOnOrBefore, type ConnectedChartWindow } from '../data/chartConnection';
+import { createPortal } from 'react-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { SlidersHorizontal, RotateCcw, ChevronDown, ChevronRight, AlertTriangle } from 'lucide-react';
 import { RrgChart } from './RrgChart';
 import { getTerminalIntelligence } from '../data/terminalData';
-import riskRegimeRaw from '../data/riskRegimeData.json';
+import { useAppDatasets } from '../data/liveData';
 import {
   applyThresholdsToTimeline,
   computeSimulatedRegime,
@@ -168,13 +170,21 @@ const RiskRegimeGauge: React.FC<{
 };
 
 export const RiskRegimeModule: React.FC<{
+  compact?: boolean;
+  cursorDate?: string | null;
+  onCursorDateChange?: (date: string | null) => void;
+  connectedWindow?: ConnectedChartWindow | null;
+  chartsOnly?: boolean;
+  resourceTarget?: HTMLElement | null;
+  beforeResearch?: React.ReactNode;
+  embedded?: boolean;
+  showBreadth?: boolean;
+  analysisDate?: string | null;
+  onAnalysisDateChange?: (date: string | null) => void;
   onOpenNifty500Phase?: () => void;
   onOpenStressBreadth?: () => void;
-}> = ({ onOpenNifty500Phase, onOpenStressBreadth }) => {
-  const defaultDataset = useMemo(
-    () => riskRegimeRaw as unknown as RiskRegimeDatasetPayload,
-    [],
-  );
+}> = ({ embedded = false, showBreadth = true, analysisDate, onAnalysisDateChange, beforeResearch, chartsOnly = false, resourceTarget, cursorDate, onCursorDateChange, connectedWindow, compact = false }) => {
+  const { riskRegime: defaultDataset } = useAppDatasets();
   const [dataset, setDataset] = useState<RiskRegimeDatasetPayload>(defaultDataset);
   const [timeframe, setTimeframe] = useState<Timeframe>('monthly');
   const [trailLength, setTrailLength] = useState<number>(12);
@@ -192,15 +202,26 @@ export const RiskRegimeModule: React.FC<{
     }
     return init;
   });
+  useEffect(() => {
+    setDataset(defaultDataset);
+    setIsCustomWeights(false);
+    setThresholds(defaultDataset.defaultThresholds);
+  }, [defaultDataset]);
   const [apiBusy, setApiBusy] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
+  const [hiddenChartIds, setHiddenChartIds] = useState<Set<string>>(new Set());
   const [expandedBasketIds, setExpandedBasketIds] = useState<Set<string>>(new Set(['CYCLICALS']));
-  const [replayIsoDate, setReplayIsoDate] = useState<string | null>(null);
+  const [replayIsoDate, setLocalReplayIsoDate] = useState<string | null>(null);
+  const setReplayIsoDate = (date: string | null) => {
+    setLocalReplayIsoDate(date);
+    onAnalysisDateChange?.(date);
+  };
   const [validationTab, setValidationTab] = useState<'full' | 'in' | 'out' | 'cycles'>('full');
 
   // Section E: Simulation state initialized to current market confirmed quadrants
   const activePayload = timeframe === 'monthly' ? dataset.monthly : dataset.weekly;
+  const effectiveAnalysisDate = cursorDate ?? analysisDate;
   const reEvaluatedTimeline = useMemo(
     () => applyThresholdsToTimeline(activePayload.timeline, thresholds),
     [activePayload.timeline, thresholds],
@@ -209,33 +230,38 @@ export const RiskRegimeModule: React.FC<{
     () => reEvaluatedTimeline.filter((r) => !r.isPartial),
     [reEvaluatedTimeline],
   );
-  const latestConfirmed = confirmedRows[confirmedRows.length - 1];
-  const prevConfirmed = confirmedRows[Math.max(0, confirmedRows.length - 2)];
-  const provisionalRow = reEvaluatedTimeline.find((r) => r.isPartial) ?? null;
+  const confirmedAsOf = useMemo(() => effectiveAnalysisDate
+    ? confirmedRows.filter((r) => r.isoDate <= effectiveAnalysisDate) : confirmedRows, [confirmedRows, effectiveAnalysisDate]);
+  const latestConfirmed = confirmedAsOf[confirmedAsOf.length - 1];
+  const prevConfirmed = confirmedAsOf[Math.max(0, confirmedAsOf.length - 2)];
+  const provisionalRow = reEvaluatedTimeline.find((r) => r.isPartial && (!effectiveAnalysisDate || r.isoDate <= effectiveAnalysisDate)) ?? null;
 
   // Dynamic streak & last change date when user tweaks thresholds
   const regimeSummaryMeta = useMemo(() => {
     if (!latestConfirmed) return { streak: 0, changeDate: '—' };
     let streak = 0;
-    for (let i = confirmedRows.length - 1; i >= 0; i--) {
-      if (confirmedRows[i].regime === latestConfirmed.regime) streak++;
+    for (let i = confirmedAsOf.length - 1; i >= 0; i--) {
+      if (confirmedAsOf[i].regime === latestConfirmed.regime) streak++;
       else break;
     }
-    const startIdx = Math.max(0, confirmedRows.length - streak);
+    const startIdx = Math.max(0, confirmedAsOf.length - streak);
     return {
       streak,
-      changeDate: confirmedRows[startIdx]?.date ?? latestConfirmed.date,
+      changeDate: confirmedAsOf[startIdx]?.date ?? latestConfirmed.date,
     };
-  }, [confirmedRows, latestConfirmed]);
+  }, [confirmedAsOf, latestConfirmed]);
 
   // Replay index into timeline (defaults to latest confirmed bar so chart starts clean without partial distortion, or let user pick any date including provisional)
   const replayIdx = useMemo(() => {
+    if (effectiveAnalysisDate) {
+      return Math.max(0, findPointOnOrBefore(reEvaluatedTimeline, effectiveAnalysisDate, (row) => row.isoDate));
+    }
     if (!replayIsoDate) {
       return Math.max(0, reEvaluatedTimeline.findIndex((r) => r.isoDate === latestConfirmed?.isoDate));
     }
     const found = reEvaluatedTimeline.findIndex((r) => r.isoDate === replayIsoDate);
     return found >= 0 ? found : Math.max(0, confirmedRows.length - 1);
-  }, [reEvaluatedTimeline, replayIsoDate, latestConfirmed, confirmedRows.length]);
+  }, [reEvaluatedTimeline, replayIsoDate, latestConfirmed, confirmedRows.length, effectiveAnalysisDate]);
 
   const activeReplayRow = reEvaluatedTimeline[replayIdx] ?? latestConfirmed;
 
@@ -271,6 +297,7 @@ export const RiskRegimeModule: React.FC<{
     [latestConfirmed],
   );
   const [simQuads, setSimQuads] = useState(actualQuads);
+  useEffect(() => { if (embedded) setSimQuads(actualQuads); }, [actualQuads, embedded]);
   const isSimModified =
     simQuads.RISK_APPETITE !== actualQuads.RISK_APPETITE ||
     simQuads.CYCLICALS !== actualQuads.CYCLICALS ||
@@ -283,8 +310,10 @@ export const RiskRegimeModule: React.FC<{
   );
 
   const slicedConfirmedHistory = useMemo(
-    () => sliceTimelineByPeriod(confirmedRows, historyPeriod),
-    [confirmedRows, historyPeriod],
+    () => connectedWindow
+      ? confirmedRows.filter((row) => row.isoDate >= connectedWindow.startDate && row.isoDate <= connectedWindow.endDate)
+      : sliceTimelineByPeriod(confirmedRows, historyPeriod),
+    [confirmedRows, historyPeriod, connectedWindow],
   );
 
   const toggleExpandBasket = (bid: string) => {
@@ -329,22 +358,6 @@ export const RiskRegimeModule: React.FC<{
     }
   };
 
-  const handleRefreshLiveData = async () => {
-    setApiBusy(true);
-    setApiError(null);
-    try {
-      const res = await fetch('/api/risk-regime/refresh', { method: 'POST' });
-      const json = await res.json();
-      if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
-      setDataset(json.payload);
-      setIsCustomWeights(false);
-    } catch (e) {
-      setApiError(e instanceof Error ? e.message : 'Failed to refresh TRI data');
-    } finally {
-      setApiBusy(false);
-    }
-  };
-
   const handleResetConfig = () => {
     setDataset(defaultDataset);
     setThresholds(defaultDataset.defaultThresholds);
@@ -374,24 +387,24 @@ export const RiskRegimeModule: React.FC<{
     (latestConfirmed?.regime === 'Risk-On' || latestConfirmed?.regime === 'Mild Risk-On') &&
     conf.divergenceReasons.length > 0;
 
+  const resource = (content: React.ReactNode) => chartsOnly
+    ? resourceTarget ? createPortal(content, resourceTarget) : null
+    : content;
+
   return (
-    <div className="risk-regime-shell">
+    <div className={`risk-regime-shell ${compact ? 'overview-compact-risk' : ''}`}>
       {/* Module Header + Controls */}
       <div className="terminal-card" style={{ padding: '16px 20px' }}>
         <div className="risk-regime-topbar">
           <div>
             <div className="rot-title-row">
-              <h2 className="rrg-title" style={{ fontSize: 20 }}>
-                Indian Market Risk Regime
-              </h2>
+              {!compact && <h2 className="rrg-title" style={{ fontSize: 20 }}>
+                {embedded ? 'Relative rotation & regime' : 'Indian Market Risk Regime'}
+              </h2>}
               <span className="basis-pill">Benchmark: Nifty 50 TRI</span>
-              <span className="basis-pill">4 Instruments · Silver Excluded</span>
               {isCustomWeights && <span className="basis-pill warn">Custom Weights Active</span>}
             </div>
-            <p className="terminal-subtitle" style={{ marginTop: 4 }}>
-              Independent RRG-style regime tracker (10/30 SMA RS-Ratio, 9 SMA RS-Momentum vs Nifty 50 TRI).{' '}
-              Confirmed {activePayload.summary.confirmedDate} · Latest market tick {dataset.asOfDate}.
-            </p>
+
           </div>
 
           <div className="risk-regime-controls">
@@ -401,7 +414,7 @@ export const RiskRegimeModule: React.FC<{
                 className={`currency-btn ${timeframe === 'monthly' ? 'active' : ''}`}
                 onClick={() => {
                   setTimeframe('monthly');
-                  setReplayIsoDate(null);
+                  setLocalReplayIsoDate(null);
                 }}
               >
                 Monthly (Strategic)
@@ -411,7 +424,7 @@ export const RiskRegimeModule: React.FC<{
                 className={`currency-btn ${timeframe === 'weekly' ? 'active' : ''}`}
                 onClick={() => {
                   setTimeframe('weekly');
-                  setReplayIsoDate(null);
+                  setLocalReplayIsoDate(null);
                 }}
               >
                 Weekly (Tactical)
@@ -432,6 +445,7 @@ export const RiskRegimeModule: React.FC<{
               ))}
             </div>
 
+            {resource(<>
             <button
               type="button"
               className={`watchlist-chip ${showConfig ? 'active' : ''}`}
@@ -440,22 +454,13 @@ export const RiskRegimeModule: React.FC<{
               <SlidersHorizontal size={13} />
               <span>Configure</span>
             </button>
+            </>)}
 
-            <button
-              type="button"
-              className="watchlist-chip"
-              onClick={handleRefreshLiveData}
-              disabled={apiBusy}
-              title="Fetch latest NSE TRI & AMFI/Yahoo Gold updates"
-            >
-              <RefreshCw size={13} className={apiBusy ? 'spin-icon' : ''} />
-              <span>{apiBusy ? 'Updating…' : 'Refresh TRI'}</span>
-            </button>
           </div>
         </div>
 
         {/* Section 10: Configuration Drawer (Thresholds + Custom Weights without overwriting defaults) */}
-        {showConfig && (
+        {resource(showConfig && (
           <div className="risk-config-drawer">
             <div className="risk-config-col">
               <div className="regime-kicker">Scoring Thresholds (Min Score for Regime)</div>
@@ -556,25 +561,18 @@ export const RiskRegimeModule: React.FC<{
               </div>
             </div>
           </div>
-        )}
+        ))}
       </div>
 
-      {/* Section A + Section B + Section 8 Confirmations */}
-      <div className="risk-top-summary-grid">
+      {/* Confirmed regime history and score gauge */}
+      <div className={`risk-top-summary-grid ${chartsOnly ? 'overview-gauge-only' : ''}`}>
+        {resource(<>
         {/* Section A: Current Market Regime */}
         <section className="terminal-card" style={{ padding: '16px 20px' }}>
           <div className="rot-verdict-top">
             <span className="regime-kicker">
               Confirmed {timeframe === 'monthly' ? 'Monthly' : 'Weekly'} Regime ({latestConfirmed?.date})
             </span>
-            <span className={`rrg-regime-pill ${REGIME_TONE[latestConfirmed.regime]}`}>
-              {latestConfirmed.regime} · Score {fmtSignedInt(latestConfirmed.totalScore)}/8
-            </span>
-          </div>
-
-          <p className="risk-explanation-text">{latestConfirmed.explanation}</p>
-          <div className="risk-interpretation-bar">
-            <strong>Action Lens:</strong> {latestConfirmed.interpretation}
           </div>
 
           <div className="risk-kpi-grid">
@@ -611,7 +609,8 @@ export const RiskRegimeModule: React.FC<{
           )}
         </section>
 
-        {/* Right Stack: Section B Gauge + Section 8 Supplementary Confirmation */}
+        </>)}
+        {/* Score gauge */}
         <div className="risk-right-stack">
           <div className="terminal-card" style={{ padding: '16px 20px' }}>
             <RiskRegimeGauge
@@ -621,89 +620,17 @@ export const RiskRegimeModule: React.FC<{
             />
           </div>
 
-          <div className="terminal-card" style={{ padding: '16px 20px' }}>
-            <div className="rot-verdict-top" style={{ marginBottom: 10 }}>
-              <span className="regime-kicker">Market Risk Confirmation (Separate from −8..+8 Score)</span>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {onOpenNifty500Phase && (
-                  <button type="button" className="watchlist-chip" style={{ fontSize: 11, padding: '2px 8px' }} onClick={onOpenNifty500Phase}>
-                    Nifty 500 Phase →
-                  </button>
-                )}
-                {onOpenStressBreadth && (
-                  <button type="button" className="watchlist-chip" style={{ fontSize: 11, padding: '2px 8px' }} onClick={onOpenStressBreadth}>
-                    Stress &amp; Breadth →
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {divergence && (
-              <div className="risk-divergence-alert" role="alert">
-                <AlertTriangle size={16} />
-                <div>
-                  <strong>{conf.divergenceWarning}</strong>
-                  <div className="rot-submeta" style={{ color: '#991b1b' }}>
-                    Triggers: {conf.divergenceReasons.join(' · ')}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <div className="risk-conf-grid">
-              <div
-                className={`rot-macro-cell ${onOpenNifty500Phase ? 'risk-link-cell' : ''}`}
-                onClick={onOpenNifty500Phase}
-                title={onOpenNifty500Phase ? 'Open Nifty 500 Phase & 200-DMA chart' : undefined}
-              >
-                <span>Nifty 50 TRI vs 10M SMA</span>
-                <strong>
-                  <span className={conf.absoluteTrend.aboveSma10M ? 'pos-text' : 'neg-text'}>
-                    {conf.absoluteTrend.aboveSma10M ? 'Above' : 'Below'} ({fmtPct(conf.absoluteTrend.distancePct, 1)})
-                  </span>
-                  {' · '}
-                  {conf.absoluteTrend.smaDirection}
-                </strong>
-                <div className="rot-submeta">
-                  {conf.absoluteTrend.close.toLocaleString('en-IN')} vs {conf.absoluteTrend.sma10M?.toLocaleString('en-IN') ?? '—'}
-                </div>
-              </div>
-
-              <div
-                className={`rot-macro-cell ${onOpenStressBreadth ? 'risk-link-cell' : ''}`}
-                onClick={onOpenStressBreadth}
-                title={onOpenStressBreadth ? 'Open 10Y 200-DMA Breadth History' : undefined}
-              >
-                <span>Nifty 500 Breadth (&gt;200D)</span>
-                <strong>
-                  {conf.marketBreadth.pctAbove200Dma !== null ? `${conf.marketBreadth.pctAbove200Dma}%` : '—'}
-                  {' · '}
-                  <span className={conf.marketBreadth.trend === 'Improving' ? 'pos-text' : conf.marketBreadth.trend === 'Deteriorating' ? 'neg-text' : ''}>
-                    {conf.marketBreadth.trend}
-                  </span>
-                </strong>
-                <div className="rot-submeta">
-                  4W Δ: {fmtPct(conf.marketBreadth.delta4wPct, 1)} ({conf.marketBreadth.asOfDate})
-                </div>
-              </div>
-
-              <div
-                className={`rot-macro-cell ${onOpenStressBreadth ? 'risk-link-cell' : ''}`}
-                onClick={onOpenStressBreadth}
-                title={onOpenStressBreadth ? 'Open Stress Gatekeeper & VIX Details' : undefined}
-              >
-                <span>India VIX</span>
-                <strong>
-                  {conf.marketVolatility.latestValue ?? '—'} · {conf.marketVolatility.state}
-                </strong>
-                <div className="rot-submeta">
-                  Trend: {conf.marketVolatility.trend} (20d Δ: {conf.marketVolatility.delta20d ?? '—'})
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
+
+      {resource(divergence && !analysisDate && (
+        <div className="risk-divergence-alert" role="alert">
+          <AlertTriangle size={16} />
+          <div><strong>{conf.divergenceWarning}</strong>
+            <div className="rot-submeta">Triggers: {conf.divergenceReasons.join(' · ')}</div>
+          </div>
+        </div>
+      ))}
 
       {/* Section C + Section D: Composite RRG Chart (Left) & Basket Breakdown + Constituent Drilldown (Right) */}
       <div className="risk-chart-breakdown-grid">
@@ -711,14 +638,17 @@ export const RiskRegimeModule: React.FC<{
           <div className="rot-verdict-top" style={{ marginBottom: 8 }}>
             <div>
               <h3 className="rrg-title" style={{ fontSize: 17 }}>
-                4-Instrument Risk Regime RRG
+                4-Instrument RRG-style Risk Rotation
               </h3>
               <p className="terminal-subtitle" style={{ marginTop: 2, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <span>
-                  Replay Date: <strong>{activeReplayRow.date}</strong>{activeReplayRow.isPartial ? ' (Provisional)' : ''} ·{' '}
-                  Regime: <strong>{activeReplayRow.regime} ({fmtSignedInt(activeReplayRow.totalScore)}/8)</strong> · Click any point to inspect constituents
+                  Replay Date: <strong>{activeReplayRow.date}</strong>{activeReplayRow.isPartial ? ' (Provisional)' : ''}{!chartsOnly && ' · '}
+                  {activeReplayRow.isoDate !== latestConfirmed.isoDate && <>
+                    Regime: <strong>{activeReplayRow.regime} ({fmtSignedInt(activeReplayRow.totalScore)}/8)</strong> ·{' '}
+                  </>}{!chartsOnly && 'Click any point to inspect constituents'}
                 </span>
                 {(() => {
+                  if (chartsOnly) return null;
                   const ra = activeReplayRow.instruments.RISK_APPETITE;
                   const cyc = activeReplayRow.instruments.CYCLICALS;
                   const raImp = ra?.quadrant === 'Improving';
@@ -750,8 +680,16 @@ export const RiskRegimeModule: React.FC<{
                 <button
                   key={inst.id}
                   type="button"
-                  className={`watchlist-chip ${expandedBasketIds.has(inst.id) ? 'active' : ''}`}
-                  onClick={() => toggleExpandBasket(inst.id)}
+                  className={`watchlist-chip ${(chartsOnly ? !hiddenChartIds.has(inst.id) : expandedBasketIds.has(inst.id)) ? 'active' : ''}`}
+                  aria-pressed={chartsOnly ? !hiddenChartIds.has(inst.id) : undefined}
+                  onClick={() => {
+                    if (!chartsOnly) { toggleExpandBasket(inst.id); return; }
+                    setHiddenChartIds((previous) => {
+                      const next = new Set(previous);
+                      if (next.has(inst.id)) next.delete(inst.id); else next.add(inst.id);
+                      return next;
+                    });
+                  }}
                   style={{ borderColor: inst.color }}
                 >
                   <span className="legend-dot" style={{ backgroundColor: inst.color }} />
@@ -763,12 +701,12 @@ export const RiskRegimeModule: React.FC<{
 
           <RrgChart
             instruments={rrgInstruments}
-            visibleIds={allVisibleIds}
+            visibleIds={chartsOnly ? new Set([...allVisibleIds].filter((id) => !hiddenChartIds.has(id))) : allVisibleIds}
             timeframe={timeframe}
             windowEndIndex={replayIdx}
             tailLength={trailLength}
             svgRef={svgRef}
-            onSelectInstrument={toggleExpandBasket}
+            onSelectInstrument={chartsOnly ? undefined : toggleExpandBasket}
             symmetricBounds
             convictionRings={[2, 5, 8]}
             renderTooltipExtra={(inst, pt) => {
@@ -799,8 +737,12 @@ export const RiskRegimeModule: React.FC<{
             }}
           />
 
+          {!chartsOnly && <p className="terminal-subtitle" style={{ marginTop: 8 }}>
+            10/30 SMA RS-Ratio · 9 SMA RS-Momentum
+          </p>}
+
           {/* Historical Replay Scrubber */}
-          <div className="risk-replay-bar">
+          <div className={`risk-replay-bar ${compact ? 'overview-extra-replay' : ''}`}>
             <label htmlFor="risk-replay-slider">
               <strong>Replay History:</strong> {reEvaluatedTimeline[0]?.date} → {reEvaluatedTimeline.at(-1)?.date}
             </label>
@@ -816,14 +758,14 @@ export const RiskRegimeModule: React.FC<{
               type="button"
               className="watchlist-chip"
               style={{ fontSize: 11 }}
-              onClick={() => setReplayIsoDate(latestConfirmed.isoDate)}
+              onClick={() => setReplayIsoDate(embedded ? null : latestConfirmed.isoDate)}
             >
               Latest Confirmed
             </button>
           </div>
 
           {/* Synchronized Nifty 500 >200-DMA Breadth Strip */}
-          {(() => {
+          {showBreadth && (() => {
             const rawSeries = getTerminalIntelligence().marketRisk.breadth.byIndex?.NIFTY_500?.series ?? [];
             if (rawSeries.length === 0 || reEvaluatedTimeline.length === 0) return null;
             const firstBreadthDate = rawSeries[0].date;
@@ -1004,6 +946,7 @@ export const RiskRegimeModule: React.FC<{
           })()}
         </section>
 
+        {resource(<>
         {/* Section D: Basket Breakdown & Expandable Constituent Drilldown */}
         <section className="terminal-card" style={{ padding: '16px 20px' }}>
           <div className="rot-verdict-top" style={{ marginBottom: 10 }}>
@@ -1128,8 +1071,12 @@ export const RiskRegimeModule: React.FC<{
             </table>
           </div>
         </section>
+        </>)}
       </div>
 
+      {beforeResearch}
+
+      {resource(<>
       {/* Section E: Interactive Risk Regime Calculator (Simulation Mode) */}
       <section className="terminal-card risk-sim-card" style={{ padding: '16px 20px' }}>
         <div className="rot-verdict-top">
@@ -1139,7 +1086,7 @@ export const RiskRegimeModule: React.FC<{
                 What-If Risk Regime Simulator
               </h3>
               <span className="basis-pill" style={{ background: '#fef3c7', color: '#92400e', borderColor: '#fde68a' }}>
-                {isSimModified ? 'Simulated Scenario (Does Not Overwrite Live Data)' : 'Synced to Market Actuals'}
+                {isSimModified ? 'Simulated Scenario (Does Not Overwrite Live Data)' : analysisDate ? `Synced to ${latestConfirmed.date}` : 'Synced to Market Actuals'}
               </span>
             </div>
             <p className="terminal-subtitle" style={{ marginTop: 2 }}>
@@ -1194,29 +1141,24 @@ export const RiskRegimeModule: React.FC<{
                 {simResult.regime} · {fmtSignedInt(simResult.totalScore)}/8
               </span>
             </div>
-            <p style={{ marginTop: 8, fontSize: 12.5, lineHeight: 1.45, color: 'var(--text-secondary)' }}>
-              {simResult.explanation}
-            </p>
-            <div className="rot-submeta" style={{ marginTop: 6 }}>
-              <strong>Action Lens:</strong> {simResult.interpretation}
-            </div>
           </div>
         </div>
       </section>
 
+      </>)}
       {/* Section F + Section 9: Historical Risk Regime Timeline + Backtesting Validation */}
-      <section className="terminal-card" style={{ padding: '16px 20px' }}>
+      <section className="terminal-card risk-history-section" style={{ padding: '16px 20px' }}>
         <div className="rot-verdict-top">
           <div>
             <h3 className="rrg-title" style={{ fontSize: 17 }}>
-              Historical Risk Regime Timeline ({slicedConfirmedHistory[0]?.date} → {slicedConfirmedHistory.at(-1)?.date})
+              {compact ? 'Regime history' : `Historical Risk Regime Timeline (${slicedConfirmedHistory[0]?.date} → ${slicedConfirmedHistory.at(-1)?.date})`}
             </h3>
-            <p className="terminal-subtitle" style={{ marginTop: 2 }}>
+            {!chartsOnly && <p className="terminal-subtitle" style={{ marginTop: 2 }}>
               Click any historical bar to replay all 4 baskets in the RRG chart above. Common TRI/AMFI base Mar 2007; 38–39M SMA warmup starts Apr 2010.
-            </p>
+            </p>}
           </div>
 
-          <div className="currency-toggle" role="group" aria-label="Historical analysis window">
+          {!connectedWindow && <div className="currency-toggle" role="group" aria-label="Historical analysis window">
             {[
               { id: 'all', label: 'All (2010–2026)' },
               { id: '10y', label: '10Y' },
@@ -1232,11 +1174,11 @@ export const RiskRegimeModule: React.FC<{
                 {opt.label}
               </button>
             ))}
-          </div>
+          </div>}
         </div>
 
         {/* Interactive Score Timeline Bar Chart */}
-        <div className="risk-timeline-bars" role="group" aria-label="Monthly historical risk score timeline">
+        <div className="risk-timeline-bars" role="group" aria-label="Monthly historical risk score timeline" onMouseLeave={() => { if (!connectedWindow) onCursorDateChange?.(null); }}>
           {slicedConfirmedHistory.map((row) => {
             const absH = Math.max(6, Math.round((Math.abs(row.totalScore) / 8) * 34));
             const color =
@@ -1254,6 +1196,9 @@ export const RiskRegimeModule: React.FC<{
               <button
                 key={row.isoDate}
                 type="button"
+                onMouseEnter={() => onCursorDateChange?.(row.isoDate)}
+                onFocus={() => onCursorDateChange?.(row.isoDate)}
+                onBlur={() => { if (!connectedWindow) onCursorDateChange?.(null); }}
                 className={`risk-tl-col ${isSelected ? 'selected' : ''}`}
                 onClick={() => setReplayIsoDate(row.isoDate)}
                 title={`${row.date}: ${row.regime} (${fmtSignedInt(row.totalScore)}/8) | Nifty 50 TRI: ${row.nifty50TriPrice.toLocaleString('en-IN')}`}
@@ -1272,7 +1217,7 @@ export const RiskRegimeModule: React.FC<{
         </div>
 
         {/* Validation & Historical Performance Summary (Monthly Backtest) */}
-        {backtest && (
+        {resource(backtest && (
           <div style={{ marginTop: 18 }}>
             <div className="rot-verdict-top" style={{ marginBottom: 10 }}>
               <div>
@@ -1429,7 +1374,7 @@ export const RiskRegimeModule: React.FC<{
               ))}
             </div>
           </div>
-        )}
+        ))}
       </section>
     </div>
   );

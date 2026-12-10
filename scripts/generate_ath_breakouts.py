@@ -9,6 +9,7 @@ import sys
 
 import pandas as pd
 import yfinance as yf
+from ath_trend import build_ath_trend
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -218,6 +219,7 @@ def build_ath_breakouts_payload() -> dict:
             "rsRatio": w_rs_ratio,
             "rsMomentum": w_rs_mom,
             "sparklineMonthly": spark,
+            "athTrend": build_ath_trend(s_daily, prior_ath_month),
         })
 
     items.sort(key=lambda x: (-x["consolidationMonths"], -x["pctAbovePriorAth"]))

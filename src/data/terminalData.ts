@@ -1,10 +1,10 @@
-import terminalIntelligenceRaw from './terminalIntelligence.json';
+import { getAppDatasets } from './liveData';
 import type { RrgInstrument, Timeframe } from '../types/rrg';
 import { getQuadrant, resolveSeriesWindow } from '../types/rrg';
 import type { TerminalIntelligencePayload } from '../types/terminal';
 
 export function getTerminalIntelligence(): TerminalIntelligencePayload {
-  return terminalIntelligenceRaw as unknown as TerminalIntelligencePayload;
+  return getAppDatasets().terminal;
 }
 
 export function exportRrgTableCsv(

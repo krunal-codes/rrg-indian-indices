@@ -82,9 +82,11 @@ function pctOfPoint(p: StockBreadthPoint): number {
 }
 
 export const MarketBreadthChart: React.FC<{
+  chartsOnly?: boolean;
+  analysisDate?: string | null;
   breadth?: Nifty500Breadth200Dma | null;
   byIndex?: TerminalIntelligencePayload['marketRisk']['breadth']['byIndex'];
-}> = ({ breadth, byIndex }) => {
+}> = ({ breadth, byIndex, analysisDate, chartsOnly = false }) => {
   const uid = useId().replace(/:/g, '');
   const [selectedIndex, setSelectedIndex] = useState<BreadthIndexKey>('NIFTY_500');
   const [range, setRange] = useState<BreadthRange>('5Y');
@@ -101,8 +103,9 @@ export const MarketBreadthChart: React.FC<{
   const visiblePoints = useMemo(() => {
     if (!activeBreadth || activeBreadth.series.length === 0) return [];
     const n = RANGE_DAYS[range];
-    return activeBreadth.series.slice(-n);
-  }, [activeBreadth, range]);
+    const series = analysisDate ? activeBreadth.series.filter((p) => p.date <= analysisDate) : activeBreadth.series;
+    return series.slice(-n);
+  }, [activeBreadth, range, analysisDate]);
 
   const stats = useMemo(() => {
     if (visiblePoints.length === 0) return null;
@@ -184,6 +187,7 @@ export const MarketBreadthChart: React.FC<{
           <span className="breadth-stat-summary">
             <strong>{latestPct.toFixed(1)}%</strong> ({latest.aboveCount} / {universeTotal} stocks above 200 DMA
             {!isFullCoverage ? ` · ${latest.evaluatedCount} eligible` : ''})
+            {chartsOnly && ` · ${formatFullDate(latest.date)}`}
           </span>
         </div>
         <div className="breadth-controls">
@@ -239,10 +243,7 @@ export const MarketBreadthChart: React.FC<{
       </div>
 
       {/* Insight Strip */}
-      <div className="breadth-insights-row">
-        <span className={`breadth-insight-pill ${latestPct < 20 ? 'zone-buy' : latestPct > 80 ? 'zone-warn' : ''}`}>
-          Current Zone: <strong>{latestPct < 20 ? 'Deep Oversold (<20%)' : latestPct > 80 ? 'Extended (>80%)' : 'Normal Regime (20–80%)'}</strong>
-        </span>
+      {!chartsOnly && <div className="breadth-insights-row">
         <span className={`breadth-insight-pill ${stats.below20Days > 0 ? 'zone-buy' : ''}`}>
           Dips &lt; 20% ({range}): <strong>{stats.below20Days} trading days</strong>
           {stats.lastBelow20Date ? ` · Last: ${formatFullDate(stats.lastBelow20Date)}` : ''}
@@ -252,10 +253,7 @@ export const MarketBreadthChart: React.FC<{
         </span>
       </div>
 
-      <div className="breadth-chart-subtitle">
-        {activeBreadth.universe} — {range} History ({unit === 'pct' ? '% Above 200 DMA' : 'Stocks Above 200 DMA'})
-      </div>
-
+      }
       <svg
         viewBox={`0 0 ${w} ${h}`}
         className="breadth-svg"
@@ -445,9 +443,9 @@ export const MarketBreadthChart: React.FC<{
         </span>
       </div>
 
-      <p className="breadth-footnote">
-        {activeBreadth.disclosure} Source: {activeBreadth.source} · As of {formatFullDate(latest.date)}.
-      </p>
+      {!chartsOnly && <p className="breadth-footnote">
+        {analysisDate ? 'Current constituents backfilled; delisted historical members are absent (survivorship bias). Listings require 200 trading days.' : activeBreadth.disclosure} Source: {activeBreadth.source} · As of {formatFullDate(latest.date)}.
+      </p>}
     </div>
   );
 };

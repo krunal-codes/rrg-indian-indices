@@ -483,19 +483,6 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         </div>
       </div>
 
-      {/* Tip & Note Card */}
-      <div className="sidebar-card tip-note-card">
-        <p className="tip-text">
-          <strong>Tip:</strong> Click and Drag an area of the chart to zoom.
-        </p>
-        <p className="note-text">
-          <strong>Methodology:</strong> This RRG-style chart plots 10/30 SMA relative
-          strength (RS-Ratio) against 9-period ratio momentum (RS-Momentum), centered at
-          100. Leaders sit in green (Leading); fading momentum rotates clockwise into
-          yellow (Weakening), then red (Lagging), and recovering momentum into blue
-          (Improving).
-        </p>
-      </div>
     </aside>
   );
 };

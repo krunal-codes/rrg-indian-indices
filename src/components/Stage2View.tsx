@@ -1,64 +1,83 @@
-import React, { useDeferredValue, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, Download, Search, Sparkles, Upload, X } from 'lucide-react';
-import stage2Raw from '../data/stage2Stocks.json';
-import type { Quadrant } from '../types/rrg';
+import { readApiJson } from '../data/apiResponse';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Download, ExternalLink, Sparkles, Upload, X } from 'lucide-react';
+import { useAppDatasets } from '../data/liveData';
+import { SaveStockButton } from './SaveStockButton';
+import { useSavedStocks } from '../data/savedStocks';
+import { StockMiniTrend } from './StockMiniTrend';
+import { DvmScores, useDvmScores } from './DvmScores';
+import { stockSymbolsFromCsv } from '../data/stockListCsv';
+import { dvmStatus } from '../data/dvm';
+import { stockLinks } from '../data/stockLinks';
+import { matchesStockScreen, stockScreenDays, matchesVolumeFilter, type StockScreen, type VolumeFilter } from '../data/stageScreen';
+import { marketCapOptions, matchesMarketCap, type MarketCapFilter } from '../data/marketCap';
+import { RotationBadge, useStageRotation } from './StageRotation';
+import type { Timeframe, Quadrant } from '../types/rrg';
 import type { Stage2StockRow, Stage2StocksPayload, WeinsteinStage } from '../types/terminal';
 
-const defaultPayload = stage2Raw as Stage2StocksPayload;
 
-type RrgFilter = 'All' | Quadrant | 'Curl-Up';
-type SortKey = 'daysInStage2' | 'smoothnessR2' | 'dist200Pct' | 'dd52Pct' | 'ret1mPct' | 'rsRatio' | 'rsMomentum' | 'convictionRadius';
+type RrgFilter = 'All' | Quadrant;
+type SortKey = 'daysInStage2' | 'price' | 'marketCapCr';
 
 const STAGE_TABS: Array<{ id: WeinsteinStage; label: string; desc: string }> = [
-  { id: 'Stage 2', label: 'Stage 2 (Uptrend)', desc: 'Price > 150 & 200-DMA, 50 > 150-DMA, rising 200-DMA, within 25% of 52W high' },
+  { id: 'Stage 2', label: 'Stage 2 (Uptrend)', desc: 'Close > 150 & 200-day SMA, 50-day SMA > 150-day SMA, 200-day SMA above its value 20 trading days ago' },
   { id: 'Stage 1', label: 'Stage 1 (Basing)', desc: 'Consolidating / basing near 150 & 200-DMA' },
   { id: 'Stage 3', label: 'Stage 3 (Topping)', desc: 'Flattening 200-DMA or slipping below 50-DMA off highs' },
   { id: 'Stage 4', label: 'Stage 4 (Downtrend)', desc: 'Below falling 200-DMA' },
 ];
 
-const QUAD_BADGE_CLASS: Record<Quadrant, string> = {
-  Leading: 'badge-leading',
-  Improving: 'badge-improving',
-  Weakening: 'badge-weakening',
-  Lagging: 'badge-lagging',
-};
-
-export const Stage2View: React.FC = () => {
+export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}> = ({savedOnly=false, onOpenResults}) => {
+  const { stage2: defaultPayload } = useAppDatasets();
   const [customPayload, setCustomPayload] = useState<Stage2StocksPayload | null>(null);
   const [customInput, setCustomInput] = useState<string>('');
   const [isCheckingCustom, setIsCheckingCustom] = useState<boolean>(false);
+  const [readerMessage, setReaderMessage] = useState<string | null>(null);
+  const [isOpeningReader, setIsOpeningReader] = useState(false);
   const [customError, setCustomError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const payload = customPayload ?? defaultPayload;
+  const saved = useSavedStocks();
+  const dvm = useDvmScores();
+  const payload = savedOnly ? saved.payload : customPayload ?? defaultPayload;
 
-  const [stageTab, setStageTab] = useState<WeinsteinStage>('Stage 2');
+  const [stageTab, setStageTab] = useState<StockScreen>('Above 200-day SMA');
+  const aboveSmaMode = stageTab === 'Above 200-day SMA';
+  const daysLabel = savedOnly ? 'Current trend' : aboveSmaMode ? 'Days above 200 SMA' : 'Days in Stage 2';
+  const [sectorTimeframe, setSectorTimeframe] = useState<Timeframe>('monthly');
+  const [stockTimeframe, setStockTimeframe] = useState<Timeframe>('weekly');
+  const rotation = useStageRotation(JSON.stringify(payload.stocks.map(s => s.symbol).sort()), payload.asOfDate, payload);
   const [rrgFilter, setRrgFilter] = useState<RrgFilter>('All');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
-  const [cleanOnly, setCleanOnly] = useState<boolean>(true);
-  const [freshOnly, setFreshOnly] = useState<boolean>(false);
+  const [marketCapFilter, setMarketCapFilter] = useState<MarketCapFilter>('all');
+  const [volumeFilter, setVolumeFilter] = useState<VolumeFilter>('all');
+  const resourcesRef = useRef<HTMLDialogElement>(null);
+  const tableRef = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(5);
   const [search, setSearch] = useState<string>('');
   const deferredSearch = useDeferredValue(search);
-  const [displayLimit, setDisplayLimit] = useState<number>(100);
   const [sortKey, setSortKey] = useState<SortKey>('daysInStage2');
   const [sortAsc, setSortAsc] = useState<boolean>(true);
 
-  const runCustomCheck = async (syms: string[], screenerUrl?: string) => {
+  const runCustomCheck = async (syms: string[], screenUrl?: string) => {
     setIsCheckingCustom(true);
     setCustomError(null);
     try {
       const res = await fetch('/api/india/check-custom-stocks', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ symbols: syms, screenerUrl }),
+        body: JSON.stringify({ symbols: syms, screenUrl }),
       });
-      const body = await res.json();
+      const body = await readApiJson(res);
       if (!res.ok || !body.ok) {
         throw new Error(body.error || `HTTP ${res.status}`);
       }
       setCustomPayload(body.payload as Stage2StocksPayload);
+      window.dispatchEvent(new Event('focus'));
+      onOpenResults?.();
       setSectorFilter('ALL');
-      setCleanOnly(false);
+      setRrgFilter('All'); setMarketCapFilter('all'); setVolumeFilter('all'); setSearch('');
+      resourcesRef.current?.close();
     } catch (err) {
       setCustomError(err instanceof Error ? err.message : 'Failed to check custom stocks');
     } finally {
@@ -66,10 +85,21 @@ export const Stage2View: React.FC = () => {
     }
   };
 
+  const openTrendlyneLogin = async () => {
+    setIsOpeningReader(true); setCustomError(null); setReaderMessage(null);
+    try {
+      const response = await fetch('/api/india/trendlyne-login', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({screenUrl:customInput.trim()})});
+      const data = await readApiJson(response);
+      if (!response.ok || !data.ok) throw new Error(data.error || 'Could not open Trendlyne sign-in');
+      setReaderMessage('Sign in to Trendlyne in the reader browser. Close that browser window when finished, then click Check stocks & RRG.');
+    } catch(error) {setCustomError(error instanceof Error ? error.message : 'Could not open sign-in');}
+    finally {setIsOpeningReader(false);}
+  };
+
   const handleCheckCustomSubmit = () => {
     const trimmed = customInput.trim();
     if (!trimmed) return;
-    if (trimmed.startsWith('https://www.screener.in/')) {
+    if (/^https?:\/\//i.test(trimmed)) {
       void runCustomCheck([], trimmed);
     } else {
       const syms = trimmed
@@ -85,25 +115,11 @@ export const Stage2View: React.FC = () => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      const text = String(reader.result || '');
-      const lines = text.split(/\r?\n/).filter((l) => l.trim());
-      if (lines.length < 2) return;
-      const headers = lines[0].split(',').map((h) => h.replace(/"/g, '').trim().toLowerCase());
-      const symColIdx = headers.findIndex((h) => h.includes('nse') || h === 'symbol' || h.includes('ticker'));
-      const syms: string[] = [];
-      for (const line of lines.slice(1)) {
-        const cols = line.split(',').map((c) => c.replace(/"/g, '').trim());
-        const candidate = symColIdx >= 0 ? cols[symColIdx] : cols[0];
-        if (candidate && /^[A-Z0-9&_-]{2,20}$/i.test(candidate)) {
-          syms.push(candidate.toUpperCase());
-        }
-      }
-      if (syms.length > 0) {
+      try {
+        const syms=stockSymbolsFromCsv(String(reader.result||''),defaultPayload.stocks);
         setCustomInput(syms.join(', '));
         void runCustomCheck(syms);
-      } else {
-        setCustomError('Could not find NSE symbols in that CSV (try pasting symbols directly).');
-      }
+      } catch(error) {setCustomError(error instanceof Error?error.message:'Could not read the stock CSV');}
     };
     reader.readAsText(file);
     e.target.value = '';
@@ -120,15 +136,14 @@ export const Stage2View: React.FC = () => {
   const filtered = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
     return payload.stocks
-      .filter((s) => s.stage === stageTab)
+      .filter((s) => savedOnly || matchesStockScreen(s, stageTab))
+      .filter((s) => matchesVolumeFilter(s, volumeFilter))
+      .filter((s) => matchesMarketCap(s.marketCapCr, marketCapFilter))
       .filter((s) => (sectorFilter === 'ALL' ? true : s.sector === sectorFilter))
       .filter((s) => {
         if (rrgFilter === 'All') return true;
-        if (rrgFilter === 'Curl-Up') return s.isCurlUp;
-        return s.rrgQuadrant === rrgFilter;
+        return rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant === rrgFilter;
       })
-      .filter((s) => (cleanOnly && stageTab === 'Stage 2' ? Boolean(s.isCleanStage2) : true))
-      .filter((s) => (freshOnly && stageTab === 'Stage 2' ? s.daysInStage2 <= 30 : true))
       .filter(
         (s) =>
           !q ||
@@ -138,13 +153,37 @@ export const Stage2View: React.FC = () => {
           s.subIndustry.toLowerCase().includes(q),
       )
       .sort((a, b) => {
-        const av = a[sortKey] ?? 0;
-        const bv = b[sortKey] ?? 0;
+        if (sortKey === 'marketCapCr') {
+          if (a.marketCapCr == null && b.marketCapCr == null) return 0;
+          if (a.marketCapCr == null) return 1;
+          if (b.marketCapCr == null) return -1;
+        }
+        const av = (sortKey === 'daysInStage2' ? stockScreenDays(a, stageTab) : a[sortKey]) ?? 0;
+        const bv = (sortKey === 'daysInStage2' ? stockScreenDays(b, stageTab) : b[sortKey]) ?? 0;
         return sortAsc ? av - bv : bv - av;
       });
-  }, [payload.stocks, stageTab, sectorFilter, rrgFilter, cleanOnly, freshOnly, deferredSearch, sortKey, sortAsc]);
+  }, [payload.stocks, savedOnly, stageTab, sectorFilter, marketCapFilter, volumeFilter, rrgFilter, deferredSearch, sortKey, sortAsc, rotation.data, stockTimeframe]);
 
-  const visibleRows = useMemo(() => filtered.slice(0, displayLimit), [filtered, displayLimit]);
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const currentPage = Math.min(page, pageCount - 1);
+  const visibleRows = filtered.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+  useEffect(() => setPage(0), [stageTab, sectorFilter, marketCapFilter, volumeFilter, rrgFilter, deferredSearch, sortKey, sortAsc, payload, stockTimeframe]);
+  useEffect(() => {
+    const table = tableRef.current;
+    if (!table) return;
+    const update = () => {
+      const head = table.querySelector('thead')?.getBoundingClientRect().height ?? 44;
+      const row = Math.max(74, ...Array.from(table.querySelectorAll('tbody tr')).map(e => e.getBoundingClientRect().height));
+      setPageSize(Math.max(1, Math.floor((table.clientHeight - head - 2) / row)));
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(table);
+    table.querySelectorAll('thead, tbody').forEach(e => observer.observe(e));
+    update();
+    return () => observer.disconnect();
+  }, [filtered, currentPage, pageSize]);
+
+  useEffect(()=>{setSectorFilter('ALL');setRrgFilter('All');setMarketCapFilter('all');setVolumeFilter('all');setSearch('');setPage(0);},[savedOnly]);
 
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
@@ -161,40 +200,58 @@ export const Stage2View: React.FC = () => {
   };
 
   const handleExportCsv = () => {
-    const header = 'Symbol,Name,Sector,SubIndustry,Stage,DaysInStage2,Price,1D%,1M%,Dist200%,DD52%,WeeklyRRG,CurlUp,RS-Ratio,RS-Mom,ConvictionR\n';
+    const header = `Symbol,Name,Sector,SubIndustry,Stage,${aboveSmaMode ? 'DaysAbove200SMA,Above200SMASince,Above200SMAStartKnown,Above200SMAAsOf' : 'DaysInStage2'},Price,MarketCapINRCr,MarketCapAsOf,SectorTimeframe,SectorBenchmark,SectorRRG,StockTimeframe,StockBenchmark,StockRRG,VolumeAsOf,VolumeWindowComplete,RecentSpikeDate,RecentSpikeRatio,RecentSpikeDirection,RecentSpikePriceChangePct,SavedAt,DataAsOf,Durability,Valuation,Momentum,DVMStatus,DVMRetrievedAt,DVMSourceURL\n`;
     const body = filtered
       .map(
         (s: Stage2StockRow) =>
-          `${s.symbol},"${s.name.replace(/"/g, '""')}","${s.sector}","${s.subIndustry}",${s.stage},${s.daysInStage2},${s.price},${s.change1dPct},${s.ret1mPct},${s.dist200Pct},${s.dd52Pct},${s.rrgQuadrant},${s.isCurlUp},${s.rsRatio},${s.rsMomentum},${s.convictionRadius}`,
+          `${s.symbol},"${s.name.replace(/"/g, '""')}","${s.sector}","${s.subIndustry}",${s.stage},${aboveSmaMode ? `${s.daysAbove200Sma ?? ''},${s.above200SmaSince ?? ''},${s.above200SmaStartKnown ?? ''},${s.above200SmaAsOf ?? ''}` : s.daysInStage2},${s.price},${s.marketCapCr ?? ''},${s.marketCapAsOf ?? ''},${sectorTimeframe},NIFTY_500,${rotation.data?.sectors.find(sector=>sector.id===rotation.data?.stocks[s.symbol]?.sector)?.series[sectorTimeframe]?.quadrant ?? ''},${stockTimeframe},${rotation.data?.stocks[s.symbol]?.benchmark ?? ''},${rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant ?? ''},${s.volumeSignal?.asOfDate ?? ''},${s.volumeSignal?.windowComplete ?? ''},${s.volumeSignal?.recentSpike?.date ?? ''},${s.volumeSignal?.recentSpike?.ratio ?? ''},${s.volumeSignal?.recentSpike?.direction ?? ''},${s.volumeSignal?.recentSpike?.priceChangePct ?? ''},${s.savedAt ?? ''},${s.savedDataAsOf ?? s.above200SmaAsOf ?? payload.asOfDate}`,
       )
-      .join('\n');
+      .map((line, i) => {
+        const row = dvm.stocks[filtered[i].symbol];
+        return `${line},${row?.durability ?? ''},${row?.valuation ?? ''},${row?.momentum ?? ''},${dvm.error && row ? 'Stale' : dvmStatus(row)},${row?.fetchedAt ?? ''},${row?.sourceUrl ?? ''}`;
+      }).join('\n');
     const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `nifty500-${stageTab.toLowerCase().replace(/\s+/g, '')}.csv`;
+    a.download = `${savedOnly ? 'saved-stocks' : 'nifty500'}-${stageTab.toLowerCase().replace(/\s+/g, '')}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
 
-  const activeStageMeta = STAGE_TABS.find((t) => t.id === stageTab)!;
 
   return (
-    <div className="terminal-page">
-      <div className="terminal-card">
+    <div className="terminal-page stage-page">
+      <div className="terminal-card stage-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">NSE Stage 2 Screener (Weinstein Stage + Weekly RRG)</h1>
+            <h1 className="rrg-title">{savedOnly ? 'Saved stocks' : aboveSmaMode ? 'Stocks above 200-day SMA' : 'Stage 2 stocks'}</h1>
             <p className="terminal-subtitle">
-              Separates absolute trend structure (Stage 1–4) from RRG rotation across Nifty Total Market &amp; liquid NSE equities. Data through <strong>{payload.asOfDate}</strong> ({payload.totalStocks} stocks).
+              {savedOnly ? <>Saved locally · {payload.totalStocks} {payload.totalStocks === 1 ? 'stock' : 'stocks'} · Data dates shown per stock</> : <>Data through <strong>{payload.asOfDate}</strong> · {payload.totalStocks} stocks{customPayload?.listSource && <> · {customPayload.listSource}</>}{customPayload?.missingSymbols?.length ? <span title={customPayload.missingSymbols.join(', ')}> · {customPayload.missingSymbols.length} unavailable</span> : null}</>}
             </p>
           </div>
+          <div className="stage-header-actions">
+          <button type="button" className="watchlist-chip" onClick={() => resourcesRef.current?.showModal()}>Lists &amp; resources</button>
+          <button type="button" className="watchlist-chip" disabled={dvm.starting || ['starting','running','needs_login'].includes(dvm.collector?.state ?? '')} onClick={()=>void dvm.startCollector('collect')}>Fetch DVM</button>
           <button type="button" className="watchlist-chip" onClick={handleExportCsv}>
             <Download size={13} />
             <span>Export CSV ({filtered.length})</span>
           </button>
+          </div>
         </div>
 
+        {saved.error && <span className="neg-text" role="alert">{saved.error}</span>}
+        <div className="dvm-collector-status" role="status"><span>DVM · {Object.keys(dvm.stocks).length} stocks cached · {dvm.collector?.message || 'Checking collector…'}{dvm.collector?.total ? ` · ${dvm.collector.completed ?? 0}/${dvm.collector.total}${dvm.collector.currentSymbol ? ` · ${dvm.collector.currentSymbol}` : ''}` : ''}</span>{['blocked','needs_login','needs_attention','failed','interrupted','idle'].includes(dvm.collector?.state ?? '') && <button type="button" className="watchlist-chip" disabled={dvm.starting || dvm.collector?.state==='needs_login'} onClick={()=>void dvm.startCollector('login')}>Collector login</button>}</div>
+
+        <dialog className="overview-resources" ref={resourcesRef} aria-labelledby="stage-resources-title">
+          <div className="overview-resources-heading"><h2 id="stage-resources-title">Lists &amp; resources</h2><button type="button" className="watchlist-chip" onClick={() => resourcesRef.current?.close()}>Close</button></div>
+          <p className="terminal-subtitle">Price: violet · 200-day SMA: teal. Small charts cover one calendar year, using weekly endpoints from daily closes. The SMA uses 200 daily observations, with no estimated values. Chart and quoted price use the same price basis; unavailable history is labeled.</p>
+          <p className="terminal-subtitle">Above 200-day SMA uses only the latest adjusted daily close &gt; its 200-day simple moving average; no slope, other averages or Stage 2 requirement. Days count consecutive trading observations above it, resetting at or below the SMA. ≥ means the run began before the available SMA history, so the actual crossing date is unknown. Hover days for dates. Pasted screen links supply current list membership, not historical membership. Trendlyne links open a separate normal reader browser; all pages and the visible total are checked. Login/access failures stop import without loading a partial list. Unsaved filters not encoded in the link cannot be transferred. Stage classification uses adjusted closes. Connected rotation is RRG-style (10/30 SMA RS-Ratio and 9 SMA RS-Momentum): official sector indices versus Nifty 500, and stocks versus their mapped sector index. Sector and stock rotation have independent Weekly/Monthly selectors. The sector filter selects table rows; the Stock rotation filter uses the selected stock timeframe. Generic/unmapped industries and missing histories stay unavailable. * denotes short-history calculations; ◦ denotes a partial period. Hover labels for benchmark and source date. No synthetic sector baskets or Nifty 50 fallback are used.</p>
+          <p className="terminal-subtitle">Only volume-spike bars appear beneath mini charts, on the same timeline. A spike is completed daily volume ≥2× the simple average of the preceding 20 trading sessions, excluding the current day. Calculations use the stock provider’s observed daily-bar calendar; special sessions omitted by that provider are not reconstructed. Bar heights show shares traded, scaled within each stock. Brighter bars with a small tip mark spikes in the latest five sessions. Hover a spike for its ratio, date and close-to-close price direction. The optional Volume filter keeps stocks with a spike in the last five sessions. Missing volume stays unavailable; only completed sessions are used (current-day data waits until 16:00 IST). This differs from the Pine smoothed baseline and does not identify institutional buyers.</p>
+          <p className="terminal-subtitle">Market cap is the latest available Yahoo Finance snapshot in ₹ crore, independent of the price-history cutoff. Hover a market-cap value for its source date. Filter ranges are numeric sizes, not official large/mid/small-cap classifications. Unavailable values are excluded from size ranges.</p>
+          <p className="terminal-subtitle">D/V/M shows observed Trendlyne Durability, Valuation and Momentum scores, each out of 100. Colors follow Trendlyne: Durability &lt;35 low / &gt;55 high; Valuation &lt;30 low / &gt;50 high; Momentum &lt;30 low / &gt;59 high. Other values are medium. Missing values are neutral gray. <a href="https://trendlyne.com/score-details/" target="_blank" rel="noopener noreferrer">Score definitions</a>. Click the scores to open the verified source page. Dates are retrieval dates in IST, independent of the stock-price date; provider score update dates are unavailable. Values are labeled Stale after 36 hours or a failed refresh. Fetch DVM fills missing scores and refreshes retrievals older than 24 hours, prioritizing Saved Stocks and Stage 2, then the remaining stock universe. Lookups and page visits share a ceiling of 20 browser actions/minute. Scores are saved as each stock finishes; the dashboard checks local progress every five seconds. Collector login opens a separate browser for your sign-in; close it before fetching. Access blocks stop the job with no automatic retry. Missing scores stay unavailable. Importing a Trendlyne screen also reads the DVM columns visible in its results. Refresh All does not run the separate full-universe DVM collector.</p>
+          <p className="terminal-subtitle">Star a stock in Stage 2, India RRG or ATH Breakout to keep it in the main Saved Stocks feature. The shortlist is stored in this app’s local data folder, independently of the browser and imported list. Saved membership persists when a stock leaves Stage 2 or falls below its SMA. Refresh All updates saved data; older data is retained with its observation date when refresh is unavailable. Click the filled star to remove a stock.</p>
+          {STAGE_TABS.map(tab => <p className="terminal-subtitle" key={tab.id}><strong>{tab.label}:</strong> {tab.desc}</p>)}
         {/* Screener.in Fundamental -> Stage 2 Checker */}
         <div className="flows-panel" style={{ marginBottom: 14, padding: '12px 14px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
@@ -207,8 +264,8 @@ export const Stage2View: React.FC = () => {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleCheckCustomSubmit();
                 }}
-                placeholder="Paste Screener.in symbols (e.g. APARINDS, KEI, PRESTIGE) or public screener.in/screens/... URL"
-                aria-label="Paste Screener.in symbols or URL"
+                placeholder="Paste Screener.in / Trendlyne screen link, or NSE symbols"
+                aria-label="Paste screen link or NSE symbols"
                 style={{
                   flex: 1,
                   padding: '7px 11px',
@@ -227,8 +284,9 @@ export const Stage2View: React.FC = () => {
                 onClick={handleCheckCustomSubmit}
                 disabled={isCheckingCustom || !customInput.trim()}
               >
-                <span>{isCheckingCustom ? 'Checking…' : 'Check Stage 2 & RRG'}</span>
+                <span>{isCheckingCustom ? 'Reading list & checking stocks…' : 'Check stocks & RRG'}</span>
               </button>
+              {/trendlyne\.com/i.test(customInput) && <button type="button" className="watchlist-chip" disabled={isCheckingCustom || isOpeningReader} onClick={()=>void openTrendlyneLogin()}>{isOpeningReader?'Opening…':'Trendlyne sign in'}</button>}
               <input
                 ref={fileInputRef}
                 type="file"
@@ -241,7 +299,7 @@ export const Stage2View: React.FC = () => {
                 className="watchlist-chip"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isCheckingCustom}
-                title="Upload exported Screener.in CSV"
+                title="Upload a stock-list CSV containing NSE symbols"
               >
                 <Upload size={13} />
                 <span>Import CSV</span>
@@ -253,7 +311,7 @@ export const Stage2View: React.FC = () => {
                   onClick={() => {
                     setCustomPayload(null);
                     setCustomError(null);
-                    setCleanOnly(true);
+
                   }}
                 >
                   <X size={13} />
@@ -262,6 +320,7 @@ export const Stage2View: React.FC = () => {
               )}
             </div>
           </div>
+          {readerMessage && <p className="terminal-subtitle" role="status">{readerMessage}</p>}
           {customError && (
             <div className="neg-text" style={{ fontSize: 12, marginTop: 6 }}>
               {customError}
@@ -269,260 +328,52 @@ export const Stage2View: React.FC = () => {
           )}
           {customPayload && (
             <div className="terminal-subtitle" style={{ marginTop: 6 }}>
-              Showing live check for <strong>{customPayload.totalStocks}</strong> Screener.in / custom symbols (as of {customPayload.asOfDate}). Switch between Stage 1–4 tabs above to inspect every stock.
+              Source: {customPayload.listSource ?? 'Custom symbols'}{customPayload.listImportedCount != null ? ` · ${customPayload.listImportedCount} imported` : ''}{customPayload.listDvmCount != null ? ` · DVM: ${customPayload.listDvmCount}/${customPayload.listImportedCount}` : ''}
             </div>
           )}
         </div>
 
-        {/* Stage 1-4 Tabs */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
-          {STAGE_TABS.map((tab) => {
-            const count = payload.stageCounts[tab.id] ?? 0;
-            const active = stageTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                className={`watchlist-chip ${active ? 'active-chip' : ''}`}
-                onClick={() => setStageTab(tab.id)}
-              >
-                <span>{tab.label}</span>
-                <strong>{count}</strong>
-              </button>
-            );
-          })}
+        </dialog>
+        <div className="stage-filters" aria-label="Stock filters">
+          <label>Screen<select disabled={savedOnly} aria-label="Stock screen" value={stageTab} onChange={e => { setStageTab(e.target.value as StockScreen); setSortKey('daysInStage2'); setSortAsc(true); }}>{savedOnly ? <option value={stageTab}>All saved stocks</option> : <><option value="Above 200-day SMA">Above 200-day SMA</option>{STAGE_TABS.map(tab => <option key={tab.id} value={tab.id}>{tab.id}</option>)}</>}</select></label>
+          <label>Sector<select aria-label="Filter by sector" value={sectorFilter} onChange={e => setSectorFilter(e.target.value)}><option value="ALL">All sectors</option>{sectors.map(sector => <option key={sector} value={sector}>{sector}</option>)}</select></label>
+          <label>Stock rotation<select aria-label="Stock rotation" value={rrgFilter} onChange={e => setRrgFilter(e.target.value as RrgFilter)}>{['All','Leading','Improving','Weakening','Lagging'].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+          <label>Market cap<select aria-label="Market cap" value={marketCapFilter} onChange={e => setMarketCapFilter(e.target.value as MarketCapFilter)}>{marketCapOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+          <label>Volume<select aria-label="Volume filter" value={volumeFilter} onChange={e => setVolumeFilter(e.target.value as VolumeFilter)}><option value="all">All</option><option value="recent">Spike in last 5 sessions</option></select></label>
+          <label>Search<input type="search" aria-label="Search stocks" placeholder="Stock or sector…" value={search} onChange={e => setSearch(e.target.value)} /></label>
         </div>
-
-        <p className="terminal-subtitle" style={{ marginBottom: 12 }}>
-          {activeStageMeta.desc}
-        </p>
-
-        {/* Filter Bar */}
-        <div className="flows-panel" style={{ marginBottom: 14, padding: '12px 14px' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
-              <span className="terminal-subtitle" style={{ marginRight: 4 }}>Weekly RRG:</span>
-              {(['All', 'Leading', 'Improving', 'Curl-Up', 'Weakening', 'Lagging'] as RrgFilter[]).map((rf) => (
-                <button
-                  key={rf}
-                  type="button"
-                  className={`currency-btn ${rrgFilter === rf ? 'active' : ''}`}
-                  style={{
-                    padding: '4px 10px',
-                    borderRadius: 6,
-                    border: '1px solid var(--border-subtle)',
-                  }}
-                  onClick={() => setRrgFilter(rf)}
-                >
-                  {rf === 'Curl-Up' ? 'Curl-Up (Lagg→Impr)' : rf}
-                </button>
-              ))}
-              {stageTab === 'Stage 2' && (
-                <>
-                  <button
-                    type="button"
-                    className={`watchlist-chip ${cleanOnly ? 'active-chip' : ''}`}
-                    onClick={() => setCleanOnly((v) => !v)}
-                    title="Smooth 200-DMA-respected trends only: <=2 crosses across 200-DMA in 6M, >=5% above 200-DMA, rising 60D 200-DMA slope, R^2 >= 0.45"
-                  >
-                    200-DMA Respected ({payload.stocks.filter((x) => x.isCleanStage2).length})
-                  </button>
-                  <button
-                    type="button"
-                    className={`watchlist-chip ${freshOnly ? 'active-chip' : ''}`}
-                    onClick={() => setFreshOnly((v) => !v)}
-                    title="Show only stocks that entered Stage 2 within the last 30 trading days"
-                  >
-                    Fresh S2 (≤30d)
-                  </button>
-                </>
-              )}
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-              <select
-                aria-label="Filter by sector"
-                value={sectorFilter}
-                onChange={(e) => setSectorFilter(e.target.value)}
-                style={{
-                  padding: '6px 10px',
-                  borderRadius: 8,
-                  border: '1px solid var(--border-subtle)',
-                  background: 'var(--bg-card)',
-                  color: 'var(--text-primary)',
-                  fontSize: 12.5,
-                }}
-              >
-                <option value="ALL">All Sectors ({sectors.length})</option>
-                {sectors.map((sec) => (
-                  <option key={sec} value={sec}>
-                    {sec}
-                  </option>
-                ))}
-              </select>
-
-              <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-                <Search size={13} style={{ position: 'absolute', left: 9, color: 'var(--text-muted)' }} />
-                <input
-                  type="search"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search symbol, sector..."
-                  aria-label="Search Nifty 500 stocks"
-                  style={{
-                    padding: '6px 10px 6px 28px',
-                    borderRadius: 8,
-                    border: '1px solid var(--border-subtle)',
-                    background: 'var(--bg-card)',
-                    color: 'var(--text-primary)',
-                    fontSize: 12.5,
-                    width: 210,
-                  }}
-                />
-              </div>
-            </div>
-          </div>
+        <div className="stage-rotation-controls" aria-label="Rotation timeframes">
+          <label>Sector timeframe<select aria-label="Sector rotation timeframe" value={sectorTimeframe} onChange={e=>setSectorTimeframe(e.target.value as Timeframe)}><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+          <label>Stock timeframe<select aria-label="Stock rotation timeframe" value={stockTimeframe} onChange={e=>setStockTimeframe(e.target.value as Timeframe)}><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+          {rotation.error && <span role="status">Rotation unavailable — check local data service</span>}
+          {dvm.error && <span role="status">DVM cache unavailable — retained scores are stale</span>}
         </div>
-
-        {/* Stocks Table */}
-        <div className="table-scroll">
-          <table className="rrg-table rotation-table">
-            <thead>
-              <tr>
-                <th style={{ textAlign: 'left' }}>Stock</th>
-                <th style={{ textAlign: 'left' }}>Sector / Sub-Industry</th>
-                <th>Price (1D %)</th>
-                <th>
-                  <button type="button" className="sort-btn" onClick={() => toggleSort('ret1mPct')}>
-                    <span>1M %</span>
-                    <span className="sort-icon">{renderSortIcon('ret1mPct')}</span>
-                  </button>
-                </th>
-                <th>
-                  <button type="button" className="sort-btn" onClick={() => toggleSort('daysInStage2')}>
-                    <span>Days S2</span>
-                    <span className="sort-icon">{renderSortIcon('daysInStage2')}</span>
-                  </button>
-                </th>
-                <th>
-                  <button type="button" className="sort-btn" onClick={() => toggleSort('smoothnessR2')}>
-                    <span>Smooth R² / x200</span>
-                    <span className="sort-icon">{renderSortIcon('smoothnessR2')}</span>
-                  </button>
-                </th>
-                <th>
-                  <button type="button" className="sort-btn" onClick={() => toggleSort('dist200Pct')}>
-                    <span>vs 200D</span>
-                    <span className="sort-icon">{renderSortIcon('dist200Pct')}</span>
-                  </button>
-                </th>
-                <th>
-                  <button type="button" className="sort-btn" onClick={() => toggleSort('dd52Pct')}>
-                    <span>52W High</span>
-                    <span className="sort-icon">{renderSortIcon('dd52Pct')}</span>
-                  </button>
-                </th>
-                <th style={{ textAlign: 'left' }}>Weekly RRG</th>
-                <th>
-                  <button type="button" className="sort-btn" onClick={() => toggleSort('rsRatio')}>
-                    <span>RS-Ratio / Mom</span>
-                    <span className="sort-icon">{renderSortIcon('rsRatio')}</span>
-                  </button>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.length === 0 ? (
-                <tr>
-                  <td colSpan={10} style={{ textAlign: 'center', padding: 24, color: 'var(--text-muted)' }}>
-                    No stocks match the current Stage + RRG filters.
-                  </td>
-                </tr>
-              ) : (
-                visibleRows.map((s) => (
-                  <tr key={s.symbol}>
-                    <td style={{ textAlign: 'left' }}>
-                      <div style={{ fontWeight: 700 }}>{s.symbol}</div>
-                      <div className="terminal-subtitle" style={{ fontSize: 11.5 }}>{s.name}</div>
-                    </td>
-                    <td style={{ textAlign: 'left' }}>
-                      <div style={{ fontSize: 12.5, fontWeight: 600 }}>{s.sector}</div>
-                      <div className="terminal-subtitle" style={{ fontSize: 11 }}>{s.subIndustry}</div>
-                    </td>
-                    <td>
-                      <div style={{ fontWeight: 600 }}>₹{s.price.toLocaleString('en-IN')}</div>
-                      <div className={s.change1dPct >= 0 ? 'pos-text' : 'neg-text'} style={{ fontSize: 11 }}>
-                        {s.change1dPct >= 0 ? '+' : ''}{s.change1dPct.toFixed(2)}%
-                      </div>
-                    </td>
-                    <td className={s.ret1mPct >= 0 ? 'pos-text' : 'neg-text'} style={{ fontWeight: 600 }}>
-                      {s.ret1mPct >= 0 ? '+' : ''}{s.ret1mPct.toFixed(1)}%
-                    </td>
-                    <td>
-                      {s.stage === 'Stage 2' ? (
-                        <span className={`quadrant-badge ${s.daysInStage2 <= 30 ? 'badge-leading' : 'badge-improving'}`}>
-                          {s.daysInStage2}d
-                        </span>
-                      ) : (
-                        <span className="muted-dash">—</span>
-                      )}
-                    </td>
-                    <td>
-                      <span className={`quadrant-badge ${(s.smoothnessR2 ?? 0) >= 0.65 ? 'badge-leading' : (s.smoothnessR2 ?? 0) >= 0.45 ? 'badge-improving' : 'badge-weakening'}`}>
-                        {(s.smoothnessR2 ?? 0).toFixed(2)}
-                      </span>
-                      <span className="muted-dash" style={{ marginLeft: 5, fontSize: 11 }} title="200-DMA crosses in last 120 trading days">
-                        {s.crosses200_120d ?? 0}x
-                      </span>
-                      {s.cleanStage2Type === 'Base Breakout' && (
-                        <span className="quadrant-badge badge-improving" style={{ marginLeft: 5, fontSize: 10 }}>
-                          Base BO
-                        </span>
-                      )}
-                    </td>
-                    <td className={s.dist200Pct >= 0 ? 'pos-text' : 'neg-text'}>
-                      {s.dist200Pct >= 0 ? '+' : ''}{s.dist200Pct.toFixed(1)}%
-                    </td>
-                    <td>{s.dd52Pct.toFixed(1)}%</td>
-                    <td style={{ textAlign: 'left' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-                        <span className={`quadrant-badge ${QUAD_BADGE_CLASS[s.rrgQuadrant]}`}>
-                          {s.rrgQuadrant}
-                        </span>
-                        {s.isCurlUp && (
-                          <span className="quadrant-badge badge-improving" style={{ fontSize: 10 }}>
-                            Curl-Up
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td>
-                      <span>{s.rsRatio.toFixed(1)} / {s.rsMomentum.toFixed(1)}</span>
-                      <span className="muted-dash" style={{ marginLeft: 5, fontSize: 11 }}>
-                        r={s.convictionRadius.toFixed(1)}
-                      </span>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
+        <div ref={tableRef} className="stage-table-area">
+          <table className="rrg-table stage-table">
+            <colgroup>{(aboveSmaMode ? [16,14,12,14,11,9,24] : [17,14,12,11,11,9,26]).map((width,i) => <col key={i} style={{width:`${width}%`}} />)}</colgroup>
+            <thead><tr>
+              <th>Stock</th><th>Sector / Sub-industry</th>
+              <th><button type="button" className="sort-btn" onClick={() => toggleSort('marketCapCr')}><span>Market cap (₹ Cr)</span> {renderSortIcon('marketCapCr')}</button></th>
+              <th>{savedOnly ? daysLabel : <button type="button" className="sort-btn" onClick={() => toggleSort('daysInStage2')}><span>{daysLabel}</span> {renderSortIcon('daysInStage2')}</button>}</th>
+              <th>Rotation <span className="terminal-subtitle">Sector / Stock</span></th>
+              <th><button type="button" className="sort-btn" onClick={() => toggleSort('price')}><span>Price</span> {renderSortIcon('price')}</button></th>
+              <th>1Y trend · D/V/M <span className="stage-chart-key"><span>Price</span><span>200 SMA</span></span></th>
+            </tr></thead>
+            <tbody>{filtered.length === 0 ? <tr><td colSpan={7}>{savedOnly && saved.payload.totalStocks === 0 ? saved.loading ? 'Loading saved stocks…' : 'No saved stocks yet. Star a stock in Stage 2, India RRG or ATH Breakout to keep it here.' : 'No stocks match these filters.'}</td></tr> : visibleRows.map(stock => <tr key={stock.symbol}>
+              <td data-label="Stock"><div className="stage-stock-save"><SaveStockButton symbol={stock.symbol} /><strong><a className="stage-stock-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} on Screener`} aria-label={`Open ${stock.name} chart on Screener`}>{stock.symbol}</a></strong></div><div className="terminal-subtitle">{stock.name}</div>{savedOnly && <div className="terminal-subtitle">Data: {stock.savedDataAsOf || 'Unavailable'}</div>}</td>
+              <td data-label="Sector"><div>{stock.sector}</div><div className="terminal-subtitle">{stock.subIndustry}</div></td>
+              <td data-label="Market cap (₹ Cr)" title={stock.marketCapAsOf ? `${stock.marketCapSource} · as of ${stock.marketCapAsOf}` : 'No verified market cap available'}>{stock.marketCapCr != null ? <>{stock.marketCapCr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}{stock.marketCapAsOf && Date.now() - Date.parse(stock.marketCapAsOf) > 7 * 86400000 && <div className="terminal-subtitle">Delayed</div>}</> : <span className="terminal-subtitle">Unavailable</span>}</td>
+              <td data-label={daysLabel} title={aboveSmaMode && stock.above200SmaSince ? `${stock.above200SmaStartKnown ? 'Above since' : 'At least since'} ${stock.above200SmaSince} · as of ${stock.above200SmaAsOf}` : undefined}>{savedOnly ? <><span>{stock.stage ?? 'Unavailable'}</span><div className="terminal-subtitle">{stock.above200Sma == null ? '200 SMA unavailable' : stock.above200Sma ? 'Above 200 SMA' : 'Below / at 200 SMA'}</div></> : aboveSmaMode ? `${stock.above200SmaStartKnown === false ? '≥' : ''}${stock.daysAbove200Sma ?? '—'}` : stock.stage === 'Stage 2' ? stock.daysInStage2 : '—'}</td>
+              <td data-label="Sector / Stock rotation"><div className="stage-rotation-badges"><span>Sector <RotationBadge item={rotation.data?.sectors.find(s=>s.id===rotation.data?.stocks[stock.symbol]?.sector)} timeframe={sectorTimeframe} /></span><span>Stock <RotationBadge item={rotation.data?.stocks[stock.symbol]} timeframe={stockTimeframe} /></span></div></td>
+              <td data-label="Price">₹{stock.price.toLocaleString('en-IN')}</td>
+              <td data-label="1Y price / 200-day SMA"><div className="stage-chart-with-dvm"><div className="stage-chart-cell"><a className="stage-chart-link" href={stockLinks(stock.symbol).tradingView} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} chart on TradingView`} aria-label={`Open ${stock.name} chart on TradingView`}><StockMiniTrend trend={stock.trend1y} symbol={stock.symbol} volumeSignal={stock.volumeSignal} /></a><a className="stage-screener-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`View ${stock.name} on Screener.in`} aria-label={`View ${stock.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a></div><DvmScores symbol={stock.symbol} row={dvm.stocks[stock.symbol]} loading={dvm.loading} serviceError={dvm.error} /></div></td>
+            </tr>)}</tbody>
           </table>
         </div>
-        {filtered.length > visibleRows.length && (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10, fontSize: 12.5, color: 'var(--text-muted)' }}>
-            <span>
-              Showing <strong>{visibleRows.length}</strong> of <strong>{filtered.length}</strong> matching stocks (CSV export includes all {filtered.length}).
-            </span>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button type="button" className="watchlist-chip" onClick={() => setDisplayLimit((n) => n + 150)}>
-                Show +150 more
-              </button>
-              <button type="button" className="watchlist-chip" onClick={() => setDisplayLimit(filtered.length)}>
-                Show All ({filtered.length})
-              </button>
-            </div>
-          </div>
-        )}
+        <nav className="ath-pagination" aria-label="Stock results pages">
+          <span role="status">{filtered.length ? `${currentPage * pageSize + 1}–${Math.min((currentPage + 1) * pageSize, filtered.length)} of ${filtered.length} stocks` : '0 stocks'}</span>
+          <div><button type="button" className="watchlist-chip" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Previous</button><span>Page {currentPage + 1} of {pageCount}</span><button type="button" className="watchlist-chip" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>Next</button></div>
+        </nav>
       </div>
     </div>
   );

@@ -6,5 +6,19 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
-rrg-indian-indices/
+rrg-indian-indices/*
+!rrg-indian-indices/config/
+rrg-indian-indices/config/*
+!rrg-indian-indices/config/markets.yaml
 world-rrg/
+
+.env*.local
+.runtime/
+# Personal local shortlist (kept across app/browser restarts).
+data/saved_stocks.json
+data/.saved-stocks-*.tmp
+data/trendlyne_dvm.json
+data/trendlyne_dvm.lock
+data/.dvm-*.tmp
+data/trendlyne_dvm_urls.json
+data/trendlyne_dvm_urls.json.*.tmp

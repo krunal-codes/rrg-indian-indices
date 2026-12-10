@@ -1,3 +1,4 @@
+import { readApiJson } from './data/apiResponse';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
@@ -22,14 +23,11 @@ import { SectorRotationIntel } from './components/SectorRotationIntel';
 import { CommandPalette } from './components/CommandPalette';
 import { SectorInspectorCard } from './components/SectorInspectorCard';
 
+const MarketOverview = lazy(() =>
+  import('./components/MarketOverview').then((m) => ({ default: m.MarketOverview })),
+);
 const MacroFlowsDashboard = lazy(() =>
   import('./components/MacroFlowsDashboard').then((m) => ({ default: m.MacroFlowsDashboard })),
-);
-const MarketRiskView = lazy(() =>
-  import('./components/MarketRiskView').then((m) => ({ default: m.MarketRiskView })),
-);
-const Nifty500PhaseView = lazy(() =>
-  import('./components/Nifty500PhaseView').then((m) => ({ default: m.Nifty500PhaseView })),
 );
 const Stage2View = lazy(() =>
   import('./components/Stage2View').then((m) => ({ default: m.Stage2View })),
@@ -37,19 +35,15 @@ const Stage2View = lazy(() =>
 const AthBreakoutView = lazy(() =>
   import('./components/AthBreakoutView').then((m) => ({ default: m.AthBreakoutView })),
 );
-const RiskRegimeModule = lazy(() =>
-  import('./components/RiskRegimeModule').then((m) => ({ default: m.RiskRegimeModule })),
-);
 import {
   DEFAULT_IDS_BY_TYPE,
-  TOP_DOWN_PRESETS,
   WORLD_DEFAULT_IDS_BY_TYPE,
   getBootstrapData,
   getWorldBootstrapData,
 } from './data/rrgData';
-import { exportRrgTableCsv, getTerminalIntelligence } from './data/terminalData';
-import riskRegimeRaw from './data/riskRegimeData.json';
-import type { RiskRegimeDatasetPayload } from './types/riskRegime';
+import { exportRrgTableCsv } from './data/terminalData';
+import { useSavedStocks } from './data/savedStocks';
+import { applyRefreshedPayloads } from './data/liveData';
 import type { TerminalModule } from './types/terminal';
 import type {
   AssetType,
@@ -76,6 +70,7 @@ const ZONE_OPTIONS: ZoneFilter[] = [
 ];
 
 export function App() {
+  const savedStocks = useSavedStocks();
   const [activeModule, setActiveModule] = useState<TerminalModule>('india');
   const [universe, setUniverse] = useState<RrgUniverse>('india');
   const [dataByUniverse, setDataByUniverse] = useState<
@@ -94,7 +89,7 @@ export function App() {
       ? bootstrap.benchmarksLocal
       : bootstrap.benchmarks;
 
-  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const refreshInFlight = useRef(false);
   const [isRefreshingAll, setIsRefreshingAll] = useState<boolean>(false);
   const [refreshFeedback, setRefreshFeedback] = useState<{
     kind: 'success' | 'error';
@@ -583,7 +578,7 @@ export function App() {
           ? `/api/india/industry-stocks?industry=${encodeURIComponent(displayLabel)}&benchmark=NIFTY_50`
           : `/api/india/sector-stocks?sectorId=${encodeURIComponent(sectorId)}`;
       const resp = await fetch(url);
-      const data = await resp.json();
+      const data = await readApiJson(resp);
       if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {
         throw new Error(data.error || `Failed to load ${sectorId} stocks`);
       }
@@ -651,7 +646,7 @@ export function App() {
     setRefreshFeedback({ kind: 'success', text: 'Loading all 94 Nifty 500 Sub-Industries (Weekly & Monthly)…' });
     try {
       const resp = await fetch('/api/india/sub-industries-rrg?benchmark=NIFTY_50&minStocks=1');
-      const data = await resp.json();
+      const data = await readApiJson(resp);
       if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {
         throw new Error(data.error || 'Failed to load sub-industries');
       }
@@ -695,114 +690,21 @@ export function App() {
     }
   };
 
-  const pulseSummary = useMemo(() => {
-    const ti = getTerminalIntelligence();
-    const rr = (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly;
-    const latestFii = [...ti.institutionalFlows.fiiDiiDaily].reverse().find((r) => r.category.includes('FII'));
-    const latestDii = [...ti.institutionalFlows.fiiDiiDaily].reverse().find((r) => r.category.includes('DII'));
-    const indiaVixCard = ti.marketRisk.indianStress.find((s) => s.id === 'INDIA_VIX');
-    const regimeHist = rr.timeline ?? [];
-    const regimeSpark = regimeHist.slice(-10).map((h) => h.totalScore);
-    const prevRegimeScore = rr.summary.previousScore ?? null;
-    const phaseSeries = ti.nifty500Phase?.series ?? [];
-    const phaseSpark = phaseSeries.slice(-12).map((p) => p.close);
-    const breadthSeries = ti.marketRisk.breadth.byIndex?.NIFTY_500?.series ?? [];
-    const breadthSpark = breadthSeries
-      .slice(-12)
-      .map((p) => (p.evaluatedCount > 0 ? (p.aboveCount / p.evaluatedCount) * 100 : NaN))
-      .filter((v) => Number.isFinite(v));
-    const fiiSpark = ti.institutionalFlows.fiiDiiDaily
-      .filter((r) => r.category.includes('FII'))
-      .slice(-10)
-      .map((r) => r.netValueCr)
-      .filter((v) => Number.isFinite(v));
-    return {
-      regime: rr.summary.regime,
-      regimeScore: rr.summary.totalScore,
-      prevRegimeScore,
-      regimeSpark,
-      phase: ti.nifty500Phase?.currentPhase ?? 'Unavailable',
-      phaseClose: ti.nifty500Phase?.latestClose ?? null,
-      phaseDist200: ti.nifty500Phase?.latestDist200Pct ?? null,
-      phaseSpark,
-      stressRegime: ti.marketRisk.regimeLabel,
-      vix: indiaVixCard?.value ?? rr.confirmations.marketVolatility.latestValue,
-      vixDate: indiaVixCard?.observationDate ?? ti.asOfDate,
-      breadthPct: rr.confirmations.marketBreadth.pctAbove200Dma,
-      breadthDelta: rr.confirmations.marketBreadth.delta4wPct,
-      breadthSpark,
-      fiiCr: latestFii?.netValueCr ?? null,
-      diiCr: latestDii?.netValueCr ?? null,
-      fiiDate: latestFii?.date ?? ti.asOfDate,
-      fiiSpark,
-    };
-  }, []);
-
-  const renderMiniSparkline = (vals: number[], stroke: string) => {
-    const clean = (vals ?? []).filter((v) => Number.isFinite(v));
-    if (clean.length < 2) return null;
-    const min = Math.min(...clean);
-    const max = Math.max(...clean);
-    const span = max - min || 1;
-    const pts = clean
-      .map((v, idx) => {
-        const x = 2 + (idx / (clean.length - 1)) * 48;
-        const y = 22 - ((v - min) / span) * 18;
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      })
-      .join(' ');
-    return (
-      <svg width="52" height="24" viewBox="0 0 52 24" className="pulse-spark" aria-hidden="true">
-        <polyline fill="none" stroke={stroke} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" points={pts} />
-      </svg>
-    );
-  };
-
-  const handleRefreshData = async () => {
-    if (isRefreshing) return;
-    setIsRefreshing(true);
-    setRefreshFeedback(null);
-    const endpoint = universe === 'world' ? '/api/world/refresh' : '/api/refresh';
-    try {
-      const resp = await fetch(endpoint, { method: 'POST' });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok || !data.payload) {
-        throw new Error(data.error || `Refresh failed (HTTP ${resp.status})`);
-      }
-      const nextPayload: RrgBootstrapPayload = data.payload;
-      setDataByUniverse((prev) => ({ ...prev, [universe]: nextPayload }));
-      const warnText =
-        Array.isArray(data.warnings) && data.warnings.length > 0
-          ? ` (${data.warnings.length} partial warnings)`
-          : '';
-      setRefreshFeedback({
-        kind: 'success',
-        text: `${universe === 'world' ? 'World' : 'India'} RRG refreshed through ${nextPayload.asOfDate}${warnText}`,
-      });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Refresh failed';
-      setRefreshFeedback({
-        kind: 'error',
-        text: `${msg}. Make sure the local refresh server is running.`,
-      });
-    } finally {
-      setIsRefreshing(false);
-    }
-  };
-
   const handleRefreshAllData = async () => {
-    if (isRefreshing || isRefreshingAll) return;
+    if (refreshInFlight.current) return;
+    refreshInFlight.current = true;
     setIsRefreshingAll(true);
     setRefreshFeedback({
       kind: 'success',
-      text: 'Refreshing all 6 datasets (India RRG, World RRG, Risk Regime, Macro/Breadth, Stage 2, ATH Breakout)…',
+      text: 'Refreshing all datasets. This may take a few minutes; you can continue using the app.',
     });
     try {
       const resp = await fetch('/api/refresh-all', { method: 'POST' });
-      const data = await resp.json();
+      const data = await readApiJson(resp);
       if (!resp.ok || !data.ok) {
         throw new Error(data.error || `Refresh failed (HTTP ${resp.status})`);
       }
+      applyRefreshedPayloads(data.payloads ?? {});
       if (data.payloads?.india || data.payloads?.world) {
         setDataByUniverse((prev) => ({
           india: data.payloads.india ?? prev.india,
@@ -829,6 +731,7 @@ export function App() {
         text: `${msg}. Make sure the local refresh server is running.`,
       });
     } finally {
+      refreshInFlight.current = false;
       setIsRefreshingAll(false);
     }
   };
@@ -877,37 +780,18 @@ export function App() {
   );
 
   return (
-    <div className="rrg-page">
+    <div className={`rrg-page ${activeModule === 'market-overview' ? 'overview-screen' : activeModule === 'ath-breakout' ? 'ath-screen' : (activeModule === 'stage2' || activeModule === 'saved-stocks') ? 'stage-screen' : ''}`}>
       <header className="rrg-topbar">
         <nav className="rrg-page-nav" aria-label="Terminal Modules">
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'risk-regime' ? 'active' : ''}`}
-            onClick={() => setActiveModule('risk-regime')}
-          >
-            <span>Risk Regime</span>
-          </button>
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'market-risk' ? 'active' : ''}`}
-            onClick={() => setActiveModule('market-risk')}
-          >
-            <span>Stress &amp; Breadth</span>
-          </button>
+          <button type="button" className={`page-nav-btn ${activeModule === 'market-overview' ? 'active' : ''}`}
+            onClick={() => handleOpenModule('market-overview')}>Market Overview</button>
+          <span className="nav-group-divider" aria-hidden="true" />
           <button
             type="button"
             className={`page-nav-btn ${activeModule === 'macro-flows' ? 'active' : ''}`}
             onClick={() => setActiveModule('macro-flows')}
           >
             <span>Macro &amp; Flows</span>
-          </button>
-          <span className="nav-group-divider" aria-hidden="true" />
-          <button
-            type="button"
-            className={`page-nav-btn ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
-            onClick={() => setActiveModule('nifty500-phase')}
-          >
-            <span>Nifty 500 Phase</span>
           </button>
           <span className="nav-group-divider" aria-hidden="true" />
           <button
@@ -953,34 +837,17 @@ export function App() {
           >
             <span>ATH Breakout</span>
           </button>
+          <button type="button" className={`page-nav-btn ${activeModule === 'saved-stocks' ? 'active' : ''}`} onClick={()=>handleOpenModule('saved-stocks')}>Saved Stocks{savedStocks.payload.totalStocks ? ` (${savedStocks.payload.totalStocks})` : ''}</button>
         </nav>
         <div className="topbar-actions-group">
           <div className="topbar-meta">
-            <span>
-              {activeModule === 'india'
-                ? 'Indian Equities, Indices & Precious Metals · INR · RRG-Style'
-                : activeModule === 'risk-regime'
-                  ? 'Indian Market Risk Regime · Monthly TRI Composite (−8 to +8 Score)'
-                  : activeModule === 'world'
-                    ? `Global Macro & Equities · ${currencyMode === 'usd' ? 'USD-Normalized' : 'Local Currency'} · RRG-Style`
-                    : activeModule === 'nifty500-phase'
-                      ? 'Nifty 500 Daily Structure vs 200-Day SMA'
-                      : activeModule === 'stage2'
-                        ? 'Nifty 500 Weinstein Stage 1–4 + Weekly RRG'
-                        : activeModule === 'ath-breakout'
-                          ? 'Nifty 500 Monthly All-Time High Breakout (≥6M Base)'
-                          : activeModule === 'market-risk'
-                          ? 'Stress Triggers, 10Y Breadth & Valuations'
-                          : 'Institutional FPI & DII Cash Equity Flows'}
-            </span>
-            <span className="topbar-dot">•</span>
             <span>Data through {bootstrap.asOfDate}</span>
           </div>
           <button
             type="button"
             className="refresh-all-btn"
             onClick={handleRefreshAllData}
-            disabled={isRefreshing || isRefreshingAll}
+            disabled={isRefreshingAll}
             title="Refresh all datasets (India RRG, World RRG, Risk Regime, Macro/Breadth, Stage 2, ATH Breakout)"
           >
             <RefreshCw
@@ -1021,160 +888,6 @@ export function App() {
         onDrillSubIndustry={handleDrillSectorStocks}
       />
 
-      {/* 5-Second Market Intelligence Strip */}
-      <div className="saas-pulse-ribbon" role="navigation" aria-label="Connected live market context">
-        <button
-          type="button"
-          className={`saas-pulse-item ${activeModule === 'risk-regime' ? 'active' : ''}`}
-          onClick={() => handleOpenModule('risk-regime')}
-          title="4-Instrument Monthly Risk Regime (-8..+8)"
-        >
-          <div className="saas-pulse-main">
-            <span className="saas-pulse-k">Risk Regime</span>
-            <strong className="saas-pulse-v">
-              {pulseSummary.regime} ({pulseSummary.regimeScore > 0 ? `+${pulseSummary.regimeScore}` : pulseSummary.regimeScore}/8)
-            </strong>
-            <span className="saas-pulse-sub">
-              {pulseSummary.prevRegimeScore !== null
-                ? `Prev: ${pulseSummary.prevRegimeScore > 0 ? `+${pulseSummary.prevRegimeScore}` : pulseSummary.prevRegimeScore}/8`
-                : 'Monthly confirmed'}
-            </span>
-          </div>
-          {renderMiniSparkline(pulseSummary.regimeSpark, 'var(--sem-leading)')}
-        </button>
-
-        <button
-          type="button"
-          className={`saas-pulse-item ${activeModule === 'nifty500-phase' ? 'active' : ''}`}
-          onClick={() => handleOpenModule('nifty500-phase')}
-          title="Nifty 500 Daily Structure vs 200-DMA"
-        >
-          <div className="saas-pulse-main">
-            <span className="saas-pulse-k">Nifty 500 Phase</span>
-            <strong className="saas-pulse-v">{pulseSummary.phase}</strong>
-            <span className="saas-pulse-sub">
-              {pulseSummary.phaseClose ? `${Math.round(pulseSummary.phaseClose).toLocaleString('en-IN')}` : '—'}
-              {pulseSummary.phaseDist200 !== null ? ` · ${pulseSummary.phaseDist200 >= 0 ? '+' : ''}${pulseSummary.phaseDist200.toFixed(1)}% 200D` : ''}
-            </span>
-          </div>
-          {renderMiniSparkline(pulseSummary.phaseSpark, 'var(--sem-leading)')}
-        </button>
-
-        <button
-          type="button"
-          className={`saas-pulse-item ${activeModule === 'market-risk' ? 'active' : ''}`}
-          onClick={() => handleOpenModule('market-risk')}
-          title={`India VIX as of ${pulseSummary.vixDate}`}
-        >
-          <div className="saas-pulse-main">
-            <span className="saas-pulse-k">India VIX &amp; Stress</span>
-            <strong className="saas-pulse-v">
-              {pulseSummary.vix ?? '—'} · {pulseSummary.stressRegime}
-            </strong>
-            <span className="saas-pulse-sub">As of {pulseSummary.vixDate}</span>
-          </div>
-        </button>
-
-        <button
-          type="button"
-          className={`saas-pulse-item ${activeModule === 'market-risk' ? 'active' : ''}`}
-          onClick={() => handleOpenModule('market-risk')}
-          title="Nifty 500 % of stocks above 200-Day SMA"
-        >
-          <div className="saas-pulse-main">
-            <span className="saas-pulse-k">Nifty 500 &gt;200D</span>
-            <strong className="saas-pulse-v">
-              {pulseSummary.breadthPct !== null ? `${pulseSummary.breadthPct}%` : '—'}
-              {pulseSummary.breadthDelta !== null
-                ? ` (${pulseSummary.breadthDelta >= 0 ? '+' : ''}${pulseSummary.breadthDelta}% 4W)`
-                : ''}
-            </strong>
-            <span className="saas-pulse-sub">4-week breadth trend</span>
-          </div>
-          {renderMiniSparkline(pulseSummary.breadthSpark, 'var(--sem-improving)')}
-        </button>
-
-        <button
-          type="button"
-          className={`saas-pulse-item ${activeModule === 'macro-flows' ? 'active' : ''}`}
-          onClick={() => handleOpenModule('macro-flows')}
-          title="Latest NSE Cash Institutional FII vs DII Net"
-        >
-          <div className="saas-pulse-main">
-            <span className="saas-pulse-k">NSE Cash (FII / DII)</span>
-            <strong className="saas-pulse-v">
-              {pulseSummary.fiiCr !== null ? `${pulseSummary.fiiCr >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pulseSummary.fiiCr)).toLocaleString('en-IN')}` : '—'}
-              {' / '}
-              {pulseSummary.diiCr !== null ? `${pulseSummary.diiCr >= 0 ? '+' : '-'}₹${Math.abs(Math.round(pulseSummary.diiCr)).toLocaleString('en-IN')} Cr` : '—'}
-            </strong>
-            <span className="saas-pulse-sub">Session {pulseSummary.fiiDate}</span>
-          </div>
-          {renderMiniSparkline(pulseSummary.fiiSpark, 'var(--sem-leading)')}
-        </button>
-      </div>
-
-      {activeModule === 'india' && (
-        <div className="journey-bar" role="navigation" aria-label="Top-down investment funnel">
-          <div className="journey-steps">
-            <button type="button" className="journey-step-btn" onClick={() => handleOpenModule('risk-regime')}>
-              1. Environment
-            </button>
-            <span className="journey-sep">›</span>
-            <button
-              type="button"
-              className={`journey-step-btn ${activeTab === 'Index' && selectedIds.includes('GOLD_BEES') ? 'active' : ''}`}
-              onClick={() => {
-                setActiveTab('Index');
-                if (TOP_DOWN_PRESETS[0]) handleReplaceSelection(TOP_DOWN_PRESETS[0].ids);
-              }}
-            >
-              2. Equity vs Gold
-            </button>
-            <span className="journey-sep">›</span>
-            <button
-              type="button"
-              className={`journey-step-btn ${activeTab === 'Index' && selectedIds.length === 2 && selectedIds.includes('NIFTY_MIDCAP_150') ? 'active' : ''}`}
-              onClick={() => {
-                setActiveTab('Index');
-                if (TOP_DOWN_PRESETS[1]) handleReplaceSelection(TOP_DOWN_PRESETS[1].ids);
-              }}
-            >
-              3. Mid vs Small
-            </button>
-            <span className="journey-sep">›</span>
-            <button
-              type="button"
-              className={`journey-step-btn ${activeTab === 'Index' && !selectedIds.every((id) => id.startsWith('SUB_')) && !selectedIds.includes('GOLD_BEES') && selectedIds.length !== 2 ? 'active' : ''}`}
-              onClick={() => {
-                setActiveTab('Index');
-                handleReplaceSelection([...DEFAULT_IDS_BY_TYPE.Index]);
-              }}
-            >
-              4. Sectors
-            </button>
-            <span className="journey-sep">›</span>
-            <button
-              type="button"
-              className={`journey-step-btn ${activeTab === 'Index' && selectedIds.length > 0 && selectedIds.every((id) => id.startsWith('SUB_')) ? 'active' : ''}`}
-              onClick={handleLoadSubIndustriesIndex}
-            >
-              5. 94 Sub-Industries
-            </button>
-            <span className="journey-sep">›</span>
-            <button
-              type="button"
-              className={`journey-step-btn ${activeTab === 'Stock' ? 'active' : ''}`}
-              onClick={() => setActiveTab('Stock')}
-            >
-              6. Stocks
-            </button>
-          </div>
-          <div className="journey-meta">
-            Benchmark: <strong>{benchmark.name}</strong> · {timeframe === 'weekly' ? 'Weekly' : 'Monthly'} · 10/30 SMA + 9 SMA
-          </div>
-        </div>
-      )}
-
       {refreshFeedback && (
         <div className="global-refresh-banner-wrap">
           <div className={`refresh-banner ${refreshFeedback.kind}`} role="status">
@@ -1192,28 +905,11 @@ export function App() {
       )}
 
       <Suspense fallback={<div className="terminal-page"><div className="module-skeleton">Loading intelligence module…</div></div>}>
-      {activeModule === 'risk-regime' && (
-        <RiskRegimeModule
-          onOpenNifty500Phase={() => handleOpenModule('nifty500-phase')}
-          onOpenStressBreadth={() => handleOpenModule('market-risk')}
-        />
-      )}
-      {activeModule === 'nifty500-phase' && (
-        <Nifty500PhaseView
-          onOpenStressBreadth={() => handleOpenModule('market-risk')}
-          onOpenIndiaRrg={() => handleOpenModule('india')}
-        />
-      )}
-      {activeModule === 'stage2' && <Stage2View />}
+      {activeModule === 'market-overview' && <MarketOverview onOpenIndiaRrg={() => handleOpenModule('india')} />}
+      {(activeModule === 'stage2' || activeModule === 'saved-stocks') && <Stage2View savedOnly={activeModule === 'saved-stocks'} onOpenResults={()=>handleOpenModule('stage2')} />}
       {activeModule === 'ath-breakout' && <AthBreakoutView />}
       {activeModule === 'macro-flows' && (
         <MacroFlowsDashboard onJumpToIndiaSector={handleJumpToIndiaSector} />
-      )}
-      {activeModule === 'market-risk' && (
-        <MarketRiskView
-          onOpenRiskRegime={() => handleOpenModule('risk-regime')}
-          onOpenNifty500Phase={() => handleOpenModule('nifty500-phase')}
-        />
       )}
       </Suspense>
       {(activeModule === 'india' || activeModule === 'world') && (
@@ -1276,20 +972,6 @@ export function App() {
                   </button>
                 </div>
               )}
-              <button
-                type="button"
-                className="refresh-btn"
-                onClick={handleRefreshData}
-                disabled={isRefreshing}
-                title={`Data through ${bootstrap.asOfDate}. Click to refresh latest prices.`}
-              >
-                <RefreshCw
-                  size={14}
-                  className={isRefreshing ? 'spin' : undefined}
-                  aria-hidden="true"
-                />
-                <span>{isRefreshing ? 'Refreshing…' : 'Refresh data'}</span>
-              </button>
               <label htmlFor="candle-timeframe" className="control-label-inline">
                 Candle timeframe
               </label>
@@ -1402,9 +1084,6 @@ export function App() {
                   }}
                   className="historic-range-input"
                 />
-              </div>
-              <div className="historic-note">
-                Note: Drag window to see historic data
               </div>
             </div>
 
@@ -1663,7 +1342,7 @@ export function App() {
             instruments={dataByUniverse.india.instruments}
             onFocusInstrument={handleAddInstrument}
             onDrillSectorStocks={handleDrillSectorStocks}
-            onOpenRiskRegime={() => handleOpenModule('risk-regime')}
+            onOpenMarketOverview={() => handleOpenModule('market-overview')}
             onOpenMacroFlows={() => handleOpenModule('macro-flows')}
           />
         </div>

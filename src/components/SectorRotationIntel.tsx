@@ -1,8 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { getTerminalIntelligence } from '../data/terminalData';
-import riskRegimeRaw from '../data/riskRegimeData.json';
+import { useAppDatasets } from '../data/liveData';
 import { getQuadrant, type Quadrant, type RrgInstrument } from '../types/rrg';
-import type { MarketRiskRegimeLabel, RiskRegimeDatasetPayload } from '../types/riskRegime';
 import type { SectorRotationRow } from '../types/terminal';
 
 const QUADRANT_BADGE: Record<Quadrant, string> = {
@@ -10,14 +8,6 @@ const QUADRANT_BADGE: Record<Quadrant, string> = {
   Improving: 'badge-improving',
   Weakening: 'badge-weakening',
   Lagging: 'badge-lagging',
-};
-
-const REGIME_TONE: Record<MarketRiskRegimeLabel, string> = {
-  'Risk-On': 'rrg-reg-on',
-  'Mild Risk-On': 'rrg-reg-mild-on',
-  'Neutral / Mixed': 'rrg-reg-neutral',
-  'Mild Risk-Off': 'rrg-reg-mild-off',
-  'Risk-Off': 'rrg-reg-off',
 };
 
 function fmtSigned(v: number | null, suffix = '%'): string {
@@ -138,18 +128,15 @@ export const SectorRotationIntel: React.FC<{
   instruments?: RrgInstrument[];
   onFocusInstrument: (id: string) => void;
   onDrillSectorStocks?: (sectorId: string) => void;
-  onOpenRiskRegime?: () => void;
+  onOpenMarketOverview?: () => void;
   onOpenMacroFlows?: () => void;
-}> = ({ instruments = [], onFocusInstrument, onDrillSectorStocks, onOpenRiskRegime, onOpenMacroFlows }) => {
+}> = ({ instruments = [], onFocusInstrument, onDrillSectorStocks, onOpenMarketOverview, onOpenMacroFlows }) => {
   const [rotTimeframe, setRotTimeframe] = useState<'weekly' | 'monthly'>('weekly');
   const [viewMode, setViewMode] = useState<'detailed' | 'compact' | 'heatmap'>('detailed');
   const [searchText, setSearchText] = useState('');
   const [quadFilter, setQuadFilter] = useState<'All' | Quadrant>('All');
-  const intel = useMemo(() => getTerminalIntelligence(), []);
-  const canonicalRegime = useMemo(
-    () => (riskRegimeRaw as unknown as RiskRegimeDatasetPayload).monthly.summary,
-    [],
-  );
+  const { terminal: intel } = useAppDatasets();
+  const canonicalRegime = useAppDatasets().riskRegime.monthly.summary;
   const rot = intel.rotationIntelligence;
 
   const monthlyData = useMemo(() => {
@@ -280,25 +267,19 @@ export const SectorRotationIntel: React.FC<{
             <span className="basis-pill">All ({activeRows.length})</span>
           </div>
           <p className="terminal-subtitle" style={{ marginTop: 4 }}>
-            RRG-style {isMonthly ? 'monthly' : 'weekly'} sector summary (completed candles). Click any row to plot on RRG above. Relative strength ≠ verified FPI flow.
+            Completed candles · FPI figures reflect broad NSDL categories, not individual sectors.
           </p>
         </div>
 
         <div className="rot-regime-inline">
-          <span className="rot-submeta" style={{ marginTop: 0 }}>
-            Monthly Regime ({canonicalRegime.confirmedDate}):
-          </span>
-          <span className={`rrg-regime-pill ${REGIME_TONE[canonicalRegime.regime]}`}>
-            {canonicalRegime.regime} ({canonicalRegime.totalScore > 0 ? `+${canonicalRegime.totalScore}` : canonicalRegime.totalScore}/8)
-          </span>
-          {onOpenRiskRegime && (
+          {onOpenMarketOverview && (
             <button
               type="button"
               className="watchlist-chip"
               style={{ fontSize: 11, padding: '3px 9px' }}
-              onClick={onOpenRiskRegime}
+              onClick={onOpenMarketOverview}
             >
-              Risk Regime →
+              Market Overview →
             </button>
           )}
           {onOpenMacroFlows && (

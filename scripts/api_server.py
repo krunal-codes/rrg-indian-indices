@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from threading import Lock
 from urllib.parse import parse_qs, urlsplit
 
 import requests
@@ -25,6 +26,10 @@ from risk_regime_engine import (  # noqa: E402
     recalculate_with_custom_config,
 )
 from sector_stocks_drilldown import build_sector_stocks_payload  # noqa: E402
+from stock_mini_charts import build_stock_mini_charts  # noqa: E402
+from dvm_cache import get_dvm_cache  # noqa: E402
+from dvm_worker import collector_status, start_collector  # noqa: E402
+from saved_stocks import get_saved_stocks, change_saved_stock, remember_custom_stocks, refresh_saved_stocks
 from nifty500_screener import (  # noqa: E402
     build_industry_stocks_rrg_payload,
     build_sub_industries_index_rrg_payload,
@@ -41,7 +46,8 @@ _SUB_INDUSTRY_STOCKS_CACHE: dict[tuple[str, str], dict] = {}
 _SUB_INDUSTRIES_RRG_CACHE: dict[tuple[str, str, int], dict] = {}
 
 HOST = "127.0.0.1"
-PORT = 8787
+PORT = int(os.environ.get("RRG_API_PORT", "8787"))
+_REFRESH_ALL_LOCK = Lock()
 BOOTSTRAP_PATH = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
 WORLD_BOOTSTRAP_PATH = ROOT / "src" / "data" / "worldIndicesBootstrap.json"
 TERMINAL_PATH = ROOT / "src" / "data" / "terminalIntelligence.json"
@@ -72,6 +78,18 @@ class RrgApiHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self) -> None:  # noqa: N802
+        if self.path == '/api/india/dvm':
+            try:
+                self._send_json(200, {'ok': True, **get_dvm_cache(), 'collector': collector_status()})
+            except Exception:
+                self._send_json(500, {'ok': False, 'error': 'DVM cache could not be read; existing file preserved.'})
+            return
+        if self.path == '/api/saved-stocks':
+            try:
+                self._send_json(200, {'ok': True, 'payload': get_saved_stocks()})
+            except Exception as exc:
+                self._send_json(500, {'ok': False, 'error': str(exc)})
+            return
         if self.path == "/api/health":
             self._send_json(200, {"ok": True})
             return
@@ -275,69 +293,131 @@ class RrgApiHandler(BaseHTTPRequestHandler):
         self._send_json(404, {"ok": False, "error": "Not found"})
 
     def do_POST(self) -> None:  # noqa: N802
-        if self.path == "/api/refresh-all":
-            steps: list[dict[str, object]] = []
-            all_warnings: list[str] = []
-            payloads: dict[str, object] = {}
-
+        if self.path == '/api/india/dvm/collect':
+            # Browser-start actions are same-origin UI/local CLI operations.
+            origin = self.headers.get('Origin')
+            if origin and urlsplit(origin).hostname not in ('127.0.0.1', 'localhost'):
+                self._send_json(403, {'ok': False, 'error': 'Collector controls require the local dashboard'})
+                return
             try:
-                daily, warnings = refresh_official_prices()
-                india_payload = build_bootstrap_payload(daily)
-                payloads["india"] = india_payload
-                all_warnings.extend(warnings)
-                steps.append({"id": "india", "label": "India RRG", "ok": True, "asOfDate": india_payload.get("asOfDate")})
+                body = self._read_json_body()
+                action = body.get('action', 'collect')
+                if action not in ('collect', 'login'):
+                    raise ValueError('Unknown collector action')
+                self._send_json(200, {'ok': True, 'collector': start_collector(login=action == 'login')})
             except Exception as exc:
-                steps.append({"id": "india", "label": "India RRG", "ok": False, "error": str(exc)})
-
-            try:
-                daily_w, warnings_w = refresh_world_prices()
-                world_payload = build_world_bootstrap_payload(daily_w)
-                payloads["world"] = world_payload
-                all_warnings.extend(warnings_w)
-                steps.append({"id": "world", "label": "World RRG", "ok": True, "asOfDate": world_payload.get("asOfDate")})
-            except Exception as exc:
-                steps.append({"id": "world", "label": "World RRG", "ok": False, "error": str(exc)})
-
-            try:
-                rr_payload = generate_risk_regime_payload(refresh_cache=True)
-                steps.append({"id": "riskRegime", "label": "Risk Regime", "ok": True, "asOfDate": rr_payload.get("asOfDate")})
-            except Exception as exc:
-                steps.append({"id": "riskRegime", "label": "Risk Regime", "ok": False, "error": str(exc)})
-
-            try:
-                refresh_terminal()
-                term = json.loads(TERMINAL_PATH.read_text(encoding="utf-8"))
-                steps.append({"id": "terminal", "label": "Macro, Breadth & Phase", "ok": True, "asOfDate": term.get("asOfDate")})
-            except Exception as exc:
-                steps.append({"id": "terminal", "label": "Macro, Breadth & Phase", "ok": False, "error": str(exc)})
-
-            try:
-                refresh_stage2()
-                s2 = json.loads((ROOT / "src" / "data" / "stage2Stocks.json").read_text(encoding="utf-8"))
-                steps.append({"id": "stage2", "label": "Stage 2 Screener", "ok": True, "asOfDate": s2.get("asOfDate")})
-            except Exception as exc:
-                steps.append({"id": "stage2", "label": "Stage 2 Screener", "ok": False, "error": str(exc)})
-
-            try:
-                refresh_ath_breakouts()
-                ath = json.loads((ROOT / "src" / "data" / "athBreakouts.json").read_text(encoding="utf-8"))
-                steps.append({"id": "athBreakouts", "label": "ATH Breakout", "ok": True, "asOfDate": ath.get("asOfDate")})
-            except Exception as exc:
-                steps.append({"id": "athBreakouts", "label": "ATH Breakout", "ok": False, "error": str(exc)})
-
-            ok_count = sum(1 for s in steps if s.get("ok"))
-            self._send_json(
-                200 if ok_count > 0 else 500,
-                {
-                    "ok": ok_count > 0,
-                    "refreshedCount": ok_count,
-                    "totalSteps": len(steps),
-                    "steps": steps,
-                    "warnings": all_warnings,
-                    "payloads": payloads,
-                },
-            )
+                self._send_json(400, {'ok': False, 'error': str(exc)})
             return
+        if self.path == '/api/saved-stocks':
+            try:
+                body = self._read_json_body()
+                self._send_json(200, {'ok': True, 'payload': change_saved_stock(body.get('action'), body.get('symbol'))})
+            except Exception as exc:
+                self._send_json(400, {'ok': False, 'error': str(exc)})
+            return
+        if self.path == '/api/india/trendlyne-login':
+            try:
+                from trendlyne_import import start_trendlyne_login
+                body = self._read_json_body()
+                self._send_json(200, {'ok':True, **start_trendlyne_login(body.get('screenUrl',''))})
+            except Exception as exc:
+                self._send_json(400, {'ok':False,'error':str(exc)})
+            return
+        if self.path == '/api/india/stage-rotation':
+            try:
+                from stage_rotation import build_stage_rotation
+                body = self._read_json_body()
+                self._send_json(200, {'ok': True, **build_stage_rotation(body.get('symbols'), body.get('asOf'))})
+            except Exception as exc:
+                self._send_json(400, {'ok': False, 'error': str(exc)})
+            return
+        if self.path == '/api/india/stock-mini-charts':
+            try:
+                body = self._read_json_body()
+                self._send_json(200, {'ok': True, **build_stock_mini_charts(body.get('requests', []))})
+            except Exception as exc:
+                self._send_json(400, {'ok': False, 'error': str(exc)})
+            return
+        if self.path == "/api/refresh-all":
+            if not _REFRESH_ALL_LOCK.acquire(blocking=False):
+                self._send_json(409, {"ok": False, "error": "Refresh All is already running. Wait for it to finish."})
+                return
+            try:
+                steps: list[dict[str, object]] = []
+                all_warnings: list[str] = []
+                payloads: dict[str, object] = {}
+
+                try:
+                    daily, warnings = refresh_official_prices()
+                    india_payload = build_bootstrap_payload(daily)
+                    payloads["india"] = india_payload
+                    all_warnings.extend(warnings)
+                    steps.append({"id": "india", "label": "India RRG", "ok": True, "asOfDate": india_payload.get("asOfDate")})
+                except Exception as exc:
+                    steps.append({"id": "india", "label": "India RRG", "ok": False, "error": str(exc)})
+
+                try:
+                    daily_w, warnings_w = refresh_world_prices()
+                    world_payload = build_world_bootstrap_payload(daily_w)
+                    payloads["world"] = world_payload
+                    all_warnings.extend(warnings_w)
+                    steps.append({"id": "world", "label": "World RRG", "ok": True, "asOfDate": world_payload.get("asOfDate")})
+                except Exception as exc:
+                    steps.append({"id": "world", "label": "World RRG", "ok": False, "error": str(exc)})
+
+                try:
+                    rr_payload = generate_risk_regime_payload(refresh_cache=True)
+                    payloads["riskRegime"] = rr_payload
+                    steps.append({"id": "riskRegime", "label": "Risk Regime", "ok": True, "asOfDate": rr_payload.get("asOfDate")})
+                except Exception as exc:
+                    steps.append({"id": "riskRegime", "label": "Risk Regime", "ok": False, "error": str(exc)})
+
+                try:
+                    refresh_terminal()
+                    term = json.loads(TERMINAL_PATH.read_text(encoding="utf-8"))
+                    payloads["terminal"] = term
+                    steps.append({"id": "terminal", "label": "Macro, Breadth & Phase", "ok": True, "asOfDate": term.get("asOfDate")})
+                except Exception as exc:
+                    steps.append({"id": "terminal", "label": "Macro, Breadth & Phase", "ok": False, "error": str(exc)})
+
+                try:
+                    refresh_stage2()
+                    s2 = json.loads((ROOT / "src" / "data" / "stage2Stocks.json").read_text(encoding="utf-8"))
+                    payloads["stage2"] = s2
+                    saved_warnings = refresh_saved_stocks()
+                    all_warnings.extend(saved_warnings)
+                    steps.append({"id": "stage2", "label": "Stage 2 & Saved Stocks", "ok": not saved_warnings, "asOfDate": s2.get("asOfDate"), **({'error': '; '.join(saved_warnings)} if saved_warnings else {})})
+                except Exception as exc:
+                    steps.append({"id": "stage2", "label": "Stage 2 Screener", "ok": False, "error": str(exc)})
+
+                try:
+                    refresh_ath_breakouts()
+                    ath = json.loads((ROOT / "src" / "data" / "athBreakouts.json").read_text(encoding="utf-8"))
+                    payloads["athBreakouts"] = ath
+                    steps.append({"id": "athBreakouts", "label": "ATH Breakout", "ok": True, "asOfDate": ath.get("asOfDate")})
+                except Exception as exc:
+                    steps.append({"id": "athBreakouts", "label": "ATH Breakout", "ok": False, "error": str(exc)})
+
+                if payloads:
+                    _SECTOR_STOCKS_CACHE.clear()
+                    _INDUSTRY_STOCKS_CACHE.clear()
+                    _SUB_INDUSTRY_STOCKS_CACHE.clear()
+                    _SUB_INDUSTRIES_RRG_CACHE.clear()
+                ok_count = sum(1 for s in steps if s.get("ok"))
+                self._send_json(
+                    200 if ok_count > 0 else 500,
+                    {
+                        "ok": ok_count > 0,
+                        "refreshedCount": ok_count,
+                        "totalSteps": len(steps),
+                        "steps": steps,
+                        "warnings": all_warnings,
+                        "payloads": payloads,
+                    },
+                )
+                return
+            finally:
+                _REFRESH_ALL_LOCK.release()
 
         if self.path == "/api/refresh":
             try:
@@ -389,10 +469,12 @@ class RrgApiHandler(BaseHTTPRequestHandler):
         if self.path == "/api/india/check-custom-stocks":
             try:
                 body = self._read_json_body()
-                payload = analyze_custom_symbols(
+                from trendlyne_import import analyze_imported_screen
+                payload = analyze_imported_screen(
                     symbols=body.get("symbols") or [],
-                    screener_url=body.get("screenerUrl"),
+                    screen_url=body.get("screenUrl") or body.get("screenerUrl"),
                 )
+                remember_custom_stocks(payload)
                 self._send_json(200, {"ok": True, "payload": payload})
             except Exception as exc:
                 self._send_json(400, {"ok": False, "error": str(exc)})

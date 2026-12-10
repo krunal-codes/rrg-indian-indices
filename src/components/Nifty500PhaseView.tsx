@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
-import { getTerminalIntelligence } from '../data/terminalData';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { findPointOnOrBefore, type ConnectedChartWindow } from '../data/chartConnection';
+import { useAppDatasets } from '../data/liveData';
 import type { MarketPhaseName, Nifty500PhasePoint } from '../types/terminal';
 
 type PhaseRange = '6M' | '1Y' | '2Y' | '5Y' | '10Y';
@@ -16,8 +17,6 @@ const PHASE_META: Record<
   MarketPhaseName,
   {
     stage: string;
-    shortDesc: string;
-    actionNote: string;
     color: string;
     ribbonColor: string;
     bandFill: string;
@@ -26,8 +25,6 @@ const PHASE_META: Record<
 > = {
   'Sideways Market': {
     stage: 'Stage 1 · Range Consolidation',
-    shortDesc: 'Price oscillates near a flattening 200-Day SMA without sustained directional follow-through.',
-    actionNote: 'Breakouts often fail in choppy tape; keep position sizes selective and wait for rising 200-DMA confirmation.',
     color: '#1d4ed8',
     ribbonColor: '#3b82f6',
     bandFill: 'rgba(59, 130, 246, 0.15)',
@@ -35,8 +32,6 @@ const PHASE_META: Record<
   },
   'Trending Market': {
     stage: 'Stage 2 · Uptrend Markup',
-    shortDesc: 'Price trades cleanly above a rising 200-Day SMA and 50-Day SMA near 52-week highs with positive 3M momentum.',
-    actionNote: 'Favorable primary tape to ride Leading & Improving RRG sectors backed by sustained NSDL FPI inflows.',
     color: '#047857',
     ribbonColor: '#10b981',
     bandFill: 'rgba(16, 185, 129, 0.17)',
@@ -44,8 +39,6 @@ const PHASE_META: Record<
   },
   'Distribution Phase': {
     stage: 'Stage 3 · Topping / Stalling',
-    shortDesc: 'Momentum stalls off highs — 200-DMA slope flattens and price slips below its 50-DMA or churns below recent peaks.',
-    actionNote: 'Trim laggards, tighten trailing stops, and avoid chasing crowded late-stage RRG rotations.',
     color: '#b45309',
     ribbonColor: '#f59e0b',
     bandFill: 'rgba(245, 158, 11, 0.22)',
@@ -53,8 +46,6 @@ const PHASE_META: Record<
   },
   Downtrend: {
     stage: 'Stage 4 · Markdown',
-    shortDesc: 'Price trades strictly below its 200-Day SMA alongside negative slope or 50-DMA weakness.',
-    actionNote: 'Capital preservation priority — hold cash or watch defensive assets until breadth (<20%) and price reclaim the 200-DMA.',
     color: '#b91c1c',
     ribbonColor: '#ef4444',
     bandFill: 'rgba(239, 68, 68, 0.18)',
@@ -121,23 +112,84 @@ function buildTimeTicks(pts: Nifty500PhasePoint[], range: PhaseRange): Array<{ i
 }
 
 export const Nifty500PhaseView: React.FC<{
+  compact?: boolean;
+  cursorDate?: string | null;
+  onCursorDateChange?: (date: string | null) => void;
+  onChartWindowChange?: (window: ConnectedChartWindow | null) => void;
+  chartsOnly?: boolean;
+  embedded?: boolean;
+  analysisDate?: string | null;
+  showBreadth?: boolean;
+  showFlows?: boolean;
   onOpenStressBreadth?: () => void;
   onOpenIndiaRrg?: () => void;
-}> = ({ onOpenStressBreadth, onOpenIndiaRrg }) => {
-  const intel = useMemo(() => getTerminalIntelligence(), []);
-  const data = intel.nifty500Phase;
+}> = ({ onOpenStressBreadth, onOpenIndiaRrg, chartsOnly = false, embedded = false, analysisDate, showBreadth = true, showFlows = true, cursorDate, onCursorDateChange, onChartWindowChange, compact = false }) => {
+  const Heading = embedded ? 'h2' : 'h1';
+  const compactPanelRef = useRef<HTMLDivElement>(null);
+  const [panelSize, setPanelSize] = useState({ enabled: false, width: 640, height: 540, chrome: 140 });
+  useEffect(() => {
+    const panel = compactPanelRef.current;
+    if (!compact || !panel) return;
+    const update = () => {
+      const style = getComputedStyle(panel);
+      const width = panel.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const height = panel.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      const headers = panel.querySelectorAll('.breadth-header-bar, .risk-breadth-head, .breadth-legend');
+      const chrome = Array.from(headers).reduce((sum, node) => sum + node.getBoundingClientRect().height, 0);
+      const next = { enabled: window.innerWidth >= 960, width: Math.round(width), height: Math.round(height), chrome: Math.round(chrome) };
+      setPanelSize((previous) => Object.keys(next).every((key) => previous[key as keyof typeof next] === next[key as keyof typeof next]) ? previous : next);
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(panel);
+    panel.querySelectorAll('.breadth-header-bar, .risk-breadth-head, .breadth-legend').forEach((node) => observer.observe(node));
+    update();
+    return () => observer.disconnect();
+  }, [compact, analysisDate]);
+  const { terminal: intel } = useAppDatasets();
+  const sourceData = intel.nifty500Phase;
+  const data = useMemo(() => {
+    if (!analysisDate || !sourceData) return sourceData;
+    const series = sourceData.series.filter((p) => p.date <= analysisDate);
+    const point = series.at(-1);
+    if (!point) return { ...sourceData, series };
+    let streak = 0;
+    for (let i = series.length - 1; i >= 0 && series[i].phase === point.phase; i--) streak++;
+    return { ...sourceData, series, latestDate: point.date, currentPhase: point.phase,
+      phaseStreakDays: streak, latestClose: point.close, latestSma200: point.sma200,
+      latestSma50: point.sma50, latestDist200Pct: point.dist200Pct,
+      latestSlope200Pct: point.slope200Pct, latestRet63Pct: point.ret63Pct, latestDd52Pct: point.dd52Pct };
+  }, [sourceData, analysisDate]);
 
-  const [range, setRange] = useState<PhaseRange>('2Y');
+  const [range, setRange] = useState<PhaseRange>(chartsOnly ? '10Y' : '2Y');
   const [showSma50, setShowSma50] = useState<boolean>(false);
-  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  const [localHoverIdx, setLocalHoverIdx] = useState<number | null>(null);
+  const [breadthIndex, setBreadthIndex] = useState<'NIFTY_500' | 'NIFTY_50' | 'NIFTY_MIDCAP_150' | 'NIFTY_SMALLCAP_250'>('NIFTY_500');
+  const breadthNames = { NIFTY_500: 'Nifty 500', NIFTY_50: 'Nifty 50', NIFTY_MIDCAP_150: 'Nifty Midcap 150', NIFTY_SMALLCAP_250: 'Nifty Smallcap 250' };
 
   const visiblePoints = useMemo(() => {
     if (!data || data.series.length === 0) return [];
+    if (range === '10Y') {
+      const cutoff = new Date(`${data.series.at(-1)!.date}T00:00:00Z`);
+      cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 10);
+      return data.series.filter(point => point.date >= cutoff.toISOString().slice(0, 10));
+    }
     return data.series.slice(-RANGE_DAYS[range]);
   }, [data, range]);
 
+  const externalHoverIndex = cursorDate ? findPointOnOrBefore(visiblePoints, cursorDate, (point) => point.date) : -1;
+  const hoverIdx = cursorDate ? (externalHoverIndex >= 0 ? externalHoverIndex : null) : localHoverIdx;
+  const setHoverIdx = (index: number | null) => {
+    setLocalHoverIdx(index);
+    onCursorDateChange?.(index === null ? null : visiblePoints[index]?.date ?? null);
+  };
+  useEffect(() => {
+    const first = visiblePoints[0];
+    const last = visiblePoints.at(-1);
+    onChartWindowChange?.(first && last ? { startDate: first.date, endDate: last.date } : null);
+  }, [visiblePoints, onChartWindowChange]);
+
   const alignedBreadth = useMemo(() => {
-    const raw = intel.marketRisk?.breadth?.byIndex?.NIFTY_500?.series ?? [];
+    const raw = intel.marketRisk?.breadth?.byIndex?.[breadthIndex]?.series ?? [];
     if (raw.length === 0 || visiblePoints.length === 0) {
       return visiblePoints.map(() => null);
     }
@@ -157,7 +209,7 @@ export const Nifty500PhaseView: React.FC<{
         evaluatedCount: b.evaluatedCount,
       };
     });
-  }, [intel, visiblePoints]);
+  }, [intel, visiblePoints, breadthIndex]);
 
   const phaseSpans = useMemo(() => {
     const spans: Array<{ phase: MarketPhaseName; startIdx: number; endIdx: number }> = [];
@@ -188,7 +240,7 @@ export const Nifty500PhaseView: React.FC<{
     return (
       <div className="terminal-page">
         <div className="terminal-card">
-          <h1 className="rrg-title">Nifty 500 Daily &amp; Market Phase</h1>
+          <Heading className="rrg-title">{embedded ? 'Price & market phase' : 'Nifty 500 Daily & Market Phase'}</Heading>
           <div className="empty-state">Nifty 500 daily phase data is currently unavailable.</div>
         </div>
       </div>
@@ -197,8 +249,10 @@ export const Nifty500PhaseView: React.FC<{
 
   const curMeta = PHASE_META[data.currentPhase];
 
-  const w = 940;
-  const h = 365;
+  const fit = compact && panelSize.enabled;
+  const plotSpace = Math.max(150, panelSize.height - panelSize.chrome - 32);
+  const w = fit ? Math.max(280, panelSize.width) : 940;
+  const h = fit ? Math.max(70, Math.floor(plotSpace * 0.46)) : 365;
   const pad = { top: 20, right: 24, bottom: 34, left: 62 };
   const pw = w - pad.left - pad.right;
   const ph = h - pad.top - pad.bottom;
@@ -211,7 +265,7 @@ export const Nifty500PhaseView: React.FC<{
   const margin = Math.max(100, (rawMax - rawMin) * 0.08);
   const yMin = Math.floor((rawMin - margin) / 250) * 250;
   const yMax = Math.ceil((rawMax + margin) / 250) * 250;
-  const yTicks = Array.from({ length: 6 }, (_, i) => Math.round(yMin + ((yMax - yMin) * i) / 5));
+  const yTicks = Array.from({ length: fit && h < 180 ? 3 : 6 }, (_, i) => Math.round(yMin + ((yMax - yMin) * i) / (fit && h < 180 ? 2 : 5)));
 
   const toX = (i: number) => pad.left + (i / (visiblePoints.length - 1)) * pw;
   const toY = (v: number) => pad.top + ((yMax - v) / Math.max(1, yMax - yMin)) * ph;
@@ -241,7 +295,7 @@ export const Nifty500PhaseView: React.FC<{
   const tooltipY = Math.max(pad.top, Math.min(pad.top + ph - tooltipH, activeY - tooltipH / 2));
 
   // Synchronized Breadth SVG dimensions (shares exact pad.left / pad.right for 1:1 X alignment)
-  const hb = 172;
+  const hb = fit ? Math.max(44, Math.floor(plotSpace * 0.27)) : 172;
   const padB = { top: 14, right: pad.right, bottom: 26, left: pad.left };
   const phB = hb - padB.top - padB.bottom;
   const toYB = (pct: number) => padB.top + ((100 - Math.max(0, Math.min(100, pct))) / 100) * phB;
@@ -259,8 +313,9 @@ export const Nifty500PhaseView: React.FC<{
   const yB50 = toYB(50);
   const yB80 = toYB(80);
 
-  // Synchronized Monthly Combined Net FPI + DII Cash Equity Flow (Jan 2025 – Dec 2026)
+  // Paired cash-market monthly totals share the price chart date axis.
   const monthlyCashRows = intel.institutionalFlows?.monthlyCashComparison ?? [];
+  const flowHistoryStart = monthlyCashRows[0]?.month ?? 'unavailable';
   const flowByYm = new Map<string, (typeof monthlyCashRows)[number]>();
   for (const row of monthlyCashRows) {
     const [mName, yr] = row.month.split(' ');
@@ -291,8 +346,8 @@ export const Nifty500PhaseView: React.FC<{
     }
   }
   const activeYm = (activePt ?? visiblePoints[visiblePoints.length - 1]).date.slice(0, 7);
-  const activeFlow = flowByYm.get(activeYm) ?? monthSpans.at(-1)?.row ?? null;
-  const hf = 160;
+  const activeFlow = flowByYm.get(activeYm) ?? null;
+  const hf = fit ? Math.max(44, Math.floor(plotSpace * 0.27)) : 160;
   const padF = { top: 14, right: pad.right, bottom: 26, left: pad.left };
   const phF = hf - padF.top - padF.bottom;
   const maxAbsFlow = Math.max(5000, ...monthSpans.map((m) => Math.abs(m.row.combinedNetCr)));
@@ -302,12 +357,9 @@ export const Nifty500PhaseView: React.FC<{
   return (
     <div className="terminal-page">
       <div className="terminal-card">
-        <div className="terminal-section-header">
+        {!chartsOnly && <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">Nifty 500 Daily Trend &amp; Automatic Market Phase</h1>
-            <p className="terminal-subtitle">
-              Tracks daily Nifty 500 closing structure against its 200-Day Simple Moving Average to automatically identify market phase.
-            </p>
+            <Heading className="rrg-title">{embedded ? 'Price & market phase' : 'Nifty 500 Daily Trend & Automatic Market Phase'}</Heading>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {onOpenStressBreadth && (
@@ -323,7 +375,9 @@ export const Nifty500PhaseView: React.FC<{
           </div>
         </div>
 
+        }
         <div className="flows-stack">
+          {!chartsOnly && <>
           {/* 1. Automatic Phase Detection Banner */}
           <div className={`phase-hero-banner ${curMeta.pillClass}`}>
             <div>
@@ -338,15 +392,6 @@ export const Nifty500PhaseView: React.FC<{
                   {data.phaseStreakDays} trading {data.phaseStreakDays === 1 ? 'day' : 'days'} in phase
                 </span>
               </div>
-              <p className="terminal-subtitle" style={{ marginTop: 6 }}>
-                {curMeta.shortDesc}
-              </p>
-            </div>
-            <div className="regime-india-box">
-              <div className="regime-kicker">Action Context (Ride the Whale)</div>
-              <p style={{ margin: '6px 0 0', fontSize: 12.8, lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                {curMeta.actionNote}
-              </p>
             </div>
           </div>
 
@@ -396,9 +441,6 @@ export const Nifty500PhaseView: React.FC<{
               <div className={`macro-val ${data.latestSlope200Pct >= 0 ? 'pos-text' : 'neg-text'}`} style={{ marginTop: 4 }}>
                 {data.latestSlope200Pct >= 0 ? '+' : ''}{data.latestSlope200Pct.toFixed(2)}%
               </div>
-              <span className="macro-units">
-                {data.latestSlope200Pct > 0.15 ? 'Rising 200-DMA' : data.latestSlope200Pct < -0.15 ? 'Falling 200-DMA' : 'Flat 200-DMA'}
-              </span>
             </div>
             <div className="macro-card">
               <span className="macro-group">50-Day SMA &amp; 3M Return</span>
@@ -414,15 +456,16 @@ export const Nifty500PhaseView: React.FC<{
               <div className={`macro-val ${data.latestDd52Pct < -5 ? 'neg-text' : 'pos-text'}`} style={{ marginTop: 4 }}>
                 {data.latestDd52Pct.toFixed(2)}%
               </div>
-              <span className="macro-units">Drawdown off 252-day peak</span>
             </div>
           </div>
 
+          </>}
           {/* 4. Interactive Daily Price + 200-DMA Chart with Phase Shading */}
-          <div className="flows-panel">
+          <div ref={compactPanelRef} className="flows-panel connected-plot-panel">
             <div className="breadth-header-bar">
               <div className="breadth-title-group">
                 <h3>Nifty 500 Daily Close vs 200-Day SMA ({range})</h3>
+                {chartsOnly && <span className="terminal-subtitle">{activePt?.phase ?? data.currentPhase} · {formatFullDate(activePt?.date ?? data.latestDate)}</span>}
               </div>
               <div className="breadth-controls">
                 <button
@@ -453,10 +496,10 @@ export const Nifty500PhaseView: React.FC<{
             <svg
               viewBox={`0 0 ${w} ${h}`}
               className="breadth-svg"
-              style={{ marginTop: 10, maxHeight: 'none', height: 'auto' }}
+              style={{ marginTop: 10, maxHeight: 'none', height: fit ? h : 'auto', flexShrink: 0 }}
               role="img"
               aria-label={`Nifty 500 daily price and 200-day SMA with detected market phases over ${range}`}
-              onMouseLeave={() => setHoverIdx(null)}
+              onMouseLeave={() => { if (!onCursorDateChange) setHoverIdx(null); }}
             >
               {/* Contiguous Phase Background Bands + Crisp Top Timeline Ribbon */}
               {phaseSpans.map((sp) => {
@@ -587,7 +630,7 @@ export const Nifty500PhaseView: React.FC<{
                     52W High Dist: {activePt.dd52Pct.toFixed(1)}% · 3M: {activePt.ret63Pct >= 0 ? '+' : ''}{activePt.ret63Pct.toFixed(1)}%
                   </text>
                   <text x={tooltipX + 10} y={tooltipY + 83} fontSize="10.5" fontWeight="600" fill="#93c5fd">
-                    &gt;200D Breadth: {activeBreadth ? `${activeBreadth.pct.toFixed(1)}% (${activeBreadth.aboveCount}/${activeBreadth.evaluatedCount})` : 'N/A'}
+                    {showBreadth ? `>200D Breadth: ${activeBreadth ? `${activeBreadth.pct.toFixed(1)}% (${activeBreadth.aboveCount}/${activeBreadth.evaluatedCount})` : 'N/A'}` : ''}
                   </text>
                 </g>
               )}
@@ -609,13 +652,19 @@ export const Nifty500PhaseView: React.FC<{
             </svg>
 
             {/* Synchronized Nifty 500 >200-DMA Breadth Chart */}
-            {breadthValidPts.length > 0 && (
-              <div className="phase-synced-breadth" style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border-subtle)' }}>
+            {showBreadth && breadthValidPts.length > 0 && (
+              <div id={embedded ? 'overview-breadth' : undefined} className="phase-synced-breadth" style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border-subtle)' }}>
                 <div className="risk-breadth-head" style={{ marginBottom: 6 }}>
                   <div>
-                    <strong style={{ fontSize: 13.5 }}>Nifty 500 &gt;200-DMA Breadth (Synced)</strong>
+                    <strong style={{ fontSize: 13.5 }}>{breadthNames[breadthIndex]} &gt;200-DMA Breadth</strong>
+                    {onCursorDateChange && <label className="connected-breadth-picker">
+                      <span className="sr-only">Breadth index</span>
+                      <select aria-label="Breadth index" value={breadthIndex} onChange={(event) => setBreadthIndex(event.target.value as typeof breadthIndex)}>
+                        {Object.entries(breadthNames).filter(([key]) => Boolean(intel.marketRisk.breadth.byIndex?.[key as typeof breadthIndex])).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+                      </select>
+                    </label>}
                     <span className="terminal-subtitle" style={{ marginLeft: 8 }}>
-                      {activePt ? formatFullDate(activePt.date) : formatFullDate(visiblePoints[visiblePoints.length - 1].date)}
+                      {activeBreadth ? formatFullDate(activeBreadth.date) : 'Unavailable'}
                     </span>
                   </div>
                   <div className="risk-breadth-readout">
@@ -656,10 +705,10 @@ export const Nifty500PhaseView: React.FC<{
                 <svg
                   viewBox={`0 0 ${w} ${hb}`}
                   className="breadth-svg"
-                  style={{ maxHeight: 'none', height: 'auto' }}
+                  style={{ maxHeight: 'none', height: fit ? hb : 'auto', flexShrink: 0 }}
                   role="img"
-                  aria-label={`Synchronized Nifty 500 >200-DMA breadth over ${range}`}
-                  onMouseLeave={() => setHoverIdx(null)}
+                  aria-label={`Synchronized ${breadthNames[breadthIndex]} >200-DMA breadth over ${range}`}
+                  onMouseLeave={() => { if (!onCursorDateChange) setHoverIdx(null); }}
                 >
                   <defs>
                     <linearGradient id="phase-breadth-area-grad" x1="0" y1="0" x2="0" y2="1">
@@ -741,8 +790,8 @@ export const Nifty500PhaseView: React.FC<{
             )}
 
             {/* 3. Synchronized Combined Net FPI + DII Cash Equity Flow (Monthly) */}
-            {monthSpans.length > 0 && (
-              <div className="phase-synced-flows" style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border-subtle)' }}>
+            {showFlows && monthSpans.length > 0 && (
+              <div id={embedded ? 'overview-flows' : undefined} className="phase-synced-flows" style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--border-subtle)' }}>
                 <div className="risk-breadth-head" style={{ marginBottom: 6, flexWrap: 'wrap', gap: 8 }}>
                   <div>
                     <strong style={{ fontSize: 13.5 }}>Combined Net Cash Equity Flow: FPI + DII (Synced Monthly)</strong>
@@ -773,7 +822,7 @@ export const Nifty500PhaseView: React.FC<{
                         </span>
                       </>
                     ) : (
-                      <span className="terminal-subtitle">Flow history starts Jan 2025</span>
+                      <span className="terminal-subtitle">No cash-flow data for this month</span>
                     )}
                   </div>
                 </div>
@@ -781,10 +830,10 @@ export const Nifty500PhaseView: React.FC<{
                 <svg
                   viewBox={`0 0 ${w} ${hf}`}
                   className="breadth-svg"
-                  style={{ maxHeight: 'none', height: 'auto' }}
+                  style={{ maxHeight: 'none', height: fit ? hf : 'auto', flexShrink: 0 }}
                   role="img"
                   aria-label={`Synchronized combined net FPI plus DII cash equity flows over ${range}`}
-                  onMouseLeave={() => setHoverIdx(null)}
+                  onMouseLeave={() => { if (!onCursorDateChange) setHoverIdx(null); }}
                 >
                   <line x1={padF.left} x2={w - padF.right} y1={padF.top} y2={padF.top} stroke="var(--border-subtle)" strokeDasharray="3 3" />
                   <line x1={padF.left} x2={w - padF.right} y1={zeroYF} y2={zeroYF} stroke="var(--chart-axis)" strokeWidth={1.1} />
@@ -802,14 +851,14 @@ export const Nifty500PhaseView: React.FC<{
 
                   {monthSpans[0].startIdx > 10 && (
                     <text x={padF.left + 10} y={zeroYF - 8} fontSize="10.5" fill="var(--text-muted)">
-                      Combined Cash FPI + DII monthly history starts Jan 2025
+                      Cash-flow history starts {flowHistoryStart}
                     </text>
                   )}
 
                   {monthSpans.map((sp) => {
                     const x1 = toX(sp.startIdx);
                     const x2 = toX(sp.endIdx);
-                    const bw = Math.max(4, x2 - x1 - 2);
+                    const bw = Math.max(1, x2 - x1 - 1);
                     const bx = x1 + 1;
                     const yVal = toYF(sp.row.combinedNetCr);
                     const isPos = sp.row.combinedNetCr >= 0;
@@ -899,9 +948,9 @@ export const Nifty500PhaseView: React.FC<{
               ))}
             </div>
 
-            <p className="breadth-footnote">
+            {!chartsOnly && <p className="breadth-footnote">
               Rule-based transparent classifier (price vs 200-Day SMA, 20D slope, 50-DMA trend, 3M momentum, and 52W drawdown; zero look-ahead). Source: {data.source}.
-            </p>
+            </p>}
           </div>
         </div>
       </div>

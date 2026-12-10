@@ -12,6 +12,10 @@ import sys
 import numpy as np
 import pandas as pd
 import requests
+from stock_trend import build_stock_trend
+from sma_screen import above_sma200_status
+from volume_spikes import enrich_volume_signals, volume_signal
+from market_cap import enrich_market_caps
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -36,14 +40,12 @@ def _classify_stage(
     lo52: float,
     prev_stage: str | None = None,
 ) -> str:
-    """Transparent Weinstein Stage 1-4 rule-based classifier with Stage 2 pullback hysteresis."""
+    """Four-MA Stage 2 entry without 52-week range gates; retain pullback hysteresis."""
     if (
         close > sma200
         and close > sma150
         and sma50 > sma150
         and slope200 > 0.0
-        and close >= lo52 * 1.25
-        and close >= hi52 * 0.75
     ):
         return "Stage 2"
     # Stay in Stage 2 during normal pullbacks as long as primary 200-DMA uptrend structure holds
@@ -66,7 +68,8 @@ def build_stage2_payload() -> dict:
     if not meta_csv.exists():
         raise FileNotFoundError(f"Missing {meta_csv}")
 
-    df_stocks = pd.read_csv(stocks_cache, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+    df_observed = pd.read_csv(stocks_cache, parse_dates=["Date"], index_col="Date").sort_index()
+    df_stocks = df_observed.ffill(limit=3)
     df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
     bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
     bench_weekly = bench_daily.resample("W-FRI").last().dropna()
@@ -214,7 +217,9 @@ def build_stage2_payload() -> dict:
             "subIndustry": info["subIndustry"],
             "stage": cur_stage,
             "daysInStage2": days_in_s2,
+            **above_sma200_status(df_observed[sym]),
             "price": round(c_now, 2),
+            "trend1y": build_stock_trend(s),
             "change1dPct": round((c_now / c_prev - 1.0) * 100.0, 2) if c_prev > 0 else 0.0,
             "ret1mPct": round((c_now / c_1m - 1.0) * 100.0, 2) if c_1m > 0 else 0.0,
             "dist200Pct": dist200_now,
@@ -233,6 +238,8 @@ def build_stage2_payload() -> dict:
             "convictionRadius": conv_r,
         })
 
+    enrich_volume_signals(stocks_out, df_observed, df_observed.index, latest_date, refresh=True)
+    enrich_market_caps(stocks_out, refresh=True)
     stocks_out.sort(key=lambda x: (0 if x["stage"] == "Stage 2" else 1, x["daysInStage2"] if x["stage"] == "Stage 2" else 9999, -x["rsMomentum"]))
     return {
         "asOfDate": latest_date,
@@ -292,6 +299,7 @@ def _analyze_stock_series(
     bench_weekly: pd.Series,
     info: dict[str, str],
     s_unadj: pd.Series | None = None,
+    s_volume: pd.Series | None = None,
 ) -> dict | None:
     """Compute Weinstein Stage 1-4, 200-DMA Respect, and Weekly RRG for one stock."""
     s = pd.to_numeric(s_adj, errors="coerce").dropna()
@@ -408,7 +416,9 @@ def _analyze_stock_series(
         "subIndustry": info["subIndustry"],
         "stage": cur_stage,
         "daysInStage2": days_in_s2,
+        **above_sma200_status(s),
         "price": display_price,
+        "trend1y": build_stock_trend(s_unadj if s_unadj is not None and not s_unadj.dropna().empty else s, basis="unadjusted" if s_unadj is not None and not s_unadj.dropna().empty else "adjusted"),
         "change1dPct": round((c_now / c_prev - 1.0) * 100.0, 2) if c_prev > 0 else 0.0,
         "ret1mPct": ret1m_now,
         "dist200Pct": dist200_now,
@@ -426,6 +436,7 @@ def _analyze_stock_series(
         "rsMomentum": rs_mom,
         "convictionRadius": conv_r,
         "asOfDate": str(pd.Timestamp(tail_idx[-1]).date()),
+        "volumeSignal": volume_signal(s_volume if s_volume is not None else pd.Series(dtype=float), s, s_volume.index if s_volume is not None else s.index, str(s.index[-1].date())),
     }
 
 
@@ -498,10 +509,12 @@ def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str |
             if isinstance(raw_dl.columns, pd.MultiIndex):
                 adj_df = raw_dl["Adj Close"]
                 close_df = raw_dl["Close"]
+                volume_df = raw_dl["Volume"] if "Volume" in raw_dl.columns.get_level_values(0) else pd.DataFrame(index=raw_dl.index)
             else:
                 t0 = tickers[0]
                 adj_df = raw_dl[["Adj Close"]].rename(columns={"Adj Close": t0})
                 close_df = raw_dl[["Close"]].rename(columns={"Close": t0})
+                volume_df = raw_dl[["Volume"]].rename(columns={"Volume": t0}) if "Volume" in raw_dl else pd.DataFrame(index=raw_dl.index)
 
             for sym in batch_syms:
                 t = ticker_map[sym]
@@ -509,7 +522,7 @@ def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str |
                     missing.append(sym)
                     continue
                 info = meta_map.get(sym, {"name": sym, "sector": "Custom / Screener.in", "subIndustry": "Custom"})
-                row = _analyze_stock_series(sym, adj_df[t], bench_weekly, info, s_unadj=close_df[t] if t in close_df.columns else None)
+                row = _analyze_stock_series(sym, adj_df[t], bench_weekly, info, s_unadj=close_df[t] if t in close_df.columns else None, s_volume=volume_df[t] if t in volume_df.columns else None)
                 if not row:
                     missing.append(sym)
                     continue
@@ -517,6 +530,7 @@ def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str |
                     latest_date = row["asOfDate"]
                 results.append(row)
 
+    enrich_market_caps(results)
     for r in results:
         stage_counts[r["stage"]] = stage_counts.get(r["stage"], 0) + 1
 

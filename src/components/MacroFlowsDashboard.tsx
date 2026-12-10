@@ -1,26 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { RefreshCw, X } from 'lucide-react';
-import { getBootstrapData } from '../data/rrgData';
-import { getTerminalIntelligence } from '../data/terminalData';
+import { useAppDatasets } from '../data/liveData';
 import { getQuadrant } from '../types/rrg';
 import type { Quadrant } from '../types/rrg';
 import type {
   IndiaFiiDiiRow,
-  MacroIndicator,
-  MacroSeriesPoint,
   MonthlyCashComparisonRow,
   NsdlDailyMtdRow,
   NsdlMonthlyRow,
   NsdlSectorFpiRow,
-  TerminalIntelligencePayload,
 } from '../types/terminal';
-
-const CORE_FII_DRIVER_IDS = [
-  'US_NET_LIQUIDITY',
-  'DFII10',
-  'DX-Y.NYB',
-  'INR=X',
-];
 
 const QUADRANT_BADGE_CLASS: Record<Quadrant, string> = {
   Leading: 'badge-leading',
@@ -40,68 +28,6 @@ function fmtCompactCr(v: number): string {
   if (abs >= 1000) return `${sign}₹${(abs / 1000).toFixed(1)}k`;
   return `${sign}₹${Math.round(abs)}`;
 }
-
-const Sparkline: React.FC<{ series: MacroSeriesPoint[]; color?: string }> = ({
-  series,
-  color = '#1677ff',
-}) => {
-  if (series.length < 2) return null;
-  const w = 180;
-  const h = 36;
-  const vals = series.map((s) => s.value);
-  const lo = Math.min(...vals);
-  const hi = Math.max(...vals);
-  const span = Math.max(1e-6, hi - lo);
-  const d = series
-    .map((p, idx) => {
-      const x = (idx / (series.length - 1)) * w;
-      const y = h - 4 - ((p.value - lo) / span) * (h - 8);
-      return `${idx === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-    })
-    .join(' ');
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="macro-spark" aria-hidden="true">
-      <path d={d} fill="none" stroke={color} strokeWidth="1.8" />
-    </svg>
-  );
-};
-
-const DriverCard: React.FC<{ item: MacroIndicator }> = ({ item }) => {
-  const fLower = item.freshness.toLowerCase();
-  const arrow = item.delta > 0 ? '↗' : item.delta < 0 ? '↘' : '→';
-  return (
-    <div className="macro-card">
-      <div className="macro-card-head">
-        <span className="macro-group">{item.freq} · {item.delay}</span>
-        <span
-          className={`status-pill ${
-            fLower.includes('delay') ? 'delayed' : fLower.includes('deriv') ? 'derived' : 'live'
-          }`}
-        >
-          {item.freshness}
-        </span>
-      </div>
-      <div className="macro-name">{item.name}</div>
-      <div className="macro-value-row">
-        <div>
-          <span className="macro-val">
-            {item.latestValue.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
-          </span>
-          <span className="macro-units"> {item.units}</span>
-        </div>
-        <span className={`macro-delta ${item.delta >= 0 ? 'pos-text' : 'neg-text'}`}>
-          {arrow} {item.delta >= 0 ? '+' : ''}
-          {item.delta.toFixed(2)}
-        </span>
-      </div>
-      <Sparkline series={item.series} />
-      <div className="macro-foot">
-        <span>{item.source}</span>
-        <span>Obs: {item.observationDate}</span>
-      </div>
-    </div>
-  );
-};
 
 /** Diverging bar column chart reusable for Monthly 2026 & Daily MTD NSDL FPI flows */
 const DivergingColumnSvg: React.FC<{
@@ -226,10 +152,10 @@ const CashEquityComparisonChart: React.FC<{
       : Math.max(100, ...byPeriod.flatMap((d) => [Math.abs(d.fiiNet), Math.abs(d.diiNet)]));
   const zeroY = pad.top + ph / 2;
   const slot = pw / byPeriod.length;
-  const subW = Math.max(3, Math.min(13, slot * 0.36));
-  const singleW = Math.max(6, Math.min(24, slot * 0.64));
+  const subW = Math.max(1, Math.min(13, slot * 0.36));
+  const singleW = Math.max(1, Math.min(24, slot * 0.64));
   const toY = (v: number) => zeroY - (v / maxAbs) * (ph / 2);
-  const labelEvery = byPeriod.length > 16 ? 4 : 2;
+  const labelEvery = Math.max(2, Math.ceil(byPeriod.length / 10));
 
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="breadth-svg" style={{ maxHeight: 215 }} role="img" aria-label={mode === 'combined' ? 'Combined Net Institutional Cash Equity (FPI + DII)' : 'Side-by-side Net FPI vs Net DII cash equity flows'}>
@@ -445,8 +371,7 @@ const SectorFortnightChart: React.FC<{ row: NsdlSectorFpiRow }> = ({ row }) => {
 export const MacroFlowsDashboard: React.FC<{
   onJumpToIndiaSector?: (id: string) => void;
 }> = ({ onJumpToIndiaSector }) => {
-  const [data, setData] = useState<TerminalIntelligencePayload>(() => getTerminalIntelligence());
-  const indiaBoot = useMemo(() => getBootstrapData(), []);
+  const { terminal: data, india: indiaBoot } = useAppDatasets();
 
   const [sortCol, setSortCol] = useState<'latestFortnightCr' | 'm1Cr' | 'm3Cr' | 'm6Cr' | 'y1Cr'>('latestFortnightCr');
   const [cashGranularity, setCashGranularity] = useState<'daily' | 'monthly'>('monthly');
@@ -454,8 +379,7 @@ export const MacroFlowsDashboard: React.FC<{
   const [selectedSector, setSelectedSector] = useState<string>(
     () => data.institutionalFlows.nsdlSectorFpi.sectors[0]?.sector ?? '',
   );
-  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
-  const [refreshMsg, setRefreshMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
 
   // Lookup current weekly RRG quadrant for each India index ID
   const rrgById = useMemo(() => {
@@ -473,14 +397,6 @@ export const MacroFlowsDashboard: React.FC<{
     return map;
   }, [indiaBoot.instruments]);
 
-  const coreDrivers = useMemo(
-    () =>
-      CORE_FII_DRIVER_IDS.map((id) => data.indicators.find((i) => i.id === id)).filter(
-        (x): x is MacroIndicator => Boolean(x),
-      ),
-    [data.indicators],
-  );
-
   const flows = data.institutionalFlows;
   const nsdlSectors = useMemo(
     () => [...flows.nsdlSectorFpi.sectors].sort((a, b) => b[sortCol] - a[sortCol]),
@@ -494,31 +410,6 @@ export const MacroFlowsDashboard: React.FC<{
 
   const activeSectorRow =
     nsdlSectors.find((s) => s.sector === selectedSector) ?? nsdlSectors[0];
-
-  const handleRefresh = async () => {
-    setIsRefreshing(true);
-    setRefreshMsg(null);
-    try {
-      const res = await fetch('/api/terminal/refresh', { method: 'POST' });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || `HTTP ${res.status}`);
-      }
-      const body = (await res.json()) as { terminal?: TerminalIntelligencePayload };
-      if (body.terminal) setData(body.terminal);
-      setRefreshMsg({
-        kind: 'ok',
-        text: `Refreshed FII Drivers, NSE FII/DII & Automated NSDL 1-Year Sector FPI data through ${body.terminal?.asOfDate ?? data.asOfDate}.`,
-      });
-    } catch (e) {
-      setRefreshMsg({
-        kind: 'err',
-        text: `Refresh failed (${e instanceof Error ? e.message : 'network error'}). Showing cached snapshot.`,
-      });
-    } finally {
-      setIsRefreshing(false);
-    }
-  };
 
   // Summary metrics for visual cards
   const latestFii = [...flows.fiiDiiDaily].reverse().find((r) => r.category.includes('FII'));
@@ -543,25 +434,12 @@ export const MacroFlowsDashboard: React.FC<{
       <div className="terminal-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">Net FPI Cash Flow Confirmation &amp; Macro Drivers</h1>
+            <h1 className="rrg-title">FPI &amp; DII Cash Flows</h1>
             <p className="terminal-subtitle">
-              Tracks Net FPI / FII Cash Equity Flows only (Inflows minus Outflows; excludes Futures, Options &amp; Debt) as visual double-confirmation for India RRG.
+              Cash equity only · Excludes F&amp;O and debt
             </p>
           </div>
-          <button type="button" className="refresh-btn" onClick={handleRefresh} disabled={isRefreshing}>
-            <RefreshCw size={14} className={isRefreshing ? 'spin' : undefined} />
-            <span>{isRefreshing ? 'Refreshing…' : 'Refresh Live Feeds'}</span>
-          </button>
         </div>
-
-        {refreshMsg && (
-          <div className={`refresh-banner ${refreshMsg.kind}`} role="status">
-            <span>{refreshMsg.text}</span>
-            <button type="button" className="refresh-banner-close" onClick={() => setRefreshMsg(null)}>
-              <X size={13} />
-            </button>
-          </div>
-        )}
 
         {/* 1. Market-Wide FPI Pulse (3 Visual Charts — Cash Equity Net Only) */}
         <div className="fpi-pulse-grid">
@@ -569,7 +447,7 @@ export const MacroFlowsDashboard: React.FC<{
             <div className="fpi-pulse-head">
               <div>
                 <h3>Latest NSE FII vs DII Net Cash</h3>
-                <span className="macro-group">{latestFii?.date ?? 'Recent sessions'} · Cash Market only</span>
+                <span className="macro-group">{latestFii?.date ?? 'Recent sessions'}</span>
               </div>
               <div style={{ textAlign: 'right' }}>
                 <div className={`bar-val ${latestFii && latestFii.netValueCr >= 0 ? 'pos-text' : 'neg-text'}`} style={{ fontSize: 13.5, fontWeight: 700 }}>
@@ -587,7 +465,7 @@ export const MacroFlowsDashboard: React.FC<{
             <div className="fpi-pulse-head">
               <div>
                 <h3>NSDL Daily Net FPI Equity (MTD)</h3>
-                <span className="macro-group">Last {dailyChartPts.length} days · Excludes F&amp;O &amp; Debt</span>
+                <span className="macro-group">Last {dailyChartPts.length} reported days</span>
               </div>
               <strong className={mtdSum >= 0 ? 'pos-text' : 'neg-text'} style={{ fontSize: 13.5 }}>
                 {fmtInrCr(mtdSum)} Cr
@@ -600,7 +478,7 @@ export const MacroFlowsDashboard: React.FC<{
             <div className="fpi-pulse-head">
               <div>
                 <h3>2026 Monthly Net FPI Equity</h3>
-                <span className="macro-group">Jan–{flows.nsdlMonthly2026.at(-1)?.month.slice(0, 3) ?? 'Now'} 2026 · Cash Equity Net</span>
+                <span className="macro-group">Jan–{flows.nsdlMonthly2026.at(-1)?.month.slice(0, 3) ?? 'Now'} 2026</span>
               </div>
               <strong className={ytdSum >= 0 ? 'pos-text' : 'neg-text'} style={{ fontSize: 13.5 }}>
                 {fmtInrCr(ytdSum)} Cr
@@ -673,10 +551,9 @@ export const MacroFlowsDashboard: React.FC<{
             <div className="flows-panel" style={{ marginBottom: 16 }}>
               <div className="portfolio-bar" style={{ marginBottom: 10 }}>
                 <div>
-                  <h3>Side-by-Side Cash Equity Flows: Net FPI vs Net DII</h3>
+                  <h3>FII / DII cash flows</h3>
                   <p className="terminal-subtitle">
-                    Equity Cash Market only (Buy minus Sell; strictly excludes F&amp;O and Debt) across{' '}
-                    {activeGran === 'monthly' ? `${monthlyRows.length} months (Jan 2025–Dec 2026)` : `the last ${sessCount} trading sessions`}.
+                    {activeGran === 'monthly' ? `${monthlyRows.length} reported months` : `${sessCount} trading sessions`}
                   </p>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -687,7 +564,7 @@ export const MacroFlowsDashboard: React.FC<{
                         className={`currency-btn ${activeGran === 'monthly' ? 'active' : ''}`}
                         onClick={() => setCashGranularity('monthly')}
                       >
-                        Monthly (24M)
+                        Monthly (10Y)
                       </button>
                       <button
                         type="button"
@@ -804,10 +681,10 @@ export const MacroFlowsDashboard: React.FC<{
           <div className="portfolio-bar">
             <div>
               <h3>
-                Where Foreign Whales Are Net Buying vs Selling ({flows.nsdlSectorFpi.fortnightsCount}-Fortnight Cash Equity FPI Radar)
+                Sector FPI flows
               </h3>
               <p className="terminal-subtitle">
-                Latest NSDL report: <strong>{flows.nsdlSectorFpi.latestPeriod || 'Unavailable'}</strong>. Reflects Net Equity Cash flows (Inflows minus Outflows; excludes F&amp;O &amp; Debt). Click any sector to inspect its 1-year rhythm &amp; India RRG match.
+                NSDL report: <strong>{flows.nsdlSectorFpi.latestPeriod || 'Unavailable'}</strong>
               </p>
             </div>
             <div className="currency-toggle" role="group" aria-label="Sort NSDL sectors by horizon">
@@ -941,18 +818,11 @@ export const MacroFlowsDashboard: React.FC<{
           </div>
         </div>
 
-        {/* 3. Global Liquidity & FX Tide (6 Core FII Drivers) */}
-        <div className="macro-grid">
-          {coreDrivers.map((m) => (
-            <DriverCard key={m.id} item={m} />
-          ))}
-        </div>
-
         {/* 4. Collapsed Raw Numbers & Secondary Macro Context (Optional Drilldown) */}
         <div className="flows-stack">
           <details className="flows-panel">
             <summary style={{ cursor: 'pointer', fontWeight: 700, fontSize: 13.5 }}>
-              Detailed Numbers Table (All 24 Sectors &amp; Daily FII/DII Ledger — Expand if Needed)
+              Sector details &amp; daily FII/DII ledger
             </summary>
             <div style={{ marginTop: 14 }}>
               <table className="rrg-table" style={{ marginBottom: 18 }}>

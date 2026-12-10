@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { AlertTriangle, ShieldAlert } from 'lucide-react';
-import { getTerminalIntelligence } from '../data/terminalData';
+import { useAppDatasets } from '../data/liveData';
 import { MarketBreadthChart } from './MarketBreadthChart';
 
 const STRESS_CLASS: Record<string, string> = {
@@ -11,10 +11,13 @@ const STRESS_CLASS: Record<string, string> = {
 };
 
 export const MarketRiskView: React.FC<{
+  embedded?: boolean;
+  showBreadth?: boolean;
   onOpenRiskRegime?: () => void;
   onOpenNifty500Phase?: () => void;
-}> = ({ onOpenRiskRegime, onOpenNifty500Phase }) => {
-  const intel = useMemo(() => getTerminalIntelligence(), []);
+}> = ({ onOpenRiskRegime, onOpenNifty500Phase, embedded = false, showBreadth = true }) => {
+  const Heading = embedded ? 'h2' : 'h1';
+  const { terminal: intel } = useAppDatasets();
   const mr = intel.marketRisk;
   const stressTriggers = useMemo(
     () => [...mr.globalStress, ...mr.indianStress],
@@ -26,10 +29,8 @@ export const MarketRiskView: React.FC<{
       <div className="terminal-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">Stress Triggers, 10Y Breadth &amp; Valuations</h1>
-            <p className="terminal-subtitle">
-              Global &amp; Indian volatility checks, 4-index 200-DMA market participation, and NSE index valuation multiples.
-            </p>
+            <Heading className="rrg-title">{embedded ? 'Stress & valuations' : 'Stress Triggers, 10Y Breadth & Valuations'}</Heading>
+            {embedded && <p className="terminal-subtitle">Latest snapshot · {intel.asOfDate}. Historical stress and valuation snapshots are unavailable.</p>}
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {onOpenRiskRegime && (
@@ -51,9 +52,6 @@ export const MarketRiskView: React.FC<{
             <div>
               <div className="regime-kicker">Stress Gatekeeper · As of {intel.asOfDate}</div>
               <h2 className="regime-headline">{mr.regimeLabel}</h2>
-              <p className="terminal-subtitle" style={{ marginTop: 6 }}>
-                Use stress triggers alongside Monthly Risk Regime before sizing cyclical or mid/small-cap exposure in India RRG.
-              </p>
             </div>
             <div className="regime-india-box">
               <div className="regime-kicker">Active Caution Flags</div>
@@ -65,7 +63,7 @@ export const MarketRiskView: React.FC<{
                 </ul>
               ) : (
                 <p style={{ margin: '6px 0 0', fontSize: 12.5, lineHeight: 1.5 }}>
-                  No active stress or breadth contradictions — regime, credit spreads, and breadth align.
+                  None
                 </p>
               )}
             </div>
@@ -100,10 +98,10 @@ export const MarketRiskView: React.FC<{
           </div>
 
           {/* 3. Multi-Index 10-Year Market Breadth */}
-          <MarketBreadthChart
+          {showBreadth && <MarketBreadthChart
             breadth={mr.breadth.nifty500Above200Dma}
             byIndex={mr.breadth.byIndex}
-          />
+          />}
 
           {/* 4. NSE Index Valuations */}
           <div className="flows-panel">

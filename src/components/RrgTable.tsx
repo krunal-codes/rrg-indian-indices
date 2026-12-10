@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ExternalLink } from 'lucide-react';
 import type {
   BenchmarkInfo,
   CurrencyMode,
@@ -8,8 +8,14 @@ import type {
   RrgUniverse,
   Timeframe,
 } from '../types/rrg';
-import { getQuadrant, pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
+import { getQuadrant, parseRrgDateMs, pickReferenceEndDate, resolveSeriesWindow } from '../types/rrg';
 import { IndiaFlag } from './IndiaFlag';
+import { SaveStockButton } from './SaveStockButton';
+import { useSavedStocks } from '../data/savedStocks';
+import { StockMiniTrend } from './StockMiniTrend';
+import { DvmScores, useDvmScores } from './DvmScores';
+import { stockLinks } from '../data/stockLinks';
+import { useStockMiniCharts } from '../data/stockMiniCharts';
 
 interface RrgTableProps {
   instruments: RrgInstrument[];
@@ -74,8 +80,11 @@ export const RrgTable: React.FC<RrgTableProps> = ({
   universe = 'india',
   currencyMode = 'usd',
 }) => {
+  const savedStocks = useSavedStocks();
   const [sortDir, setSortDir] = useState<SortDir>('none');
   const [statusMessage, setStatusMessage] = useState('');
+  const showStockCharts = universe === 'india' && instruments.some(inst => inst.assetType === 'Stock');
+  const dvm = useDvmScores(showStockCharts);
 
   const refEndDate = useMemo(
     () => pickReferenceEndDate(instruments, timeframe, windowEndIndex),
@@ -135,6 +144,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
           rsDir,
           momDir,
           sliceLen: slice.length,
+          date: pt.date,
         };
       })
       .filter((row): row is NonNullable<typeof row> => row !== null);
@@ -151,6 +161,13 @@ export const RrgTable: React.FC<RrgTableProps> = ({
       return a.instrument.name.localeCompare(b.instrument.name);
     });
   }, [instruments, timeframe, windowEndIndex, tailLength, refEndDate, sortDir]);
+
+  const miniRequestKey = useMemo(() => JSON.stringify(showStockCharts ? rows
+    .filter(row => row.instrument.assetType === 'Stock' && parseRrgDateMs(row.date) !== null)
+    .map(row => ({ id: row.instrument.id, symbol: row.instrument.yfTicker,
+      asOf: new Date(parseRrgDateMs(row.date)!).toISOString().slice(0, 10) }))
+    .sort((a, b) => a.id.localeCompare(b.id)) : []), [rows, showStockCharts]);
+  const miniCharts = useStockMiniCharts(miniRequestKey, instruments);
 
   const benchmarkDisplay = useMemo(() => {
     const bSeries = benchmark.series?.[timeframe];
@@ -198,16 +215,18 @@ export const RrgTable: React.FC<RrgTableProps> = ({
       tabIndex={0}
       role="region"
       aria-labelledby="rrg-table-caption"
-      className="table-wrapper"
+      className={`table-wrapper${showStockCharts ? ' rrg-stock-table-wrap' : ''}`}
     >
       <div role="status" className="sr-only">
         {statusMessage}
       </div>
 
-      <table className="rrg-table">
+      {showStockCharts && savedStocks.error && <p className="neg-text" role="alert">{savedStocks.error}</p>}
+      <table className={`rrg-table${showStockCharts ? ' rrg-stock-table' : ''}`}>
         <caption id="rrg-table-caption" className="sr-only">
           RRG-style relative strength metrics
         </caption>
+        {showStockCharts && <colgroup>{[4, 18, 8, 8, 14, 9, 9, 30].map((width, i) => <col key={i} style={{ width: `${width}%` }} />)}</colgroup>}
         <thead>
           <tr>
             <th scope="col" className="col-check">
@@ -228,7 +247,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
               RS-Ratio
             </th>
             <th scope="col" className="col-num">
-              RS-Momentum
+              <span title="RS-Momentum">{showStockCharts ? 'RS-Mom.' : 'RS-Momentum'}</span>
             </th>
             <th scope="col" className="col-num">
               Transition
@@ -259,11 +278,13 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                 </span>
               </button>
             </th>
+            {showStockCharts && <th scope="col" className="rrg-mini-heading">1Y trend · <span title="Latest cached DVM scores; independent of the RRG replay date">D/V/M</span> <span className="stage-chart-key"><span>Price</span><span>200 SMA</span></span></th>}
           </tr>
         </thead>
         <tbody>
           {rows.map(({ instrument, rsRatio, rsMomentum, price, changePct, quadrant, prevQuadrant, transitionDate, rsDir, momDir }) => {
             const isChecked = checkedIds.has(instrument.id);
+            const chart = miniCharts.charts[instrument.id];
             return (
               <tr key={instrument.id} className={QUADRANT_ROW_CLASS[quadrant]}>
                 <td className="col-check">
@@ -276,6 +297,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                 </td>
                 <th scope="row" className="col-name">
                   <div className="name-cell">
+                    {universe === 'india' && instrument.assetType === 'Stock' && <SaveStockButton symbol={instrument.yfTicker} />}
                     {instrument.flag ? (
                       <span className="emoji-flag" aria-hidden="true">
                         {instrument.flag}
@@ -308,13 +330,13 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                     )}
                   </div>
                 </th>
-                <td className="col-num">
+                <td className="col-num" data-label="RS-Ratio">
                   {rsRatio.toFixed(2)} <span className="dir-arrow">{rsDir}</span>
                 </td>
-                <td className="col-num">
+                <td className="col-num" data-label="RS-Momentum">
                   {rsMomentum.toFixed(2)} <span className="dir-arrow">{momDir}</span>
                 </td>
-                <td className="col-num transition-cell" title={`Prev: ${prevQuadrant} · Conviction r=${Math.hypot(rsRatio - 100, rsMomentum - 100).toFixed(1)}`}>
+                <td className="col-num transition-cell" data-label="Transition" title={`Prev: ${prevQuadrant} · Conviction r=${Math.hypot(rsRatio - 100, rsMomentum - 100).toFixed(1)}`}>
                   {prevQuadrant === 'Lagging' && quadrant === 'Improving' && (
                     <span className="quadrant-badge badge-improving" style={{ marginRight: 5, fontSize: 10, padding: '1px 5px' }}>
                       Curl-Up
@@ -323,16 +345,27 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                   {transitionDate === '—' ? (
                     <span className="muted-dash">{quadrant}</span>
                   ) : (
-                    <span>{prevQuadrant.slice(0, 4)}→{quadrant.slice(0, 4)} ({transitionDate})</span>
+                    <span>{prevQuadrant.slice(0, 4)}→{quadrant.slice(0, 4)} <span className={showStockCharts ? 'rrg-transition-date' : ''}>({transitionDate})</span></span>
                   )}
-                  <span className="muted-dash" style={{ marginLeft: 5, fontSize: 11 }}>
+                  {!showStockCharts && <span className="muted-dash" style={{ marginLeft: 5, fontSize: 11 }}>
                     r={Math.hypot(rsRatio - 100, rsMomentum - 100).toFixed(1)}
-                  </span>
+                  </span>}
                 </td>
-                <td className="col-num">
+                <td className="col-num" data-label="Price">
                   {formatPrice(price, universe, currencyMode, instrument.currency)}
                 </td>
-                <td className="col-num">{changePct.toFixed(2)} %</td>
+                <td className="col-num" data-label="% Change">{changePct.toFixed(2)} %</td>
+                {showStockCharts && <td className="rrg-mini-cell" data-label="1Y price / 200-day SMA">
+                  {instrument.assetType === 'Stock' ? <>
+                    <div className="stage-chart-with-dvm"><div className="stage-chart-cell">
+                      <a className="stage-chart-link" href={stockLinks(instrument.yfTicker).tradingView} target="_blank" rel="noopener noreferrer" title={`Open ${instrument.name} chart on TradingView`} aria-label={`Open ${instrument.name} chart on TradingView`}>
+                        {miniCharts.loading ? <span className="rrg-mini-status">Loading chart…</span> : <StockMiniTrend trend={chart?.trend1y} symbol={instrument.shortCode} volumeSignal={chart?.volumeSignal} />}
+                      </a>
+                      <a className="stage-screener-link" href={stockLinks(instrument.yfTicker).screener} target="_blank" rel="noopener noreferrer" title={`View ${instrument.name} on Screener.in`} aria-label={`View ${instrument.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a>
+                    </div><DvmScores symbol={instrument.yfTicker.replace(/\.(NS|BO)$/i, '').toUpperCase()} row={dvm.stocks[instrument.yfTicker.replace(/\.(NS|BO)$/i, '').toUpperCase()]} loading={dvm.loading} serviceError={dvm.error} /></div>
+                    {chart?.asOfDate && chart.asOfDate < chart.requestedAsOf && <span className="rrg-mini-asof">As of {chart.asOfDate}</span>}
+                  </> : <span className="muted-dash">—</span>}
+                </td>}
               </tr>
             );
           })}
@@ -355,6 +388,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                 </td>
                 <th scope="row" className="col-name">
                   <div className="name-cell">
+                    {universe === 'india' && inst.assetType === 'Stock' && <SaveStockButton symbol={inst.yfTicker} />}
                     {inst.flag ? (
                       <span className="emoji-flag" aria-hidden="true">{inst.flag}</span>
                     ) : (
@@ -370,6 +404,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                 </td>
                 <td className="col-num muted-dash">—</td>
                 <td className="col-num muted-dash">—</td>
+                {showStockCharts && <td className="rrg-mini-cell muted-dash">Chart unavailable at this date</td>}
               </tr>
             ))}
 
@@ -403,6 +438,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
               )}
             </td>
             <td className="col-num">{benchmarkDisplay.changePct.toFixed(2)} %</td>
+            {showStockCharts && <td className="rrg-mini-cell" />}
           </tr>
         </tbody>
       </table>
