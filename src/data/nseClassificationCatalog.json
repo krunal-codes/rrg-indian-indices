@@ -1951,7 +1951,22 @@
       "label": "Diversified (9)"
     }
   ],
-  "unmapped": [],
+  "unmapped": [
+    {
+      "symbol": "MEHTAHITEC",
+      "reason": "NSE quote page displays \"-\" for Macro-Economic Sector, Sector, Industry and Basic Industry on listing date 2026-12-15",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/MEHTAHITEC/Mehta-Hitech-Industries-Limited",
+      "observedOn": "2026-12-15",
+      "name": "Mehta Hitech Industries Limited"
+    },
+    {
+      "symbol": "MILEGEARS",
+      "reason": "NSE quote page displays \"-\" for Macro-Economic Sector, Sector, Industry and Basic Industry on listing date 2026-12-15",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/MILEGEARS/Milestone-Gears-Limited",
+      "observedOn": "2026-12-15",
+      "name": "Milestone Gears Limited"
+    }
+  ],
   "mappingSources": {
     "NSE": 3259,
     "BSE": 11,

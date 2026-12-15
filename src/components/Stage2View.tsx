@@ -14,12 +14,17 @@ import { stockLinks } from '../data/stockLinks';
 import { matchesStockScreen, stockScreenDays, matchesVolumeFilter, type StockScreen, type VolumeFilter } from '../data/stageScreen';
 import { marketCapOptions, matchesMarketCap, type MarketCapFilter } from '../data/marketCap';
 import { RotationBadge, useStageRotation } from './StageRotation';
+import topDownSnapshotUrl from '../data/topDown.json?url';
+import { loadAsset } from '../data/loadAsset';
 import type { Timeframe, Quadrant } from '../types/rrg';
 import type { Stage2StockRow, Stage2StocksPayload, WeinsteinStage } from '../types/terminal';
+import type { OpportunityStock, TopDownPayload } from '../types/topDown';
 
 
 type RrgFilter = 'All' | Quadrant;
 type SortKey = 'daysInStage2' | 'price' | 'marketCapCr';
+const formatTd = (n: number | null | undefined, suffix = '') =>
+  n == null ? '—' : `${n.toLocaleString('en-IN', { maximumFractionDigits: 2 })}${suffix}`;
 
 const STAGE_TABS: Array<{ id: WeinsteinStage; label: string; desc: string }> = [
   { id: 'Stage 2', label: 'Stage 2 (Uptrend)', desc: 'Close > 150 & 200-day SMA, 50-day SMA > 150-day SMA, 200-day SMA above its value 20 trading days ago' },
@@ -29,7 +34,25 @@ const STAGE_TABS: Array<{ id: WeinsteinStage; label: string; desc: string }> = [
 ];
 
 export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}> = ({savedOnly=false, onOpenResults}) => {
-  const { stage2: defaultPayload } = useAppDatasets();
+  const { stage2: defaultPayload, india: indiaDataset } = useAppDatasets();
+  const [topDownData, setTopDownData] = useState<TopDownPayload | null>(null);
+  useEffect(() => {
+    let active = true;
+    void loadAsset<TopDownPayload>(topDownSnapshotUrl)
+      .then((snap) => { if (active) setTopDownData((prev) => prev ?? snap); })
+      .catch(() => {});
+    void fetch('/api/india/top-down')
+      .then(async (res) => {
+        const body = await readApiJson(res);
+        if (active && res.ok && body.ok && body.payload) setTopDownData(body.payload as TopDownPayload);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [indiaDataset, defaultPayload]);
+  const topDownBySymbol = useMemo(
+    () => new Map((topDownData?.stocks ?? []).map((s) => [s.symbol, s])),
+    [topDownData],
+  );
   const [customPayload, setCustomPayload] = useState<Stage2StocksPayload | null>(null);
   const [customInput, setCustomInput] = useState<string>('');
   const [isCheckingCustom, setIsCheckingCustom] = useState<boolean>(false);
@@ -48,6 +71,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   const [sectorTimeframe, setSectorTimeframe] = useState<Timeframe>('monthly');
   const [stockTimeframe, setStockTimeframe] = useState<Timeframe>('weekly');
   const rotation = useStageRotation(JSON.stringify(payload.stocks.map(s => s.symbol).sort()), payload.asOfDate, payload);
+  const [sectorRrgFilter, setSectorRrgFilter] = useState<RrgFilter>('All');
   const [rrgFilter, setRrgFilter] = useState<RrgFilter>('All');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
   const [marketCapFilter, setMarketCapFilter] = useState<MarketCapFilter>('all');
@@ -77,6 +101,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
       window.dispatchEvent(new Event('focus'));
       onOpenResults?.();
       setSectorFilter('ALL');
+      setSectorRrgFilter('All');
       setRrgFilter('All'); setMarketCapFilter('all'); setVolumeFilter('all'); setSearch('');
       resourcesRef.current?.close();
     } catch (err) {
@@ -126,6 +151,9 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
     e.target.value = '';
   };
 
+  const sectorRotationOf = (symbol: string) =>
+    rotation.data?.sectors.find((sector) => sector.id === rotation.data?.stocks[symbol]?.sector);
+
   const sectors = useMemo(() => {
     const set = new Set<string>();
     for (const s of payload.stocks) {
@@ -141,6 +169,10 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
       .filter((s) => matchesVolumeFilter(s, volumeFilter))
       .filter((s) => matchesMarketCap(s.marketCapCr, marketCapFilter))
       .filter((s) => (sectorFilter === 'ALL' ? true : s.sector === sectorFilter))
+      .filter((s) => {
+        if (sectorRrgFilter === 'All') return true;
+        return sectorRotationOf(s.symbol)?.series[sectorTimeframe]?.quadrant === sectorRrgFilter;
+      })
       .filter((s) => {
         if (rrgFilter === 'All') return true;
         return rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant === rrgFilter;
@@ -163,7 +195,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
         const bv = (sortKey === 'daysInStage2' ? stockScreenDays(b, stageTab) : b[sortKey]) ?? 0;
         return sortAsc ? av - bv : bv - av;
       });
-  }, [payload.stocks, savedOnly, stageTab, sectorFilter, marketCapFilter, volumeFilter, rrgFilter, deferredSearch, sortKey, sortAsc, rotation.data, stockTimeframe]);
+  }, [payload.stocks, savedOnly, stageTab, sectorFilter, marketCapFilter, volumeFilter, sectorRrgFilter, rrgFilter, deferredSearch, sortKey, sortAsc, rotation.data, sectorTimeframe, stockTimeframe]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pageCount - 1);
@@ -188,11 +220,13 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   };
 
   const handleExportCsv = () => {
-    const header = `Symbol,Name,Sector,SubIndustry,Stage,Stage2EntryDate,Stage2EntryFrom,Stage2EntryKnown,${aboveSmaMode ? 'DaysAbove200SMA,Above200SMASince,Above200SMAStartKnown,Above200SMAAsOf' : 'DaysInStage2'},Price,MarketCapINRCr,MarketCapAsOf,SectorTimeframe,SectorBenchmark,SectorRRG,StockTimeframe,StockBenchmark,StockRRG,VolumeAsOf,VolumeWindowComplete,RecentSpikeDate,RecentSpikeRatio,RecentSpikeDirection,RecentSpikePriceChangePct,SavedAt,DataAsOf,Durability,Valuation,Momentum,DVMStatus,DVMRetrievedAt,DVMSourceURL\n`;
+    const header = `Symbol,Name,Sector,SubIndustry,Stage,Stage2EntryDate,Stage2EntryFrom,Stage2EntryKnown,${aboveSmaMode ? 'DaysAbove200SMA,Above200SMASince,Above200SMAStartKnown,Above200SMAAsOf' : 'DaysInStage2'},Price,MarketCapINRCr,MarketCapAsOf,SectorTimeframe,SectorBenchmark,SectorRRG,StockTimeframe,StockBenchmark,StockRRG,TopDownStage,MansfieldRS52W,MansfieldRSChange4W,RelativeVolume,30WSMASlopePct,VolumeAsOf,VolumeWindowComplete,RecentSpikeDate,RecentSpikeRatio,RecentSpikeDirection,RecentSpikePriceChangePct,SavedAt,DataAsOf,Durability,Valuation,Momentum,DVMStatus,DVMRetrievedAt,DVMSourceURL\n`;
     const body = filtered
       .map(
-        (s: Stage2StockRow) =>
-          `${s.symbol},"${s.name.replace(/"/g, '""')}","${s.sector}","${s.subIndustry}",${s.stage},${s.stage2EntryDate ?? ''},${s.stage2EntryFrom ?? ''},${s.stage2EntryKnown ?? ''},${aboveSmaMode ? `${s.daysAbove200Sma ?? ''},${s.above200SmaSince ?? ''},${s.above200SmaStartKnown ?? ''},${s.above200SmaAsOf ?? ''}` : s.daysInStage2},${s.price},${s.marketCapCr ?? ''},${s.marketCapAsOf ?? ''},${sectorTimeframe},NIFTY_500,${rotation.data?.sectors.find(sector=>sector.id===rotation.data?.stocks[s.symbol]?.sector)?.series[sectorTimeframe]?.quadrant ?? ''},${stockTimeframe},${rotation.data?.stocks[s.symbol]?.benchmark ?? ''},${rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant ?? ''},${s.volumeSignal?.asOfDate ?? ''},${s.volumeSignal?.windowComplete ?? ''},${s.volumeSignal?.recentSpike?.date ?? ''},${s.volumeSignal?.recentSpike?.ratio ?? ''},${s.volumeSignal?.recentSpike?.direction ?? ''},${s.volumeSignal?.recentSpike?.priceChangePct ?? ''},${s.savedAt ?? ''},${s.savedDataAsOf ?? s.above200SmaAsOf ?? payload.asOfDate}`,
+        (s: Stage2StockRow) => {
+          const td = topDownBySymbol.get(s.symbol);
+          return `${s.symbol},"${s.name.replace(/"/g, '""')}","${s.sector}","${s.subIndustry}",${s.stage},${s.stage2EntryDate ?? ''},${s.stage2EntryFrom ?? ''},${s.stage2EntryKnown ?? ''},${aboveSmaMode ? `${s.daysAbove200Sma ?? ''},${s.above200SmaSince ?? ''},${s.above200SmaStartKnown ?? ''},${s.above200SmaAsOf ?? ''}` : s.daysInStage2},${s.price},${s.marketCapCr ?? ''},${s.marketCapAsOf ?? ''},${sectorTimeframe},NIFTY_500,${sectorRotationOf(s.symbol)?.series[sectorTimeframe]?.quadrant ?? ''},${stockTimeframe},${rotation.data?.stocks[s.symbol]?.benchmark ?? ''},${rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant ?? ''},${td?.stage ?? ''},${td?.mrs ?? ''},${td?.mrsChange ?? ''},${td?.relativeVolume ?? ''},${td?.slope ?? ''},${s.volumeSignal?.asOfDate ?? ''},${s.volumeSignal?.windowComplete ?? ''},${s.volumeSignal?.recentSpike?.date ?? ''},${s.volumeSignal?.recentSpike?.ratio ?? ''},${s.volumeSignal?.recentSpike?.direction ?? ''},${s.volumeSignal?.recentSpike?.priceChangePct ?? ''},${s.savedAt ?? ''},${s.savedDataAsOf ?? s.above200SmaAsOf ?? payload.asOfDate}`;
+        },
       )
       .map((line, i) => {
         const row = dvm.stocks[filtered[i].symbol];
@@ -326,6 +360,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
         <div className="stage-filters" aria-label="Stock filters">
           <label title="Stage 1 → 2: observed entry from Stage 1 within the last five trading sessions; current quotes only.">Screen<select disabled={savedOnly} aria-label="Stock screen" value={stageTab} onChange={e => { setStageTab(e.target.value as StockScreen); setSortKey('daysInStage2'); setSortAsc(true); }}>{savedOnly ? <option value={stageTab}>All saved stocks</option> : <><option value="Above 200-day SMA">Above 200-day SMA</option><option value="Recent Stage 1 → 2">Stage 1 → 2 · last 5 sessions</option>{STAGE_TABS.map(tab => <option key={tab.id} value={tab.id}>{tab.id}</option>)}</>}</select></label>
           <label>Sector<select aria-label="Filter by sector" value={sectorFilter} onChange={e => setSectorFilter(e.target.value)}><option value="ALL">All sectors</option>{sectors.map(sector => <option key={sector} value={sector}>{sector}</option>)}</select></label>
+          <label>Sector rotation<select aria-label="Sector rotation" value={sectorRrgFilter} onChange={e => setSectorRrgFilter(e.target.value as RrgFilter)}>{['All','Leading','Improving','Weakening','Lagging'].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
           <label>Stock rotation<select aria-label="Stock rotation" value={rrgFilter} onChange={e => setRrgFilter(e.target.value as RrgFilter)}>{['All','Leading','Improving','Weakening','Lagging'].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
           <label>Market cap<select aria-label="Market cap" value={marketCapFilter} onChange={e => setMarketCapFilter(e.target.value as MarketCapFilter)}>{marketCapOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
           <label>Volume<select aria-label="Volume filter" value={volumeFilter} onChange={e => setVolumeFilter(e.target.value as VolumeFilter)}><option value="all">All</option><option value="recent">Spike in last 5 sessions</option></select></label>
@@ -358,9 +393,9 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
               <td data-label="Sector"><div>{stock.sector}</div><div className="terminal-subtitle">{stock.subIndustry}</div></td>
               <td data-label="Market cap (₹ Cr)" title={stock.marketCapAsOf ? `${stock.marketCapSource} · as of ${stock.marketCapAsOf}` : 'No verified market cap available'}>{stock.marketCapCr != null ? <>{stock.marketCapCr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}{stock.marketCapAsOf && Date.now() - Date.parse(stock.marketCapAsOf) > 7 * 86400000 && <div className="terminal-subtitle">Delayed</div>}</> : <span className="terminal-subtitle">Unavailable</span>}</td>
               <td data-label={daysLabel} title={aboveSmaMode && stock.above200SmaSince ? `${stock.above200SmaStartKnown ? 'Above since' : 'At least since'} ${stock.above200SmaSince} · as of ${stock.above200SmaAsOf}` : stock.stage2EntryKnown ? `Entered ${stock.stage2EntryDate} from ${stock.stage2EntryFrom} · as of ${stock.stage2EntryAsOf}` : undefined}>{savedOnly ? <><span>{stock.stage ?? 'Unavailable'}</span><div className="terminal-subtitle">{stock.above200Sma == null ? '200 SMA unavailable' : stock.above200Sma ? 'Above 200 SMA' : 'Below / at 200 SMA'}</div></> : aboveSmaMode ? `${stock.above200SmaStartKnown === false ? '≥' : ''}${stock.daysAbove200Sma ?? '—'}` : stock.stage === 'Stage 2' ? stock.daysInStage2 : '—'}</td>
-              <td data-label="Sector / Stock rotation"><div className="stage-rotation-badges"><span>Sector <RotationBadge item={rotation.data?.sectors.find(s=>s.id===rotation.data?.stocks[stock.symbol]?.sector)} timeframe={sectorTimeframe} /></span><span>Stock <RotationBadge item={rotation.data?.stocks[stock.symbol]} timeframe={stockTimeframe} /></span></div></td>
+              <td data-label="Sector / Stock rotation"><div className="stage-rotation-badges"><span>Sector <RotationBadge item={sectorRotationOf(stock.symbol)} timeframe={sectorTimeframe} /></span><span>Stock <RotationBadge item={rotation.data?.stocks[stock.symbol]} timeframe={stockTimeframe} /></span></div></td>
               <td data-label="Price">₹{stock.price.toLocaleString('en-IN')}{stock.above200SmaAsOf && stock.above200SmaAsOf < payload.asOfDate && <div className="neg-text" style={{fontSize:10}}>Older quote · {stock.above200SmaAsOf}</div>}</td>
-              <td data-label="5Y price / 200-day SMA · volume spikes 1Y"><div className={'stage-chart-with-dvm stage-business-sample'}><div className="stage-chart-cell"><a className="stage-chart-link" href={stockLinks(stock.symbol).tradingView} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} chart on TradingView`} aria-label={`Open ${stock.name} chart on TradingView`}><StockMiniTrend trend={stock.trend1y} symbol={stock.symbol} volumeSignal={stock.volumeSignal} expanded /></a><a className="stage-screener-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`View ${stock.name} on Screener.in`} aria-label={`View ${stock.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a></div><DvmScores symbol={stock.symbol} row={dvm.stocks[stock.symbol]} loading={dvm.loading} serviceError={dvm.error} /><BusinessImprovements symbol={stock.symbol} snapshot={fundamentals.stocks[stock.symbol]} serviceError={fundamentals.error}/></div></td>
+              <td data-label="5Y price / 200-day SMA · volume spikes 1Y">{(() => { const td: OpportunityStock | undefined = topDownBySymbol.get(stock.symbol); return <div className="stage-topdown-strip" aria-label="Top-Down 30W metrics"><div><small>Top-Down (30W)</small>{td ? <><span className={`stage-td-badge ${td.stage === 'Pre-Stage 2' ? 'pre' : td.stage === 'Early Stage 2' ? 'early' : 'neutral'}`}>{td.stage}</span><div className="terminal-subtitle">{td.breakoutDate ? `${td.breakoutAge ?? 0}w · ${td.breakoutDate}` : td.stage === 'Pre-Stage 2' ? `Awaiting breakout · Res ₹${formatTd(td.resistance)}` : td.asOf ?? '—'}</div></> : <span className="terminal-subtitle">Unavailable</span>}</div><div><small>Mansfield RS (52W)</small>{td ? <><span className={td.mrsChange != null && td.mrsChange > 0 ? 'pos-text' : td.mrsChange != null && td.mrsChange < 0 ? 'neg-text' : ''}>{formatTd(td.mrs)} {td.mrsChange == null ? '' : td.mrsChange > 0 ? '↑' : td.mrsChange < 0 ? '↓' : '→'}</span><div className="terminal-subtitle">Δ4W {formatTd(td.mrsChange)} · {td.mrsState ?? 'Unavailable'}</div></> : <span className="terminal-subtitle">Unavailable</span>}</div><div><small>Relative volume</small>{td ? <><span>{formatTd(td.relativeVolume, '×')}{(td.relativeVolume ?? 0) >= 2 ? ' ★' : ''}</span><div className="terminal-subtitle">Breakout {formatTd(td.breakoutVolume, '×')} · {td.volumeDirection ?? '—'}</div></> : <span className="terminal-subtitle">Unavailable</span>}</div><div><small>30W SMA slope</small>{td ? <><span className={td.slope != null && td.slope > 0 ? 'pos-text' : td.slope != null && td.slope < 0 ? 'neg-text' : ''}>{formatTd(td.slope, '%')} · {td.slopeLabel ?? 'Unavailable'}</span><div className="terminal-subtitle">SMA ₹{formatTd(td.sma30)}</div></> : <span className="terminal-subtitle">Unavailable</span>}</div></div>; })()}<div className={'stage-chart-with-dvm stage-business-sample'}><div className="stage-chart-cell"><a className="stage-chart-link" href={stockLinks(stock.symbol).tradingView} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} chart on TradingView`} aria-label={`Open ${stock.name} chart on TradingView`}><StockMiniTrend trend={stock.trend1y} symbol={stock.symbol} volumeSignal={stock.volumeSignal} expanded /></a><a className="stage-screener-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`View ${stock.name} on Screener.in`} aria-label={`View ${stock.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a></div><DvmScores symbol={stock.symbol} row={dvm.stocks[stock.symbol]} loading={dvm.loading} serviceError={dvm.error} /><BusinessImprovements symbol={stock.symbol} snapshot={fundamentals.stocks[stock.symbol]} serviceError={fundamentals.error}/></div></td>
             </tr>)}</tbody>
           </table>
         </div>

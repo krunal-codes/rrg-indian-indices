@@ -1,11 +1,12 @@
 {
   "checkedOn": "2026-12-15",
   "scope": "India RRG only; NSE main-board/SME equities and REIT/InvIT units",
-  "classificationSource": "data/india-rrg/classification/nse-universe-2026-12-14.json",
-  "classificationSha256": "253898ae7d3daa791ed0587cfece0937fed847a8b843ac36775dfc5575047694",
+  "classificationSource": "data/india-rrg/classification/nse-universe-2026-12-15.json",
+  "classificationSha256": null,
   "allSavedSourceHashesMatch": true,
-  "savedEvidenceFiles": 3302,
+  "savedEvidenceFiles": 3306,
   "savedMappedStocks": 3273,
+  "savedPendingStocks": 2,
   "emptyCategories": [
     {
       "level": "industry",
@@ -93,28 +94,28 @@
     },
     {
       "segment": "SME",
-      "path": "data/india-rrg/sources/2026-12-14/SME_EQUITY_L.csv",
+      "path": "data/india-rrg/sources/2026-12-15/SME_EQUITY_L.csv",
       "sha256": "7128cab8762be2f765291aafc3717fcdfea833a1db972dcdca9d98061025d745",
-      "observedOn": "2026-12-14",
-      "freshFetch": false,
+      "observedOn": "2026-12-15",
+      "freshFetch": true,
       "securities": 587,
       "missingFromSavedUniverse": []
     },
     {
       "segment": "InvIT",
-      "path": "data/india-rrg/sources/2026-12-14/INVITS_L.csv",
+      "path": "data/india-rrg/sources/2026-12-15/INVITS_L.csv",
       "sha256": "22f1e18c38d9892ac76a34d0ce0a330a6a29421e03c5ff6221416847f9af04db",
-      "observedOn": "2026-12-14",
-      "freshFetch": false,
+      "observedOn": "2026-12-15",
+      "freshFetch": true,
       "securities": 5,
       "missingFromSavedUniverse": []
     },
     {
       "segment": "REIT",
-      "path": "data/india-rrg/sources/2026-12-14/REITS_L.csv",
+      "path": "data/india-rrg/sources/2026-12-15/REITS_L.csv",
       "sha256": "3bffef48718ebb805033f96f057433770be72baab7f653f1cd8297c40d4d0ca8",
-      "observedOn": "2026-12-14",
-      "freshFetch": false,
+      "observedOn": "2026-12-15",
+      "freshFetch": true,
       "securities": 3,
       "missingFromSavedUniverse": []
     }
@@ -241,8 +242,7 @@
   "addedStocks": [],
   "changedAssignments": [],
   "limitations": [
-    "Fresh SME, REIT and InvIT downloads timed out; their December 14 official saved masters were checked instead. These are not represented as newly downloaded December 15 evidence.",
-    "Two newly listed December 15 main-board identities (MEHTAHITEC, MILEGEARS) are absent from saved universe. Their official category assignments were not admitted or inferred from company names; they do not establish membership of the empty categories.",
+    "Two newly listed December 15 main-board identities (MEHTAHITEC, MILEGEARS) were verified on live NSE quote pages to have '-' for Macro-Economic Sector, Sector, Industry, and Basic Industry (Index: NA). They were admitted to India RRG as explicit pending/unpriced members without inferring categories; Top-Down remains isolated on 2026-12-14 inputs.",
     "Zero saved mapped members does not prove a category has no issuers in every security type or on BSE. Taxonomy definitions cover entities outside the stock/REIT/InvIT universe."
   ]
 }

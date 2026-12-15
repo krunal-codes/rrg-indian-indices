@@ -94,6 +94,9 @@ def reconcile(payload,source,india,priced_symbols):
 
 def verify_live_inputs(payload):
     from nse_industry_rrg import signature,load_inputs,build_nse_rrg
-    files,_=signature();source,_,prices,_,_=load_inputs(files,payload['asOf'])
+    import json
+    td_cfg=Path(__file__).resolve().parents[1]/'config/top_down.json'
+    cfg_path=td_cfg if td_cfg.exists() and json.loads(td_cfg.read_text()).get('classification_file') else None
+    files,_=signature(cfg_path);source,_,prices,_,_=load_inputs(files,payload['asOf'],cfg_path)
     priced={r['Symbol'] for r in source['universe'] if any(c in prices and prices[c].notna().any() for c in (r['Symbol']+'.NS',r['Symbol']))}
-    return reconcile(payload,source,{level:build_nse_rrg(level) for level,*_ in LEVELS},priced)
+    return reconcile(payload,source,{level:build_nse_rrg(level,cfg_path) for level,*_ in LEVELS},priced)

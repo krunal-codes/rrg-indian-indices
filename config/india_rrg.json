@@ -1,4 +1,4 @@
 {
-  "classification_file": "data/india-rrg/classification/nse-universe-2026-12-14.json",
+  "classification_file": "data/india-rrg/classification/nse-universe-2026-12-15.json",
   "price_overlay": "data/india-rrg/adjusted-daily.csv.gz"
 }

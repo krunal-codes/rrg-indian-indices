@@ -356,8 +356,8 @@ def input_paths():
            CACHE/'nse_expanded_adj_daily.csv.gz', CACHE/'nse_expanded_vol_daily.csv.gz', CACHE/'nifty500_stocks_daily.csv.gz',
            ROOT/'data/nse_expanded_constituents.csv', ROOT/'data/nifty500_constituents.csv', ROOT/'rrg-indian-indices/config/markets.yaml', base/'active.json']
     paths += list((ROOT/'data/top-down/memberships').glob('*.json'))
-    files,_=nse_signature()
-    paths += [ROOT/'config/india_rrg.json',*(Path(path) for path,_ in files)]
+    files,_=nse_signature(CONFIG)
+    paths += [*(Path(path) for path,_ in files)]
     try:
         snapshot=base/json.loads((base/'active.json').read_text())['snapshot']
         paths += list((snapshot.parent/'overviews').glob('*.json'))
@@ -399,8 +399,8 @@ def _saved_snapshot(path, mtime):
 @lru_cache(maxsize=2)
 def _build(as_of, fingerprint):
     cfg=json.loads(CONFIG.read_text())
-    files,_=nse_signature()
-    classification,frame,prices,indices,_=nse_inputs(files,as_of)
+    files,_=nse_signature(CONFIG)
+    classification,frame,prices,indices,_=nse_inputs(files,as_of,CONFIG)
     tri=indices['NIFTY_50_TRI'].dropna()
     volumes=pd.read_csv(CACHE/'nse_expanded_vol_daily.csv.gz',parse_dates=['Date'],index_col='Date')
     meta={row['Symbol']:row for row in classification['universe']}

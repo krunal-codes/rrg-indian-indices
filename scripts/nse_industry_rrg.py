@@ -32,8 +32,9 @@ def align_price_sessions(prices, indices):
     return prices.loc[prices.index.intersection(sessions)].sort_index()
 
 
-def signature():
-    cfg=json.loads(CONFIG.read_text())
+def signature(config_path=None):
+    cfg_path=Path(config_path) if config_path else CONFIG
+    cfg=json.loads(cfg_path.read_text())
     source=ROOT/cfg['classification_file']
     paths=[source,CACHE/'nse_expanded_adj_daily.csv.gz',CACHE/'official_daily_prices.csv.gz',CACHE/'risk_regime_tri_daily.csv.gz',ROOT/'data/nse_expanded_constituents.csv',ROOT/'data/nifty500_constituents.csv']
     if cfg.get('price_overlay'):paths.append(ROOT/cfg['price_overlay'])
@@ -41,7 +42,7 @@ def signature():
 
 
 @lru_cache(maxsize=2)
-def load_inputs(files,as_of):
+def load_inputs(files,as_of,config_path=None):
     source=json.loads(Path(files[0][0]).read_text())
     if source.get('classificationLevel')!='Basic Industry':
         raise ValueError('Verified official NSE classification source unavailable')
@@ -58,7 +59,8 @@ def load_inputs(files,as_of):
                          'IndustryCode':row['industryCode'],'BasicIndustryCode':row['basicIndustryCode']}
                         for symbol,row in admitted.items()])
     prices=pd.read_csv(CACHE/'nse_expanded_adj_daily.csv.gz',parse_dates=['Date'],index_col='Date')
-    overlay=json.loads(CONFIG.read_text()).get('price_overlay')
+    cfg_path=Path(config_path) if config_path else CONFIG
+    overlay=json.loads(cfg_path.read_text()).get('price_overlay')
     if overlay:
         extra=pd.read_csv(ROOT/overlay,parse_dates=['Date'],index_col='Date')
         prices=prices.combine_first(extra).sort_index()
@@ -87,15 +89,15 @@ def tri_benchmark(indices):
                 provider='NSE Indices',price=float(daily.iloc[-1]),changePct=distinct_pct_1d(daily),series=series)
 
 
-def build_nse_rrg(level='basic'):
-    files,as_of=signature()
-    return _build_nse_rrg(level,files,as_of)
+def build_nse_rrg(level='basic',config_path=None):
+    files,as_of=signature(config_path)
+    return _build_nse_rrg(level,files,as_of,config_path)
 
 
 @lru_cache(maxsize=4)
-def _build_nse_rrg(level,files,as_of):
+def _build_nse_rrg(level,files,as_of,config_path=None):
     group_col,code_col,prefix=columns(level)
-    source,metadata,prices,indices,total=load_inputs(files,as_of)
+    source,metadata,prices,indices,total=load_inputs(files,as_of,config_path)
     baskets=build_group_baskets(prices,metadata,group_col=group_col,min_members=2,min_coverage=.8)
     series={name:item['series'] for name,item in baskets.items() if not item['series'].empty}
     frame=pd.DataFrame(series).join(indices[['NIFTY_50_TRI']],how='outer')

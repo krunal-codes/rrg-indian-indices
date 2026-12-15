@@ -13,5 +13,7 @@
   "default_market_cap_min_cr": 500,
   "default_market_cap_max_cr": null,
   "basket_min_coverage": 0.8,
-  "sub_industry_min_members": 2
+  "sub_industry_min_members": 2,
+  "classification_file": "data/india-rrg/classification/nse-universe-2026-12-14.json",
+  "price_overlay": "data/india-rrg/adjusted-daily.csv.gz"
 }

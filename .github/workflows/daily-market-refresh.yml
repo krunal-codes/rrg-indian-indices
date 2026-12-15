@@ -1,0 +1,79 @@
+name: Daily Market Data Refresh (Incremental)
+
+on:
+  schedule:
+    # 13:00 UTC = 18:30 IST (Monday–Friday, after NSE market close)
+    - cron: '0 13 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-market-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh-market-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Run incremental market-data refresh steps
+        run: |
+          uv run --python 3.12 --with-requirements requirements-mcp.txt --with yfinance --with scipy --with beautifulsoup4 --with requests --with curl-cffi python - << 'PY'
+          import sys
+          sys.path.insert(0, 'scripts')
+          from refresh_plan import MARKET_STEPS
+          from refresh_step import run_refresh_step
+
+          failed = []
+          for step_id, label in MARKET_STEPS:
+              print(f'=== Running {step_id} ({label}) ===', flush=True)
+              try:
+                  res = run_refresh_step(step_id)
+                  print(f'Completed {step_id}: {res}', flush=True)
+              except Exception as exc:
+                  print(f'Warning: {step_id} failed ({exc}); cached history retained.', flush=True)
+                  failed.append((step_id, str(exc)))
+
+          print('=== Rebuilding Top-Down snapshot ===', flush=True)
+          import top_down
+          payload = top_down.build_payload()
+          out = top_down.ROOT / 'src/data/topDown.json'
+          tmp = out.with_suffix('.tmp')
+          import json
+          tmp.write_text(json.dumps(payload, allow_nan=False, separators=(',', ':')))
+          tmp.replace(out)
+          print(f"Top-Down rebuilt: {len(payload['stocks'])} stocks", flush=True)
+
+          if len(failed) == len(MARKET_STEPS):
+              raise SystemExit('All market refresh steps failed')
+          PY
+
+      - name: Commit and push updated market data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            rrg-indian-indices/data/processed/ \
+            data/india-rrg/ \
+            data/monthly_cash_fii_dii_history.csv \
+            data/nsdl_daily_fpi_history.csv \
+            data/nse_fii_dii_history.csv \
+            src/data/
+          if git diff --cached --quiet; then
+            echo "No market data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: daily incremental market data refresh ($(TZ=Asia/Kolkata date +%Y-%m-%d))"
+          git push

@@ -132,3 +132,24 @@ def test_stale_member_quote_keeps_short_history_warning_and_observation_date(mon
     assert instrument['dataStatus']=='short_window'
     assert instrument['observationAsOf']=='2026-11-20'
     assert '2026-11-30' in instrument['coverageNote']
+
+
+def test_india_rrg_classification_change_remains_isolated_from_top_down():
+    import json
+    from pathlib import Path
+    import scripts.top_down as top_down
+    root=Path(__file__).resolve().parents[1]
+    india_cfg=json.loads((root/'config/india_rrg.json').read_text())
+    td_cfg=json.loads((root/'config/top_down.json').read_text())
+    assert india_cfg['classification_file']!=td_cfg['classification_file']
+    td_paths={str(p.relative_to(root)) for p in top_down.input_paths() if p.exists()}
+    assert 'config/india_rrg.json' not in td_paths
+    assert india_cfg['classification_file'] not in td_paths
+    assert td_cfg['classification_file'] in td_paths
+    engine._build_nse_rrg.cache_clear()
+    res=engine.build_nse_rrg('sector')
+    assert res['totalStocks']==3275 and res['mappedStocks']==3273 and res['unmappedStocks']==2
+    unclassified=engine.build_nse_group_stocks('unclassified','')
+    assert [m['symbol'] for m in unclassified['members']]==['MEHTAHITEC','MILEGEARS']
+    assert all(m['priceStatus']=='unavailable' and m['priceAsOf'] is None for m in unclassified['members'])
+

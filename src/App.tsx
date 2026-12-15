@@ -183,7 +183,7 @@ export function App() {
   const [showInfo, setShowInfo] = useState<boolean>(false);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
   const [playbackSpeed, setPlaybackSpeed] = useState<0.5 | 1 | 2>(1);
-  const [displayMode, setDisplayMode] = useState<'All' | 'Emerging' | 'Leading' | 'Improving' | 'Weakening' | 'Lagging'>('All');
+  const [displayMode, setDisplayMode] = useState<'All' | 'Leading' | 'Improving' | 'Weakening' | 'Lagging'>('All');
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [inspectedId, setInspectedId] = useState<string | null>(null);
   const [cmdOpen, setCmdOpen] = useState<boolean>(false);
@@ -380,9 +380,6 @@ export function App() {
       if (zoneFilter !== 'All' && q !== zoneFilter) return false;
       if (displayMode !== 'All') {
         if (!pt || !q) return false;
-        if (displayMode === 'Emerging') {
-          return q === 'Improving' || (q === 'Leading' && pt.rsRatio < 103.0);
-        }
         return q === displayMode;
       }
       return true;
@@ -907,10 +904,12 @@ export function App() {
       )}
       </Suspense></ErrorBoundary>
       {activeModule==='india'&&activeTab==='Stock'&&nseMembership&&<NseMembers {...nseMembership}/>}
+      {(activeModule === 'india' || activeModule === 'world') && refreshFeedback && (
+        <div className="global-refresh-banner-wrap"><div className={`refresh-banner ${refreshFeedback.kind}`} role="status"><span>{refreshFeedback.text}</span><button type="button" className="refresh-banner-close" aria-label="Dismiss refresh status" onClick={() => setRefreshFeedback(null)}><X size={13}/></button></div></div>
+      )}
       {(activeModule === 'india' || activeModule === 'world') && (
       <div className="rrg-layout">
         {/* Left Main Card */}
-        {refreshFeedback && <div className="global-refresh-banner-wrap"><div className={`refresh-banner ${refreshFeedback.kind}`} role="status"><span>{refreshFeedback.text}</span><button type="button" className="refresh-banner-close" aria-label="Dismiss refresh status" onClick={() => setRefreshFeedback(null)}><X size={13}/></button></div></div>}
       <main className={`rrg-main-card ${isFullscreen ? 'rrg-fullscreen' : ''}`}>
           {/* Header Row */}
           <div className="rrg-header-row">
@@ -1207,7 +1206,7 @@ export function App() {
           {/* Display Mode Filter Pills */}
           <div className="mode-pills-row">
             <div className="mode-pills" role="group" aria-label="RRG display modes">
-              {(['All', 'Emerging', 'Leading', 'Improving', 'Weakening', 'Lagging'] as const).map((mode) => (
+              {(['All', 'Leading', 'Improving', 'Weakening', 'Lagging'] as const).map((mode) => (
                 <button
                   key={mode}
                   type="button"

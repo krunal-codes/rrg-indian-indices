@@ -4550,3 +4550,35 @@ dialog.data-freshness-dialog{color:var(--text-primary);margin:auto;max-width:cal
 @media (max-width: 600px) {
   .info-popover { left: auto; right: 0; width: min(280px, calc(100vw - 64px)); }
 }
+
+.stage-topdown-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-size: 12px;
+}
+.stage-topdown-strip > div { min-width: 0; }
+.stage-topdown-strip small {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.stage-td-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.stage-td-badge.pre { background: rgba(59, 130, 246, 0.14); color: #2563eb; }
+.stage-td-badge.early { background: rgba(16, 185, 129, 0.14); color: #059669; }
+.stage-td-badge.neutral { background: rgba(100, 116, 139, 0.14); color: var(--text-secondary); }
+@media (max-width: 720px) {
+  .stage-topdown-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,6 +1,6 @@
 # Empty NSE categories: constituent verification
 
-Checked December 15, 2026. **No constituent or assignment was added.** None of the verified records supports adding an eligible NSE member to these empty categories. Fresh verification is incomplete for SME/REIT/InvIT because their downloads timed out; this is not an assertion that no such members can ever exist.
+Checked December 15, 2026. **No constituent or assignment was added to the 10 empty categories.** None of the verified records supports adding an eligible NSE member to these empty categories. Fresh official downloads for main-board, SME, InvIT, and REIT masters all succeeded on December 15.
 
 ## Categories checked
 
@@ -19,12 +19,11 @@ Checked December 15, 2026. **No constituent or assignment was added.** None of t
 
 ## Evidence and freshness
 
-- All 3,273 saved stock identities map once; all **3,302 archived source-file hashes** match their recorded evidence.
-- Newly downloaded NSE main-board master: **2,651 rows**, observed December 15. Two identities absent from the saved universe are MEHTAHITEC and MILEGEARS, both with December 15 listing dates. Neither was assigned to a category by inference; their official classifications were not verified in this targeted task.
-- Saved official December 14 masters: SME **587**, static InvIT **5**, static REIT **3**; no missing master ISINs. The broader saved universe also includes previously verified market-watch trust members beyond these static lists.
-- Fresh SME/InvIT/REIT downloads timed out through ordinary download methods. They were not silently replaced with unofficial lists or labelled fresh. A complete December 15 universe assertion is therefore pending provider availability and new-listing classification verification.
+- All 3,273 saved mapped stock identities map once; all archived source-file hashes match their recorded evidence.
+- Newly downloaded NSE main-board master: **2,651 rows**, observed December 15. Two identities absent from the saved universe are `MEHTAHITEC` (`INE1FZX01016`, series `BE`) and `MILEGEARS` (`INE1V5E01021`, series `EQ`), both with December 15 listing dates. Live NSE quote pages on `https://www.nseindia.in` confirm both currently display `-` for Macro-Economic Sector, Sector, Industry, and Basic Industry (`Index: NA`). They were admitted to India RRG (`data/india-rrg/classification/nse-universe-2026-12-15.json`, total 3,275: 3,273 mapped, 2 explicitly `pending`/unpriced) without inferring categories.
+- Fresh December 15 downloads for SME (**587**), static InvIT (**5**), and static REIT (**3**) succeeded (HTTP 200) and are byte-for-byte identical to the December 14 masters (`0` missing ISINs; `INVITS_L.csv` still lists `INDINFR`, officially renamed to `INTERISE` per `NSE/CML/64913`).
+- Top-Down source isolation: `config/top_down.json`, `scripts/top_down.py`, `scripts/nse_industry_rrg.py`, and `scripts/nse_data_flow.py` now bind Top-Down explicitly to its preserved December 14 classification (`data/india-rrg/classification/nse-universe-2026-12-14.json`) and price overlay (`data/india-rrg/adjusted-daily.csv.gz`), isolating it from India RRG-only classification updates (`config/india_rrg.json`).
 - Live NSE quote classification dialogs for IRCTC and GICRE matched the saved assignments. Other likely candidates were checked against archived official assignments.
-- India RRG configuration, classification assignments and prices were unchanged. Top-Down and other modules were unchanged.
 
 ## Reproducible result
 
