@@ -131,6 +131,12 @@ body {
   transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
 }
 
+@media (max-width: 1320px) and (min-width: 601px) {
+  .rrg-page-nav { gap: 2px; padding: 3px; }
+  .nav-group-divider { margin: 0 2px; }
+  .page-nav-btn { padding: 5px 9px; font-size: 12px; gap: 5px; }
+}
+
 .page-nav-btn.active {
   background: var(--bg-card);
   color: var(--text-primary);
@@ -4361,7 +4367,7 @@ a.dvm-scores:focus-visible { outline: 2px solid var(--accent-blue); outline-offs
 .dvm-values { gap:4px; }
 .dvm-score-card { position:relative; display:flex; align-items:center; justify-content:space-between; gap:7px; min-width:66px; padding:4px 6px 3px; border-radius:4px; overflow:hidden; background:var(--bg-hover); --dvm-accent:var(--text-muted); }
 .dvm-score-card abbr { font-size:9px; font-weight:600; color:var(--text-secondary); width:auto; }
-.dvm-score-card strong { color:var(--text-primary); font-size:13px; font-weight:700; line-height:1; letter-spacing:-.25px; }
+.dvm-score-card strong { color:var(--text-primary); font-size:13px; font-weight:700; line-height:1; letter-spacing:-.25px; font-variant-numeric:tabular-nums; min-width:14px; text-align:right; }
 .dvm-grade-good { --dvm-accent:#31a745; background:rgba(0,162,91,.15); }
 .dvm-grade-neutral { --dvm-accent:#f9b233; background:rgba(247,148,30,.10); }
 .dvm-grade-low { --dvm-accent:#ff4f55; background:rgba(235,59,0,.15); }
@@ -4619,6 +4625,9 @@ dialog.data-freshness-dialog{background:var(--bg-card);color:var(--text-primary)
 .dh-filter-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .dh-search-wrap { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--text-muted); }
 .dh-search-wrap input { border: 0; background: transparent; color: var(--text-primary); font-size: 12.5px; outline: none; min-width: 170px; }
+.watchlist-chip { display: inline-flex; align-items: center; gap: 6px; }
+.risk-basket-legend .legend-dot { position: static; transform: none; width: 8px; height: 8px; flex-shrink: 0; }
+.td-priority-guide { margin: 0 12px 12px; padding: 8px 10px; font-size: 11px; line-height: 1.45; color: var(--text-muted); background: var(--bg-subtle); border-radius: 6px; }
 .dh-table th, .dh-table td { padding: 9px 10px; font-size: 12.5px; text-align: left; }
 @media (max-width: 960px) {
   .dh-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

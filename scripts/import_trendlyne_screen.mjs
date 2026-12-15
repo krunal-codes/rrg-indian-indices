@@ -17,7 +17,10 @@ try {
     if (error.code!=='EEXIST') throw error;
     const pid=Number(await readFile(lockPath,'utf8'));
     let alive=false;try {process.kill(pid,0);alive=true;}catch(e){if(e.code!=='ESRCH')alive=true;}
-    if (alive) throw new Error('Another Trendlyne list import is running. Wait for it to finish.');
+    if (alive) {
+      let loginOpen=false;try{await readFile(windowPath,'utf8');loginOpen=true;}catch{}
+      throw new Error(loginOpen?'Close the open Trendlyne sign-in browser window first, then click Check stocks & RRG.':'Another Trendlyne list import is running. Wait for it to finish.');
+    }
     await unlink(lockPath);
     const lock=await open(lockPath,'wx',0o600);await lock.writeFile(String(process.pid));await lock.close();locked=true;
   }

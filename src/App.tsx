@@ -825,6 +825,7 @@ export function App() {
             <span>World RRG</span>
           </button>
           <span className="nav-group-divider" aria-hidden="true" />
+          <button type="button" className={`page-nav-btn ${activeModule === 'top-down' ? 'active' : ''}`} onClick={() => handleOpenModule('top-down')}>Top-Down Opportunities</button>
           <button
             type="button"
             className={`page-nav-btn ${activeModule === 'stage2' ? 'active' : ''}`}
@@ -839,9 +840,10 @@ export function App() {
           >
             <span>ATH Breakout</span>
           </button>
-          <button type="button" className={`page-nav-btn ${activeModule === 'top-down' ? 'active' : ''}`} onClick={() => handleOpenModule('top-down')}>Top-Down Opportunities</button>
+          <span className="nav-group-divider" aria-hidden="true" />
           <button type="button" className={`page-nav-btn ${activeModule === 'dvmg' ? 'active' : ''}`} onClick={() => handleOpenModule('dvmg')}>DVMG Research</button>
           <button type="button" className={`page-nav-btn ${activeModule === 'saved-stocks' ? 'active' : ''}`} onClick={()=>handleOpenModule('saved-stocks')}>Saved Stocks{savedStocks.payload.totalStocks ? ` (${savedStocks.payload.totalStocks})` : ''}</button>
+          <span className="nav-group-divider" aria-hidden="true" />
           <button type="button" className={`page-nav-btn ${activeModule === 'data-health' ? 'active' : ''}`} onClick={() => handleOpenModule('data-health')}>Data Health</button>
         </nav>
         <div className="topbar-actions-group">

@@ -263,8 +263,10 @@ def extract_symbols_from_screener_url(url: str, max_pages: int = 20) -> list[str
     from bs4 import BeautifulSoup
 
     clean_url = (url or "").strip()
+    if clean_url.startswith("https://screener.in/"):
+        clean_url = "https://www.screener.in/" + clean_url[len("https://screener.in/"):]
     if not clean_url.startswith("https://www.screener.in/"):
-        raise ValueError("URL must start with https://www.screener.in/")
+        raise ValueError("URL must start with https://www.screener.in/ or https://screener.in/")
     base_url = clean_url.split("?")[0]
     hdrs = {
         "User-Agent": (
