@@ -10,7 +10,10 @@ import saved_stocks as saved
 def store(tmp_path, monkeypatch):
     monkeypatch.setattr(saved,'SAVED_PATH',tmp_path/'saved.json')
     monkeypatch.setattr(saved,'STAGE_PATH',tmp_path/'stage.json')
+    monkeypatch.setattr(saved,'ENV_PATH',tmp_path/'.env.local')
+    monkeypatch.delenv('SAVED_STOCKS_GIST_ID', raising=False)
     saved._CUSTOM.clear()
+    saved._CLOUD_STATE.update({'token': None, 'etag': None, 'lastPull': 0.0, 'lastSync': None})
     row = {'symbol':'DLF','name':'DLF Ltd','stage':'Stage 2','price':100,'above200Sma':True}
     saved.STAGE_PATH.write_text(json.dumps({'asOfDate':'2026-12-04','stocks':[row]}))
     yield row
@@ -104,3 +107,24 @@ def test_rrg_short_history_stock_can_be_saved_without_fabricated_stage(store,tmp
     assert result['above200Sma'] is None
     assert result['price'] == 199
     assert result['trend1y']['points'][-1]['sma200'] is None
+
+
+def test_cloud_gist_sync_pushes_on_save_and_pulls_when_local_empty(store, tmp_path, monkeypatch):
+    (tmp_path / '.env.local').write_text('SAVED_STOCKS_GIST_ID=gist123\nGITHUB_TOKEN=tok123\n')
+    remote = {'content': json.dumps({'version': 1, 'updatedAt': '', 'items': []})}
+    def fake_request(method, gist_id, token, body=None, etag=None):
+        assert gist_id == 'gist123' and token == 'tok123'
+        if method == 'PATCH':
+            remote['content'] = body['files']['saved_stocks.json']['content']
+            return 200, {'ETag': '"v2"'}, {}
+        return 200, {'ETag': '"v2"'}, {'files': {'saved_stocks.json': {'content': remote['content']}}}
+    monkeypatch.setattr(saved, '_gist_request', fake_request)
+    res = saved.change_saved_stock('save', 'DLF')
+    assert res['cloudSync']['ok'] is True
+    assert json.loads(remote['content'])['items'][0]['symbol'] == 'DLF'
+    # Simulate fresh machine with empty local saved_stocks.json
+    saved.SAVED_PATH.unlink()
+    saved._CLOUD_STATE['lastPull'] = 0.0
+    pulled = saved.get_saved_stocks()
+    assert pulled['cloudSync']['ok'] is True
+    assert [s['symbol'] for s in pulled['stocks']] == ['DLF']

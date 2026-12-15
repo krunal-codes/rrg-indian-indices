@@ -281,6 +281,20 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"ok": True, "payload": payload})
             return
         parsed = urlsplit(self.path)
+        if parsed.path == '/api/india/stock-hub':
+            from stock_hub import get_stock_hub_record, get_stock_hub_summary
+            qs = parse_qs(parsed.query)
+            sym = (qs.get('symbol') or [''])[0].strip()
+            try:
+                if sym:
+                    self._send_json(200, {'ok': True, 'stock': get_stock_hub_record(sym)})
+                else:
+                    self._send_json(200, {'ok': True, 'summary': get_stock_hub_summary()})
+            except (ValueError, KeyError) as exc:
+                self._send_json(404, {'ok': False, 'error': str(exc)})
+            except Exception as exc:
+                self._send_json(500, {'ok': False, 'error': str(exc)})
+            return
         if parsed.path in ('/api/india/nse-classification-rrg','/api/india/nse-classification-stocks'):
             from nse_industry_rrg import build_nse_rrg, build_nse_group_stocks
             qs=parse_qs(parsed.query)

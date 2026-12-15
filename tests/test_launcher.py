@@ -23,3 +23,11 @@ def test_own_checkout_process_can_be_reused(monkeypatch):
     monkeypatch.setattr(launcher.os, 'kill', lambda *_: None)
     monkeypatch.setattr(launcher.subprocess, 'run', lambda *_, **__: SimpleNamespace(stdout=f'p123\nfcwd\nn{launcher.ROOT}\n'))
     assert launcher.owns_process(123)
+
+
+def test_open_browser_url_prefers_chrome_when_installed(monkeypatch):
+    calls = []
+    monkeypatch.setattr(launcher.Path, 'exists', lambda self: str(self) == '/Applications/Google Chrome.app')
+    monkeypatch.setattr(launcher.subprocess, 'run', lambda cmd, **_: calls.append(cmd))
+    launcher.open_browser_url('http://127.0.0.1:5175/dashboard')
+    assert calls == [['/usr/bin/open', '-a', 'Google Chrome', 'http://127.0.0.1:5175/dashboard']]

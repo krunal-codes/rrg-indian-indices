@@ -89,16 +89,19 @@ def build_ath_breakouts_payload() -> dict:
     v_comp = v_all.iloc[:-1] if last_dt.day < 25 else v_all
     latest_completed_month = str(m_comp.index[-1].date())[:7]
 
+    from stock_hub import load_nse_classification_map
+    nse_map = load_nse_classification_map()
     meta_df = pd.read_csv(meta_csv)
     meta_map: dict[str, dict[str, str]] = {}
     for _, r in meta_df.iterrows():
         sym = str(r.get("Symbol", "")).strip()
         if not sym:
             continue
+        nse = nse_map.get(sym)
         meta_map[sym] = {
-            "name": str(r.get("Company Name", sym)).strip(),
-            "sector": str(r.get("Industry", "Other")).strip(),
-            "subIndustry": str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or r.get("Industry", "Other")).strip(),
+            "name": (nse["name"] if nse else str(r.get("Company Name", sym)).strip()),
+            "sector": (nse["sector"] if nse else str(r.get("Industry", "Other")).strip()),
+            "subIndustry": (nse["subIndustry"] if nse else str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or r.get("Industry", "Other")).strip()),
         }
 
     items: list[dict] = []
@@ -222,6 +225,8 @@ def build_ath_breakouts_payload() -> dict:
             "athTrend": build_ath_trend(s_daily, prior_ath_month),
         })
 
+    from market_cap import enrich_market_caps
+    enrich_market_caps(items)
     items.sort(key=lambda x: (-x["consolidationMonths"], -x["pctAbovePriorAth"]))
     return {
         "asOfDate": str(last_dt.date()),

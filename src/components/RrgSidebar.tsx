@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { STOCK_QUICK_GROUPS } from '../data/rrgData';
 import nseCatalog from '../data/nseClassificationCatalog.json';
 import {nseGroupDrillId} from '../data/nseClassification';
 const nifty500SubIndustries=nseCatalog.basic;
@@ -148,8 +147,8 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
         {activeTab === 'Stock' ? (
           <div className="watchlist-section">
             {universe === 'india' && onDrillSectorStocks && (
-              <div style={{ marginBottom: 10 }}>
-                <div className="watchlist-title">Sector / industry stocks (Weekly / Monthly)</div>
+              <div>
+                <div className="watchlist-title">Sector / industry stocks</div>
                 <div className="select-wrap full-w">
                   <select
                     aria-label="NSE classification stocks"
@@ -182,145 +181,158 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                     {nseCatalog.unmapped.length>0&&<option value="nse-unclassified">Classification pending ({nseCatalog.unmapped.length})</option>}
                   </select>
                 </div>
-                <details className="nse-coverage-note"><summary>Coverage</summary><p>Official NSE catalog: {nseSectors.length} sectors, {nseIndustries.length} industries and {nifty500SubIndustries.length} basic industries. Stocks mapped: {nseSectors.reduce((sum,g)=>sum+g.count,0).toLocaleString('en-IN')} securities; {nseCatalog.unmapped.length} await classification. Sources: {Object.entries(nseCatalog.mappingSources).map(([name,count])=>`${name} ${count.toLocaleString('en-IN')}`).join(' · ')}.</p><p>Chart counts are smaller when baskets lack observed prices, contain one member or lack full 10/30/9 history. Monthly charts need more history than weekly. Initially, up to 20 Leading/Improving groups are plotted. The Stock tab lists the full catalog and verified member counts.</p><a href="https://www.niftyindices.com/resources/industry-classification" target="_blank" rel="noreferrer">NSE classification ↗</a></details>
               </div>
             )}
-            <div className="watchlist-title">Starter Leader Presets (replaces chart):</div>
-            <div className="watchlist-chips" style={{ marginBottom: 8 }}>
-              {STOCK_QUICK_GROUPS.map((g) => (
-                <button
-                  key={g.label}
-                  type="button"
-                  className="watchlist-chip"
-                  onClick={() => (onReplaceSelection ?? onAddInstruments)(g.ids)}
-                >
-                  {g.label}
-                </button>
-              ))}
-            </div>
-            <div className="select-wrap full-w">
-              <select
-                aria-label="Quickly add stocks from group"
-                className="sharp-select full-w"
-                defaultValue=""
-                onChange={(e) => {
-                  const group = STOCK_QUICK_GROUPS.find(
-                    (g) => g.label === e.target.value,
-                  );
-                  if (group) {
-                    onAddInstruments(group.ids);
-                    e.target.value = '';
-                  }
-                }}
-              >
-                <option value="" disabled>
-                  Append preset stock group...
-                </option>
-                {STOCK_QUICK_GROUPS.map((g) => (
-                  <option key={g.label} value={g.label}>
-                    {g.label}
-                  </option>
-                ))}
-              </select>
-            </div>
           </div>
         ) : (
           <div className="watchlist-section">
             {universe === 'india' && activeTab === 'Index' && onReplaceSelection && (
-              <div style={{ marginBottom: 12 }}>
+              <div style={{ marginBottom: 10 }}>
                 <div className="watchlist-title">NSE classification</div>
                 <div className="funnel-steps">
                   {onLoadSubIndustriesIndex&&([['sector','NSE Sectors'],['industry','NSE Industries'],['basic','NSE Basic Industries']] as const).map(([level,label],index)=><button key={level} type="button" className="funnel-step-btn" title={`Load ${label} observed stock baskets against Nifty 50 TRI`} onClick={()=>onLoadSubIndustriesIndex(level)}><span className="funnel-step-num">{index+1}</span><span className="funnel-step-label">{label} ({nseCatalog[level].length})</span><span className="funnel-step-arrow" aria-hidden="true">→</span></button>)}
                 </div>
-                <details className="nse-coverage-note"><summary>Coverage</summary><p>Official NSE catalog: {nseSectors.length} sectors, {nseIndustries.length} industries and {nifty500SubIndustries.length} basic industries. Stocks mapped: {nseSectors.reduce((sum,g)=>sum+g.count,0).toLocaleString('en-IN')} securities; {nseCatalog.unmapped.length} await classification. Sources: {Object.entries(nseCatalog.mappingSources).map(([name,count])=>`${name} ${count.toLocaleString('en-IN')}`).join(' · ')}.</p><p>Chart counts are smaller when baskets lack observed prices, contain one member or lack full 10/30/9 history. Monthly charts need more history than weekly. Initially, up to 20 Leading/Improving groups are plotted. The Stock tab lists the full catalog and verified member counts.</p><a href="https://www.niftyindices.com/resources/industry-classification" target="_blank" rel="noreferrer">NSE classification ↗</a></details>
               </div>
             )}
-            <div className="watchlist-title">
-              {universe === 'world'
-                ? 'Quickly load by category:'
-                : activeTab === 'Index'
-                  ? 'Add NSE Index Family'
-                  : 'Quickly add from your watchlists:'}
-            </div>
             {universe === 'india' && activeTab === 'Index' ? (
-              <div className="nse-family-grid">
-                {chips.map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    className="nse-family-btn"
-                    title={`Add all ${chip} indices to the chart`}
-                    onClick={() => onAddWatchlist(chip)}
-                  >
-                    + {chip}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="watchlist-chips">
-                {chips.map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    className="watchlist-chip"
-                    onClick={() => onAddWatchlist(chip)}
-                  >
-                    {chip}
-                  </button>
-                ))}
-              </div>
-            )}
-            {onSaveCustomWatchlist && (
-              <div className="custom-wl-box">
-                <div className="custom-wl-row">
-                  <input
-                    type="text"
-                    className="custom-wl-input"
-                    placeholder="Save current selection..."
-                    value={newWatchlistName}
-                    onChange={(e) => setNewWatchlistName(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className="custom-wl-save"
-                    disabled={!newWatchlistName.trim() || selectedInstruments.length === 0}
-                    onClick={() => {
-                      const trimmed = newWatchlistName.trim();
-                      if (!trimmed) return;
-                      onSaveCustomWatchlist(trimmed);
-                      setNewWatchlistName('');
-                    }}
-                  >
-                    Save
-                  </button>
+              <details className="nse-coverage-note">
+                <summary>More NSE index families &amp; saved lists</summary>
+                <div className="nse-family-grid" style={{ marginTop: 8 }}>
+                  {chips.map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      className="nse-family-btn"
+                      title={`Add all ${chip} indices to the chart`}
+                      onClick={() => onAddWatchlist(chip)}
+                    >
+                      + {chip}
+                    </button>
+                  ))}
                 </div>
-                {customWatchlists.length > 0 && (
-                  <div className="watchlist-chips" style={{ marginTop: 6 }}>
-                    {customWatchlists.map((wl) => (
-                      <span key={wl.name} className="custom-wl-chip">
-                        <button
-                          type="button"
-                          className="custom-wl-load"
-                          onClick={() => onAddInstruments(wl.ids)}
-                          title={`Load ${wl.ids.length} items`}
-                        >
-                          {wl.name}
-                        </button>
-                        {onDeleteCustomWatchlist && (
-                          <button
-                            type="button"
-                            className="custom-wl-del"
-                            aria-label={`Delete watchlist ${wl.name}`}
-                            onClick={() => onDeleteCustomWatchlist(wl.name)}
-                          >
-                            <X size={11} />
-                          </button>
-                        )}
-                      </span>
-                    ))}
+                {onSaveCustomWatchlist && (
+                  <div className="custom-wl-box" style={{ marginTop: 8 }}>
+                    <div className="custom-wl-row">
+                      <input
+                        type="text"
+                        className="custom-wl-input"
+                        placeholder="Save current selection..."
+                        value={newWatchlistName}
+                        onChange={(e) => setNewWatchlistName(e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className="custom-wl-save"
+                        disabled={!newWatchlistName.trim() || selectedInstruments.length === 0}
+                        onClick={() => {
+                          const trimmed = newWatchlistName.trim();
+                          if (!trimmed) return;
+                          onSaveCustomWatchlist(trimmed);
+                          setNewWatchlistName('');
+                        }}
+                      >
+                        Save
+                      </button>
+                    </div>
+                    {customWatchlists.length > 0 && (
+                      <div className="watchlist-chips" style={{ marginTop: 6 }}>
+                        {customWatchlists.map((wl) => (
+                          <span key={wl.name} className="custom-wl-chip">
+                            <button
+                              type="button"
+                              className="custom-wl-load"
+                              onClick={() => onAddInstruments(wl.ids)}
+                              title={`Load ${wl.ids.length} items`}
+                            >
+                              {wl.name}
+                            </button>
+                            {onDeleteCustomWatchlist && (
+                              <button
+                                type="button"
+                                className="custom-wl-del"
+                                aria-label={`Delete watchlist ${wl.name}`}
+                                onClick={() => onDeleteCustomWatchlist(wl.name)}
+                              >
+                                <X size={11} />
+                              </button>
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
-              </div>
+              </details>
+            ) : (
+              <>
+                <div className="watchlist-title">
+                  {universe === 'world' ? 'Quickly load by category:' : 'Quickly add from your watchlists:'}
+                </div>
+                <div className="watchlist-chips">
+                  {chips.map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      className="watchlist-chip"
+                      onClick={() => onAddWatchlist(chip)}
+                    >
+                      {chip}
+                    </button>
+                  ))}
+                </div>
+                {onSaveCustomWatchlist && (
+                  <div className="custom-wl-box">
+                    <div className="custom-wl-row">
+                      <input
+                        type="text"
+                        className="custom-wl-input"
+                        placeholder="Save current selection..."
+                        value={newWatchlistName}
+                        onChange={(e) => setNewWatchlistName(e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className="custom-wl-save"
+                        disabled={!newWatchlistName.trim() || selectedInstruments.length === 0}
+                        onClick={() => {
+                          const trimmed = newWatchlistName.trim();
+                          if (!trimmed) return;
+                          onSaveCustomWatchlist(trimmed);
+                          setNewWatchlistName('');
+                        }}
+                      >
+                        Save
+                      </button>
+                    </div>
+                    {customWatchlists.length > 0 && (
+                      <div className="watchlist-chips" style={{ marginTop: 6 }}>
+                        {customWatchlists.map((wl) => (
+                          <span key={wl.name} className="custom-wl-chip">
+                            <button
+                              type="button"
+                              className="custom-wl-load"
+                              onClick={() => onAddInstruments(wl.ids)}
+                              title={`Load ${wl.ids.length} items`}
+                            >
+                              {wl.name}
+                            </button>
+                            {onDeleteCustomWatchlist && (
+                              <button
+                                type="button"
+                                className="custom-wl-del"
+                                aria-label={`Delete watchlist ${wl.name}`}
+                                onClick={() => onDeleteCustomWatchlist(wl.name)}
+                              >
+                                <X size={11} />
+                              </button>
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </>
             )}
           </div>
         )}

@@ -77,16 +77,19 @@ def build_stage2_payload(refresh_enrichment: bool = True) -> dict:
     bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
     bench_weekly = bench_daily.resample("W-FRI").last().dropna()
 
+    from stock_hub import load_nse_classification_map
+    nse_map = load_nse_classification_map()
     meta_df = pd.read_csv(meta_csv)
     meta_map: dict[str, dict[str, str]] = {}
     for _, r in meta_df.iterrows():
         sym = str(r.get("Symbol", "")).strip()
         if not sym:
             continue
+        nse = nse_map.get(sym)
         meta_map[sym] = {
-            "name": str(r.get("Company Name", sym)).strip(),
-            "sector": str(r.get("Industry", "Other")).strip(),
-            "subIndustry": str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or r.get("Industry", "Other")).strip(),
+            "name": (nse["name"] if nse else str(r.get("Company Name", sym)).strip()),
+            "sector": (nse["sector"] if nse else str(r.get("Industry", "Other")).strip()),
+            "subIndustry": (nse["subIndustry"] if nse else str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or r.get("Industry", "Other")).strip()),
         }
 
     stocks_out: list[dict] = []

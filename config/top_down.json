@@ -2,6 +2,7 @@
   "version": "top-down-5",
   "base_min_weeks": 8,
   "base_max_weeks": 26,
+  "base_extended_max_weeks": 52,
   "base_max_depth_pct": 25,
   "resistance_test_tolerance_pct": 3,
   "resistance_min_tests": 2,

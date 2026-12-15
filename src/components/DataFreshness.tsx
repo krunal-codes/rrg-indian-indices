@@ -1,6 +1,55 @@
 import {useEffect,useRef,useState} from 'react';
 import {readApiJson} from '../data/apiResponse';
 type Report={targetSession:string;calendarNote:string;issues:number;rows:Array<{label:string;date:string|null;status:string}>};
+export function DataHealthPill({ active, onOpen }: { active?: boolean; onOpen: () => void }) {
+ const [report, setReport] = useState<Report | null>(null);
+ const [error, setError] = useState(false);
+ const [refreshing, setRefreshing] = useState(false);
+ useEffect(() => {
+  const controller = new AbortController();
+  let running = false;
+  const load = () => {
+   if (running) return;
+   running = true;
+   void fetch('/api/data-freshness', { signal: controller.signal })
+    .then(readApiJson)
+    .then((body) => {
+     if (!body.ok) throw new Error();
+     setReport(body);
+     setError(false);
+    })
+    .catch(() => { if (!controller.signal.aborted) setError(true); })
+    .finally(() => { running = false; });
+   void fetch('/api/refresh-jobs/status', { signal: controller.signal })
+    .then(readApiJson)
+    .then((body) => {
+     const busy = ['starting', 'running', 'waiting'].includes(body?.market?.state ?? '') || ['starting', 'running', 'waiting'].includes(body?.slow?.state ?? '');
+     setRefreshing(busy);
+    })
+    .catch(() => {});
+  };
+  load();
+  const timer = window.setInterval(load, 30000);
+  window.addEventListener('rrg-refresh-complete', load);
+  return () => {
+   controller.abort();
+   window.clearInterval(timer);
+   window.removeEventListener('rrg-refresh-complete', load);
+  };
+ }, []);
+ return (
+  <button
+   type="button"
+   className={`watchlist-chip ${active ? 'active' : ''}`}
+   onClick={onOpen}
+   title="Open Data Health & Refresh Center"
+   style={{ color: error || report?.issues ? 'var(--color-red, #c53a3a)' : undefined }}
+  >
+   Data Health{refreshing ? ' · updating' : error ? ' · unavailable' : report ? ` · ${report.issues ? `${report.issues} gaps` : 'ok'}` : ' · checking'}
+  </button>
+ );
+}
+
 export function DataFreshness(){
  const [report,setReport]=useState<Report|null>(null),[page,setPage]=useState(0),[error,setError]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),pageSize=10;

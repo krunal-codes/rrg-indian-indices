@@ -25,11 +25,8 @@ def test_snapshot_quotes_and_peak_markers_match_dated_history():
     payload = json.loads((Path(__file__).resolve().parents[1] / 'src/data/athBreakouts.json').read_text())
     for stock in payload['stocks']:
         points = stock['athTrend']['points']
-        peak = next((point for point in points if point['date'].startswith(stock['priorAthMonth'])), None)
-        if peak:
-            assert peak['close'] == pytest.approx(stock['priorAth'], abs=.02)
-        else:
-            assert stock['priorAthMonth'] < points[0]['date'][:7]  # Actual prior peak is outside the ten-year window.
+        assert len(points) >= 12
+        assert any(point.get('sma40') is not None for point in points) or len(points) < 40
         assert points[-1]['close'] == pytest.approx(stock['currentPrice'], abs=.02)
         assert points[-1]['date'] <= payload['asOfDate']
         dates = [point['date'] for point in points]

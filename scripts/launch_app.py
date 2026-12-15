@@ -81,6 +81,14 @@ def save_state(state):
     temporary.replace(STATE_FILE)
 
 
+def open_browser_url(url, prefer_chrome=True):
+    chrome = Path('/Applications/Google Chrome.app')
+    if prefer_chrome and chrome.exists():
+        subprocess.run(['/usr/bin/open', '-a', 'Google Chrome', url], check=True)
+    else:
+        subprocess.run(['/usr/bin/open', url], check=True)
+
+
 def launch(open_browser=True):
     RUNTIME.mkdir(exist_ok=True)
     with (RUNTIME / 'launcher.lock').open('w') as lock:
@@ -126,7 +134,7 @@ def launch(open_browser=True):
             print('Frontend is already running.', flush=True)
         print(f'RRG is ready: {app_url}', flush=True)
         if open_browser:
-            subprocess.run(['/usr/bin/open', app_url], check=True)
+            open_browser_url(app_url)
         print('You can close this window. The app will keep running.', flush=True)
         return app_url
 

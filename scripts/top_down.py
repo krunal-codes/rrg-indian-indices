@@ -224,7 +224,11 @@ def detect_base(history, cfg):
     """
     values = history.to_numpy(dtype=float)
     if not np.isfinite(values[-cfg['base_min_weeks']:]).all(): return None
-    for n in range(min(cfg['base_max_weeks'], len(history)), cfg['base_min_weeks']-1, -1):
+    ext_max = int(cfg.get('base_extended_max_weeks') or cfg['base_max_weeks'])
+    windows = list(range(min(cfg['base_max_weeks'], len(history)), cfg['base_min_weeks']-1, -1))
+    if ext_max > cfg['base_max_weeks'] and len(history) > cfg['base_max_weeks']:
+        windows += list(range(min(ext_max, len(history)), cfg['base_max_weeks'], -1))
+    for n in windows:
         a = values[-n:]
         if not np.isfinite(a).all(): continue
         resistance, support = float(a.max()), float(a.min())
@@ -428,6 +432,8 @@ def _build(as_of, fingerprint):
         stocks.append(dict(symbol=symbol,name=info['Company Name'],aliases=info.get('aliases',[]),sector=mapping.get('sector','Classification pending'),sectorIds=memberships.get(symbol,[]),industry=mapping.get('nseIndustry'),industryIds=industry_memberships.get(symbol,[]),subIndustry=mapping.get('industry'),subIndustryIds=sub_memberships.get(symbol,[]),
                            classification={key:mapping[key] for key in ('macro','sector','nseIndustry','industry','basicIndustryCode','sourceUrl','classificationProvider','classificationBasis') if key in mapping} or None,
                            universe=info.get('segment') or 'NSE', **caps.get(symbol,{'marketCapCr':None,'marketCapAsOf':None,'marketCapSource':None}),**signal))
+    from market_cap import enrich_market_caps
+    enrich_market_caps(stocks)
     payload=dict(version=cfg['version'],generatedAt=datetime.now(ZoneInfo('Asia/Kolkata')).isoformat(),asOf=as_of,
                 fingerprint=fingerprint,benchmark='Nifty 50 TRI',sectorBasis='Official NSE classification · India RRG shared observed equal-weight baskets / Nifty 50 TRI',
                 priceBasis='Yahoo adjusted daily closes (provider corporate-action/dividend adjustments); weekly completed closes. Not a certified total-return stock series.',

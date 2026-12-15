@@ -1,4 +1,4 @@
-"""Dated monthly closes including the prior peak and the latest observed daily close."""
+"""Dated weekly closes with 40-week SMA over a 10-year window."""
 from __future__ import annotations
 import pandas as pd
 
@@ -10,9 +10,21 @@ def build_ath_trend(series: pd.Series, prior_month: str, as_of: str | None = Non
     if closes.empty:
         return None
     closes = closes[~closes.index.duplicated(keep='last')]
-    start = closes.index[-1] - pd.DateOffset(years=10)
-    closes = closes.loc[closes.index >= start]
-    # Actual session dates avoid placing a current-month quote at a future month end.
-    points = closes.groupby(closes.index.to_period('M')).tail(1)
-    return {'source': 'Yahoo Finance unadjusted daily-price cache',
-            'points': [{'date': str(dt.date()), 'close': round(float(value), 2)} for dt, value in points.items()]}
+    # Actual session dates avoid placing a current-week quote at a future Friday.
+    weekly = closes.groupby(closes.index.to_period('W-FRI')).tail(1)
+    sma40 = weekly.rolling(40, min_periods=40).mean()
+    start = weekly.index[-1] - pd.DateOffset(years=10)
+    mask = weekly.index >= start
+    weekly = weekly.loc[mask]
+    sma40 = sma40.loc[mask]
+    return {
+        'source': 'Yahoo Finance unadjusted daily-price cache (weekly closes + 40W SMA)',
+        'points': [
+            {
+                'date': str(dt.date()),
+                'close': round(float(value), 2),
+                'sma40': round(float(sma40.loc[dt]), 2) if pd.notna(sma40.loc[dt]) else None,
+            }
+            for dt, value in weekly.items()
+        ],
+    }

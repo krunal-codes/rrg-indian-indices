@@ -4,6 +4,7 @@ export const modules:ReadonlyArray<{id:TerminalModule;label:string}>=[
  {id:'india',label:'India RRG'},{id:'world',label:'World RRG'},{id:'stage2',label:'Stage 2'},
  {id:'ath-breakout',label:'ATH Breakout'},{id:'top-down',label:'Top-Down Opportunities'},
  {id:'dvmg',label:'DVMG Research'},{id:'saved-stocks',label:'Saved Stocks'},
+ {id:'data-health',label:'Data Health'},
 ];
 export function moduleFromSearch(search:string):TerminalModule{
  const value=new URLSearchParams(search).get('module');

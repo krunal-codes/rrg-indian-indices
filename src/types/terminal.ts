@@ -9,7 +9,8 @@ export type TerminalModule =
   | 'stage2'
   | 'saved-stocks'
   | 'ath-breakout'
-  | 'macro-flows';
+  | 'macro-flows'
+  | 'data-health';
 
 export type AthBreakoutBucket = 'latest_breakout' | 'recent_breakout' | 'near_ath_coil';
 
@@ -26,6 +27,9 @@ export interface AthBreakoutStockRow {
   consolidationMonths: number;
   currentPrice: number;
   pctAbovePriorAth: number;
+  marketCapCr?: number | null;
+  marketCapAsOf?: string | null;
+  marketCapSource?: string | null;
   volumeRatio12m?: number;
   isHighVolume?: boolean;
   weeklyRrgQuadrant: Quadrant;
@@ -34,7 +38,7 @@ export interface AthBreakoutStockRow {
   rsRatio: number;
   rsMomentum: number;
   sparklineMonthly: number[];
-  athTrend?: { points: Array<{ date: string; close: number }>; source: string } | null;
+  athTrend?: { points: Array<{ date: string; close: number; sma40?: number | null }>; source: string } | null;
 }
 
 export interface AthBreakoutsPayload {

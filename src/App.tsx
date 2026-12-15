@@ -5,16 +5,13 @@ import {selectNseChartGroups} from './data/nseClassification';
 import {ErrorBoundary} from './components/ErrorBoundary';
 import {LatestRequest} from './data/latestRequest';
 import {modules,moduleFromSearch,moduleUrl} from './data/navigation';
-import {RefreshControls} from './components/RefreshControls';
-import { DataFreshness } from './components/DataFreshness';
 import { readApiJson } from './data/apiResponse';
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import {Suspense, lazy, useEffect, useMemo, useRef, useState} from 'react';
 import {
   ChevronLeft,
   ChevronRight,
   Download,
   FileSpreadsheet,
-  Filter,
   Info,
   Maximize2,
   Minimize2,
@@ -39,6 +36,7 @@ const MacroFlowsDashboard = lazy(() =>
   import('./components/MacroFlowsDashboard').then((m) => ({ default: m.MacroFlowsDashboard })),
 );
 const TopDownView = lazy(() => import('./components/TopDownView').then(m => ({ default: m.TopDownView })));
+const DataHealthView = lazy(() => import('./components/DataHealthView').then(m => ({ default: m.DataHealthView })));
 const DvmgView = lazy(() => import('./components/DvmgView').then((m) => ({ default: m.DvmgView })));
 const Stage2View = lazy(() =>
   import('./components/Stage2View').then((m) => ({ default: m.Stage2View })),
@@ -70,14 +68,6 @@ const DISTINCT_PALETTE = [
   '#1677ff', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6',
   '#06b6d4', '#ec4899', '#f97316', '#6366f1', '#14b8a6',
   '#84cc16', '#0ea5e9', '#d946ef', '#e11d48', '#059669',
-];
-
-const ZONE_OPTIONS: ZoneFilter[] = [
-  'All',
-  'Leading',
-  'Improving',
-  'Weakening',
-  'Lagging',
 ];
 
 export function App() {
@@ -178,7 +168,6 @@ export function App() {
   const [includePartial, setIncludePartial] = useState<boolean>(false);
   const [windowEndIndex, setWindowEndIndex] = useState<number>(99);
   const [zoneFilter, setZoneFilter] = useState<ZoneFilter>('All');
-  const [zoneMenuOpen, setZoneMenuOpen] = useState<boolean>(false);
   const [showAllLegend, setShowAllLegend] = useState<boolean>(false);
   const [showInfo, setShowInfo] = useState<boolean>(false);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
@@ -853,13 +842,12 @@ export function App() {
           <button type="button" className={`page-nav-btn ${activeModule === 'top-down' ? 'active' : ''}`} onClick={() => handleOpenModule('top-down')}>Top-Down Opportunities</button>
           <button type="button" className={`page-nav-btn ${activeModule === 'dvmg' ? 'active' : ''}`} onClick={() => handleOpenModule('dvmg')}>DVMG Research</button>
           <button type="button" className={`page-nav-btn ${activeModule === 'saved-stocks' ? 'active' : ''}`} onClick={()=>handleOpenModule('saved-stocks')}>Saved Stocks{savedStocks.payload.totalStocks ? ` (${savedStocks.payload.totalStocks})` : ''}</button>
+          <button type="button" className={`page-nav-btn ${activeModule === 'data-health' ? 'active' : ''}`} onClick={() => handleOpenModule('data-health')}>Data Health</button>
         </nav>
         <div className="topbar-actions-group">
           <div className="topbar-meta">
             <span>RRG observations through {bootstrap.asOfDate}</span>
           </div>
-          <RefreshControls onMarketUpdated={handleMarketUpdated}/>
-          <DataFreshness />
           <button
             type="button"
             className="cmd-trigger-btn"
@@ -899,6 +887,7 @@ export function App() {
       {activeModule === 'ath-breakout' && <AthBreakoutView />}
       {activeModule === 'dvmg' && <DvmgView />}
       {activeModule === 'top-down' && <TopDownView />}
+      {activeModule === 'data-health' && <DataHealthView onMarketUpdated={handleMarketUpdated} />}
       {activeModule === 'macro-flows' && (
         <MacroFlowsDashboard onJumpToIndiaSector={handleJumpToIndiaSector} />
       )}
@@ -1170,36 +1159,6 @@ export function App() {
               >
                 <FileSpreadsheet size={16} />
               </button>
-
-              <div className="zone-wrap">
-                <button
-                  type="button"
-                  className={`zone-btn ${zoneFilter !== 'All' ? 'filtered' : ''}`}
-                  onClick={() => setZoneMenuOpen((v) => !v)}
-                  aria-expanded={zoneMenuOpen}
-                >
-                  <Filter size={13} fill="currentColor" />
-                  <span>{zoneFilter === 'All' ? 'Zone' : zoneFilter}</span>
-                </button>
-                {zoneMenuOpen && (
-                  <div className="zone-menu" role="menu">
-                    {ZONE_OPTIONS.map((z) => (
-                      <button
-                        key={z}
-                        type="button"
-                        role="menuitem"
-                        className={`zone-option ${zoneFilter === z ? 'active' : ''}`}
-                        onClick={() => {
-                          setZoneFilter(z);
-                          setZoneMenuOpen(false);
-                        }}
-                      >
-                        {z}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
             </div>
           </div>
 

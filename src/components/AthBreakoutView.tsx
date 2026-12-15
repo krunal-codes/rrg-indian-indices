@@ -28,7 +28,7 @@ export const AthBreakoutView: React.FC = () => {
   const { athBreakouts: payload } = useAppDatasets();
   const [bucketTab, setBucketTab] = useState<BucketTab>('latest_breakout');
   const [minMonths, setMinMonths] = useState<number>(6);
-  const [minVolRatio, setMinVolRatio] = useState<number>(1.2);
+  const [minVolRatio, setMinVolRatio] = useState<number>(0);
   const [rrgAlign, setRrgAlign] = useState<RrgAlignFilter>('all');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
   const [search, setSearch] = useState<string>('');
@@ -110,9 +110,9 @@ export const AthBreakoutView: React.FC = () => {
       <div className="terminal-card ath-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">Monthly ATH breakouts</h1>
+            <h1 className="rrg-title">ATH breakouts</h1>
             <p className="terminal-subtitle">
-              Data through {payload.asOfDate} · Monthly close breakouts · History since {payload.historyStartMonth.slice(0, 4)}
+              Data through {payload.asOfDate} · Weekly chart (10Y constant window · 40W SMA) · History since {payload.historyStartMonth.slice(0, 4)}
             </p>
           </div>
           <button type="button" className="watchlist-chip" onClick={handleExportCsv}>
@@ -194,6 +194,7 @@ export const AthBreakoutView: React.FC = () => {
               <span><i className="ath-price-key"/>Monthly close · 10Y</span>
               <span><i className="ath-reference-key"/>Prior ATH ₹{stock.priorAth.toLocaleString('en-IN')} · {monthLabel(stock.priorAthMonth)}</span>
               <strong>Now ₹{stock.currentPrice.toLocaleString('en-IN')} · {stock.pctAbovePriorAth>=0?'+':''}{stock.pctAbovePriorAth.toFixed(1)}%</strong>
+              {stock.marketCapCr != null && <span title={stock.marketCapAsOf ? `${stock.marketCapSource ?? 'Market cap'} · ${stock.marketCapAsOf}` : undefined}>MCap ₹{stock.marketCapCr.toLocaleString('en-IN', { maximumFractionDigits: 0 })} Cr</span>}
             </div>
             {stock.athTrend?.points.at(-1)?.date && stock.athTrend.points.at(-1)!.date < payload.asOfDate && <span className="neg-text" style={{fontSize:11}}>Older quote · {stock.athTrend.points.at(-1)!.date}</span>}
             <AthHistoryChart stock={stock}/>
