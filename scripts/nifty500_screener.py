@@ -19,7 +19,8 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from generate_rrg_data import PALETTE, compute_timeframe_series, slug_ticker  # noqa: E402
-from rrg_math import classify_quadrant, compute_rrg_style_series, distinct_pct_1d  # noqa: E402
+from rrg_math import classify_quadrant, compute_rrg_style_series, distinct_pct_1d
+from basket_history import build_group_baskets  # noqa: E402
 from sector_stocks_drilldown import (  # noqa: E402
     CONSTITUENTS_CSV,
     INDIA_INDICES_CACHE,
@@ -41,22 +42,10 @@ def _build_group_equal_weight_series(
     group_col: str = "Industry",
 ) -> dict[str, pd.Series]:
     """Build synthetic base-100 daily equal-weight series for any grouping column (Industry or SubIndustry)."""
-    if group_col not in dfc.columns:
-        return {}
-    out: dict[str, pd.Series] = {}
-    for grp_name, grp in dfc.groupby(group_col):
-        label = str(grp_name).strip()
-        if not label:
-            continue
-        syms = [f"{str(s).strip()}.NS" for s in grp["Symbol"].dropna().tolist() if f"{str(s).strip()}.NS" in df_stocks.columns]
-        if not syms:
-            continue
-        sub = df_stocks[syms].sort_index()
-        rets = sub.pct_change(fill_method=None)
-        mean_ret = rets.mean(axis=1, skipna=True).fillna(0.0)
-        idx_series = (1.0 + mean_ret).cumprod() * 100.0
-        out[label] = idx_series
-    return out
+    baskets=build_group_baskets(df_stocks,dfc,group_col=group_col,
+                                min_members=2 if group_col=='SubIndustry' else 1,min_coverage=.8)
+    return {name:item['series'] for name,item in baskets.items() if not item['series'].empty}
+
 
 
 def _score_synthetic_baskets(
@@ -82,9 +71,9 @@ def _score_synthetic_baskets(
     for name, daily_s in sorted(series_map.items()):
         sub_df = dfc[dfc[group_col] == name]
         cnt = int(len(sub_df))
-        if cnt < min_stocks:
+        if cnt < max(min_stocks,2 if group_col=='SubIndustry' else 1):
             continue
-        ind_p = daily_s.ffill(limit=3).resample(freq).last().dropna()
+        ind_p = daily_s.resample(freq).last().dropna()
         ratio_s, mom_s, _ = compute_rrg_style_series(ind_p, bench_p)
         valid = pd.DataFrame({"rsRatio": ratio_s, "rsMomentum": mom_s}).dropna()
         completed = valid.loc[valid.index.normalize() <= latest_daily.normalize()]
@@ -423,9 +412,10 @@ def _build_group_stocks_rrg_payload(
     group_name: str,
     field_key: str,
     benchmark: str = "NIFTY_50",
+    caches=None,
 ) -> dict[str, Any]:
     """Build full RrgInstrument[] payload (Weekly & Monthly only) for a filtered DataFrame of Nifty 500 stocks."""
-    df_stocks, df_indices, _ = _load_caches()
+    df_stocks, df_indices, _ = caches if caches is not None else _load_caches()
 
     sym_pairs = [
         (f"{str(r['Symbol']).strip()}.NS", str(r["Company Name"]).strip())
@@ -441,15 +431,20 @@ def _build_group_stocks_rrg_payload(
         bench_ids.insert(0, benchmark)
 
     combined = pd.concat([stock_df, df_indices[bench_ids]], axis=1).sort_index()
-    weekly_px = combined.ffill(limit=3).resample("W-FRI").last()
-    monthly_px = combined.ffill(limit=3).resample("ME").last()
+    weekly_px = combined.resample("W-FRI").last()
+    monthly_px = combined.resample("ME").last()
 
     weekly_by_bench: dict[str, dict[str, list[dict]]] = {}
     monthly_by_bench: dict[str, dict[str, list[dict]]] = {}
     short_set: set[str] = set()
     for bid in bench_ids:
-        wm, ws = compute_timeframe_series(weekly_px, bid, syms, "weekly", latest_daily, max_points=100)
-        mm, ms = compute_timeframe_series(monthly_px, bid, syms, "monthly", latest_daily, max_points=60)
+        from basket_history import aligned_basket_periods
+        weekly_aligned=weekly_px.copy();monthly_aligned=monthly_px.copy()
+        for symbol in syms:
+            weekly_aligned[symbol]=aligned_basket_periods(stock_df[symbol],df_indices[bid],'W-FRI')[0]
+            monthly_aligned[symbol]=aligned_basket_periods(stock_df[symbol],df_indices[bid],'ME')[0]
+        wm, ws = compute_timeframe_series(weekly_aligned, bid, syms, "weekly", latest_daily, max_points=100)
+        mm, ms = compute_timeframe_series(monthly_aligned, bid, syms, "monthly", latest_daily, max_points=60)
         weekly_by_bench[bid] = wm
         monthly_by_bench[bid] = mm
         short_set.update(ws | ms)
@@ -521,12 +516,12 @@ def build_sub_industries_index_rrg_payload(
     # Filter sub-industries with >= min_stocks
     eligible_names = [
         name for name in sorted(sub_series.keys())
-        if int((dfc["SubIndustry"] == name).sum()) >= min_stocks
+        if int((dfc["SubIndustry"] == name).sum()) >= max(2,min_stocks)
     ]
     sub_df = pd.DataFrame({name: sub_series[name] for name in eligible_names})
     combined = pd.concat([sub_df, df_indices[bench_ids]], axis=1).sort_index()
-    weekly_px = combined.ffill(limit=3).resample("W-FRI").last()
-    monthly_px = combined.ffill(limit=3).resample("ME").last()
+    weekly_px = combined.resample("W-FRI").last()
+    monthly_px = combined.resample("ME").last()
 
     weekly_by_bench: dict[str, dict[str, list[dict]]] = {}
     monthly_by_bench: dict[str, dict[str, list[dict]]] = {}
@@ -562,9 +557,9 @@ def build_sub_industries_index_rrg_payload(
             "assetType": "Index",
             "watchlist": "Sub-Industry",
             "currency": "INR",
-            "returnBasis": "PR",
-            "provider": "Nifty 500 Eq-Wt",
-            "dataStatus": "ok",
+            "returnBasis": "ADJ",
+            "provider": "Nifty 500 observed equal-weight basket",
+            "dataStatus": "short_window" if min(len(weekly_px[name].dropna()),len(monthly_px[name].dropna()))<39 else "ok",
             "color": PALETTE[idx % len(PALETTE)],
             "changePct": distinct_pct_1d(sub_series[name].dropna()),
             "series": s_by_b[default_bench],

@@ -14,6 +14,7 @@ import pandas as pd
 import requests
 from stock_trend import build_stock_trend
 from sma_screen import above_sma200_status
+from stage_transitions import stage2_entry_status
 from volume_spikes import enrich_volume_signals, volume_signal
 from market_cap import enrich_market_caps
 
@@ -58,7 +59,7 @@ def _classify_stage(
     return "Stage 1"
 
 
-def build_stage2_payload() -> dict:
+def build_stage2_payload(refresh_enrichment: bool = True) -> dict:
     stocks_cache = EXPANDED_ADJ_CACHE if EXPANDED_ADJ_CACHE.exists() else STOCKS_500_CACHE
     meta_csv = EXPANDED_CONSTITUENTS_CSV if EXPANDED_CONSTITUENTS_CSV.exists() else CONSTITUENTS_CSV
     if not stocks_cache.exists():
@@ -69,7 +70,9 @@ def build_stage2_payload() -> dict:
         raise FileNotFoundError(f"Missing {meta_csv}")
 
     df_observed = pd.read_csv(stocks_cache, parse_dates=["Date"], index_col="Date").sort_index()
-    df_stocks = df_observed.ffill(limit=3)
+    # Classify only actual observations; missing quotes must not advance source dates.
+    df_stocks = df_observed
+    market_dates=df_observed.dropna(how="all").index
     df_idx = pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date").sort_index()
     bench_daily = pd.to_numeric(df_idx["NIFTY_50"], errors="coerce").dropna()
     bench_weekly = bench_daily.resample("W-FRI").last().dropna()
@@ -217,9 +220,10 @@ def build_stage2_payload() -> dict:
             "subIndustry": info["subIndustry"],
             "stage": cur_stage,
             "daysInStage2": days_in_s2,
+            **stage2_entry_status(stages_tail, tail_idx, market_dates),
             **above_sma200_status(df_observed[sym]),
             "price": round(c_now, 2),
-            "trend1y": build_stock_trend(s),
+            "trend1y": build_stock_trend(s, years=5),
             "change1dPct": round((c_now / c_prev - 1.0) * 100.0, 2) if c_prev > 0 else 0.0,
             "ret1mPct": round((c_now / c_1m - 1.0) * 100.0, 2) if c_1m > 0 else 0.0,
             "dist200Pct": dist200_now,
@@ -238,8 +242,8 @@ def build_stage2_payload() -> dict:
             "convictionRadius": conv_r,
         })
 
-    enrich_volume_signals(stocks_out, df_observed, df_observed.index, latest_date, refresh=True)
-    enrich_market_caps(stocks_out, refresh=True)
+    enrich_volume_signals(stocks_out, df_observed, df_observed.index, latest_date, refresh=refresh_enrichment)
+    enrich_market_caps(stocks_out, refresh=refresh_enrichment)
     stocks_out.sort(key=lambda x: (0 if x["stage"] == "Stage 2" else 1, x["daysInStage2"] if x["stage"] == "Stage 2" else 9999, -x["rsMomentum"]))
     return {
         "asOfDate": latest_date,
@@ -300,6 +304,7 @@ def _analyze_stock_series(
     info: dict[str, str],
     s_unadj: pd.Series | None = None,
     s_volume: pd.Series | None = None,
+    market_dates=None,
 ) -> dict | None:
     """Compute Weinstein Stage 1-4, 200-DMA Respect, and Weekly RRG for one stock."""
     s = pd.to_numeric(s_adj, errors="coerce").dropna()
@@ -416,9 +421,10 @@ def _analyze_stock_series(
         "subIndustry": info["subIndustry"],
         "stage": cur_stage,
         "daysInStage2": days_in_s2,
+        **stage2_entry_status(stages_tail, tail_idx, market_dates),
         **above_sma200_status(s),
         "price": display_price,
-        "trend1y": build_stock_trend(s_unadj if s_unadj is not None and not s_unadj.dropna().empty else s, basis="unadjusted" if s_unadj is not None and not s_unadj.dropna().empty else "adjusted"),
+        "trend1y": build_stock_trend(s_unadj if s_unadj is not None and not s_unadj.dropna().empty else s, basis="unadjusted" if s_unadj is not None and not s_unadj.dropna().empty else "adjusted", years=5),
         "change1dPct": round((c_now / c_prev - 1.0) * 100.0, 2) if c_prev > 0 else 0.0,
         "ret1mPct": ret1m_now,
         "dist200Pct": dist200_now,
@@ -502,19 +508,11 @@ def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str |
             batch_syms = to_fetch[i : i + 100]
             ticker_map = {sym: (f"{sym}.BO" if sym.isdigit() else f"{sym}.NS") for sym in batch_syms}
             tickers = list(ticker_map.values())
-            raw_dl = yf.download(tickers, period="3y", auto_adjust=False, progress=False, threads=True)
-            if raw_dl.empty:
-                missing.extend(batch_syms)
-                continue
-            if isinstance(raw_dl.columns, pd.MultiIndex):
-                adj_df = raw_dl["Adj Close"]
-                close_df = raw_dl["Close"]
-                volume_df = raw_dl["Volume"] if "Volume" in raw_dl.columns.get_level_values(0) else pd.DataFrame(index=raw_dl.index)
-            else:
-                t0 = tickers[0]
-                adj_df = raw_dl[["Adj Close"]].rename(columns={"Adj Close": t0})
-                close_df = raw_dl[["Close"]].rename(columns={"Close": t0})
-                volume_df = raw_dl[["Volume"]].rename(columns={"Volume": t0}) if "Volume" in raw_dl else pd.DataFrame(index=raw_dl.index)
+            from custom_prices import load_custom_prices
+            observed=load_custom_prices(tickers)
+            adj_df=observed['Adj Close']
+            close_df=observed['Close']
+            volume_df=observed['Volume']
 
             for sym in batch_syms:
                 t = ticker_map[sym]
@@ -522,7 +520,7 @@ def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str |
                     missing.append(sym)
                     continue
                 info = meta_map.get(sym, {"name": sym, "sector": "Custom / Screener.in", "subIndustry": "Custom"})
-                row = _analyze_stock_series(sym, adj_df[t], bench_weekly, info, s_unadj=close_df[t] if t in close_df.columns else None, s_volume=volume_df[t] if t in volume_df.columns else None)
+                row = _analyze_stock_series(sym, adj_df[t], bench_weekly, info, s_unadj=close_df[t] if t in close_df.columns else None, s_volume=volume_df[t] if t in volume_df.columns else None, market_dates=bench_daily.index)
                 if not row:
                     missing.append(sym)
                     continue
@@ -545,12 +543,16 @@ def analyze_custom_symbols(symbols: list[str] | None = None, screener_url: str |
     }
 
 
-def main() -> None:
-    payload = build_stage2_payload()
+def main(cached_only=False) -> None:
+    payload = build_stage2_payload(refresh_enrichment=not cached_only)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    temporary=OUT_JSON.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    temporary.replace(OUT_JSON)
     print(f"Wrote {OUT_JSON} ({payload['totalStocks']} stocks, counts={payload['stageCounts']}, asOf={payload['asOfDate']})")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument("--cached-only",action="store_true")
+    main(cached_only=parser.parse_args().cached_only)

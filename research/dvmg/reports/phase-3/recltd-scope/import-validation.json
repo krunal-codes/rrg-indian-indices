@@ -1,0 +1,25 @@
+{
+  "before_logical_sha256": "9f823e52e31cee5ecfcbb6f97cf4b3010404bea077a4525404789df44fb164f7",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 62,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 165,
+  "artifacts": 133,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "2af1a79672a916488dd0b6b23cc2559f342671a25777dc78f5ad412163a0d545",
+  "batch_observation_keys": [
+    "711397040985e2dadf96e34c9c31580a93f9e17b36597373250d16686d3cf100",
+    "3038502c7242aab1e7b4d47bf77fd46b5cc7ff1e0c1efe20713b4cd1864edc55",
+    "05979d550919938bf5895e4eac8020b08d803485aee66b5fd33937bfe8ba948a"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-recltd-scope-2026-12-11T124922521140Z.sqlite",
+  "import_observed_at": "2026-12-11T12:49:22.534129Z"
+}

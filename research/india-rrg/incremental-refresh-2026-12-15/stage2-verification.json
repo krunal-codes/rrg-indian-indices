@@ -1,0 +1,11 @@
+{
+  "step": "stage2",
+  "asOfDate": "2026-12-14",
+  "warnings": [
+    "1596/2968 stocks have no quote on the latest observed session 2026-12-14; older dates are retained.",
+    "7 revised price histories could not be verified; original histories retained.",
+    "Stage 2 individual coverage: 4/1362 older or undated: partial (observed unavailable; target 2026-12-14).",
+    "Screener market caps: 460/1362 verified consolidated snapshots: partial (observed unavailable; target 2026-12-14)."
+  ],
+  "error": null
+}

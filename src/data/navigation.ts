@@ -1,0 +1,12 @@
+import type {TerminalModule} from '../types/terminal';
+export const modules:ReadonlyArray<{id:TerminalModule;label:string}>=[
+ {id:'market-overview',label:'Market Overview'},{id:'macro-flows',label:'Macro & Flows'},
+ {id:'india',label:'India RRG'},{id:'world',label:'World RRG'},{id:'stage2',label:'Stage 2'},
+ {id:'ath-breakout',label:'ATH Breakout'},{id:'top-down',label:'Top-Down Opportunities'},
+ {id:'dvmg',label:'DVMG Research'},{id:'saved-stocks',label:'Saved Stocks'},
+];
+export function moduleFromSearch(search:string):TerminalModule{
+ const value=new URLSearchParams(search).get('module');
+ return modules.find(m=>m.id===value)?.id??'india';
+}
+export function moduleUrl(current:string,module:TerminalModule){const url=new URL(current);url.searchParams.set('module',module);return url.pathname+url.search+url.hash;}

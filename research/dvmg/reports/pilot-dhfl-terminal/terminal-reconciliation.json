@@ -1,0 +1,171 @@
+{
+  "scope": "Selected terminal-event evidence only; no execution simulation or successor history",
+  "symbol": "DHFL",
+  "legacy_isin": "INE202B01012",
+  "legacy_bse_code": "511072",
+  "documents": {
+    "artifacts": [
+      {
+        "id": "dhfl-no-equity-consideration",
+        "document_kind": "issuer-shareholder-clarification",
+        "url": "https://nsearchives.nseindia.com/corporate/DHFL_09062021105829_1960_clarification__regarding_resolution_plan_status_dt_09062021.pdf",
+        "retrieved_at": "2026-12-11T03:01:59.246898+00:00",
+        "retrieval_method": "browser document export; content identity visually verified",
+        "status": "original_pdf_preserved",
+        "sha256": "4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb",
+        "bytes": 721046,
+        "local_path": "data/dvmg/raw/4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb.pdf"
+      },
+      {
+        "id": "dhfl-nse-suspension",
+        "document_kind": "equity-trading-suspension",
+        "url": "https://nsearchives.nseindia.com/content/circulars/CML48571.pdf",
+        "retrieved_at": "2026-12-11T03:01:59.248085+00:00",
+        "retrieval_method": "browser document export; content identity visually verified",
+        "status": "original_pdf_preserved",
+        "sha256": "966f895f0da278b9c05d8eb0a00e9d077d197eab289372a7d1a7361a443b1d8d",
+        "bytes": 167407,
+        "local_path": "data/dvmg/raw/966f895f0da278b9c05d8eb0a00e9d077d197eab289372a7d1a7361a443b1d8d.pdf"
+      }
+    ],
+    "quarantined_exports": [
+      {
+        "requested_id": "pel-nov2021-results",
+        "requested_url": "https://nsearchives.nseindia.com/corporate/PEL_SE_BM_Outcome_11112021_signed_11112021151854.pdf",
+        "status": "quarantined_document_identity_mismatch",
+        "reason": "Export returned a one-page DHFL delisting circular rather than the 77-page PEL results; requested URL cannot certify origin of these bytes",
+        "sha256": "60c4da3315384fac46818aa98fec3949afa2602cd827934e1712515d7b38fdb6",
+        "bytes": 96498,
+        "local_path": "data/dvmg/raw/60c4da3315384fac46818aa98fec3949afa2602cd827934e1712515d7b38fdb6.pdf"
+      }
+    ],
+    "unavailable_exports": [
+      {
+        "id": "dhfl-nse-delisting",
+        "reason": "Primary and linked mirror export returned not cached; official web-reader evidence retained separately"
+      }
+    ]
+  },
+  "proposal": {
+    "isin": "INE202B01012",
+    "instrument_kind": "equity",
+    "event_type": "equity_extinguishment",
+    "stage": "proposed",
+    "proposed_cash_per_old_share_inr": "0",
+    "confirmed_cash_per_old_share_inr": null,
+    "document_date": "2021-06-08",
+    "signature_displayed_date": "2021-06-09",
+    "source_id": "dhfl-no-equity-consideration",
+    "public_available_at": null
+  },
+  "suspension": {
+    "effective_from": "2021-06-14",
+    "after_close_of": "2021-06-11",
+    "source_id": "dhfl-nse-suspension",
+    "public_available_at": null
+  },
+  "bhavcopy_observations": [
+    {
+      "source": {
+        "id": "nse-bhavcopy-20210611",
+        "url": "https://archives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm11JUN2021bhav.csv.zip",
+        "requested_date": "2021-06-11",
+        "retrieved_at": "2026-12-11T03:01:34.132294+00:00",
+        "http_status": 200,
+        "final_url": "https://archives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm11JUN2021bhav.csv.zip",
+        "status": "archive_bytes_preserved",
+        "sha256": "906d47cf21cf9f637040a1d80451ded2317d454f9bc368b5e5eb653d438cde75",
+        "bytes": 77425,
+        "local_path": "data/dvmg/raw/906d47cf21cf9f637040a1d80451ded2317d454f9bc368b5e5eb653d438cde75.zip"
+      },
+      "equity_row": {
+        "SYMBOL": "DHFL",
+        "SERIES": "EQ",
+        "OPEN": "16.7",
+        "HIGH": "16.7",
+        "LOW": "16.7",
+        "CLOSE": "16.7",
+        "LAST": "16.7",
+        "PREVCLOSE": "18.55",
+        "TOTTRDQTY": "2454074",
+        "TOTTRDVAL": "40983035.8",
+        "TIMESTAMP": "11-JUN-2021",
+        "TOTALTRADES": "7853",
+        "ISIN": "INE202B01012",
+        "": ""
+      },
+      "same_ticker_non_equity_rows": 9,
+      "observed_equity_close_inr": "16.7",
+      "assumed_executable_exit_allowed": false
+    },
+    {
+      "source": {
+        "id": "nse-bhavcopy-20210614",
+        "url": "https://archives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm14JUN2021bhav.csv.zip",
+        "requested_date": "2021-06-14",
+        "retrieved_at": "2026-12-11T03:01:36.387192+00:00",
+        "http_status": 200,
+        "final_url": "https://archives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm14JUN2021bhav.csv.zip",
+        "status": "archive_bytes_preserved",
+        "sha256": "3cec326982f40cb8becc0a18dcd42731395838d64d686290920e55a23e31c9a3",
+        "bytes": 78865,
+        "local_path": "data/dvmg/raw/3cec326982f40cb8becc0a18dcd42731395838d64d686290920e55a23e31c9a3.zip"
+      },
+      "equity_row": null,
+      "same_ticker_non_equity_rows": 11,
+      "observed_equity_close_inr": null,
+      "assumed_executable_exit_allowed": false
+    }
+  ],
+  "delisting": {
+    "reported_date": "2021-09-29",
+    "source_url": "https://nsearchives.nseindia.com/content/circulars/CML49771.pdf",
+    "evidence_access": "Official web reader; local bytes under this URL not certified",
+    "source_sha256": null,
+    "public_available_at": null
+  },
+  "resolution_implementation": {
+    "issuer_reported_date": "2021-09-30",
+    "disclosure_document_date": "2021-11-11",
+    "source_url": "https://nsearchives.nseindia.com/corporate/PEL_SE_BM_Outcome_11112021_signed_11112021151854.pdf",
+    "evidence_access": "Official web reader, page 7 / note 7; requested export mismatched and quarantined",
+    "source_sha256": null,
+    "public_available_at": null,
+    "distinct_from_exact_share_cancellation_date": true
+  },
+  "later_extinguishment_finding": {
+    "symbol": "DHFL",
+    "legacy_equity_isin": "INE202B01012",
+    "source": {
+      "id": "dhfl-sebi-order",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695275192533.pdf",
+      "retrieved_at": "2026-12-10T17:16:15.853570+00:00",
+      "status": "bytes_preserved",
+      "http_status": 200,
+      "final_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695275192533.pdf",
+      "sha256": "a4aac694b7660aa815566c6ee3599adf42b6f693458f42dab64eebf26a2dc6db",
+      "bytes": 1380166,
+      "local_path": "data/dvmg/raw/a4aac694b7660aa815566c6ee3599adf42b6f693458f42dab64eebf26a2dc6db.pdf"
+    },
+    "order_date": "2023-09-20",
+    "pdf_pages_1_based": [
+      75,
+      76,
+      82
+    ],
+    "completed_old_equity_extinguishment_supported": true,
+    "evidence_kind": "Regulator finding in a later order; not merely a party submission",
+    "terminal_cash_per_old_share": null,
+    "exact_implementation_date": null,
+    "public_available_at": null,
+    "point_in_time_ready": false,
+    "automatic_successor_price_link_allowed": false,
+    "limitation": "The later order supports extinguishment; exact dated implementation and terminal settlement require contemporary evidence. Do not backdate this later knowledge into a 2021 signal."
+  },
+  "exact_share_extinguishment_date": null,
+  "confirmed_terminal_cash_per_old_share_inr": null,
+  "proposed_plan_equity_consideration_inr": "0",
+  "complete_equity_settlement_reconciliation": false,
+  "successor_price_link_allowed": false,
+  "point_in_time_ready": false
+}

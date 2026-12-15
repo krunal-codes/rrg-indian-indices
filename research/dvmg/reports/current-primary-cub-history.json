@@ -1,0 +1,227 @@
+{
+  "as_of": "2026-12-12",
+  "active_model": "current-0.8",
+  "symbol": "CUB",
+  "isin": "INE491A01021",
+  "status": "Four primary annual endpoints reconstructed; accounting comparability unresolved; research staging only",
+  "homogeneous_growth_series_certified": false,
+  "current_comparability_review_notes": [
+    "CUB annual report FY2025 note15: investment accounting changed April1,2024; FY2024 is not comparable. Growth windows crossing FY2024/FY2025 are withheld pending comparable restated evidence."
+  ],
+  "production_admission": false,
+  "reviewed_report_count": 3,
+  "reviewed_raw_monetary_cells": 18,
+  "comparability_status": "issuer_explicitly_non_comparable",
+  "comparability_notes": [
+    "CUB annual report FY2025 note15: investment accounting changed April1,2024; FY2024 is not comparable. Growth windows crossing FY2024/FY2025 are withheld pending comparable restated evidence."
+  ],
+  "annual_observations": [
+    {
+      "symbol": "CUB",
+      "isin": "INE491A01021",
+      "period_end": "2023-03-31",
+      "annual_period_label": "FY2023",
+      "statement_basis": "standalone",
+      "currency": "INR",
+      "interest_earned": 47143371000,
+      "interest_expended": 25515407000,
+      "net_profit": 9374795000,
+      "net_interest_income": 21627964000,
+      "source_url": "https://www.cityunionbank.com/assets/frontend/pdf/july24/ANNUALREPORT2023-24.pdf#page=107",
+      "source_pdf_sha256": "14ed9769636267eec42db0eb4f92ca70071ed5463a9d7b4014c12117fb07829b",
+      "source_page": 107,
+      "source_formula": "NII = explicitly labelled Interest Earned - Interest Expended; PAT = Net Profit / loss(-) for the year; INR thousand x1000",
+      "original_filing_availability_certified": false
+    },
+    {
+      "symbol": "CUB",
+      "isin": "INE491A01021",
+      "period_end": "2024-03-31",
+      "annual_period_label": "FY2024",
+      "statement_basis": "standalone",
+      "currency": "INR",
+      "interest_earned": 52705652000,
+      "interest_expended": 31471008000,
+      "net_profit": 10157309000,
+      "net_interest_income": 21234644000,
+      "source_url": "https://www.cityunionbank.com/filemanager/Jul25/CUB_AR_INNER_2024-2025_FINAL.pdf#page=111",
+      "source_pdf_sha256": "265394ac90017b19e46284dca4a3796c3fe199c1dd12d1c305836e4e32a82350",
+      "source_page": 111,
+      "source_formula": "NII = explicitly labelled Interest Earned - Interest Expended; PAT = Net Profit / loss(-) for the year; INR thousand x1000",
+      "original_filing_availability_certified": false
+    },
+    {
+      "symbol": "CUB",
+      "isin": "INE491A01021",
+      "period_end": "2025-03-31",
+      "annual_period_label": "FY2025",
+      "statement_basis": "standalone",
+      "currency": "INR",
+      "interest_earned": 58340426000,
+      "interest_expended": 35183292000,
+      "net_profit": 11236263000,
+      "net_interest_income": 23157134000,
+      "source_url": "https://www.cityunionbank.com/filemanager/Jul26/CUB_AR_INNER_2025-2026_FINAL.pdf#page=119",
+      "source_pdf_sha256": "c76d826ee06b1cc8d34cbf9eeecbf0d168e0116982d9322d29fa7922d893c16a",
+      "source_page": 119,
+      "source_formula": "NII = explicitly labelled Interest Earned - Interest Expended; PAT = Net Profit / loss(-) for the year; INR thousand x1000",
+      "original_filing_availability_certified": false
+    },
+    {
+      "symbol": "CUB",
+      "isin": "INE491A01021",
+      "period_end": "2026-03-31",
+      "annual_period_label": "FY2026",
+      "statement_basis": "standalone",
+      "currency": "INR",
+      "interest_earned": 68697550000,
+      "interest_expended": 40399246000,
+      "net_profit": 13262310000,
+      "net_interest_income": 28298304000,
+      "source_url": "https://www.cityunionbank.com/filemanager/Jul26/CUB_AR_INNER_2025-2026_FINAL.pdf#page=119",
+      "source_pdf_sha256": "c76d826ee06b1cc8d34cbf9eeecbf0d168e0116982d9322d29fa7922d893c16a",
+      "source_page": 119,
+      "source_formula": "NII = explicitly labelled Interest Earned - Interest Expended; PAT = Net Profit / loss(-) for the year; INR thousand x1000",
+      "original_filing_availability_certified": false
+    }
+  ],
+  "overlap_checks": [
+    {
+      "period_end": "2024-03-31",
+      "matched_fields": [
+        "interest_earned",
+        "interest_expended",
+        "net_profit",
+        "net_interest_income"
+      ],
+      "exact_match": true
+    },
+    {
+      "period_end": "2025-03-31",
+      "matched_fields": [
+        "interest_earned",
+        "interest_expended",
+        "net_profit",
+        "net_interest_income"
+      ],
+      "exact_match": true
+    }
+  ],
+  "secondary_diagnostics": [
+    {
+      "period_end": "2026-03-31",
+      "statement_basis_agrees": true,
+      "primary_minus_secondary_NII_INR": 0,
+      "primary_minus_secondary_PAT_INR": 0,
+      "interpretation": "Diagnostic only; no provider merge or replacement"
+    },
+    {
+      "period_end": "2025-03-31",
+      "statement_basis_agrees": true,
+      "primary_minus_secondary_NII_INR": 0,
+      "primary_minus_secondary_PAT_INR": 1000,
+      "interpretation": "Diagnostic only; no provider merge or replacement"
+    },
+    {
+      "period_end": "2024-03-31",
+      "statement_basis_agrees": true,
+      "primary_minus_secondary_NII_INR": 0,
+      "primary_minus_secondary_PAT_INR": 0,
+      "interpretation": "Diagnostic only; no provider merge or replacement"
+    }
+  ],
+  "claims_path": "data/dvmg/current/nifty500/annual-history-staging/CUB-claims.json",
+  "claims_sha256": "ef60d038b5947d2ce251f3fe0400aee1254d26d17a4d3569564ea28aa001b9a0",
+  "sources": [
+    {
+      "url": "https://www.cityunionbank.com/assets/frontend/pdf/july24/ANNUALREPORT2023-24.pdf",
+      "pdf": {
+        "path": "CUB-annual-2024.pdf",
+        "sha256": "14ed9769636267eec42db0eb4f92ca70071ed5463a9d7b4014c12117fb07829b"
+      },
+      "native_text": {
+        "path": "CUB-annual-2024.txt",
+        "sha256": "3033daead96ddaaa55edaff4c79cdd8216d8315c2d61ca5f54284c47451571a4"
+      },
+      "table_render": {
+        "path": "review-renders/CUB-annual-2024-p107.png",
+        "sha256": "4c6c041d596ba9fbfe60e9edf0b3700ec389755cefae04975760e4f2ce2aafa9"
+      },
+      "scope_reviews": [
+        {
+          "pdf_page": 122,
+          "render": {
+            "path": "review-renders/CUB-annual-2024-p122.png",
+            "sha256": "da70c59ba26c6e344f0e278798ecbcfe50a14d85d91bfe42a2cc8f96bd444495"
+          },
+          "guards": [
+            "The Bank does not have any Subsidiary"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.cityunionbank.com/filemanager/Jul25/CUB_AR_INNER_2024-2025_FINAL.pdf",
+      "pdf": {
+        "path": "CUB-annual-2025.pdf",
+        "sha256": "265394ac90017b19e46284dca4a3796c3fe199c1dd12d1c305836e4e32a82350"
+      },
+      "native_text": {
+        "path": "CUB-annual-2025.txt",
+        "sha256": "18b3c914fbcb0b1fbac29399244f3484ff7fd847474da90dcf3f9d040ba64593"
+      },
+      "table_render": {
+        "path": "review-renders/CUB-annual-2025-p111.png",
+        "sha256": "c088e1bd82b59c7030a0118ec1857a55db80a98efe8e139d842d7e44922a35fa"
+      },
+      "scope_reviews": [
+        {
+          "pdf_page": 126,
+          "render": {
+            "path": "review-renders/CUB-annual-2025-p126.png",
+            "sha256": "df5bca93e923fcc55aba92b6276d879a81d6866408889c3fb2c18ff427287428"
+          },
+          "guards": [
+            "The Bank does not have any Subsidiary"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.cityunionbank.com/filemanager/Jul26/CUB_AR_INNER_2025-2026_FINAL.pdf",
+      "pdf": {
+        "path": "CUB-annual-2026.pdf",
+        "sha256": "c76d826ee06b1cc8d34cbf9eeecbf0d168e0116982d9322d29fa7922d893c16a"
+      },
+      "native_text": {
+        "path": "CUB-annual-2026.txt",
+        "sha256": "cf5eb53728208b93fb60d326f54fa9b396c0298695980ed3653423c74f478505"
+      },
+      "table_render": {
+        "path": "review-renders/CUB-annual-2026-p119.png",
+        "sha256": "acf339c5c90e42d2866ae8a882d2cc10540bfde570d4521df1a1c26b32d9cc15"
+      },
+      "scope_reviews": [
+        {
+          "pdf_page": 81,
+          "render": {
+            "path": "review-renders/CUB-annual-2026-p81.png",
+            "sha256": "c19e4e469bbcd35cea3b929f0d243aa2ee7cec4e34197e04ce185f036ce7ac0c"
+          },
+          "guards": [
+            "The Bank does not have any Subsidiary"
+          ]
+        }
+      ]
+    }
+  ],
+  "next_requirements": [
+    "Issuer explicitly warns of non-comparability across FY2024/FY2025; do not create homogeneous CAGR or acceleration without reconciled evidence",
+    "Build a minimum-five comparable bank reference for the newly populated long-term features; do not lower the minimum",
+    "Bind exact flow-start/12-month duration evidence and complete series definition review before scoring adapter",
+    "Keep operating-efficiency gaps explicit; do not infer loan growth from total assets",
+    "No inference of original publication clocks from retrieval or signature dates"
+  ],
+  "active_snapshot_sha256": "884b18d26b85747bf2aa073bd7a6459917058eeaa9dda6ffa43e75fd3eb531a9",
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603"
+}

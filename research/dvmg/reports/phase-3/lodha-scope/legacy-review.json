@@ -1,0 +1,62 @@
+{
+  "reviewed_at": "2026-12-11T12:48:08.350390Z",
+  "rows": [
+    {
+      "observation": {
+        "observation_key": "0bef730663c1f460e48223a963ae6358d177ea4f2cf5e63650c2365b41cf99d7",
+        "kind": "financial",
+        "entity_ref": "pilot:LODHA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE670K01029\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"232862000000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"3bbf327cee3625adc8d8a110feb95a6d24713e1408cb769d1b02b0513fb213b4\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543287_244202621358_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"LODHA\",\"value_inr_crore\":\"23286.20\"}"
+      },
+      "original_sources": [
+        "c5085258cc6a8f5498b3928c21941fdef06d6f363e2eb53e9545f9e1cde947af"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "6d3f243d4ee9b56ad30fd469169c732499140533d569beee9828e1efeffb7bad",
+        "kind": "financial",
+        "entity_ref": "pilot:LODHA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Assets",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE670K01029\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"589366000000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"3bbf327cee3625adc8d8a110feb95a6d24713e1408cb769d1b02b0513fb213b4\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543287_244202621358_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"LODHA\",\"value_inr_crore\":\"58936.60\"}"
+      },
+      "original_sources": [
+        "c5085258cc6a8f5498b3928c21941fdef06d6f363e2eb53e9545f9e1cde947af"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "dce2bfca563a89d514b7f8cdce6bea90340aa96f272e051cd34b9e931cb0689f",
+        "kind": "financial",
+        "entity_ref": "pilot:LODHA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Liabilities",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE670K01029\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"355074000000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"3bbf327cee3625adc8d8a110feb95a6d24713e1408cb769d1b02b0513fb213b4\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543287_244202621358_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"LODHA\",\"value_inr_crore\":\"35507.40\"}"
+      },
+      "original_sources": [
+        "c5085258cc6a8f5498b3928c21941fdef06d6f363e2eb53e9545f9e1cde947af"
+      ]
+    }
+  ]
+}

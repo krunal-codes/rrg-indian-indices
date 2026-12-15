@@ -1,0 +1,11 @@
+{
+  "id": "tatasteel-split-circular",
+  "url": "https://archives.nseindia.com/content/circulars/FAOP53104.pdf",
+  "retrieved_at": "2026-12-10T17:19:25.317546+00:00",
+  "status": "bytes_preserved",
+  "http_status": 200,
+  "final_url": "https://archives.nseindia.com/content/circulars/FAOP53104.pdf",
+  "sha256": "4b54eb52f43eefa364ab70cbe1a4ed1c9569aaa24f59913a993848d5c7012183",
+  "bytes": 221575,
+  "local_path": "data/dvmg/raw/4b54eb52f43eefa364ab70cbe1a4ed1c9569aaa24f59913a993848d5c7012183.pdf"
+}

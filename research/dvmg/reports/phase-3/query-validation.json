@@ -1,0 +1,69 @@
+{
+  "validated_at": "2026-12-11T04:27:16.600369Z",
+  "schema_version": 2,
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 8,
+      "evidence_issue": 2,
+      "financial": 109,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 81,
+    "artifacts": 64,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "a0f0418553ec178759d99593a9e6523ac9ab9495565dc157325452a63334d062"
+  },
+  "migration_backup": "data/dvmg/backups/evidence-v1-2026-12-11T042439847005Z.sqlite",
+  "legacy_logical_sha256": "74e9a4cf613ddc2ed9349daffedc79f5a1b959620bd3e5fa60bf374b92453c3c",
+  "legacy_tables_unchanged": {
+    "artifacts": true,
+    "sources": true,
+    "securities": true,
+    "observations": true,
+    "evidence_links": true,
+    "membership_members": true,
+    "version_links": true
+  },
+  "relationship_first_observed_at": "2026-12-11T04:24:39.847005Z",
+  "prior_relationship_cutoff": "2026-12-11T04:24:39.847004Z",
+  "revision_status_before_relationship": {
+    "consistent_observations": 148,
+    "conflict": 2
+  },
+  "revision_status_after_relationship": {
+    "selected": 150
+  },
+  "financial_status_counts": {
+    "selected": 109
+  },
+  "financial_scope_counts": {
+    "explicit": 72,
+    "incomplete": 37
+  },
+  "membership": {
+    "2026-09-29": {
+      "status": "selected",
+      "members": 501
+    },
+    "2026-09-30": {
+      "status": "selected",
+      "members": 501
+    },
+    "2026-09-28": {
+      "status": "unavailable",
+      "members": 0
+    }
+  },
+  "original_vintage_financial_groups": 0,
+  "historical_2021_financial_groups": 0,
+  "read_only_queries_unchanged_digest": true,
+  "repeat_import_unchanged_digest": true,
+  "v1_rebuild_unchanged_digest": true,
+  "v2_rebuild_unchanged_digest": true,
+  "limitation": "Locally observed evidence only; no certified original publication or complete historical universe."
+}

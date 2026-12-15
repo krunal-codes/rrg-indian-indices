@@ -1,0 +1,16 @@
+{
+  "retrieved_at": "2026-12-10T17:37:24.744224+00:00",
+  "artifacts": [
+    {
+      "id": "dhfl-fy2021",
+      "symbol": "DHFL",
+      "document_kind": "legacy-annual-report",
+      "period_end": "2021-03-31",
+      "url": "https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/annual-reports/pchfl-annual-report-fy-2020-21.pdf",
+      "provenance_limit": "Successor-hosted legacy DHFL report; verify report identity rather than filename",
+      "retrieved_at": "2026-12-10T17:37:24.744595+00:00",
+      "status": "unavailable",
+      "error": "HTTPError: HTTP Error 406: Not Acceptable"
+    }
+  ]
+}

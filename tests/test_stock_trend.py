@@ -41,5 +41,19 @@ def test_snapshot_chart_endpoints_match_quotes_and_dates():
         dates = [point['date'] for point in points]
         assert dates == sorted(set(dates))
         assert dates[-1] <= payload['asOfDate']
-        assert 2 <= len(points) <= 54
+        assert 2 <= len(points) <= 263
+        assert trend['years'] == 5
     assert charts > 0
+
+
+def test_five_year_stage_chart_keeps_daily_sma_warmup_and_one_year_default():
+    series=pd.Series(range(1,2001), index=pd.bdate_range('2019-01-01', periods=2000),dtype=float)
+    cutoff=str(series.index[-10].date())
+    trend=build_stock_trend(series,cutoff,years=5)
+    assert trend['years']==5
+    assert 259<=len(trend['points'])<=263
+    expected=series.loc[:cutoff].rolling(200).mean()
+    for point in trend['points']:
+        assert point['sma200']==pytest.approx(expected.loc[point['date']],abs=.005)
+    assert len(build_stock_trend(series,cutoff)['points'])<=54
+    assert trend['points'][-1]['date']==cutoff

@@ -1,0 +1,18 @@
+{
+  "retrieved_at": "2026-12-10T17:14:42.964298+00:00",
+  "artifacts": [
+    {
+      "id": "axis-nifty500-sep2026",
+      "symbol": null,
+      "document_kind": "dated-index-table-in-fund-SID",
+      "url": "https://www.axismf.com/1/5/464/2243/4299/SID_Axis_Nifty_500_Index_Fund_437d159f9f.pdf",
+      "retrieved_at": "2026-12-10T17:14:42.964579+00:00",
+      "http_status": 200,
+      "final_url": "https://www.axismf.com/1/5/464/2243/4299/SID_Axis_Nifty_500_Index_Fund_437d159f9f.pdf",
+      "status": "original_pdf_preserved",
+      "sha256": "7eade868ead7316cef66d07b116fca98a671b7cd1c538bd702d75b36a83cf135",
+      "bytes": 1096523,
+      "local_path": "data/dvmg/raw/7eade868ead7316cef66d07b116fca98a671b7cd1c538bd702d75b36a83cf135.pdf"
+    }
+  ]
+}

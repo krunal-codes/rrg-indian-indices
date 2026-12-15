@@ -1,0 +1,1456 @@
+Stock prices: batch 1/28
+$AADHARHFC: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: AETHER"}}}
+$ADANIPORTS: possibly delisted; no timezone found
+$AARTIPHARM: possibly delisted; no timezone found
+$ADVANCE: possibly delisted; no timezone found
+$AFCONS: possibly delisted; no timezone found
+$ACE: possibly delisted; no timezone found
+$ADANIPOWER: possibly delisted; no timezone found
+$ADANIENSOL: possibly delisted; no timezone found
+$AETHER: possibly delisted; no timezone found
+$ADANIENT: possibly delisted; no timezone found
+$ABREL: possibly delisted; no timezone found
+$ABLBL: possibly delisted; no timezone found
+$AARTIIND: possibly delisted; no timezone found
+$ABCAPITAL: possibly delisted; no timezone found
+$AARTIDRUGS: possibly delisted; no timezone found
+$360ONE: possibly delisted; no timezone found
+$63MOONS: possibly delisted; no timezone found
+$AARTISURF: possibly delisted; no timezone found
+$ADOR: possibly delisted; no timezone found
+$AEROENTER: possibly delisted; no timezone found
+$3MINDIA: possibly delisted; no timezone found
+$AGARWALEYE: possibly delisted; no timezone found
+$ADVENZYMES: possibly delisted; no timezone found
+$AGIIL: possibly delisted; no timezone found
+$ABBOTINDIA: possibly delisted; no timezone found
+$AERONEU: possibly delisted; no timezone found
+$AAREYDRUGS: possibly delisted; no timezone found
+$ABDL: possibly delisted; no timezone found
+$ACMESOLAR: possibly delisted; no timezone found
+$AAVAS: possibly delisted; no timezone found
+$ABB: possibly delisted; no timezone found
+$ADFFOODS: possibly delisted; no timezone found
+$AEGISVOPAK: possibly delisted; no timezone found
+$ACUTAAS: possibly delisted; no timezone found
+$AEROFLEX: possibly delisted; no timezone found
+$AAATECH: possibly delisted; no timezone found
+$ADVENTHTL: possibly delisted; no timezone found
+$ADANIGREEN: possibly delisted; no timezone found
+$ACC: possibly delisted; no timezone found
+$ACCELYA: possibly delisted; no timezone found
+$ABSLAMC: possibly delisted; no timezone found
+$AHCL: possibly delisted; no timezone found
+$AGARIND: possibly delisted; no timezone found
+$5PAISA: possibly delisted; no timezone found
+$AFFLE: possibly delisted; no timezone found
+$AEGISLOG: possibly delisted; no timezone found
+$ABFRL: possibly delisted; no timezone found
+$ADSL: possibly delisted; no timezone found
+
+48 Failed downloads:
+['AADHARHFC', 'ADANIPORTS', 'AARTIPHARM', 'ADVANCE', 'AFCONS', 'ACE', 'ADANIPOWER', 'ADANIENSOL', 'AETHER', 'ADANIENT', 'ABREL', 'ABLBL', 'AARTIIND', 'ABCAPITAL', 'AARTIDRUGS', '360ONE', '63MOONS', 'AARTISURF', 'ADOR', 'AEROENTER', '3MINDIA', 'AGARWALEYE', 'ADVENZYMES', 'AGIIL', 'ABBOTINDIA', 'AERONEU', 'AAREYDRUGS', 'ABDL', 'ACMESOLAR', 'AAVAS', 'ABB', 'ADFFOODS', 'AEGISVOPAK', 'ACUTAAS', 'AEROFLEX', 'AAATECH', 'ADVENTHTL', 'ADANIGREEN', 'ACC', 'ACCELYA', 'ABSLAMC', 'AHCL', 'AGARIND', '5PAISA', 'AFFLE', 'AEGISLOG', 'ABFRL', 'ADSL']: possibly delisted; no timezone found
+Stock prices: batch 2/28
+$AMBIKCO: possibly delisted; no timezone found
+$ANTHEM: possibly delisted; no timezone found
+$AMBER: possibly delisted; no timezone found
+$ANTELOPUS: possibly delisted; no timezone found
+$ARVSMART: possibly delisted; no timezone found
+$AIIL: possibly delisted; no timezone found
+$AIAENG: possibly delisted; no timezone found
+$ARMANFIN: possibly delisted; no timezone found
+$APEX: possibly delisted; no timezone found
+$ANURAS: possibly delisted; no timezone found
+$ARVIND: possibly delisted; no timezone found
+$AJMERA: possibly delisted; no timezone found
+$APOLLOTYRE: possibly delisted; no timezone found
+$AKUMS: possibly delisted; no timezone found
+$ALKEM: possibly delisted; no timezone found
+$ARKADE: possibly delisted; no timezone found
+$ANANTRAJ: possibly delisted; no timezone found
+$APTUS: possibly delisted; no timezone found
+$ANGELONE: possibly delisted; no timezone found
+$AMBUJACEM: possibly delisted; no timezone found
+$AMRUTANJAN: possibly delisted; no timezone found
+$ALLDIGI: possibly delisted; no timezone found
+$ARROWGREEN: possibly delisted; no timezone found
+$ARSSBL: possibly delisted; no timezone found
+$ARVINDFASN: possibly delisted; no timezone found
+$ARE&M: possibly delisted; no timezone found
+$ANUP: possibly delisted; no timezone found
+$APOLLOHOSP: possibly delisted; no timezone found
+$APOLLO: possibly delisted; no timezone found
+$ARHAM: possibly delisted; no timezone found
+$APCOTEXIND: possibly delisted; no timezone found
+$AHLUCONT: possibly delisted; no timezone found
+$APLAPOLLO: possibly delisted; no timezone found
+$ARTEMISMED: possibly delisted; no timezone found
+$ANANDRATHI: possibly delisted; no timezone found
+$APARINDS: possibly delisted; no timezone found
+$ALEMBICLTD: possibly delisted; no timezone found
+$ALICON: possibly delisted; no timezone found
+$APOLLOPIPE: possibly delisted; no timezone found
+$ALKYLAMINE: possibly delisted; no timezone found
+$ALIVUS: possibly delisted; no timezone found
+$ARFIN: possibly delisted; no timezone found
+$APLLTD: possibly delisted; no timezone found
+$ARIHANTCAP: possibly delisted; no timezone found
+$AJAXENGG: possibly delisted; no timezone found
+$AMANTA: possibly delisted; no timezone found
+$AJANTPHARM: possibly delisted; no timezone found
+$ASAHIINDIA: possibly delisted; no timezone found
+$ANDHRSUGAR: possibly delisted; no timezone found
+
+49 Failed downloads:
+['AMBIKCO', 'ANTHEM', 'AMBER', 'ANTELOPUS', 'ARVSMART', 'AIIL', 'AIAENG', 'ARMANFIN', 'APEX', 'ANURAS', 'ARVIND', 'AJMERA', 'APOLLOTYRE', 'AKUMS', 'ALKEM', 'ARKADE', 'ANANTRAJ', 'APTUS', 'ANGELONE', 'AMBUJACEM', 'AMRUTANJAN', 'ALLDIGI', 'ARROWGREEN', 'ARSSBL', 'ARVINDFASN', 'ARE&M', 'ANUP', 'APOLLOHOSP', 'APOLLO', 'ARHAM', 'APCOTEXIND', 'AHLUCONT', 'APLAPOLLO', 'ARTEMISMED', 'ANANDRATHI', 'APARINDS', 'ALEMBICLTD', 'ALICON', 'APOLLOPIPE', 'ALKYLAMINE', 'ALIVUS', 'ARFIN', 'APLLTD', 'ARIHANTCAP', 'AJAXENGG', 'AMANTA', 'AJANTPHARM', 'ASAHIINDIA', 'ANDHRSUGAR']: possibly delisted; no timezone found
+Stock prices: batch 3/28
+$AUROPHARMA: possibly delisted; no timezone found
+$ASHAPURMIN: possibly delisted; no timezone found
+$ASHOKLEY: possibly delisted; no timezone found
+$ASHOKA: possibly delisted; no timezone found
+$AURUM: possibly delisted; no timezone found
+$AUBANK: possibly delisted; no timezone found
+$BAHETI: possibly delisted; no timezone found
+$ATHERENERG: possibly delisted; no timezone found
+$ASTRAMICRO: possibly delisted; no timezone found
+$BAJAJFINSV: possibly delisted; no timezone found
+$AURIONPRO: possibly delisted; no timezone found
+$AUTOAXLES: possibly delisted; no timezone found
+$BALAMINES: possibly delisted; no timezone found
+$ASIANTILES: possibly delisted; no timezone found
+$BAJAJCON: possibly delisted; no timezone found
+$AVALON: possibly delisted; no timezone found
+$ASIANENE: possibly delisted; no timezone found
+$AWL: possibly delisted; no timezone found
+$AVTNPL: possibly delisted; no timezone found
+$BALKRISIND: possibly delisted; no timezone found
+$BAJAJHCARE: possibly delisted; no timezone found
+$AYMSYNTEX: possibly delisted; no timezone found
+$AZAD: possibly delisted; no timezone found
+$AXISBANK: possibly delisted; no timezone found
+$ATUL: possibly delisted; no timezone found
+$BAJAJHLDNG: possibly delisted; no timezone found
+$ASHIANA: possibly delisted; no timezone found
+$BAJAJ-AUTO: possibly delisted; no timezone found
+$AXISCADES: possibly delisted; no timezone found
+$BAJFINANCE: possibly delisted; no timezone found
+$BAJAJHFL: possibly delisted; no timezone found
+$ASTERDM: possibly delisted; no timezone found
+$AVANTEL: possibly delisted; no timezone found
+$AVANTIFEED: possibly delisted; no timezone found
+$ATLANTAELE: possibly delisted; no timezone found
+$BAJAJELEC: possibly delisted; no timezone found
+$ASIANPAINT: possibly delisted; no timezone found
+$AWHCL: possibly delisted; no timezone found
+$BALAJITELE: possibly delisted; no timezone found
+$ASTRAL: possibly delisted; no timezone found
+$ATULAUTO: possibly delisted; no timezone found
+$ASALCBR: possibly delisted; no timezone found
+$BAGMANE.NS: possibly delisted; no timezone found
+$ASTEC: possibly delisted; no timezone found
+$AVADHSUGAR: possibly delisted; no timezone found
+$ASKAUTOLTD: possibly delisted; no timezone found
+$ASTRAZEN: possibly delisted; no timezone found
+$BAJEL: possibly delisted; no timezone found
+$AWFIS: possibly delisted; no timezone found
+
+49 Failed downloads:
+['AUROPHARMA', 'ASHAPURMIN', 'ASHOKLEY', 'ASHOKA', 'AURUM', 'AUBANK', 'BAHETI', 'ATHERENERG', 'ASTRAMICRO', 'BAJAJFINSV', 'AURIONPRO', 'AUTOAXLES', 'BALAMINES', 'ASIANTILES', 'BAJAJCON', 'AVALON', 'ASIANENE', 'AWL', 'AVTNPL', 'BALKRISIND', 'BAJAJHCARE', 'AYMSYNTEX', 'AZAD', 'AXISBANK', 'ATUL', 'BAJAJHLDNG', 'ASHIANA', 'BAJAJ-AUTO', 'AXISCADES', 'BAJFINANCE', 'BAJAJHFL', 'ASTERDM', 'AVANTEL', 'AVANTIFEED', 'ATLANTAELE', 'BAJAJELEC', 'ASIANPAINT', 'AWHCL', 'BALAJITELE', 'ASTRAL', 'ATULAUTO', 'ASALCBR', 'BAGMANE.NS', 'ASTEC', 'AVADHSUGAR', 'ASKAUTOLTD', 'ASTRAZEN', 'BAJEL', 'AWFIS']: possibly delisted; no timezone found
+Stock prices: batch 4/28
+$BHARTIARTL: possibly delisted; no timezone found
+$BHARATSE: possibly delisted; no timezone found
+$BIRET: possibly delisted; no timezone found
+$BHARTIHEXA: possibly delisted; no timezone found
+$BALRAMCHIN: possibly delisted; no timezone found
+$BORANA: possibly delisted; no timezone found
+$BALUFORGE: possibly delisted; no timezone found
+$BANCOINDIA: possibly delisted; no timezone found
+$BERGEPAINT: possibly delisted; no timezone found
+$BAYERCROP: possibly delisted; no timezone found
+$BEML: possibly delisted; no timezone found
+$BHARATFORG: possibly delisted; no timezone found
+$BLS: possibly delisted; no timezone found
+$BOMDYEING: possibly delisted; no timezone found
+$BLKASHYAP: possibly delisted; no timezone found
+$BFUTILITIE: possibly delisted; no timezone found
+$BLSE: possibly delisted; no timezone found
+$BELRISE: possibly delisted; no timezone found
+$BANDHANBNK: possibly delisted; no timezone found
+$BFINVEST: possibly delisted; no timezone found
+$BLUESTARCO: possibly delisted; no timezone found
+$BALMLAWRIE: possibly delisted; no timezone found
+$BLUSPRING: possibly delisted; no timezone found
+$BLUEJET: possibly delisted; no timezone found
+$BATAINDIA: possibly delisted; no timezone found
+$BIOCON: possibly delisted; no timezone found
+$BIKAJI: possibly delisted; no timezone found
+$BANSALWIRE: possibly delisted; no timezone found
+$BBOX: possibly delisted; no timezone found
+$BECTORFOOD: possibly delisted; no timezone found
+$BLUEDART: possibly delisted; no timezone found
+$BLACKBUCK: possibly delisted; no timezone found
+$BEPL: possibly delisted; no timezone found
+$BHEL: possibly delisted; no timezone found
+$BIRLACORPN: possibly delisted; no timezone found
+$BANKBARODA: possibly delisted; no timezone found
+$BASF: possibly delisted; no timezone found
+$BBL: possibly delisted; no timezone found
+$BHAGERIA: possibly delisted; no timezone found
+$BBTC: possibly delisted; no timezone found
+$BLUESTONE: possibly delisted; no timezone found
+$BIRLACABLE: possibly delisted; no timezone found
+$BHARATRAS: possibly delisted; no timezone found
+$BANKINDIA: possibly delisted; no timezone found
+$BHARATWIRE: possibly delisted; no timezone found
+$BEL: possibly delisted; no timezone found
+
+46 Failed downloads:
+['BHARTIARTL', 'BHARATSE', 'BIRET', 'BHARTIHEXA', 'BALRAMCHIN', 'BORANA', 'BALUFORGE', 'BANCOINDIA', 'BERGEPAINT', 'BAYERCROP', 'BEML', 'BHARATFORG', 'BLS', 'BOMDYEING', 'BLKASHYAP', 'BFUTILITIE', 'BLSE', 'BELRISE', 'BANDHANBNK', 'BFINVEST', 'BLUESTARCO', 'BALMLAWRIE', 'BLUSPRING', 'BLUEJET', 'BATAINDIA', 'BIOCON', 'BIKAJI', 'BANSALWIRE', 'BBOX', 'BECTORFOOD', 'BLUEDART', 'BLACKBUCK', 'BEPL', 'BHEL', 'BIRLACORPN', 'BANKBARODA', 'BASF', 'BBL', 'BHAGERIA', 'BBTC', 'BLUESTONE', 'BIRLACABLE', 'BHARATRAS', 'BANKINDIA', 'BHARATWIRE', 'BEL']: possibly delisted; no timezone found
+Stock prices: batch 5/28
+$CARRARO: possibly delisted; no timezone found
+$CANHLIFE: possibly delisted; no timezone found
+$CHOLAHLDNG: possibly delisted; no timezone found
+$CELLO: possibly delisted; no timezone found
+$CHAMBLFERT: possibly delisted; no timezone found
+$CANTABIL: possibly delisted; no timezone found
+$CAMLINFINE: possibly delisted; no timezone found
+$CHOLAFIN: possibly delisted; no timezone found
+$CENTENKA: possibly delisted; no timezone found
+$CAMPUS: possibly delisted; no timezone found
+$BORORENEW: possibly delisted; no timezone found
+$CAMS: possibly delisted; no timezone found
+$CHALET: possibly delisted; no timezone found
+$CHEMPLASTS: possibly delisted; no timezone found
+$CEWATER: possibly delisted; no timezone found
+$CARTRADE: possibly delisted; no timezone found
+$BSE: possibly delisted; no timezone found
+$CANBK: possibly delisted; no timezone found
+$CDSL: possibly delisted; no timezone found
+$CAPACITE: possibly delisted; no timezone found
+$CEATLTD: possibly delisted; no timezone found
+$CAPILLARY: possibly delisted; no timezone found
+$CARERATING: possibly delisted; no timezone found
+$CENTRUM: possibly delisted; no timezone found
+$BOROLTD: possibly delisted; no timezone found
+$CENTRALBK: possibly delisted; no timezone found
+$BRIGADE: possibly delisted; no timezone found
+$CERA: possibly delisted; no timezone found
+$CGPOWER: possibly delisted; no timezone found
+$CAPLIPOINT: possibly delisted; no timezone found
+$BOSCHLTD: possibly delisted; no timezone found
+$BSOFT: possibly delisted; no timezone found
+$CGCL: possibly delisted; no timezone found
+$BOSCH-HCIL: possibly delisted; no timezone found
+$CHENNPETRO: possibly delisted; no timezone found
+$CCAVENUE: possibly delisted; no timezone found
+$CHOICEIN: possibly delisted; no timezone found
+$CEMPRO: possibly delisted; no timezone found
+$CENTUM: possibly delisted; no timezone found
+$BRIGHOTEL: possibly delisted; no timezone found
+$CARYSIL: possibly delisted; no timezone found
+$CANFINHOME: possibly delisted; no timezone found
+$CASTROLIND: possibly delisted; no timezone found
+$BPCL: possibly delisted; no timezone found
+$CEIGALL: possibly delisted; no timezone found
+$BRITANNIA: possibly delisted; no timezone found
+$CARBORUNIV: possibly delisted; no timezone found
+$CESC: possibly delisted; no timezone found
+$CENTURYPLY: possibly delisted; no timezone found
+
+49 Failed downloads:
+['CARRARO', 'CANHLIFE', 'CHOLAHLDNG', 'CELLO', 'CHAMBLFERT', 'CANTABIL', 'CAMLINFINE', 'CHOLAFIN', 'CENTENKA', 'CAMPUS', 'BORORENEW', 'CAMS', 'CHALET', 'CHEMPLASTS', 'CEWATER', 'CARTRADE', 'BSE', 'CANBK', 'CDSL', 'CAPACITE', 'CEATLTD', 'CAPILLARY', 'CARERATING', 'CENTRUM', 'BOROLTD', 'CENTRALBK', 'BRIGADE', 'CERA', 'CGPOWER', 'CAPLIPOINT', 'BOSCHLTD', 'BSOFT', 'CGCL', 'BOSCH-HCIL', 'CHENNPETRO', 'CCAVENUE', 'CHOICEIN', 'CEMPRO', 'CENTUM', 'BRIGHOTEL', 'CARYSIL', 'CANFINHOME', 'CASTROLIND', 'BPCL', 'CEIGALL', 'BRITANNIA', 'CARBORUNIV', 'CESC', 'CENTURYPLY']: possibly delisted; no timezone found
+Stock prices: batch 6/28
+$CONCORDBIO: possibly delisted; no timezone found
+$DBOL: possibly delisted; no timezone found
+$CIEINDIA: possibly delisted; no timezone found
+$COSMOFIRST: possibly delisted; no timezone found
+$DEEPAKFERT: possibly delisted; no timezone found
+$DDEVPLSTIK: possibly delisted; no timezone found
+$CREDITACC: possibly delisted; no timezone found
+$DCXINDIA: possibly delisted; no timezone found
+$CPPLUS: possibly delisted; no timezone found
+$COCHINSHIP: possibly delisted; no timezone found
+$CUMMINSIND: possibly delisted; no timezone found
+$CMSINFO: possibly delisted; no timezone found
+$CLSEL: possibly delisted; no timezone found
+$DALMIASUG: possibly delisted; no timezone found
+$DEEDEV: possibly delisted; no timezone found
+$CLEAN: possibly delisted; no timezone found
+$CONTROLPR: possibly delisted; no timezone found
+$CRAMC: possibly delisted; no timezone found
+$CUPID: possibly delisted; no timezone found
+$DABUR: possibly delisted; no timezone found
+$COLPAL: possibly delisted; no timezone found
+$CIPLA: possibly delisted; no timezone found
+$CONCOR: possibly delisted; no timezone found
+$CROMPTON: possibly delisted; no timezone found
+$DCMSHRIRAM: possibly delisted; no timezone found
+$COMSYN: possibly delisted; no timezone found
+$DATAMATICS: possibly delisted; no timezone found
+$CRISIL: possibly delisted; no timezone found
+$CYIENT: possibly delisted; no timezone found
+$COALINDIA: possibly delisted; no timezone found
+$CONFIPET: possibly delisted; no timezone found
+$COFFEEDAY: possibly delisted; no timezone found
+$CRIZAC: possibly delisted; no timezone found
+$DAMCAPITAL: possibly delisted; no timezone found
+$COFORGE: possibly delisted; no timezone found
+$DALBHARAT: possibly delisted; no timezone found
+$DCBBANK: possibly delisted; no timezone found
+$COROMANDEL: possibly delisted; no timezone found
+$DCAL: possibly delisted; no timezone found
+$CRAFTSMAN: possibly delisted; no timezone found
+$DBREALTY: possibly delisted; no timezone found
+$CYIENTDLM: possibly delisted; no timezone found
+$DCW: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$DATAPATTNS: possibly delisted; no timezone found
+$CSBBANK: possibly delisted; no timezone found
+$COHANCE: possibly delisted; no timezone found
+
+46 Failed downloads:
+['CONCORDBIO', 'DBOL', 'CIEINDIA', 'COSMOFIRST', 'DEEPAKFERT', 'DDEVPLSTIK', 'CREDITACC', 'DCXINDIA', 'CPPLUS', 'COCHINSHIP', 'CUMMINSIND', 'CMSINFO', 'CLSEL', 'DALMIASUG', 'DEEDEV', 'CLEAN', 'CONTROLPR', 'CRAMC', 'CUPID', 'DABUR', 'COLPAL', 'CIPLA', 'CONCOR', 'CROMPTON', 'DCMSHRIRAM', 'COMSYN', 'DATAMATICS', 'CRISIL', 'CYIENT', 'COALINDIA', 'CONFIPET', 'COFFEEDAY', 'CRIZAC', 'DAMCAPITAL', 'COFORGE', 'DALBHARAT', 'DCBBANK', 'COROMANDEL', 'DCAL', 'CRAFTSMAN', 'DBREALTY', 'CYIENTDLM', 'DATAPATTNS', 'CSBBANK', 'COHANCE']: possibly delisted; no timezone found
+['DCW']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 7/28
+$EBGNG: possibly delisted; no timezone found
+$DEEPAKNTR: possibly delisted; no timezone found
+$DSSL: possibly delisted; no timezone found
+$EDELWEISS: possibly delisted; no timezone found
+$DWARKESH: possibly delisted; no timezone found
+$DELHIVERY: possibly delisted; no timezone found
+$EIDPARRY: possibly delisted; no timezone found
+$DELTACORP: possibly delisted; no timezone found
+$DENTA: possibly delisted; no timezone found
+$EKC: possibly delisted; no timezone found
+$E2E: possibly delisted; no timezone found
+$DOLLAR: possibly delisted; no timezone found
+$ELLEN: possibly delisted; no timezone found
+$EICHERMOT: possibly delisted; no timezone found
+$DMART: possibly delisted; no timezone found
+$ELECTCAST: possibly delisted; no timezone found
+$DHAMPURSUG: possibly delisted; no timezone found
+$DODLA: possibly delisted; no timezone found
+$ELECON: possibly delisted; no timezone found
+$EFCIL: possibly delisted; no timezone found
+$EMBDL: possibly delisted; no timezone found
+$DOMS: possibly delisted; no timezone found
+$EMBASSY: possibly delisted; no timezone found
+$DLINKINDIA: possibly delisted; no timezone found
+$EIMCOELECO: possibly delisted; no timezone found
+$DIACABS: possibly delisted; no timezone found
+$DEVYANI: possibly delisted; no timezone found
+$DLF: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$DYCL: possibly delisted; no timezone found
+$DEEPINDS: possibly delisted; no timezone found
+$DREDGECORP: possibly delisted; no timezone found
+$EIEL: possibly delisted; no timezone found
+$EIHOTEL: possibly delisted; no timezone found
+$DIVGIITTS: possibly delisted; no timezone found
+$EMCURE: possibly delisted; no timezone found
+$DIFFNKG: possibly delisted; no timezone found
+$DIVISLAB: possibly delisted; no timezone found
+$DYNAMATECH: possibly delisted; no timezone found
+$ELIN: possibly delisted; no timezone found
+$ELGIEQUIP: possibly delisted; no timezone found
+$DIGITIDE: possibly delisted; no timezone found
+$DIXON: possibly delisted; no timezone found
+$EMAMILTD: possibly delisted; no timezone found
+$ECLERX: possibly delisted; no timezone found
+$DHANBANK: possibly delisted; no timezone found
+$DOLPHIN: possibly delisted; no timezone found
+$EMKAY: possibly delisted; no timezone found
+$DRREDDY: possibly delisted; no timezone found
+$DHANUKA: possibly delisted; no timezone found
+
+49 Failed downloads:
+['EBGNG', 'DEEPAKNTR', 'DSSL', 'EDELWEISS', 'DWARKESH', 'DELHIVERY', 'EIDPARRY', 'DELTACORP', 'DENTA', 'EKC', 'E2E', 'DOLLAR', 'ELLEN', 'EICHERMOT', 'DMART', 'ELECTCAST', 'DHAMPURSUG', 'DODLA', 'ELECON', 'EFCIL', 'EMBDL', 'DOMS', 'EMBASSY', 'DLINKINDIA', 'EIMCOELECO', 'DIACABS', 'DEVYANI', 'DYCL', 'DEEPINDS', 'DREDGECORP', 'EIEL', 'EIHOTEL', 'DIVGIITTS', 'EMCURE', 'DIFFNKG', 'DIVISLAB', 'DYNAMATECH', 'ELIN', 'ELGIEQUIP', 'DIGITIDE', 'DIXON', 'EMAMILTD', 'ECLERX', 'DHANBANK', 'DOLPHIN', 'EMKAY', 'DRREDDY', 'DHANUKA']: possibly delisted; no timezone found
+['DLF']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 8/28
+$ESCORTS: possibly delisted; no timezone found
+$EVEREADY: possibly delisted; no timezone found
+$FMGOETZE: possibly delisted; no timezone found
+$FEDFINA: possibly delisted; no timezone found
+$EUROPRATIK: possibly delisted; no timezone found
+$EXCELSOFT: possibly delisted; no timezone found
+$ESAFSFB: possibly delisted; no timezone found
+$EPACKPEB: possibly delisted; no timezone found
+$ESABINDIA: possibly delisted; no timezone found
+$FINCABLES: possibly delisted; no timezone found
+$EXPLEOSOL: possibly delisted; no timezone found
+$ENRIN: possibly delisted; no timezone found
+$FCL: possibly delisted; no timezone found
+$EMMVEE: possibly delisted; no timezone found
+$FIRSTCRY: possibly delisted; no timezone found
+$FORCEMOT: possibly delisted; no timezone found
+$EPL: possibly delisted; no timezone found
+$EPIGRAL: possibly delisted; no timezone found
+$EQUITASBNK: possibly delisted; no timezone found
+$EVONILE: possibly delisted; no timezone found
+$EXICOM: possibly delisted; no timezone found
+$ENTERO: possibly delisted; no timezone found
+$EUREKAFORB: possibly delisted; no timezone found
+$ENGINERSIN: possibly delisted; no timezone found
+$EPACK: possibly delisted; no timezone found
+$FLAIR: possibly delisted; no timezone found
+$EMUDHRA: possibly delisted; no timezone found
+$EMSLIMITED: possibly delisted; no timezone found
+$FABTECH: possibly delisted; no timezone found
+$FDC: possibly delisted; no timezone found
+$FINPIPE: possibly delisted; no timezone found
+$FEDERALBNK: possibly delisted; no timezone found
+$FILATEX: possibly delisted; no timezone found
+$FAZE3Q: possibly delisted; no timezone found
+$FUSION: possibly delisted; no timezone found
+$ERIS: possibly delisted; no timezone found
+$FINOPB: possibly delisted; no timezone found
+$ETHOSLTD: possibly delisted; no timezone found
+$FIEMIND: possibly delisted; no timezone found
+$ETERNAL: possibly delisted; no timezone found
+$FINEORG: possibly delisted; no timezone found
+$FSL: possibly delisted; no timezone found
+$ENDURANCE: possibly delisted; no timezone found
+$FISCHER: possibly delisted; no timezone found
+$FIVESTAR: possibly delisted; no timezone found
+$FORTIS: possibly delisted; no timezone found
+$FOSECOIND: possibly delisted; no timezone found
+$EXIDEIND: possibly delisted; no timezone found
+$FLUOROCHEM: possibly delisted; no timezone found
+
+49 Failed downloads:
+['ESCORTS', 'EVEREADY', 'FMGOETZE', 'FEDFINA', 'EUROPRATIK', 'EXCELSOFT', 'ESAFSFB', 'EPACKPEB', 'ESABINDIA', 'FINCABLES', 'EXPLEOSOL', 'ENRIN', 'FCL', 'EMMVEE', 'FIRSTCRY', 'FORCEMOT', 'EPL', 'EPIGRAL', 'EQUITASBNK', 'EVONILE', 'EXICOM', 'ENTERO', 'EUREKAFORB', 'ENGINERSIN', 'EPACK', 'FLAIR', 'EMUDHRA', 'EMSLIMITED', 'FABTECH', 'FDC', 'FINPIPE', 'FEDERALBNK', 'FILATEX', 'FAZE3Q', 'FUSION', 'ERIS', 'FINOPB', 'ETHOSLTD', 'FIEMIND', 'ETERNAL', 'FINEORG', 'FSL', 'ENDURANCE', 'FISCHER', 'FIVESTAR', 'FORTIS', 'FOSECOIND', 'EXIDEIND', 'FLUOROCHEM']: possibly delisted; no timezone found
+Stock prices: batch 9/28
+$GALLANTT: possibly delisted; no timezone found
+$GAEL: possibly delisted; no timezone found
+$GAIL: possibly delisted; no timezone found
+$GABRIEL: possibly delisted; no timezone found
+$GIPCL: possibly delisted; no timezone found
+$GODREJAGRO: possibly delisted; no timezone found
+$GANESHHOU: possibly delisted; no timezone found
+$GOLDIAM: possibly delisted; no timezone found
+$GNA: possibly delisted; no timezone found
+$GOODLUCK: possibly delisted; no timezone found
+$GOKULAGRO: possibly delisted; no timezone found
+$GMDCLTD: possibly delisted; no timezone found
+$GMRP&UI: possibly delisted; no timezone found
+$GALAXYSURF: possibly delisted; no timezone found
+$GNFC: possibly delisted; no timezone found
+$GLOBUSSPR: possibly delisted; no timezone found
+$GANECOS: possibly delisted; no timezone found
+$GLAND: possibly delisted; no timezone found
+$GODAVARIB: possibly delisted; no timezone found
+$GODFRYPHLP: possibly delisted; no timezone found
+$GOKEX: possibly delisted; no timezone found
+$GILLETTE: possibly delisted; no timezone found
+$GARUDA: possibly delisted; no timezone found
+$GARFIBRES: possibly delisted; no timezone found
+$GCSL: possibly delisted; no timezone found
+$GODREJPROP: possibly delisted; no timezone found
+$GODIGIT: possibly delisted; no timezone found
+$GANESHCP: possibly delisted; no timezone found
+$GOCOLORS: possibly delisted; no timezone found
+$GICRE: possibly delisted; no timezone found
+$GHCLTEXTIL: possibly delisted; no timezone found
+$GHCL: possibly delisted; no timezone found
+$GLENMARK: possibly delisted; no timezone found
+$GATEWAY: possibly delisted; no timezone found
+$GALAPREC: possibly delisted; no timezone found
+$GPIL: possibly delisted; no timezone found
+$GENUSPOWER: possibly delisted; no timezone found
+$GODREJCP: possibly delisted; no timezone found
+$GMMPFAUDLR: possibly delisted; no timezone found
+$GMBREW: possibly delisted; no timezone found
+$GENESYS: possibly delisted; no timezone found
+$GMRAIRPORT: possibly delisted; no timezone found
+$GESHIP: possibly delisted; no timezone found
+$GKENERGY: possibly delisted; no timezone found
+$GEOJITFSL: possibly delisted; no timezone found
+$GODREJIND: possibly delisted; no timezone found
+$GLAXO: possibly delisted; no timezone found
+$GICHSGFIN: possibly delisted; no timezone found
+$GANDHAR: possibly delisted; no timezone found
+$GOPAL: possibly delisted; no timezone found
+
+50 Failed downloads:
+['GALLANTT', 'GAEL', 'GAIL', 'GABRIEL', 'GIPCL', 'GODREJAGRO', 'GANESHHOU', 'GOLDIAM', 'GNA', 'GOODLUCK', 'GOKULAGRO', 'GMDCLTD', 'GMRP&UI', 'GALAXYSURF', 'GNFC', 'GLOBUSSPR', 'GANECOS', 'GLAND', 'GODAVARIB', 'GODFRYPHLP', 'GOKEX', 'GILLETTE', 'GARUDA', 'GARFIBRES', 'GCSL', 'GODREJPROP', 'GODIGIT', 'GANESHCP', 'GOCOLORS', 'GICRE', 'GHCLTEXTIL', 'GHCL', 'GLENMARK', 'GATEWAY', 'GALAPREC', 'GPIL', 'GENUSPOWER', 'GODREJCP', 'GMMPFAUDLR', 'GMBREW', 'GENESYS', 'GMRAIRPORT', 'GESHIP', 'GKENERGY', 'GEOJITFSL', 'GODREJIND', 'GLAXO', 'GICHSGFIN', 'GANDHAR', 'GOPAL']: possibly delisted; no timezone found
+Stock prices: batch 10/28
+$GULFOILLUB: possibly delisted; no timezone found
+$HARIOMPIPE: possibly delisted; no timezone found
+$GRMOVER: possibly delisted; no timezone found
+$HATSUN: possibly delisted; no timezone found
+$GROWW: possibly delisted; no timezone found
+$GVT&D: possibly delisted; no timezone found
+$HAPPYFORGE: possibly delisted; no timezone found
+$HEMIPROP: possibly delisted; no timezone found
+$GPPL: possibly delisted; no timezone found
+$HALEOSLABS: possibly delisted; no timezone found
+$GRWRHITECH: possibly delisted; no timezone found
+$GVPIL: possibly delisted; no timezone found
+$HEGAM: possibly delisted; no timezone found
+$HERITGFOOD: possibly delisted; no timezone found
+$GRINDWELL: possibly delisted; no timezone found
+$GUJALKALI: possibly delisted; no timezone found
+$HBLENGINE: possibly delisted; no timezone found
+$GREENPLY: possibly delisted; no timezone found
+$HDFCAMC: possibly delisted; no timezone found
+$HESTERBIO: possibly delisted; no timezone found
+$HDFCBANK: possibly delisted; no timezone found
+$GRAPHITE: possibly delisted; no timezone found
+$GUFICBIO: possibly delisted; no timezone found
+$GRSE: possibly delisted; no timezone found
+$GREENPANEL: possibly delisted; no timezone found
+$HDFCLIFE: possibly delisted; no timezone found
+$GRINFRA: possibly delisted; no timezone found
+$GRAVITA: possibly delisted; no timezone found
+$HEIDELBERG: possibly delisted; no timezone found
+$GREENLAM: possibly delisted; no timezone found
+$HARSHA: possibly delisted; no timezone found
+$GULPOLY: possibly delisted; no timezone found
+$GUJTHEM: possibly delisted; no timezone found
+$HAVELLS: possibly delisted; no timezone found
+$GSFC: possibly delisted; no timezone found
+$GRANULES: possibly delisted; no timezone found
+$HCG: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$HCLTECH: possibly delisted; no timezone found
+$GPTINFRA: possibly delisted; no timezone found
+$HDBFS: possibly delisted; no timezone found
+$HEROMOTOCO: possibly delisted; no timezone found
+$GRASIM: possibly delisted; no timezone found
+$GUJENERGY: possibly delisted; no timezone found
+$GRAUWEIL: possibly delisted; no timezone found
+$GREAVESCOT: possibly delisted; no timezone found
+$GPTHEALTH: possibly delisted; no timezone found
+$HAPPSTMNDS: possibly delisted; no timezone found
+
+47 Failed downloads:
+['GULFOILLUB', 'HARIOMPIPE', 'GRMOVER', 'HATSUN', 'GROWW', 'GVT&D', 'HAPPYFORGE', 'HEMIPROP', 'GPPL', 'HALEOSLABS', 'GRWRHITECH', 'GVPIL', 'HEGAM', 'HERITGFOOD', 'GRINDWELL', 'GUJALKALI', 'HBLENGINE', 'GREENPLY', 'HDFCAMC', 'HESTERBIO', 'HDFCBANK', 'GRAPHITE', 'GUFICBIO', 'GRSE', 'GREENPANEL', 'HDFCLIFE', 'GRINFRA', 'GRAVITA', 'HEIDELBERG', 'GREENLAM', 'HARSHA', 'GULPOLY', 'GUJTHEM', 'HAVELLS', 'GSFC', 'GRANULES', 'HCLTECH', 'GPTINFRA', 'HDBFS', 'HEROMOTOCO', 'GRASIM', 'GUJENERGY', 'GRAUWEIL', 'GREAVESCOT', 'GPTHEALTH', 'HAPPSTMNDS']: possibly delisted; no timezone found
+['HCG']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 11/28
+$HITECH: possibly delisted; no timezone found
+$HUHTAMAKI: possibly delisted; no timezone found
+$IKIO: possibly delisted; no timezone found
+$HLEGLAS: possibly delisted; no timezone found
+$IDFCFIRSTB: possibly delisted; no timezone found
+$ICICIBANK: possibly delisted; no timezone found
+$HONASA: possibly delisted; no timezone found
+$HONAUT: possibly delisted; no timezone found
+$HNDFDS: possibly delisted; no timezone found
+$HMAAGRO: possibly delisted; no timezone found
+$HIKAL: possibly delisted; no timezone found
+$IGL: possibly delisted; no timezone found
+$HINDALCO: possibly delisted; no timezone found
+$IDBI: possibly delisted; no timezone found
+$HUDCO: possibly delisted; no timezone found
+$IMAGICAA: possibly delisted; no timezone found
+$HSCL: possibly delisted; no timezone found
+$IGIL: possibly delisted; no timezone found
+$HFCL: possibly delisted; no timezone found
+$HPL: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$HIMATSEIDE: possibly delisted; no timezone found
+$IIFLCAPS: possibly delisted; no timezone found
+$HINDUNILVR: possibly delisted; no timezone found
+$IFBIND: possibly delisted; no timezone found
+$IDEAFORGE: possibly delisted; no timezone found
+$HINDPETRO: possibly delisted; no timezone found
+$ICIL: possibly delisted; no timezone found
+$HINDWAREAP: possibly delisted; no timezone found
+$HGINFRA: possibly delisted; no timezone found
+$IFCI: possibly delisted; no timezone found
+$IKS: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$HOMEFIRST: possibly delisted; no timezone found
+$IGARASHI: possibly delisted; no timezone found
+$IGPL: possibly delisted; no timezone found
+$IIFL: possibly delisted; no timezone found
+$HIRECT: possibly delisted; no timezone found
+$HINDZINC: possibly delisted; no timezone found
+$HINDCOPPER: possibly delisted; no timezone found
+$IITL: possibly delisted; no timezone found
+$HINDOILEXP: possibly delisted; no timezone found
+$IMFA: possibly delisted; no timezone found
+$ICRA: possibly delisted; no timezone found
+$ICICILIFE: possibly delisted; no timezone found
+$HYUNDAI: possibly delisted; no timezone found
+$IBULLSLTD: possibly delisted; no timezone found
+$HEXT: possibly delisted; no timezone found
+$HUBTOWN: possibly delisted; no timezone found
+$ICICIGI: possibly delisted; no timezone found
+
+48 Failed downloads:
+['HITECH', 'HUHTAMAKI', 'IKIO', 'HLEGLAS', 'IDFCFIRSTB', 'ICICIBANK', 'HONASA', 'HONAUT', 'HNDFDS', 'HMAAGRO', 'HIKAL', 'IGL', 'HINDALCO', 'IDBI', 'HUDCO', 'IMAGICAA', 'HSCL', 'IGIL', 'HFCL', 'HIMATSEIDE', 'IIFLCAPS', 'HINDUNILVR', 'IFBIND', 'IDEAFORGE', 'HINDPETRO', 'ICIL', 'HINDWAREAP', 'HGINFRA', 'IFCI', 'HOMEFIRST', 'IGARASHI', 'IGPL', 'IIFL', 'HIRECT', 'HINDZINC', 'HINDCOPPER', 'IITL', 'HINDOILEXP', 'IMFA', 'ICRA', 'ICICILIFE', 'HYUNDAI', 'IBULLSLTD', 'HEXT', 'HUBTOWN', 'ICICIGI']: possibly delisted; no timezone found
+['HPL', 'IKS']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 12/28
+$IOLCP: possibly delisted; no timezone found
+$ITI: possibly delisted; no timezone found
+$IRFC: possibly delisted; no timezone found
+$INDRAMEDCO: possibly delisted; no timezone found
+$INDOCO: possibly delisted; no timezone found
+$IREDA: possibly delisted; no timezone found
+$INSECTICID: possibly delisted; no timezone found
+$INDOTECH: possibly delisted; no timezone found
+$IRB: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$INDIASHLTR: possibly delisted; no timezone found
+$INDIGO: possibly delisted; no timezone found
+$INDNIPPON: possibly delisted; no timezone found
+$INDOFARM: possibly delisted; no timezone found
+$INDIACEM: possibly delisted; no timezone found
+$INDSWFTLAB: possibly delisted; no timezone found
+$INDHOTEL: possibly delisted; no timezone found
+$IVALUE: possibly delisted; no timezone found
+$INDUSINDBK: possibly delisted; no timezone found
+$ISGEC: possibly delisted; no timezone found
+$IXIGO: possibly delisted; no timezone found
+$ITC: possibly delisted; no timezone found
+$IOC: possibly delisted; no timezone found
+$IONEXCHANG: possibly delisted; no timezone found
+$INTELLECT: possibly delisted; no timezone found
+$INDGN: possibly delisted; no timezone found
+$IPL: possibly delisted; no timezone found
+$IOB: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$INGERRAND: possibly delisted; no timezone found
+$INFOBEAN: possibly delisted; no timezone found
+$IPCALAB: possibly delisted; no timezone found
+$INDIAMART: possibly delisted; no timezone found
+$INDOAMIN: possibly delisted; no timezone found
+$IRCON: possibly delisted; no timezone found
+$INTERARCH: possibly delisted; no timezone found
+$INOXINDIA: possibly delisted; no timezone found
+$IRCTC: possibly delisted; no timezone found
+$INDORAMA: possibly delisted; no timezone found
+$INDOSTAR: possibly delisted; no timezone found
+$INDUSTOWER: possibly delisted; no timezone found
+$INOXGREEN: possibly delisted; no timezone found
+$ITCHOTELS: possibly delisted; no timezone found
+$INDOBORAX: possibly delisted; no timezone found
+$INDIAGLYCO: possibly delisted; no timezone found
+$INDIGOPNTS: possibly delisted; no timezone found
+$IRMENERGY: possibly delisted; no timezone found
+$INOXWIND: possibly delisted; no timezone found
+$INNOVACAP: possibly delisted; no timezone found
+$INDIANB: possibly delisted; no timezone found
+
+48 Failed downloads:
+['IOLCP', 'ITI', 'IRFC', 'INDRAMEDCO', 'INDOCO', 'IREDA', 'INSECTICID', 'INDOTECH', 'INDIASHLTR', 'INDIGO', 'INDNIPPON', 'INDOFARM', 'INDIACEM', 'INDSWFTLAB', 'INDHOTEL', 'IVALUE', 'INDUSINDBK', 'ISGEC', 'IXIGO', 'ITC', 'IOC', 'IONEXCHANG', 'INTELLECT', 'INDGN', 'IPL', 'INGERRAND', 'INFOBEAN', 'IPCALAB', 'INDIAMART', 'INDOAMIN', 'IRCON', 'INTERARCH', 'INOXINDIA', 'IRCTC', 'INDORAMA', 'INDOSTAR', 'INDUSTOWER', 'INOXGREEN', 'ITCHOTELS', 'INDOBORAX', 'INDIAGLYCO', 'INDIGOPNTS', 'IRMENERGY', 'INOXWIND', 'INNOVACAP', 'INDIANB']: possibly delisted; no timezone found
+['IRB', 'IOB']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 13/28
+$JINDRILL: possibly delisted; no timezone found
+$J&KBANK: possibly delisted; no timezone found
+$IZMO: possibly delisted; no timezone found
+$JSWCEMENT: possibly delisted; no timezone found
+$JAGRAN: possibly delisted; no timezone found
+$JSL: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$KALAMANDIR: possibly delisted; no timezone found
+$JBMA: possibly delisted; no timezone found
+$JINDWORLD: possibly delisted; no timezone found
+$JKTYRE: possibly delisted; no timezone found
+$JKCEMENT: possibly delisted; no timezone found
+$JAYNECOIND: possibly delisted; no timezone found
+$JSLL: possibly delisted; no timezone found
+$KAJARIACER: possibly delisted; no timezone found
+$JSFB: possibly delisted; no timezone found
+$JKIL: possibly delisted; no timezone found
+$JARO: possibly delisted; no timezone found
+$JPPOWER: possibly delisted; no timezone found
+$JSWENERGY: possibly delisted; no timezone found
+$JSWINFRA: possibly delisted; no timezone found
+$JTEKTINDIA: possibly delisted; no timezone found
+$JINDALSAW: possibly delisted; no timezone found
+$JAMNAAUTO: possibly delisted; no timezone found
+$JAIBALAJI: possibly delisted; no timezone found
+$JSWHL: possibly delisted; no timezone found
+$JAICORPLTD: possibly delisted; no timezone found
+$JUBLFOOD: possibly delisted; no timezone found
+$JSWDULUX: possibly delisted; no timezone found
+$JKLAKSHMI: possibly delisted; no timezone found
+$JUBLINGREA: possibly delisted; no timezone found
+$JNKINDIA: possibly delisted; no timezone found
+$JYOTHYLAB: possibly delisted; no timezone found
+$JTLIND: possibly delisted; no timezone found
+$JKPAPER: possibly delisted; no timezone found
+$JASH: possibly delisted; no timezone found
+$JISLJALEQS: possibly delisted; no timezone found
+$JAYBARMARU: possibly delisted; no timezone found
+$JUSTDIAL: possibly delisted; no timezone found
+$JSWSTEEL: possibly delisted; no timezone found
+$JUNIPER: possibly delisted; no timezone found
+$JUBLPHARMA: possibly delisted; no timezone found
+$JIOFIN: possibly delisted; no timezone found
+$JMFINANCIL: possibly delisted; no timezone found
+$JWL: possibly delisted; no timezone found
+$JGCHEM: possibly delisted; no timezone found
+$JINDALPOLY: possibly delisted; no timezone found
+$JAINREC: possibly delisted; no timezone found
+$JYOTICNC: possibly delisted; no timezone found
+$JINDALSTEL: possibly delisted; no timezone found
+
+49 Failed downloads:
+['JINDRILL', 'J&KBANK', 'IZMO', 'JSWCEMENT', 'JAGRAN', 'KALAMANDIR', 'JBMA', 'JINDWORLD', 'JKTYRE', 'JKCEMENT', 'JAYNECOIND', 'JSLL', 'KAJARIACER', 'JSFB', 'JKIL', 'JARO', 'JPPOWER', 'JSWENERGY', 'JSWINFRA', 'JTEKTINDIA', 'JINDALSAW', 'JAMNAAUTO', 'JAIBALAJI', 'JSWHL', 'JAICORPLTD', 'JUBLFOOD', 'JSWDULUX', 'JKLAKSHMI', 'JUBLINGREA', 'JNKINDIA', 'JYOTHYLAB', 'JTLIND', 'JKPAPER', 'JASH', 'JISLJALEQS', 'JAYBARMARU', 'JUSTDIAL', 'JSWSTEEL', 'JUNIPER', 'JUBLPHARMA', 'JIOFIN', 'JMFINANCIL', 'JWL', 'JGCHEM', 'JINDALPOLY', 'JAINREC', 'JYOTICNC', 'JINDALSTEL']: possibly delisted; no timezone found
+['JSL']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 14/28
+$KARURVYSYA: possibly delisted; no timezone found
+$KCP: possibly delisted; no timezone found
+$KPEL: possibly delisted; no timezone found
+$KIRLOSBROS: possibly delisted; no timezone found
+$KIRIINDUS: possibly delisted; no timezone found
+$KENNAMET: possibly delisted; no timezone found
+$KIRLFER: possibly delisted; no timezone found
+$KDDL: possibly delisted; no timezone found
+$KRN: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$KOTAKBANK: possibly delisted; no timezone found
+$KOVAI: possibly delisted; no timezone found
+$KIRLOSENG: possibly delisted; no timezone found
+$KRISHANA: possibly delisted; no timezone found
+$KALYANKJIL: possibly delisted; no timezone found
+$KPITTECH: possibly delisted; no timezone found
+$KINGFA: possibly delisted; no timezone found
+$KPIGREEN: possibly delisted; no timezone found
+$KRISHNADEF: possibly delisted; no timezone found
+$KITEX: possibly delisted; no timezone found
+$KEC: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$KIRLOSIND: possibly delisted; no timezone found
+$KALPATARU: possibly delisted; no timezone found
+$KSL: possibly delisted; no timezone found
+$KECL: possibly delisted; no timezone found
+$KNRCON: possibly delisted; no timezone found
+$KMEW: possibly delisted; no timezone found
+$KKCL: possibly delisted; no timezone found
+$KAYNES: possibly delisted; no timezone found
+$KAPSTON: possibly delisted; no timezone found
+$KPIL: possibly delisted; no timezone found
+$KANSAINER: possibly delisted; no timezone found
+$KEI: possibly delisted; no timezone found
+$KERNEX: possibly delisted; no timezone found
+$KRSNAA: possibly delisted; no timezone found
+$KOLTEPATIL: possibly delisted; no timezone found
+$KPRMILL: possibly delisted; no timezone found
+$KOPRAN: possibly delisted; no timezone found
+$KILITCH: possibly delisted; no timezone found
+$KTKBANK: possibly delisted; no timezone found
+$KSCL: possibly delisted; no timezone found
+$KROSS: possibly delisted; no timezone found
+$KMSUGAR: possibly delisted; no timezone found
+$KAMDHENU: possibly delisted; no timezone found
+$KIRLPNU: possibly delisted; no timezone found
+$KIMS: possibly delisted; no timezone found
+$KIOCL: possibly delisted; no timezone found
+$KFINTECH: possibly delisted; no timezone found
+$KRBL: possibly delisted; no timezone found
+$KSB: possibly delisted; no timezone found
+$KRYSTAL: possibly delisted; no timezone found
+
+50 Failed downloads:
+['KARURVYSYA', 'KCP', 'KPEL', 'KIRLOSBROS', 'KIRIINDUS', 'KENNAMET', 'KIRLFER', 'KDDL', 'KOTAKBANK', 'KOVAI', 'KIRLOSENG', 'KRISHANA', 'KALYANKJIL', 'KPITTECH', 'KINGFA', 'KPIGREEN', 'KRISHNADEF', 'KITEX', 'KIRLOSIND', 'KALPATARU', 'KSL', 'KECL', 'KNRCON', 'KMEW', 'KKCL', 'KAYNES', 'KAPSTON', 'KPIL', 'KANSAINER', 'KEI', 'KERNEX', 'KRSNAA', 'KOLTEPATIL', 'KPRMILL', 'KOPRAN', 'KILITCH', 'KTKBANK', 'KSCL', 'KROSS', 'KMSUGAR', 'KAMDHENU', 'KIRLPNU', 'KIMS', 'KIOCL', 'KFINTECH', 'KRBL', 'KSB', 'KRYSTAL']: possibly delisted; no timezone found
+['KRN', 'KEC']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 15/28
+$LUPIN: possibly delisted; no timezone found
+$LTF: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$M&M: possibly delisted; no timezone found
+$LLOYDSENT: possibly delisted; no timezone found
+$MAHSEAMLES: possibly delisted; no timezone found
+$MAHSCOOTER: possibly delisted; no timezone found
+$LIBERTSHOE: possibly delisted; no timezone found
+$LALPATHLAB: possibly delisted; no timezone found
+$LAXMIINDIA: possibly delisted; no timezone found
+$LUMAXTECH: possibly delisted; no timezone found
+$LINDEINDIA: possibly delisted; no timezone found
+$LAXMIDENTL: possibly delisted; no timezone found
+$LAURUSLABS: possibly delisted; no timezone found
+$LMW: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$MANAKCOAT: possibly delisted; no timezone found
+$MANBA: possibly delisted; no timezone found
+$LTTS: possibly delisted; no timezone found
+$M&MFIN: possibly delisted; no timezone found
+$LGEINDIA: possibly delisted; no timezone found
+$LGBBROSLTD: possibly delisted; no timezone found
+$LXCHEM: possibly delisted; no timezone found
+$MANAPPURAM: possibly delisted; no timezone found
+$LICI: possibly delisted; no timezone found
+$MAMATA: possibly delisted; no timezone found
+$LEMONTREE: possibly delisted; no timezone found
+$LENSKART: possibly delisted; no timezone found
+$LATENTVIEW: possibly delisted; no timezone found
+$MAHLIFE: possibly delisted; no timezone found
+$LOTUSDEV: possibly delisted; no timezone found
+$LTFOODS: possibly delisted; no timezone found
+$LANDMARK: possibly delisted; no timezone found
+$LLOYDSENGG: possibly delisted; no timezone found
+$MADRASFERT: possibly delisted; no timezone found
+$MAHLOG: possibly delisted; no timezone found
+$MAHABANK: possibly delisted; no timezone found
+$LUMAXIND: possibly delisted; no timezone found
+$LT: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$MANGLMCEM: possibly delisted; no timezone found
+$LICHSGFIN: possibly delisted; no timezone found
+$LAOPALA: possibly delisted; no timezone found
+$LLOYDSME: possibly delisted; no timezone found
+$LODHA: possibly delisted; no timezone found
+$MANCREDIT: possibly delisted; no timezone found
+$MACPOWER: possibly delisted; no timezone found
+$MAITHANALL: possibly delisted; no timezone found
+$MANALIPETC: possibly delisted; no timezone found
+$LUXIND: possibly delisted; no timezone found
+$MAGADSUGAR: possibly delisted; no timezone found
+$LOKESHMACH: possibly delisted; no timezone found
+
+49 Failed downloads:
+['LUPIN', 'M&M', 'LLOYDSENT', 'MAHSEAMLES', 'MAHSCOOTER', 'LIBERTSHOE', 'LALPATHLAB', 'LAXMIINDIA', 'LUMAXTECH', 'LINDEINDIA', 'LAXMIDENTL', 'LAURUSLABS', 'MANAKCOAT', 'MANBA', 'LTTS', 'M&MFIN', 'LGEINDIA', 'LGBBROSLTD', 'LXCHEM', 'MANAPPURAM', 'LICI', 'MAMATA', 'LEMONTREE', 'LENSKART', 'LATENTVIEW', 'MAHLIFE', 'LOTUSDEV', 'LTFOODS', 'LANDMARK', 'LLOYDSENGG', 'MADRASFERT', 'MAHLOG', 'MAHABANK', 'LUMAXIND', 'MANGLMCEM', 'LICHSGFIN', 'LAOPALA', 'LLOYDSME', 'LODHA', 'MANCREDIT', 'MACPOWER', 'MAITHANALL', 'MANALIPETC', 'LUXIND', 'MAGADSUGAR', 'LOKESHMACH']: possibly delisted; no timezone found
+['LTF', 'LMW', 'LT']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 16/28
+$MOLDTKPAC: possibly delisted; no timezone found
+$MANORAMA: possibly delisted; no timezone found
+$MEDIASSIST: possibly delisted; no timezone found
+$MANINDS: possibly delisted; no timezone found
+$MBAPL: possibly delisted; no timezone found
+$MARKSANS: possibly delisted; no timezone found
+$MMP: possibly delisted; no timezone found
+$MAXHEALTH: possibly delisted; no timezone found
+$MASTEK: possibly delisted; no timezone found
+$MARATHON: possibly delisted; no timezone found
+$MBEL: possibly delisted; no timezone found
+$MAXESTATES: possibly delisted; no timezone found
+$MOL: possibly delisted; no timezone found
+$MARKOLINES: possibly delisted; no timezone found
+$MMFL: possibly delisted; no timezone found
+$MINDACORP: possibly delisted; no timezone found
+$MARICO: possibly delisted; no timezone found
+$MHRIL: possibly delisted; no timezone found
+$MASFIN: possibly delisted; no timezone found
+$MCX: possibly delisted; no timezone found
+$MAZDOCK: possibly delisted; no timezone found
+$MATRIMONY: possibly delisted; no timezone found
+$METROBRAND: possibly delisted; no timezone found
+$MOBIKWIK: possibly delisted; no timezone found
+$MANINFRA: possibly delisted; no timezone found
+$MAYURUNIQ: possibly delisted; no timezone found
+$MIDHANI: possibly delisted; no timezone found
+$MANOMAY: possibly delisted; no timezone found
+$MCLOUD: possibly delisted; no timezone found
+$MFSL: possibly delisted; no timezone found
+$MICEL: possibly delisted; no timezone found
+$MAPMYINDIA: possibly delisted; no timezone found
+$MONARCH: possibly delisted; no timezone found
+$METROPOLIS: possibly delisted; no timezone found
+$MANKIND: possibly delisted; no timezone found
+$MGL: possibly delisted; no timezone found
+$MASTERTR: possibly delisted; no timezone found
+$MOIL: possibly delisted; no timezone found
+$MEDANTA: possibly delisted; no timezone found
+$MAZDA: possibly delisted; no timezone found
+$MARINE: possibly delisted; no timezone found
+$MENONBE: possibly delisted; no timezone found
+$MODIS: possibly delisted; no timezone found
+$MARUTI: possibly delisted; no timezone found
+$MCLEODRUSS: possibly delisted; no timezone found
+$MANYAVAR: possibly delisted; no timezone found
+$MONTECARLO: possibly delisted; no timezone found
+$MEDPLUS: possibly delisted; no timezone found
+
+48 Failed downloads:
+['MOLDTKPAC', 'MANORAMA', 'MEDIASSIST', 'MANINDS', 'MBAPL', 'MARKSANS', 'MMP', 'MAXHEALTH', 'MASTEK', 'MARATHON', 'MBEL', 'MAXESTATES', 'MOL', 'MARKOLINES', 'MMFL', 'MINDACORP', 'MARICO', 'MHRIL', 'MASFIN', 'MCX', 'MAZDOCK', 'MATRIMONY', 'METROBRAND', 'MOBIKWIK', 'MANINFRA', 'MAYURUNIQ', 'MIDHANI', 'MANOMAY', 'MCLOUD', 'MFSL', 'MICEL', 'MAPMYINDIA', 'MONARCH', 'METROPOLIS', 'MANKIND', 'MGL', 'MASTERTR', 'MOIL', 'MEDANTA', 'MAZDA', 'MARINE', 'MENONBE', 'MODIS', 'MARUTI', 'MCLEODRUSS', 'MANYAVAR', 'MONTECARLO', 'MEDPLUS']: possibly delisted; no timezone found
+Stock prices: batch 17/28
+$MWL: possibly delisted; no timezone found
+$MSUMI: possibly delisted; no timezone found
+$NCC: possibly delisted; no timezone found
+$NEOGEN: possibly delisted; no timezone found
+$NETWORK18: possibly delisted; no timezone found
+$NIBE: possibly delisted; no timezone found
+$MRPL: possibly delisted; no timezone found
+$NGLFINE: possibly delisted; no timezone found
+$NESCO: possibly delisted; no timezone found
+$MTARTECH: possibly delisted; no timezone found
+$NAZARA: possibly delisted; no timezone found
+$MUTHOOTMF: possibly delisted; no timezone found
+$NBCC: possibly delisted; no timezone found
+$NCLIND: possibly delisted; no timezone found
+$NFL: possibly delisted; no timezone found
+$NAVA: possibly delisted; no timezone found
+$NACLIND: possibly delisted; no timezone found
+$MTNL: possibly delisted; no timezone found
+$MRF: possibly delisted; no timezone found
+$NAVINFLUOR: possibly delisted; no timezone found
+$MUTHOOTFIN: possibly delisted; no timezone found
+$NAUKRI: possibly delisted; no timezone found
+$MOTILALOFS: possibly delisted; no timezone found
+$MPSLTD: possibly delisted; no timezone found
+$NATIONALUM: possibly delisted; no timezone found
+$NDRAUTO: possibly delisted; no timezone found
+$NETWEB: possibly delisted; no timezone found
+$NAHARSPING: possibly delisted; no timezone found
+$MOTHERSON: possibly delisted; no timezone found
+$MSTCLTD: possibly delisted; no timezone found
+$MOSCHIP: possibly delisted; no timezone found
+$NH: possibly delisted; no timezone found
+$NEWGEN: possibly delisted; no timezone found
+$MUFIN: possibly delisted; no timezone found
+$NAM-INDIA: possibly delisted; no timezone found
+$NATCOPHARM: possibly delisted; no timezone found
+$NEULANDLAB: possibly delisted; no timezone found
+$NECCLTD: possibly delisted; no timezone found
+$MPHASIS: possibly delisted; no timezone found
+$MUKANDLTD: possibly delisted; no timezone found
+$NESTLEIND: possibly delisted; no timezone found
+$NELCAST: possibly delisted; no timezone found
+$NHPC: possibly delisted; no timezone found
+$NELCO: possibly delisted; no timezone found
+$NIACL: possibly delisted; no timezone found
+$MSPL: possibly delisted; no timezone found
+$NAVNETEDUL: possibly delisted; no timezone found
+$MVGJL: possibly delisted; no timezone found
+$MUNJALAU: possibly delisted; no timezone found
+$NAVKARCORP: possibly delisted; no timezone found
+
+50 Failed downloads:
+['MWL', 'MSUMI', 'NCC', 'NEOGEN', 'NETWORK18', 'NIBE', 'MRPL', 'NGLFINE', 'NESCO', 'MTARTECH', 'NAZARA', 'MUTHOOTMF', 'NBCC', 'NCLIND', 'NFL', 'NAVA', 'NACLIND', 'MTNL', 'MRF', 'NAVINFLUOR', 'MUTHOOTFIN', 'NAUKRI', 'MOTILALOFS', 'MPSLTD', 'NATIONALUM', 'NDRAUTO', 'NETWEB', 'NAHARSPING', 'MOTHERSON', 'MSTCLTD', 'MOSCHIP', 'NH', 'NEWGEN', 'MUFIN', 'NAM-INDIA', 'NATCOPHARM', 'NEULANDLAB', 'NECCLTD', 'MPHASIS', 'MUKANDLTD', 'NESTLEIND', 'NELCAST', 'NHPC', 'NELCO', 'NIACL', 'MSPL', 'NAVNETEDUL', 'MVGJL', 'MUNJALAU', 'NAVKARCORP']: possibly delisted; no timezone found
+Stock prices: batch 18/28
+$NILKAMAL: possibly delisted; no timezone found
+$PACEDIGITK: possibly delisted; no timezone found
+$NOCIL: possibly delisted; no timezone found
+$ONESOURCE: possibly delisted; no timezone found
+$NIITMTS: possibly delisted; no timezone found
+$NIVABUPA: possibly delisted; no timezone found
+$NYKAA: possibly delisted; no timezone found
+$NITINSPIN: possibly delisted; no timezone found
+$OIL: possibly delisted; no timezone found
+$NLCINDIA: possibly delisted; no timezone found
+$OPTIEMUS: possibly delisted; no timezone found
+$ORCHPHARMA: possibly delisted; no timezone found
+$ORKLAINDIA: possibly delisted; no timezone found
+$OLAELEC: possibly delisted; no timezone found
+$ORISSAMINE: possibly delisted; no timezone found
+$NUVAMA: possibly delisted; no timezone found
+$NINSYS: possibly delisted; no timezone found
+$OMAXE: possibly delisted; no timezone found
+$NTPCGREEN: possibly delisted; no timezone found
+$PANACEABIO: possibly delisted; no timezone found
+$ORIENTELEC: possibly delisted; no timezone found
+$PAGEIND: possibly delisted; no timezone found
+$OCCLLTD: possibly delisted; no timezone found
+$NRAIL: possibly delisted; no timezone found
+$OSWALPUMPS: possibly delisted; no timezone found
+$NSLNISP: possibly delisted; no timezone found
+$ORIENTTECH: possibly delisted; no timezone found
+$PAISALO: possibly delisted; no timezone found
+$NRBBEARING: possibly delisted; no timezone found
+$OMAXAUTO: possibly delisted; no timezone found
+$OAL: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$NTPC: possibly delisted; no timezone found
+$OFSS: possibly delisted; no timezone found
+$NUVOCO: possibly delisted; no timezone found
+$OBEROIRLTY: possibly delisted; no timezone found
+$NITCO: possibly delisted; no timezone found
+$NIITLTD: possibly delisted; no timezone found
+$OLECTRA: possibly delisted; no timezone found
+$NPST: possibly delisted; no timezone found
+$ORIENTCEM: possibly delisted; no timezone found
+$ORICONENT: possibly delisted; no timezone found
+$NSIL: possibly delisted; no timezone found
+$NRL: possibly delisted; no timezone found
+$ONGC: possibly delisted; no timezone found
+$ORIENTHOT: possibly delisted; no timezone found
+$ONEPOINT: possibly delisted; no timezone found
+$ORIENTBELL: possibly delisted; no timezone found
+$NORTHARC: possibly delisted; no timezone found
+$ONIDA: possibly delisted; no timezone found
+$NMDC: possibly delisted; no timezone found
+
+50 Failed downloads:
+['NILKAMAL', 'PACEDIGITK', 'NOCIL', 'ONESOURCE', 'NIITMTS', 'NIVABUPA', 'NYKAA', 'NITINSPIN', 'OIL', 'NLCINDIA', 'OPTIEMUS', 'ORCHPHARMA', 'ORKLAINDIA', 'OLAELEC', 'ORISSAMINE', 'NUVAMA', 'NINSYS', 'OMAXE', 'NTPCGREEN', 'PANACEABIO', 'ORIENTELEC', 'PAGEIND', 'OCCLLTD', 'NRAIL', 'OSWALPUMPS', 'NSLNISP', 'ORIENTTECH', 'PAISALO', 'NRBBEARING', 'OMAXAUTO', 'NTPC', 'OFSS', 'NUVOCO', 'OBEROIRLTY', 'NITCO', 'NIITLTD', 'OLECTRA', 'NPST', 'ORIENTCEM', 'ORICONENT', 'NSIL', 'NRL', 'ONGC', 'ORIENTHOT', 'ONEPOINT', 'ORIENTBELL', 'NORTHARC', 'ONIDA', 'NMDC']: possibly delisted; no timezone found
+['OAL']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 19/28
+$PIIND: possibly delisted; no timezone found
+$PICCADIL: possibly delisted; no timezone found
+$PARKHOTELS: possibly delisted; no timezone found
+$POLICYBZR: possibly delisted; no timezone found
+$PNBGILTS: possibly delisted; no timezone found
+$PCJEWELLER: possibly delisted; no timezone found
+$PARAS: possibly delisted; no timezone found
+$PGEL: possibly delisted; no timezone found
+$POLYPLEX: possibly delisted; no timezone found
+$PCBL: possibly delisted; no timezone found
+$PASHUPATI: possibly delisted; no timezone found
+$PERSISTENT: possibly delisted; no timezone found
+$PGHL: possibly delisted; no timezone found
+$PDMJEPAPER: possibly delisted; no timezone found
+$PIDILITIND: possibly delisted; no timezone found
+$PENIND: possibly delisted; no timezone found
+$PGHH: possibly delisted; no timezone found
+$POWERMECH: possibly delisted; no timezone found
+$POONAWALLA: possibly delisted; no timezone found
+$PHOENIXLTD: possibly delisted; no timezone found
+$PATELRMART: possibly delisted; no timezone found
+$PETRONET: possibly delisted; no timezone found
+$PGIL: possibly delisted; no timezone found
+$PINELABS: possibly delisted; no timezone found
+$PATANJALI: possibly delisted; no timezone found
+$PDSL: possibly delisted; no timezone found
+$PANAMAPET: possibly delisted; no timezone found
+$PARADEEP: possibly delisted; no timezone found
+$PNBHOUSING: possibly delisted; no timezone found
+$PLATIND: possibly delisted; no timezone found
+$PNCINFRA: possibly delisted; no timezone found
+$POLYCAB: possibly delisted; no timezone found
+$PARAGMILK: possibly delisted; no timezone found
+$POKARNA: possibly delisted; no timezone found
+$PNB: possibly delisted; no timezone found
+$PFC: possibly delisted; no timezone found
+$PNGJL: possibly delisted; no timezone found
+$PIRAMALFIN: possibly delisted; no timezone found
+$POWERINDIA: possibly delisted; no timezone found
+$PILANIINVS: possibly delisted; no timezone found
+$POLYMED: possibly delisted; no timezone found
+$POWERGRID: possibly delisted; no timezone found
+$PFIZER: possibly delisted; no timezone found
+$PFOCUS: possibly delisted; no timezone found
+$PAYTM: possibly delisted; no timezone found
+$PITTIENG: possibly delisted; no timezone found
+$PARACABLES: possibly delisted; no timezone found
+$PATELENG: possibly delisted; no timezone found
+$POCL: possibly delisted; no timezone found
+$PIXTRANS: possibly delisted; no timezone found
+
+50 Failed downloads:
+['PIIND', 'PICCADIL', 'PARKHOTELS', 'POLICYBZR', 'PNBGILTS', 'PCJEWELLER', 'PARAS', 'PGEL', 'POLYPLEX', 'PCBL', 'PASHUPATI', 'PERSISTENT', 'PGHL', 'PDMJEPAPER', 'PIDILITIND', 'PENIND', 'PGHH', 'POWERMECH', 'POONAWALLA', 'PHOENIXLTD', 'PATELRMART', 'PETRONET', 'PGIL', 'PINELABS', 'PATANJALI', 'PDSL', 'PANAMAPET', 'PARADEEP', 'PNBHOUSING', 'PLATIND', 'PNCINFRA', 'POLYCAB', 'PARAGMILK', 'POKARNA', 'PNB', 'PFC', 'PNGJL', 'PIRAMALFIN', 'POWERINDIA', 'PILANIINVS', 'POLYMED', 'POWERGRID', 'PFIZER', 'PFOCUS', 'PAYTM', 'PITTIENG', 'PARACABLES', 'PATELENG', 'POCL', 'PIXTRANS']: possibly delisted; no timezone found
+Stock prices: batch 20/28
+$RAJOOENG: possibly delisted; no timezone found
+$RAMCOIND: possibly delisted; no timezone found
+$RAMCOCEM: possibly delisted; no timezone found
+$QUICKHEAL: possibly delisted; no timezone found
+$RATNAMANI: possibly delisted; no timezone found
+$RAYMONDLSL: possibly delisted; no timezone found
+$PURVA: possibly delisted; no timezone found
+$PRSMJOHNSN: possibly delisted; no timezone found
+$RAYMOND: possibly delisted; no timezone found
+$PREMEXPLN: possibly delisted; no timezone found
+$QPOWER: possibly delisted; no timezone found
+$PRUDENT: possibly delisted; no timezone found
+$PRAKASH: possibly delisted; no timezone found
+$PRIVISCL: possibly delisted; no timezone found
+$PRIMESECU: possibly delisted; no timezone found
+$RALLIS: possibly delisted; no timezone found
+$PRICOLLTD: possibly delisted; no timezone found
+$PVRINOX: possibly delisted; no timezone found
+$PRABHA: possibly delisted; no timezone found
+$PRECAM: possibly delisted; no timezone found
+$PRECWIRE: possibly delisted; no timezone found
+$RAMCOSYS: possibly delisted; no timezone found
+$PREMIERENE: possibly delisted; no timezone found
+$PWL: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$RAJRATAN: possibly delisted; no timezone found
+$RAYMONDREL: possibly delisted; no timezone found
+$PRINCEPIPE: possibly delisted; no timezone found
+$RATEGAIN: possibly delisted; no timezone found
+$PSB: possibly delisted; no timezone found
+$RADICO: possibly delisted; no timezone found
+$PROTEAN: possibly delisted; no timezone found
+$RAILTEL: possibly delisted; no timezone found
+$PRESTIGE: possibly delisted; no timezone found
+$PSPPROJECT: possibly delisted; no timezone found
+$RATNAVEER: possibly delisted; no timezone found
+$PPLPHARMA: possibly delisted; no timezone found
+$QUESS: possibly delisted; no timezone found
+$QUADFUTURE: possibly delisted; no timezone found
+$PVP: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$RAMKY: possibly delisted; no timezone found
+$RACLGEAR: possibly delisted; no timezone found
+$PTCIL: possibly delisted; no timezone found
+$PRAJIND: possibly delisted; no timezone found
+$PROSTARM: possibly delisted; no timezone found
+$RAINBOW: possibly delisted; no timezone found
+$RANEHOLDIN: possibly delisted; no timezone found
+$RAMRAT: possibly delisted; no timezone found
+
+47 Failed downloads:
+['RAJOOENG', 'RAMCOIND', 'RAMCOCEM', 'QUICKHEAL', 'RATNAMANI', 'RAYMONDLSL', 'PURVA', 'PRSMJOHNSN', 'RAYMOND', 'PREMEXPLN', 'QPOWER', 'PRUDENT', 'PRAKASH', 'PRIVISCL', 'PRIMESECU', 'RALLIS', 'PRICOLLTD', 'PVRINOX', 'PRABHA', 'PRECAM', 'PRECWIRE', 'RAMCOSYS', 'PREMIERENE', 'RAJRATAN', 'RAYMONDREL', 'PRINCEPIPE', 'RATEGAIN', 'PSB', 'RADICO', 'PROTEAN', 'RAILTEL', 'PRESTIGE', 'PSPPROJECT', 'RATNAVEER', 'PPLPHARMA', 'QUESS', 'QUADFUTURE', 'RAMKY', 'RACLGEAR', 'PTCIL', 'PRAJIND', 'PROSTARM', 'RAINBOW', 'RANEHOLDIN', 'RAMRAT']: possibly delisted; no timezone found
+['PWL', 'PVP']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 21/28
+$SAILIFE: possibly delisted; no timezone found
+$SAKSOFT: possibly delisted; no timezone found
+$RELAXO: possibly delisted; no timezone found
+$RPGLIFE: possibly delisted; no timezone found
+$RCF: possibly delisted; no timezone found
+$RELIANCE: possibly delisted; no timezone found
+$RUSTOMJEE: possibly delisted; no timezone found
+$REDINGTON: possibly delisted; no timezone found
+$SAFARI: possibly delisted; no timezone found
+$RECLTD: possibly delisted; no timezone found
+$SAKAR: possibly delisted; no timezone found
+$RUBICON: possibly delisted; no timezone found
+$RIIL: possibly delisted; no timezone found
+$ROTO: possibly delisted; no timezone found
+$RRKABEL: possibly delisted; no timezone found
+$REPCOHOME: possibly delisted; no timezone found
+$RENUKA: possibly delisted; no timezone found
+$ROSSARI: possibly delisted; no timezone found
+$REFEX: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$RGL: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$RKFORGE: possibly delisted; no timezone found
+$SAMBHV: possibly delisted; no timezone found
+$SAATVIKGL: possibly delisted; no timezone found
+$RUPA: possibly delisted; no timezone found
+$RISHABH: possibly delisted; no timezone found
+$RPOWER: possibly delisted; no timezone found
+$RSYSTEMS: possibly delisted; no timezone found
+$RPTECH: possibly delisted; no timezone found
+$ROUTE: possibly delisted; no timezone found
+$RPSGVENT: possibly delisted; no timezone found
+$RICOAUTO: possibly delisted; no timezone found
+$RSWM: possibly delisted; no timezone found
+$RELIGARE: possibly delisted; no timezone found
+$SALSTEEL: possibly delisted; no timezone found
+$RPEL: possibly delisted; no timezone found
+$ROLEXRINGS: possibly delisted; no timezone found
+$RHIM: possibly delisted; no timezone found
+$SAGILITY: possibly delisted; no timezone found
+$ROSSTECH: possibly delisted; no timezone found
+$RTNPOWER: possibly delisted; no timezone found
+$RBLBANK: possibly delisted; no timezone found
+$RESPONIND: possibly delisted; no timezone found
+$SALZERELEC: possibly delisted; no timezone found
+$RITES: possibly delisted; no timezone found
+$REDTAPE: possibly delisted; no timezone found
+$RTNINDIA: possibly delisted; no timezone found
+$REGAAL: possibly delisted; no timezone found
+
+47 Failed downloads:
+['SAILIFE', 'SAKSOFT', 'RELAXO', 'RPGLIFE', 'RCF', 'RELIANCE', 'RUSTOMJEE', 'REDINGTON', 'SAFARI', 'RECLTD', 'SAKAR', 'RUBICON', 'RIIL', 'ROTO', 'RRKABEL', 'REPCOHOME', 'RENUKA', 'ROSSARI', 'RKFORGE', 'SAMBHV', 'SAATVIKGL', 'RUPA', 'RISHABH', 'RPOWER', 'RSYSTEMS', 'RPTECH', 'ROUTE', 'RPSGVENT', 'RICOAUTO', 'RSWM', 'RELIGARE', 'SALSTEEL', 'RPEL', 'ROLEXRINGS', 'RHIM', 'SAGILITY', 'ROSSTECH', 'RTNPOWER', 'RBLBANK', 'RESPONIND', 'SALZERELEC', 'RITES', 'REDTAPE', 'RTNINDIA', 'REGAAL']: possibly delisted; no timezone found
+['REFEX', 'RGL']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 22/28
+$SHAREINDIA: possibly delisted; no timezone found
+$SBFC: possibly delisted; no timezone found
+$SANDUMA: possibly delisted; no timezone found
+$SCPL: possibly delisted; no timezone found
+$SBCL: possibly delisted; no timezone found
+$SHK: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$SHALBY: possibly delisted; no timezone found
+$SETL: possibly delisted; no timezone found
+$SHILPAMED: possibly delisted; no timezone found
+$SENCO: possibly delisted; no timezone found
+$SANSERA: possibly delisted; no timezone found
+$SARDAEN: possibly delisted; no timezone found
+$SAMMAANCAP: possibly delisted; no timezone found
+$SGFIN: possibly delisted; no timezone found
+$SAREGAMA: possibly delisted; no timezone found
+$SHARDACROP: possibly delisted; no timezone found
+$SANSTAR: possibly delisted; no timezone found
+$SHIVALIK: possibly delisted; no timezone found
+$SHAILY: possibly delisted; no timezone found
+$SBILIFE: possibly delisted; no timezone found
+$SHANTIGOLD: possibly delisted; no timezone found
+$SEAMECLTD: possibly delisted; no timezone found
+$SCODATUBES: possibly delisted; no timezone found
+$SAPPHIRE: possibly delisted; no timezone found
+$SGMART: possibly delisted; no timezone found
+$SCHNEIDER: possibly delisted; no timezone found
+$SANGHVIMOV: possibly delisted; no timezone found
+$SATIN: possibly delisted; no timezone found
+$SBIN: possibly delisted; no timezone found
+$SDBL: possibly delisted; no timezone found
+$SHILCTECH: possibly delisted; no timezone found
+$SEJALLTD: possibly delisted; no timezone found
+$SANGAMIND: possibly delisted; no timezone found
+$SHAKTIPUMP: possibly delisted; no timezone found
+$SANOFI: possibly delisted; no timezone found
+$SANOFICONR: possibly delisted; no timezone found
+$SASKEN: possibly delisted; no timezone found
+$SBICARD: possibly delisted; no timezone found
+$SENORES: possibly delisted; no timezone found
+$SERVOTECH: possibly delisted; no timezone found
+$SCHAEFFLER: possibly delisted; no timezone found
+$SHALPAINTS: possibly delisted; no timezone found
+$SANATHAN: possibly delisted; no timezone found
+$SANDHAR: possibly delisted; no timezone found
+$SHARDAMOTR: possibly delisted; no timezone found
+$SHIVAUM: possibly delisted; no timezone found
+$SAMHI: possibly delisted; no timezone found
+
+47 Failed downloads:
+['SHAREINDIA', 'SBFC', 'SANDUMA', 'SCPL', 'SBCL', 'SHALBY', 'SETL', 'SHILPAMED', 'SENCO', 'SANSERA', 'SARDAEN', 'SAMMAANCAP', 'SGFIN', 'SAREGAMA', 'SHARDACROP', 'SANSTAR', 'SHIVALIK', 'SHAILY', 'SBILIFE', 'SHANTIGOLD', 'SEAMECLTD', 'SCODATUBES', 'SAPPHIRE', 'SGMART', 'SCHNEIDER', 'SANGHVIMOV', 'SATIN', 'SBIN', 'SDBL', 'SHILCTECH', 'SEJALLTD', 'SANGAMIND', 'SHAKTIPUMP', 'SANOFI', 'SANOFICONR', 'SASKEN', 'SBICARD', 'SENORES', 'SERVOTECH', 'SCHAEFFLER', 'SHALPAINTS', 'SANATHAN', 'SANDHAR', 'SHARDAMOTR', 'SHIVAUM', 'SAMHI']: possibly delisted; no timezone found
+['SHK']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 23/28
+$SKMEGGPROD: possibly delisted; no timezone found
+$SIS: possibly delisted; no timezone found
+$SMCGLOBAL: possibly delisted; no timezone found
+$SIRCA: possibly delisted; no timezone found
+$SOUTHWEST: possibly delisted; no timezone found
+$SRF: possibly delisted; no timezone found
+$SOLARWORLD: possibly delisted; no timezone found
+$SONACOMS: possibly delisted; no timezone found
+$SPECTRUM: possibly delisted; no timezone found
+$SKIPPER: possibly delisted; no timezone found
+$SHYAMMETL: possibly delisted; no timezone found
+$SIEMENS: possibly delisted; no timezone found
+$SOUTHBANK: possibly delisted; no timezone found
+$SHREECEM: possibly delisted; no timezone found
+$SOLARA: possibly delisted; no timezone found
+$SHRIPISTON: possibly delisted; no timezone found
+$SHOPERSTOP: possibly delisted; no timezone found
+$SPIC: possibly delisted; no timezone found
+$SOBHA: possibly delisted; no timezone found
+$SOMANYCERA: possibly delisted; no timezone found
+$SHREEPUSHK: possibly delisted; no timezone found
+$SIYSIL: possibly delisted; no timezone found
+$SHRIRAMFIN: possibly delisted; no timezone found
+$SIGMAADV: possibly delisted; no timezone found
+$SHRINGARMS: possibly delisted; no timezone found
+$SJS: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$SPARC: possibly delisted; no timezone found
+$SOTL: possibly delisted; no timezone found
+$SMARTWORKS: possibly delisted; no timezone found
+$SHREEJISPG: possibly delisted; no timezone found
+$SIGNATURE: possibly delisted; no timezone found
+$SIMPLEXINF: possibly delisted; no timezone found
+$SPORTKING: possibly delisted; no timezone found
+$SRM: possibly delisted; no timezone found
+$SHRIRAMPPS: possibly delisted; no timezone found
+$SKYGOLD: possibly delisted; no timezone found
+$SJVN: possibly delisted; no timezone found
+$SPMLINFRA: possibly delisted; no timezone found
+$SKFINDIA: possibly delisted; no timezone found
+$SOLEX: possibly delisted; no timezone found
+$SIGACHI: possibly delisted; no timezone found
+$SRHHYPOLTD: possibly delisted; no timezone found
+$SMSPHARMA: possibly delisted; no timezone found
+$SMLMAH: possibly delisted; no timezone found
+$SOLARINDS: possibly delisted; no timezone found
+$SONATSOFTW: possibly delisted; no timezone found
+$SILVERTUC: possibly delisted; no timezone found
+$SPANDANA: possibly delisted; no timezone found
+$SPLPETRO: possibly delisted; no timezone found
+
+49 Failed downloads:
+['SKMEGGPROD', 'SIS', 'SMCGLOBAL', 'SIRCA', 'SOUTHWEST', 'SRF', 'SOLARWORLD', 'SONACOMS', 'SPECTRUM', 'SKIPPER', 'SHYAMMETL', 'SIEMENS', 'SOUTHBANK', 'SHREECEM', 'SOLARA', 'SHRIPISTON', 'SHOPERSTOP', 'SPIC', 'SOBHA', 'SOMANYCERA', 'SHREEPUSHK', 'SIYSIL', 'SHRIRAMFIN', 'SIGMAADV', 'SHRINGARMS', 'SPARC', 'SOTL', 'SMARTWORKS', 'SHREEJISPG', 'SIGNATURE', 'SIMPLEXINF', 'SPORTKING', 'SRM', 'SHRIRAMPPS', 'SKYGOLD', 'SJVN', 'SPMLINFRA', 'SKFINDIA', 'SOLEX', 'SIGACHI', 'SRHHYPOLTD', 'SMSPHARMA', 'SMLMAH', 'SOLARINDS', 'SONATSOFTW', 'SILVERTUC', 'SPANDANA', 'SPLPETRO']: possibly delisted; no timezone found
+['SJS']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 24/28
+$SUDARSCHEM: possibly delisted; no timezone found
+$SYRMA: possibly delisted; no timezone found
+$SYMPHONY: possibly delisted; no timezone found
+$STOVEKRAFT: possibly delisted; no timezone found
+$SUPRIYA: possibly delisted; no timezone found
+$SURYAROSNI: possibly delisted; no timezone found
+$STLNETWORK: possibly delisted; no timezone found
+$STALLION: possibly delisted; no timezone found
+$SUKHJITS: possibly delisted; no timezone found
+$STANLEY: possibly delisted; no timezone found
+$TALBROAUTO: possibly delisted; no timezone found
+$TANLA: possibly delisted; no timezone found
+$SURAKSHA: possibly delisted; no timezone found
+$SUNTECK: possibly delisted; no timezone found
+$SUPRAJIT: possibly delisted; no timezone found
+$SUNTV: possibly delisted; no timezone found
+$STAR: possibly delisted; no timezone found
+$SUNDARMFIN: possibly delisted; no timezone found
+$SUBROS: possibly delisted; no timezone found
+$SUVEN: possibly delisted; no timezone found
+$SYNCOMF: possibly delisted; no timezone found
+$STARCEMENT: possibly delisted; no timezone found
+$TARC: possibly delisted; no timezone found
+$STLTECH: possibly delisted; no timezone found
+$STARHEALTH: possibly delisted; no timezone found
+$STYLAMIND: possibly delisted; no timezone found
+$SULA: possibly delisted; no timezone found
+$STEELCAS: possibly delisted; no timezone found
+$SUZLON: possibly delisted; no timezone found
+$STYRENIX: possibly delisted; no timezone found
+$SUBEXLTD: possibly delisted; no timezone found
+$SSWL: possibly delisted; no timezone found
+$SUNFLAG: possibly delisted; no timezone found
+$SWARAJ: possibly delisted; no timezone found
+$TARIL: possibly delisted; no timezone found
+$STUDDS: possibly delisted; no timezone found
+$SWARAJENG: possibly delisted; no timezone found
+$SWANCORP: possibly delisted; no timezone found
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+$TAJGVK: possibly delisted; no timezone found
+$SURYODAY: possibly delisted; no timezone found
+$SWSOLAR: possibly delisted; no timezone found
+$SUMICHEM: possibly delisted; no timezone found
+$STYLEBAAZA: possibly delisted; no timezone found
+$SUPREMEIND: possibly delisted; no timezone found
+$SUNDRMFAST: possibly delisted; no timezone found
+$SUNPHARMA: possibly delisted; no timezone found
+$SWIGGY: possibly delisted; no timezone found
+$SYNGENE: possibly delisted; no timezone found
+$SURAJEST: possibly delisted; no timezone found
+
+49 Failed downloads:
+['SUDARSCHEM', 'SYRMA', 'SYMPHONY', 'STOVEKRAFT', 'SUPRIYA', 'SURYAROSNI', 'STLNETWORK', 'STALLION', 'SUKHJITS', 'STANLEY', 'TALBROAUTO', 'TANLA', 'SURAKSHA', 'SUNTECK', 'SUPRAJIT', 'SUNTV', 'STAR', 'SUNDARMFIN', 'SUBROS', 'SUVEN', 'SYNCOMF', 'STARCEMENT', 'TARC', 'STLTECH', 'STARHEALTH', 'STYLAMIND', 'SULA', 'STEELCAS', 'SUZLON', 'STYRENIX', 'SUBEXLTD', 'SSWL', 'SUNFLAG', 'SWARAJ', 'TARIL', 'STUDDS', 'SWARAJENG', 'SWANCORP', 'TAJGVK', 'SURYODAY', 'SWSOLAR', 'SUMICHEM', 'STYLEBAAZA', 'SUPREMEIND', 'SUNDRMFAST', 'SUNPHARMA', 'SWIGGY', 'SYNGENE', 'SURAJEST']: possibly delisted; no timezone found
+Stock prices: batch 25/28
+$TFCILTD: possibly delisted; no timezone found
+$TATACOMM: possibly delisted; no timezone found
+$THEJO: possibly delisted; no timezone found
+$TEMBO: possibly delisted; no timezone found
+$THANGAMAYL: possibly delisted; no timezone found
+$TBOTEK: possibly delisted; no timezone found
+$TCPLPACK: possibly delisted; no timezone found
+$TEAMLEASE: possibly delisted; no timezone found
+$TITAN: possibly delisted; no timezone found
+$TIPSFILMS: possibly delisted; no timezone found
+$TIRUPATIFL: possibly delisted; no timezone found
+$THOMASCOTT: possibly delisted; no timezone found
+$TINNARUBR: possibly delisted; no timezone found
+$TASTYBITE: possibly delisted; no timezone found
+$TECHM: possibly delisted; no timezone found
+$TEXINFRA: possibly delisted; no timezone found
+$TATAPOWER: possibly delisted; no timezone found
+$TDPOWERSYS: possibly delisted; no timezone found
+$TATAELXSI: possibly delisted; no timezone found
+$TATVA: possibly delisted; no timezone found
+$THYROCARE: possibly delisted; no timezone found
+$TATACONSUM: possibly delisted; no timezone found
+$TEJASNET: possibly delisted; no timezone found
+$TATAINVEST: possibly delisted; no timezone found
+$TIINDIA: possibly delisted; no timezone found
+$TEGA: possibly delisted; no timezone found
+$TCIEXP: possibly delisted; no timezone found
+$TI: possibly delisted; no timezone found
+$TIRUMALCHM: possibly delisted; no timezone found
+$TIMKEN: possibly delisted; no timezone found
+$TENNIND: possibly delisted; no timezone found
+$TATASTEEL: possibly delisted; no timezone found
+$TATACHEM: possibly delisted; no timezone found
+$TCS: possibly delisted; no timezone found
+$TIMETECHNO: possibly delisted; no timezone found
+$TITAGARH: possibly delisted; no timezone found
+$TECHNOE: possibly delisted; no timezone found
+$TEXRAIL: possibly delisted; no timezone found
+$TARSONS: possibly delisted; no timezone found
+$THERMAX: possibly delisted; no timezone found
+$THOMASCOOK: possibly delisted; no timezone found
+$TIPSMUSIC: possibly delisted; no timezone found
+$TATACAP: possibly delisted; no timezone found
+$TIIL: possibly delisted; no timezone found
+$TATATECH: possibly delisted; no timezone found
+$THELEELA: possibly delisted; no timezone found
+
+46 Failed downloads:
+['TFCILTD', 'TATACOMM', 'THEJO', 'TEMBO', 'THANGAMAYL', 'TBOTEK', 'TCPLPACK', 'TEAMLEASE', 'TITAN', 'TIPSFILMS', 'TIRUPATIFL', 'THOMASCOTT', 'TINNARUBR', 'TASTYBITE', 'TECHM', 'TEXINFRA', 'TATAPOWER', 'TDPOWERSYS', 'TATAELXSI', 'TATVA', 'THYROCARE', 'TATACONSUM', 'TEJASNET', 'TATAINVEST', 'TIINDIA', 'TEGA', 'TCIEXP', 'TI', 'TIRUMALCHM', 'TIMKEN', 'TENNIND', 'TATASTEEL', 'TATACHEM', 'TCS', 'TIMETECHNO', 'TITAGARH', 'TECHNOE', 'TEXRAIL', 'TARSONS', 'THERMAX', 'THOMASCOOK', 'TIPSMUSIC', 'TATACAP', 'TIIL', 'TATATECH', 'THELEELA']: possibly delisted; no timezone found
+Stock prices: batch 26/28
+$TRAVELFOOD: possibly delisted; no timezone found
+$ULTRACEMCO: possibly delisted; no timezone found
+$VASCONEQ: possibly delisted; no timezone found
+$UNIONBANK: possibly delisted; no timezone found
+$TVSELECT: possibly delisted; no timezone found
+$V2RETAIL: possibly delisted; no timezone found
+$TORNTPHARM: possibly delisted; no timezone found
+$TVSHLTD: possibly delisted; no timezone found
+$UNICHEMLAB: possibly delisted; no timezone found
+$TVSSRICHAK: possibly delisted; no timezone found
+$UNITEDPOLY: possibly delisted; no timezone found
+$TRITURBINE: possibly delisted; no timezone found
+$TTKPRESTIG: possibly delisted; no timezone found
+$URBANCO: possibly delisted; no timezone found
+$TRIDENT: possibly delisted; no timezone found
+$VALIANTORG: possibly delisted; no timezone found
+$UNOMINDA: possibly delisted; no timezone found
+$UJJIVANSFB: possibly delisted; no timezone found
+$TRENT: possibly delisted; no timezone found
+$TORNTPOWER: possibly delisted; no timezone found
+$UNIVCABLES: possibly delisted; no timezone found
+$UDS: possibly delisted; no timezone found
+$TVSMOTOR: possibly delisted; no timezone found
+$TTKHLTCARE: possibly delisted; no timezone found
+$TTML: possibly delisted; no timezone found
+$VADILALIND: possibly delisted; no timezone found
+$UCOBANK: possibly delisted; no timezone found
+$UNIPARTS: possibly delisted; no timezone found
+$VAIBHAVGBL: possibly delisted; no timezone found
+$TMPV: possibly delisted; no timezone found
+$TVSSCS: possibly delisted; no timezone found
+$USHAMART: possibly delisted; no timezone found
+$UFLEX: possibly delisted; no timezone found
+$UTTAMSUGAR: possibly delisted; no timezone found
+$TPLPLASTEH: possibly delisted; no timezone found
+$UTIAMC: possibly delisted; no timezone found
+$TNPL: possibly delisted; no timezone found
+$UGROCAP: possibly delisted; no timezone found
+$UTLSOLAR: possibly delisted; no timezone found
+$TNPETRO: possibly delisted; no timezone found
+$VARROC: possibly delisted; no timezone found
+$UNITDSPR: possibly delisted; no timezone found
+$TRUALT: possibly delisted; no timezone found
+$TSFINV: possibly delisted; no timezone found
+$UBL: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$TRANSRAILL: possibly delisted; no timezone found
+$UPL: possibly delisted; no timezone found
+$TRIVENI: possibly delisted; no timezone found
+$UNIMECH: possibly delisted; no timezone found
+$UNIECOM: possibly delisted; no timezone found
+
+50 Failed downloads:
+['TRAVELFOOD', 'ULTRACEMCO', 'VASCONEQ', 'UNIONBANK', 'TVSELECT', 'V2RETAIL', 'TORNTPHARM', 'TVSHLTD', 'UNICHEMLAB', 'TVSSRICHAK', 'UNITEDPOLY', 'TRITURBINE', 'TTKPRESTIG', 'URBANCO', 'TRIDENT', 'VALIANTORG', 'UNOMINDA', 'UJJIVANSFB', 'TRENT', 'TORNTPOWER', 'UNIVCABLES', 'UDS', 'TVSMOTOR', 'TTKHLTCARE', 'TTML', 'VADILALIND', 'UCOBANK', 'UNIPARTS', 'VAIBHAVGBL', 'TMPV', 'TVSSCS', 'USHAMART', 'UFLEX', 'UTTAMSUGAR', 'TPLPLASTEH', 'UTIAMC', 'TNPL', 'UGROCAP', 'UTLSOLAR', 'TNPETRO', 'VARROC', 'UNITDSPR', 'TRUALT', 'TSFINV', 'TRANSRAILL', 'UPL', 'TRIVENI', 'UNIMECH', 'UNIECOM']: possibly delisted; no timezone found
+['UBL']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 27/28
+$VRLLOG: possibly delisted; no timezone found
+$VSSL: possibly delisted; no timezone found
+$WINDMACHIN: possibly delisted; no timezone found
+$WESTLIFE: possibly delisted; no timezone found
+$VIMTALABS: possibly delisted; no timezone found
+$WENDT: possibly delisted; no timezone found
+$WCIL: possibly delisted; no timezone found
+$VERTOZ: possibly delisted; no timezone found
+$WEWORK: possibly delisted; no timezone found
+$VIYASH: possibly delisted; no timezone found
+$WHIRLPOOL: possibly delisted; no timezone found
+$VSTIND: possibly delisted; no timezone found
+$VOLTAMP: possibly delisted; no timezone found
+$WELSPUNLIV: possibly delisted; no timezone found
+$WHEELS: possibly delisted; no timezone found
+$WEL: possibly delisted; no timezone found
+$WINDLAS: possibly delisted; no timezone found
+$VSTTILLERS: possibly delisted; no timezone found
+$WEBELSOLAR: possibly delisted; no timezone found
+$VIPIND: possibly delisted; no timezone found
+$WIPRO: possibly delisted; no timezone found
+$VINDHYATEL: possibly delisted; no timezone found
+$VEDL: possibly delisted; no timezone found
+$WABAG: possibly delisted; no timezone found
+$VBL: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+$WANBURY: possibly delisted; no timezone found
+$VIKRAN: possibly delisted; no timezone found
+$WAAREEENER: possibly delisted; no timezone found
+$VENKEYS: possibly delisted; no timezone found
+$VIJAYA: possibly delisted; no timezone found
+$VESUVIUS: possibly delisted; no timezone found
+$VMART: possibly delisted; no timezone found
+$WAAREEINDO: possibly delisted; no timezone found
+$VTL: possibly delisted; no timezone found
+$WELCORP: possibly delisted; no timezone found
+$WELENT: possibly delisted; no timezone found
+$VMM: possibly delisted; no timezone found
+$WALCHANNAG: possibly delisted; no timezone found
+$VINATIORGA: possibly delisted; no timezone found
+$WAAREERTL: possibly delisted; no timezone found
+$VINCOFE: possibly delisted; no timezone found
+$VIKRAMSOLR: possibly delisted; no timezone found
+$VENUSPIPES: possibly delisted; no timezone found
+$VIVIANA: possibly delisted; no timezone found
+$VOLTAS: possibly delisted; no timezone found
+$VISHNU: possibly delisted; no timezone found
+$VENUSREM: possibly delisted; no timezone found
+$VGUARD: possibly delisted; no timezone found
+
+48 Failed downloads:
+['VRLLOG', 'VSSL', 'WINDMACHIN', 'WESTLIFE', 'VIMTALABS', 'WENDT', 'WCIL', 'VERTOZ', 'WEWORK', 'VIYASH', 'WHIRLPOOL', 'VSTIND', 'VOLTAMP', 'WELSPUNLIV', 'WHEELS', 'WEL', 'WINDLAS', 'VSTTILLERS', 'WEBELSOLAR', 'VIPIND', 'WIPRO', 'VINDHYATEL', 'VEDL', 'WABAG', 'WANBURY', 'VIKRAN', 'WAAREEENER', 'VENKEYS', 'VIJAYA', 'VESUVIUS', 'VMART', 'WAAREEINDO', 'VTL', 'WELCORP', 'WELENT', 'VMM', 'WALCHANNAG', 'VINATIORGA', 'WAAREERTL', 'VINCOFE', 'VIKRAMSOLR', 'VENUSPIPES', 'VIVIANA', 'VOLTAS', 'VISHNU', 'VENUSREM', 'VGUARD']: possibly delisted; no timezone found
+['VBL']: possibly delisted; no price data found  (1d 2026-11-30 -> 2026-12-14)
+Stock prices: batch 28/28
+$WOCKPHARMA: possibly delisted; no timezone found
+$ZIMLAB: possibly delisted; no timezone found
+$ZYDUSWELL: possibly delisted; no timezone found
+$ZYDUSLIFE: possibly delisted; no timezone found
+$YUKEN: possibly delisted; no timezone found
+$YATHARTH: possibly delisted; no timezone found
+$ZOTA: possibly delisted; no timezone found
+$ZENSARTECH: possibly delisted; no timezone found
+$ZEEL: possibly delisted; no timezone found
+$ZFCVINDIA: possibly delisted; no timezone found
+$ZAGGLE: possibly delisted; no timezone found
+$YATRA: possibly delisted; no timezone found
+$WONDERLA: possibly delisted; no timezone found
+$WSTCSTPAPR: possibly delisted; no timezone found
+$YESBANK: possibly delisted; no timezone found
+$ZENTEC: possibly delisted; no timezone found
+$YASHO: possibly delisted; no timezone found
+$XPROINDIA: possibly delisted; no timezone found
+
+18 Failed downloads:
+['WOCKPHARMA', 'ZIMLAB', 'ZYDUSWELL', 'ZYDUSLIFE', 'YUKEN', 'YATHARTH', 'ZOTA', 'ZENSARTECH', 'ZEEL', 'ZFCVINDIA', 'ZAGGLE', 'YATRA', 'WONDERLA', 'WSTCSTPAPR', 'YESBANK', 'ZENTEC', 'YASHO', 'XPROINDIA']: possibly delisted; no timezone found
+Reloading revised histories: 1–7/7
+Wrote /Users/krunal/Documents/ChatGPT/RRG/src/data/stage2Stocks.json (1362 stocks, counts={'Stage 1': 220, 'Stage 2': 474, 'Stage 3': 136, 'Stage 4': 532}, asOf=2026-12-14)

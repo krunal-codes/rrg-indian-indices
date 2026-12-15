@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-11T13:53:20.104169Z",
+  "status": "source_reviewed_candidate_only",
+  "source": {
+    "bytes": 5664368,
+    "document_kind": "annual-results",
+    "final_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+    "http_status": 200,
+    "id": "polycab-annual",
+    "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+    "period_end": "2026-03-31",
+    "retrieved_at": "2026-12-10T16:59:59.949276+00:00",
+    "sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+    "status": "original_pdf_preserved",
+    "symbol": "POLYCAB",
+    "url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf"
+  },
+  "targets": [
+    {
+      "observation": {
+        "observation_key": "3512ede6bf796ba86a305965271baf1470acc4730046fc9648bd361bdc2090a3",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "1ffc584cf95956b97a5ac051b33442ac1fabb6b2c36dc3f11d9a0698adfa3fd8",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"current_liabilities\",\"pdf_page_1_based\":10,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"79,652.44\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"polycab-annual\",\"source_sha256\":\"20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167\",\"source_url\":\"https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"7965.244\"}"
+      },
+      "original_sources": [
+        "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "8d6ecb47ed3e88afde3b3133a0e8753b925288c2b01dfc513409871f93b7c4b4",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "26e51677ebce41c093cb41b2de2982ba1b01fb7e2bcdd651b9fab506331c9acd",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_attributable_to_parent\",\"pdf_page_1_based\":8,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"26,720.33\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"polycab-annual\",\"source_sha256\":\"20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167\",\"source_url\":\"https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"2672.033\"}"
+      },
+      "original_sources": [
+        "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "486a30629cdb322e529755f7d603a71a8b8b6c2021d63a6a88a1ac4472f6432c",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "6a93f2be04bce74d43be53445cd9c8e366fba76a616600f6c693f860b9afa2f2",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"noncurrent_liabilities\",\"pdf_page_1_based\":10,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"3,841.77\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"polycab-annual\",\"source_sha256\":\"20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167\",\"source_url\":\"https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"384.177\"}"
+      },
+      "original_sources": [
+        "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "bccdfebbf5043c4650091953dc20e94bfb568bf652a83da2ca3734d6c900dd93",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "d8da6c45a8310604a0167eede18e13245d2abc594025693fc37be8c2375f8ec2",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"total_equity_including_nci\",\"pdf_page_1_based\":10,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"1,21,267.69\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"polycab-annual\",\"source_sha256\":\"20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167\",\"source_url\":\"https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"12126.769\"}"
+      },
+      "original_sources": [
+        "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "af11ee0e1c3fc1424f3117a181eec112da3c9edbbeeba819b15e3d34dc78a0e7",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "e0b17275fc93fcf0bab2060f9c3a85fe909d8168f877d41d6efa7906998f9e7c",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax_including_nci\",\"pdf_page_1_based\":8,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"27,084.27\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"polycab-annual\",\"source_sha256\":\"20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167\",\"source_url\":\"https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"2708.427\"}"
+      },
+      "original_sources": [
+        "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "3bc71d854c3bb1dacbacd23e2df0208cb19400c43d5e6a540ac9a08e2eac34e9",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "e2a6753fd09c4d0b945cf68a6b5b5cc712a223eafad7d1aff6378142a95ed1e5",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"net_operating_cash_flow\",\"pdf_page_1_based\":11,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"38,106.67\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"polycab-annual\",\"source_sha256\":\"20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167\",\"source_url\":\"https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"3810.667\"}"
+      },
+      "original_sources": [
+        "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "e446266cd20d0b08744bc9607c7339eb1e167ea27437432aa0534543a5d1650f",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "fcc6be2551ea674660d13a1da892b2cc22a0a488a8e764d687089254b1c2f2f8",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":8,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"2,88,837.92\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"polycab-annual\",\"source_sha256\":\"20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167\",\"source_url\":\"https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"28883.792\"}"
+      },
+      "original_sources": [
+        "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "8d9054eefadb356529b627d81fd76bc598bc5cde306719fece6ba52b42fdca2a",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "feaa88fae887c79417945a8ea910fbfb76744903f29843e37368387254852bc2",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"total_assets\",\"pdf_page_1_based\":10,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"2,04,761.90\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"polycab-annual\",\"source_sha256\":\"20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167\",\"source_url\":\"https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"20476.190\"}"
+      },
+      "original_sources": [
+        "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549"
+      ]
+    }
+  ],
+  "visual_renders": [
+    {
+      "pdf_page_1_based": 4,
+      "sha256": "4a5681f272dcc2566f735935281464987579cb3befa331b0154643363e022fae",
+      "bytes": 1318030,
+      "local_path": "data/dvmg/raw/4a5681f272dcc2566f735935281464987579cb3befa331b0154643363e022fae.png"
+    },
+    {
+      "pdf_page_1_based": 8,
+      "sha256": "4f6ed8544a2f475b007787baadb48ffc19a487fc93915b28eb1b63b8ff9567ee",
+      "bytes": 1882277,
+      "local_path": "data/dvmg/raw/4f6ed8544a2f475b007787baadb48ffc19a487fc93915b28eb1b63b8ff9567ee.png"
+    },
+    {
+      "pdf_page_1_based": 9,
+      "sha256": "c48d926259a9e2865e606cbc50123a75fa51e6c8a57685fb26927276bfed4e43",
+      "bytes": 1409927,
+      "local_path": "data/dvmg/raw/c48d926259a9e2865e606cbc50123a75fa51e6c8a57685fb26927276bfed4e43.png"
+    },
+    {
+      "pdf_page_1_based": 10,
+      "sha256": "897243f418a0b406f2b4a7358a9481beb9d18c5bcd702282269b85a7266a3c2e",
+      "bytes": 1541060,
+      "local_path": "data/dvmg/raw/897243f418a0b406f2b4a7358a9481beb9d18c5bcd702282269b85a7266a3c2e.png"
+    },
+    {
+      "pdf_page_1_based": 11,
+      "sha256": "9af4ad5f7d9230972b6add36f34d1221920ba0e29af97f7526bd4d9ae67b5b2e",
+      "bytes": 1819184,
+      "local_path": "data/dvmg/raw/9af4ad5f7d9230972b6add36f34d1221920ba0e29af97f7526bd4d9ae67b5b2e.png"
+    },
+    {
+      "pdf_page_1_based": 12,
+      "sha256": "8b749d46bbc0564687e76790dfbfbc73684dce2b25e2744d1ea8d44caf3e27fe",
+      "bytes": 1513594,
+      "local_path": "data/dvmg/raw/8b749d46bbc0564687e76790dfbfbc73684dce2b25e2744d1ea8d44caf3e27fe.png"
+    }
+  ],
+  "definition_reviewed": false,
+  "original_publication_certified": false
+}

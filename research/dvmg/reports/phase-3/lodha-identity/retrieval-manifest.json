@@ -1,0 +1,71 @@
+{
+  "scope": "Two exact primary name-change documents and four daily boundary files",
+  "attempts": [
+    {
+      "id": "exchange-name-change",
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML68976.pdf",
+      "retrieved_at": "2026-12-11T07:28:40.635479+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/circulars/CML68976.pdf",
+      "sha256": "38ae7f7daa7f0b1cc81a86f2e68e16d0612ba3531660aafd82754e694de1ae85",
+      "bytes": 161386,
+      "local_path": "data/dvmg/raw/38ae7f7daa7f0b1cc81a86f2e68e16d0612ba3531660aafd82754e694de1ae85.pdf"
+    },
+    {
+      "id": "issuer-name-change",
+      "url": "https://nsearchives.nseindia.com/corporate/LODHA_16062025180300_Lodha_Change_of_name_to_LDL_16062025.pdf",
+      "retrieved_at": "2026-12-11T07:28:40.780679+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/corporate/LODHA_16062025180300_Lodha_Change_of_name_to_LDL_16062025.pdf",
+      "sha256": "cc57bb30271a8031396942ef8d6985cdf39f167dc43ddd69ecda5e812b7d1ba1",
+      "bytes": 245976,
+      "local_path": "data/dvmg/raw/cc57bb30271a8031396942ef8d6985cdf39f167dc43ddd69ecda5e812b7d1ba1.pdf"
+    },
+    {
+      "id": "20250613",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250613_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T07:28:40.961089+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250613_F_0000.csv.zip",
+      "sha256": "381fc9d384cf646bc892367cde51dc33ce3f3865bdcd65376476dd049e71053a",
+      "bytes": 168603,
+      "local_path": "data/dvmg/raw/381fc9d384cf646bc892367cde51dc33ce3f3865bdcd65376476dd049e71053a.zip"
+    },
+    {
+      "id": "20250616",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250616_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T07:28:41.068819+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250616_F_0000.csv.zip",
+      "sha256": "cea6ea73f3a7c61cf1f5ec6656c9fca54a43451a7acac2afbf164f21a752c66e",
+      "bytes": 171313,
+      "local_path": "data/dvmg/raw/cea6ea73f3a7c61cf1f5ec6656c9fca54a43451a7acac2afbf164f21a752c66e.zip"
+    },
+    {
+      "id": "20250710",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250710_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T07:28:41.170843+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250710_F_0000.csv.zip",
+      "sha256": "d33f3a30466ba5700a9ca3ff6dd0619885553a125754886a95c10d48d99673ba",
+      "bytes": 170173,
+      "local_path": "data/dvmg/raw/d33f3a30466ba5700a9ca3ff6dd0619885553a125754886a95c10d48d99673ba.zip"
+    },
+    {
+      "id": "20250711",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250711_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T07:28:41.280487+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250711_F_0000.csv.zip",
+      "sha256": "26e6924aeaaca52abf259b8bb9c30047e6e8bda81162be82d195e5697a7ba3cd",
+      "bytes": 170226,
+      "local_path": "data/dvmg/raw/26e6924aeaaca52abf259b8bb9c30047e6e8bda81162be82d195e5697a7ba3cd.zip"
+    }
+  ]
+}

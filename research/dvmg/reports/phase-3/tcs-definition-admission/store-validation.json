@@ -1,0 +1,31 @@
+{
+  "prior_rows_retained": true,
+  "all_financial_observations_unchanged": true,
+  "new_definition_events": 5,
+  "definition_claims_hidden_before_admission": true,
+  "pre_definition_cutoff": "2026-12-11T08:53:05.828744+00:00",
+  "financial_cells_before_and_after": 21,
+  "supported_current_period_definitions": 5,
+  "legacy_stored_definitions_unrecorded": 5,
+  "original_vintage_view_empty": true,
+  "historical_uniformity_certified": false,
+  "checked_at": "2026-12-11T08:53:27.096351Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 40,
+      "evidence_issue": 5,
+      "financial": 188,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 148,
+    "artifacts": 123,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "98674c11352c38679a2518393b7ccec976b3882ef4e08e82ae33dafc7164598d"
+  },
+  "rebuild_and_replay": "passed"
+}

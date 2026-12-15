@@ -5,6 +5,6 @@ export function stockLinks(rawSymbol: string) {
   const tradingSymbol = symbol.replace(/[&-]/g, '_');
   return {
     tradingView: `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(`${exchange}:${tradingSymbol}`)}`,
-    screener: `https://www.screener.in/company/${encodeURIComponent(symbol)}/#chart`,
+    screener: `https://www.screener.in/company/${encodeURIComponent(symbol)}/consolidated/#chart`,
   };
 }

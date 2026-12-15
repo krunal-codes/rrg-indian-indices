@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-11T14:08:02.208358Z",
+  "status": "source_reviewed_candidate_only",
+  "sources": [
+    {
+      "local_path": "data/dvmg/raw/c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918.pdf",
+      "sha256": "c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918",
+      "bytes": 1729716,
+      "url": "https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf",
+      "symbol": "SUZLON"
+    },
+    {
+      "local_path": "data/dvmg/raw/41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c.pdf",
+      "sha256": "41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c",
+      "bytes": 1571114,
+      "url": "https://www.suzlon.com/uploads/Results_3bfbe8a4ce.pdf?v=2026-10-29T11%3A52%3A01.144Z",
+      "symbol": "SUZLON"
+    }
+  ],
+  "framework_sources": {
+    "annual": {
+      "news_id": "d6e1ebca-2800-4fb0-9de2-c8ad8b26a434",
+      "type": "board_meeting",
+      "type_label": "Board meetings",
+      "filing_type": "board",
+      "filing_type_label": "Board and shareholders",
+      "title": "Outcome of the Board Meeting dated 25th May 2026",
+      "title_source": "headline",
+      "category": "Board Meeting",
+      "sub_category": "Outcome of Board Meeting",
+      "published_at": "2026-05-25T15:06:57+05:30",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e129188f-dafb-49e9-a073-acc0f0e5e226.pdf",
+      "source": "bse",
+      "critical": false,
+      "issuer": "suzlon",
+      "sha256": "690874fde6826e6d65137928e004181974c4fee83835ced3a2d47ce78ac2e4bb",
+      "bytes": 10939918,
+      "local_path": "data/dvmg/raw/690874fde6826e6d65137928e004181974c4fee83835ced3a2d47ce78ac2e4bb.pdf",
+      "retrieved_at": "2026-12-11T14:00:57.703815+00:00",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e129188f-dafb-49e9-a073-acc0f0e5e226.pdf"
+    },
+    "q2": {
+      "news_id": "be8ecbce-4275-4d50-9035-9bf900701ce4",
+      "type": "board_meeting",
+      "type_label": "Board meetings",
+      "filing_type": "board",
+      "filing_type_label": "Board and shareholders",
+      "title": "Outcome of the Board Meeting dated 29th October 2026",
+      "title_source": "headline",
+      "category": "Board Meeting",
+      "sub_category": "Outcome of Board Meeting",
+      "published_at": "2026-10-29T15:54:48+05:30",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4f4aa25d-7a9e-42d3-99c2-6defc0b12e65.pdf",
+      "source": "bse",
+      "extraction_id": "be8ecbce-4275-4d50-9035-9bf900701ce4",
+      "critical": false,
+      "issuer": "suzlon",
+      "sha256": "84cab91dbca0bb0869e9458c38482a41b1b821bc2cb05e812d35d48db1596b60",
+      "bytes": 6565115,
+      "local_path": "data/dvmg/raw/84cab91dbca0bb0869e9458c38482a41b1b821bc2cb05e812d35d48db1596b60.pdf",
+      "retrieved_at": "2026-12-11T14:00:54.634134+00:00",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4f4aa25d-7a9e-42d3-99c2-6defc0b12e65.pdf"
+    }
+  },
+  "targets": [
+    {
+      "observation": {
+        "observation_key": "1a14d0fff4e9d43910b4ce4c13e8615ae0e5983489f05f7e23e684f1e28ec179",
+        "kind": "financial",
+        "entity_ref": "pilot:SUZLON",
+        "security_key": null,
+        "natural_key": "a41b4a431fca0a91cf3810e1a5afd1836162f6b46964943e1a1bf7b8bbde62b7",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":1,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"16,679.11\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"suzlon-annual\",\"source_sha256\":\"c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918\",\"source_url\":\"https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"SUZLON\",\"value_inr_crore\":\"16679.11\"}"
+      },
+      "original_sources": [
+        "7e13ab4fe4641734918e1b4d4b84ae7ebf054e8338cc97d2f35f7e395362fc7f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "4edc56a3556962fa64aaa62473b6b5ff2c71ccbe05d22a7513fd3b426960eab0",
+        "kind": "financial",
+        "entity_ref": "pilot:SUZLON",
+        "security_key": null,
+        "natural_key": "576ef683d16bd995adfe5ecd08a428b67a7f2dc4d72599e1df5a308a6b85acf7",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":1,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"3,163.39\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"suzlon-annual\",\"source_sha256\":\"c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918\",\"source_url\":\"https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"SUZLON\",\"value_inr_crore\":\"3163.39\"}"
+      },
+      "original_sources": [
+        "7e13ab4fe4641734918e1b4d4b84ae7ebf054e8338cc97d2f35f7e395362fc7f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "563a6d4fc97206c8e95d7d434a78bc28813e2a856cb7b9bb51b4e3d99275d72e",
+        "kind": "financial",
+        "entity_ref": "pilot:SUZLON",
+        "security_key": null,
+        "natural_key": "d6dbe155f56601e7281c27b70602f96eab66729c372ad75ab3ff4a22d76e2889",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"net_operating_cash_flow\",\"pdf_page_1_based\":6,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"1,202.06\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"suzlon-annual\",\"source_sha256\":\"c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918\",\"source_url\":\"https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"SUZLON\",\"value_inr_crore\":\"1202.06\"}"
+      },
+      "original_sources": [
+        "7e13ab4fe4641734918e1b4d4b84ae7ebf054e8338cc97d2f35f7e395362fc7f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "6551ccd793db9fdf3d46a0b82b72ed1388f59b46657b344ae1b8ef3f17ebd462",
+        "kind": "financial",
+        "entity_ref": "pilot:SUZLON",
+        "security_key": null,
+        "natural_key": "09742c6d716b9db2f84d95151414ad95f0d1ee3d7d32578fbebbf7a187c0de3f",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":1,\"period_end\":\"2026-09-30\",\"period_start\":\"2026-07-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"4,869.05\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"suzlon-q2\",\"source_sha256\":\"41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c\",\"source_url\":\"https://www.suzlon.com/uploads/Results_3bfbe8a4ce.pdf?v=2026-10-29T11%3A52%3A01.144Z\",\"statement_basis\":\"consolidated\",\"symbol\":\"SUZLON\",\"value_inr_crore\":\"4869.05\"}"
+      },
+      "original_sources": [
+        "4153deee9822360dd96639dedb2c0fa956d582f8d9d4a8500f8c0be79e836c4d"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "dd70e6ea6d290716a86da82a7e2b750d2ff3950f5f03ac014dd816efcc4f161d",
+        "kind": "financial",
+        "entity_ref": "pilot:SUZLON",
+        "security_key": null,
+        "natural_key": "40dc7715880c762fdf69980b4a6b02aa2e89d13ab2ab4e4a56a76d2605c00e8e",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":1,\"period_end\":\"2026-09-30\",\"period_start\":\"2026-07-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"394.15\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"suzlon-q2\",\"source_sha256\":\"41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c\",\"source_url\":\"https://www.suzlon.com/uploads/Results_3bfbe8a4ce.pdf?v=2026-10-29T11%3A52%3A01.144Z\",\"statement_basis\":\"consolidated\",\"symbol\":\"SUZLON\",\"value_inr_crore\":\"394.15\"}"
+      },
+      "original_sources": [
+        "4153deee9822360dd96639dedb2c0fa956d582f8d9d4a8500f8c0be79e836c4d"
+      ]
+    }
+  ],
+  "visual_renders": [
+    {
+      "local_path": "research/dvmg/reports/phase-3/suzlon-metadata-review/annual-1.png",
+      "sha256": "a009060c83f8b9f03b4d6746f8a2f0a1a907d975a16341e13596cf004ed90b06",
+      "bytes": 1168814,
+      "pdf_page_1_based": 1,
+      "source_sha256": "c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/suzlon-metadata-review/annual-4.png",
+      "sha256": "2a95d6a6df277c76377f99ef6f6e67039ac2d0834324a9d4a3a24cdf20ceb512",
+      "bytes": 1375651,
+      "pdf_page_1_based": 4,
+      "source_sha256": "c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/suzlon-metadata-review/annual-6.png",
+      "sha256": "e43b04bc8c18484595f7dedaf197cf4f420a40b6e06dede65dcdf9a3e2b56bb9",
+      "bytes": 1538716,
+      "pdf_page_1_based": 6,
+      "source_sha256": "c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/suzlon-metadata-review/q2-1.png",
+      "sha256": "49a842656ce46b5411e0dfd2056fd848148d4c5eb1de2a2e7415f12c7e2ad739",
+      "bytes": 1208461,
+      "pdf_page_1_based": 1,
+      "source_sha256": "41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/suzlon-metadata-review/q2-4.png",
+      "sha256": "fbee5e6daeec3de2d70e95f5b0f758438676ece98ab4b831e1518ed5b34668b8",
+      "bytes": 1169995,
+      "pdf_page_1_based": 4,
+      "source_sha256": "41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/suzlon-metadata-review/annual-auditor.png",
+      "sha256": "19330e63e461a683dd9e0320fee8e0e4df8b1da2e0ac82f00a38d39fa93bb507",
+      "bytes": 2382655,
+      "pdf_page_1_based": 13,
+      "source_sha256": "690874fde6826e6d65137928e004181974c4fee83835ced3a2d47ce78ac2e4bb"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/suzlon-metadata-review/q2-auditor.png",
+      "sha256": "bfd7ba137be895f1835261f13c73baba5110608b0564496586c4a69ca500a1f7",
+      "bytes": 1399325,
+      "pdf_page_1_based": 18,
+      "source_sha256": "84cab91dbca0bb0869e9458c38482a41b1b821bc2cb05e812d35d48db1596b60"
+    }
+  ]
+}

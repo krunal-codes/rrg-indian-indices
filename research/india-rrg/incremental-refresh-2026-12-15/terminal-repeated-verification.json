@@ -1,0 +1,9 @@
+{
+  "step": "terminal-repeated",
+  "asOfDate": "15th Dec 2026",
+  "warnings": [
+    "India Private Non-Financial Credit Growth: stale (observed 2026-04-01; target 2026-12-14).",
+    "India CPI All Items (OECD/FRED): stale (observed 2025-03-01; target 2026-12-14)."
+  ],
+  "error": null
+}

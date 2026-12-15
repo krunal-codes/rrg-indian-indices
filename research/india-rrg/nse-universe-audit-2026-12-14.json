@@ -1,0 +1,2305 @@
+{
+  "asOf": "2026-12-15",
+  "universe": 3273,
+  "admitted": 3273,
+  "pending": [],
+  "coverage": {
+    "sector": {
+      "catalogCount": 22,
+      "mappedStocks": 3273,
+      "totalStocks": 3273,
+      "unmappedStocks": 0,
+      "priceCoveredStocks": 2965,
+      "singleStockGroups": 0,
+      "groupsAwaitingHistory": 1,
+      "representedGroups": 22,
+      "weeklyReady": 21
+    },
+    "industry": {
+      "catalogCount": 59,
+      "mappedStocks": 3273,
+      "totalStocks": 3273,
+      "unmappedStocks": 0,
+      "priceCoveredStocks": 2965,
+      "singleStockGroups": 0,
+      "groupsAwaitingHistory": 4,
+      "representedGroups": 58,
+      "weeklyReady": 54
+    },
+    "basic": {
+      "catalogCount": 197,
+      "mappedStocks": 3273,
+      "totalStocks": 3273,
+      "unmappedStocks": 0,
+      "priceCoveredStocks": 2965,
+      "singleStockGroups": 12,
+      "groupsAwaitingHistory": 29,
+      "representedGroups": 188,
+      "weeklyReady": 147
+    }
+  },
+  "checks": [
+    {
+      "level": "sector",
+      "code": "IN0201",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0201",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0702",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0702",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0701",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0701",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0202",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0202",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0206",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0206",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0401",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0401",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0501",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0501",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0104",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0601",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0601",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0801",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0801",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0204",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0301",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0301",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN1101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN1101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0205",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0205",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0901",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN1001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN1001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0203",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN0203",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "code": "IN1102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070201",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070201",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070202",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070202",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010203",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010203",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN090104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN030104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020201",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020201",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040107",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040107",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070203",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070203",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN090101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020402",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020402",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010301",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010301",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050105",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN030101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN030101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN060102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN060103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN060103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040106",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040106",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN080103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN080103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN080102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN080102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN080101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN080101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070204",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070204",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070205",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN070205",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN050104",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020601",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020601",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020401",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010305",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010305",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010304",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010304",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN030102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN030102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010204",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010204",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020602",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN110201",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010401",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN010401",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040105",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN040105",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN030103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN030103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN060101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN060101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN110101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN110101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020403",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020403",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020501",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020501",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020603",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020603",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN100102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN100102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN100101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020301",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN020301",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN090103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN090103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "code": "IN090102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020101002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205016",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205016",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020401001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070201001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070201001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090103001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010302001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010302001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205014",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090104005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010203001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010203001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201019",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201019",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070202002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205017",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205017",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN080101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN080103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN080103001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070202003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090104002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070202004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020402002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020402002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090104004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040107001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040107001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020603003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020602002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020603004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020602001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205018",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205018",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010301001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020402001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050105001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201017",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201017",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201018",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020301001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020301001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050104001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050104001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205013",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201020",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201020",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN060103003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN060103003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN060103002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN060103002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070203001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070203001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101006",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN060103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020601001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020601001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201007",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201007",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040106001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040106001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN080102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN080102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010304001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010304001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070204008",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070204008",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN110101005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN110101005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020603005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020603005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010301004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010301004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205015",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205015",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010401003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030101003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050104002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050104002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030103002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030103002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040104006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040104006",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020402003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN060102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101007",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050101007",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030102002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030102004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030102003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040101004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050102003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040102002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103007",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010204001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010204001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020602004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070203002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040104003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205012",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN100101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020301002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020301002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040104004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040104004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205008",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205008",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201015",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201015",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010401001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010401001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040105001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040105001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010102002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101006",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN060101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN060101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020603002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201011",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201011",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205009",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201012",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020201012",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090103002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN110101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN110101003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN110101004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN110101004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020401004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020401004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020403001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020403001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050102002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020501003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020501002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN030103001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020501001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020501001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020601002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020601002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090103004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090103004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090102004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070205011",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090102005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090102005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020603001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020603001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010301003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040106004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040106004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN050103006",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN040101002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020402004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020402004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN100101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN100101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN100102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN100102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN100101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020601005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020601005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070202001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN070202001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090104001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020102007",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020102007",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010101008",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010305001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010305002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN010305002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020301003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020301003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN090102006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020102006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN110201002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN110201001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "code": "IN020601004",
+      "timeframe": "weekly",
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,4025 @@
+{
+  "as_of": "2026-12-12",
+  "active_model": "current-0.7",
+  "scope": "Saved sources only; no new provider calls or analytics changes",
+  "counts": {
+    "lenders": 59,
+    "banks": 26,
+    "nbfcs": 33,
+    "at_least_four_screener_year_labels": 59,
+    "all_three_NII_overlap_within_one_cr": 20,
+    "all_three_PAT_overlap_within_one_cr": 31,
+    "all_three_NII_and_PAT_overlap_within_one_cr": 5,
+    "production_extension_ready": 0
+  },
+  "comparison_policy": "One INR crore diagnostic tolerance for rounded secondary-source rows; agreement is not definition, duration or attribution certification",
+  "next_evidence": "Obtain four comparable annual issuer NII/PAT observations from a single defined perimeter, with merger/restatement checks, or independently reconcile all endpoints; no weight/gate changes",
+  "lenders": [
+    {
+      "symbol": "AADHARHFC",
+      "isin": "INE883F01010",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 2319.0,
+          "reported_nii_cr": 1879.51,
+          "nii_difference_cr": 439.49,
+          "candidate_net_profit_cr": 1096.0,
+          "reported_group_pat_cr": 1095.88,
+          "group_pat_difference_cr": 0.11999999999989086,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 1935.0,
+          "reported_nii_cr": 1545.22,
+          "nii_difference_cr": 389.78,
+          "candidate_net_profit_cr": 912.0,
+          "reported_group_pat_cr": 911.83,
+          "group_pat_difference_cr": 0.16999999999995907,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 1600.0,
+          "reported_nii_cr": 1282.64,
+          "nii_difference_cr": 317.3599999999999,
+          "candidate_net_profit_cr": 750.0,
+          "reported_group_pat_cr": 749.64,
+          "group_pat_difference_cr": 0.36000000000001364,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "AAVAS",
+      "isin": "INE216P01012",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": false,
+      "saved_screener_year_labels": [
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 1190.0,
+          "reported_nii_cr": 906.2897,
+          "nii_difference_cr": 283.71029999999996,
+          "candidate_net_profit_cr": 491.0,
+          "reported_group_pat_cr": 490.6942,
+          "group_pat_difference_cr": 0.30579999999997654,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "AIIL",
+      "isin": "INE206F01022",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022 (S)",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 2415.0,
+          "reported_nii_cr": 353.15,
+          "nii_difference_cr": 2061.85,
+          "candidate_net_profit_cr": 1929.0,
+          "reported_group_pat_cr": 1929.35,
+          "group_pat_difference_cr": -0.34999999999990905,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 4528.0,
+          "reported_nii_cr": 344.02,
+          "nii_difference_cr": 4183.98,
+          "candidate_net_profit_cr": 4241.0,
+          "reported_group_pat_cr": 4241.4,
+          "group_pat_difference_cr": -0.3999999999996362,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 2516.0,
+          "reported_nii_cr": 447.32,
+          "nii_difference_cr": 2068.68,
+          "candidate_net_profit_cr": 4285.0,
+          "reported_group_pat_cr": 4284.83,
+          "group_pat_difference_cr": 0.17000000000007276,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "APTUS",
+      "isin": "INE852O01025",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 1542.0,
+          "reported_nii_cr": 1295.3561,
+          "nii_difference_cr": 246.64390000000003,
+          "candidate_net_profit_cr": 943.0,
+          "reported_group_pat_cr": 942.9439,
+          "group_pat_difference_cr": 0.056100000000014916,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 1208.0,
+          "reported_nii_cr": 1129.0692,
+          "nii_difference_cr": 78.93080000000009,
+          "candidate_net_profit_cr": 751.0,
+          "reported_group_pat_cr": 751.2461,
+          "group_pat_difference_cr": -0.2460999999999558,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 976.0,
+          "reported_nii_cr": 932.0023,
+          "nii_difference_cr": 43.99770000000001,
+          "candidate_net_profit_cr": 612.0,
+          "reported_group_pat_cr": 611.8956,
+          "group_pat_difference_cr": 0.10440000000005512,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "AUBANK",
+      "isin": "INE949L01017",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": false,
+      "saved_screener_year_labels": [
+        "Mar 2014",
+        "Mar 2015",
+        "Mar 2016",
+        "Mar 2017"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "AXISBANK",
+      "isin": "INE238A01034",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 58463,
+          "reported_nii_cr": 58463.25,
+          "nii_difference_cr": -0.25,
+          "candidate_net_profit_cr": 26548,
+          "reported_group_pat_cr": 26493.82,
+          "group_pat_difference_cr": 54.18000000000029,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 56338,
+          "reported_nii_cr": 56337.78,
+          "nii_difference_cr": 0.22000000000116415,
+          "candidate_net_profit_cr": 28191,
+          "reported_group_pat_cr": 28111.74,
+          "group_pat_difference_cr": 79.2599999999984,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 51368,
+          "reported_nii_cr": 51368.31,
+          "nii_difference_cr": -0.3099999999976717,
+          "candidate_net_profit_cr": 26492,
+          "reported_group_pat_cr": 26423.54,
+          "group_pat_difference_cr": 68.45999999999913,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "BAJAJHFL",
+      "isin": "INE377Y01014",
+      "model": "nbfc",
+      "saved_screener_scope": "standalone",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 4389.0,
+          "reported_nii_cr": 3752.22,
+          "nii_difference_cr": 636.7800000000002,
+          "candidate_net_profit_cr": 2560.0,
+          "reported_group_pat_cr": 2560.34,
+          "group_pat_difference_cr": -0.3400000000001455,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 3573.0,
+          "reported_nii_cr": 3006.89,
+          "nii_difference_cr": 566.1100000000001,
+          "candidate_net_profit_cr": 2163.0,
+          "reported_group_pat_cr": 2162.9,
+          "group_pat_difference_cr": 0.09999999999990905,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "isin": "INE296A01032",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 53086,
+          "reported_nii_cr": 44110.06,
+          "nii_difference_cr": 8975.940000000002,
+          "candidate_net_profit_cr": 19332,
+          "reported_group_pat_cr": 19332.36,
+          "group_pat_difference_cr": -0.3600000000005821,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 43841,
+          "reported_nii_cr": 36392.76,
+          "nii_difference_cr": 7448.239999999998,
+          "candidate_net_profit_cr": 16779,
+          "reported_group_pat_cr": 16779.48,
+          "group_pat_difference_cr": -0.47999999999956344,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 36086,
+          "reported_nii_cr": 29581.91,
+          "nii_difference_cr": 6504.09,
+          "candidate_net_profit_cr": 14451,
+          "reported_group_pat_cr": 14451.17,
+          "group_pat_difference_cr": -0.17000000000007276,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "isin": "INE545U01014",
+      "model": "bank",
+      "saved_screener_scope": "standalone",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 10830.0,
+          "reported_nii_cr": 10829.6888,
+          "nii_difference_cr": 0.31120000000009895,
+          "candidate_net_profit_cr": 1224.0,
+          "reported_group_pat_cr": 1223.5627,
+          "group_pat_difference_cr": 0.4373000000000502,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 11490.0,
+          "reported_nii_cr": 11490.5836,
+          "nii_difference_cr": -0.5835999999999331,
+          "candidate_net_profit_cr": 2745.0,
+          "reported_group_pat_cr": 2745.2955,
+          "group_pat_difference_cr": -0.2955000000001746,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 10319.0,
+          "reported_nii_cr": 10325.6076,
+          "nii_difference_cr": -6.6075999999993655,
+          "candidate_net_profit_cr": 2230.0,
+          "reported_group_pat_cr": 2229.5627,
+          "group_pat_difference_cr": 0.4373000000000502,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "BANKBARODA",
+      "isin": "INE028A01039",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 52438.0,
+          "reported_nii_cr": 52438.19,
+          "nii_difference_cr": -0.1900000000023283,
+          "candidate_net_profit_cr": 20070.0,
+          "reported_group_pat_cr": 19477.16,
+          "group_pat_difference_cr": 592.8400000000001,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 49680.0,
+          "reported_nii_cr": 49679.85,
+          "nii_difference_cr": 0.1500000000014552,
+          "candidate_net_profit_cr": 20865.0,
+          "reported_group_pat_cr": 20459.35,
+          "group_pat_difference_cr": 405.65000000000146,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 48480.0,
+          "reported_nii_cr": 48480.14,
+          "nii_difference_cr": -0.13999999999941792,
+          "candidate_net_profit_cr": 18869.0,
+          "reported_group_pat_cr": 18409.64,
+          "group_pat_difference_cr": 459.3600000000006,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "BANKINDIA",
+      "isin": "INE084A01016",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 25474.0,
+          "reported_nii_cr": 25473.79,
+          "nii_difference_cr": 0.20999999999912689,
+          "candidate_net_profit_cr": 10309.0,
+          "reported_group_pat_cr": 10089.26,
+          "group_pat_difference_cr": 219.73999999999978,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 24714.0,
+          "reported_nii_cr": 24713.53,
+          "nii_difference_cr": 0.47000000000116415,
+          "candidate_net_profit_cr": 9552.0,
+          "reported_group_pat_cr": 9339.47,
+          "group_pat_difference_cr": 212.53000000000065,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 23316.0,
+          "reported_nii_cr": 23316.56,
+          "nii_difference_cr": -0.5600000000013097,
+          "candidate_net_profit_cr": 6567.0,
+          "reported_group_pat_cr": 6384.52,
+          "group_pat_difference_cr": 182.47999999999956,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "CANBK",
+      "isin": "INE476A01022",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 37233.0,
+          "reported_nii_cr": 37233.68,
+          "nii_difference_cr": -0.680000000000291,
+          "candidate_net_profit_cr": 19712.0,
+          "reported_group_pat_cr": 17118.2,
+          "group_pat_difference_cr": 2593.7999999999993,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 38920.0,
+          "reported_nii_cr": 38920.44,
+          "nii_difference_cr": -0.4400000000023283,
+          "candidate_net_profit_cr": 17692.0,
+          "reported_group_pat_cr": 17335.99,
+          "group_pat_difference_cr": 356.0099999999984,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 38401.0,
+          "reported_nii_cr": 38401.17,
+          "nii_difference_cr": -0.16999999999825377,
+          "candidate_net_profit_cr": 15401.0,
+          "reported_group_pat_cr": 19999.56,
+          "group_pat_difference_cr": -4598.560000000001,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "CANFINHOME",
+      "isin": "INE477A01020",
+      "model": "nbfc",
+      "saved_screener_scope": "standalone",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 1653.0,
+          "reported_nii_cr": 1610.6321,
+          "nii_difference_cr": 42.36789999999996,
+          "candidate_net_profit_cr": 1086.0,
+          "reported_group_pat_cr": 1085.7523,
+          "group_pat_difference_cr": 0.24769999999989523,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 1391.0,
+          "reported_nii_cr": 1354.4354,
+          "nii_difference_cr": 36.56459999999993,
+          "candidate_net_profit_cr": 857.0,
+          "reported_group_pat_cr": 857.1655,
+          "group_pat_difference_cr": -0.1654999999999518,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 1291.0,
+          "reported_nii_cr": 1258.4901,
+          "nii_difference_cr": 32.509900000000016,
+          "candidate_net_profit_cr": 751.0,
+          "reported_group_pat_cr": 750.69881,
+          "group_pat_difference_cr": 0.3011900000000196,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "CENTRALBK",
+      "isin": "INE483A01010",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 14242.0,
+          "reported_nii_cr": 14241.65,
+          "nii_difference_cr": 0.3500000000003638,
+          "candidate_net_profit_cr": 4531.0,
+          "reported_group_pat_cr": 4483.51,
+          "group_pat_difference_cr": 47.48999999999978,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 13967.0,
+          "reported_nii_cr": 13967.77,
+          "nii_difference_cr": -0.7700000000004366,
+          "candidate_net_profit_cr": 3943.0,
+          "reported_group_pat_cr": 3817.8,
+          "group_pat_difference_cr": 125.19999999999982,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 12967.0,
+          "reported_nii_cr": 12966.55,
+          "nii_difference_cr": 0.4500000000007276,
+          "candidate_net_profit_cr": 2677.0,
+          "reported_group_pat_cr": 2575.98,
+          "group_pat_difference_cr": 101.01999999999998,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "CGCL",
+      "isin": "INE180C01042",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 3004.0,
+          "reported_nii_cr": 1997.887,
+          "nii_difference_cr": 1006.113,
+          "candidate_net_profit_cr": 949.0,
+          "reported_group_pat_cr": 949.152,
+          "group_pat_difference_cr": -0.15200000000004366,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 1975.0,
+          "reported_nii_cr": 1331.966,
+          "nii_difference_cr": 643.0340000000001,
+          "candidate_net_profit_cr": 479.0,
+          "reported_group_pat_cr": 478.533,
+          "group_pat_difference_cr": 0.46699999999998454,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 1476.0,
+          "reported_nii_cr": 986.882,
+          "nii_difference_cr": 489.11800000000005,
+          "candidate_net_profit_cr": 279.0,
+          "reported_group_pat_cr": 279.406,
+          "group_pat_difference_cr": -0.4060000000000059,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "isin": "INE121A01024",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 16736.0,
+          "reported_nii_cr": 14019.13,
+          "nii_difference_cr": 2716.870000000001,
+          "candidate_net_profit_cr": 5233.0,
+          "reported_group_pat_cr": 5232.61,
+          "group_pat_difference_cr": 0.3900000000003274,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 13395.0,
+          "reported_nii_cr": 11253.21,
+          "nii_difference_cr": 2141.790000000001,
+          "candidate_net_profit_cr": 4263.0,
+          "reported_group_pat_cr": 4262.7,
+          "group_pat_difference_cr": 0.3000000000001819,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 9932.0,
+          "reported_nii_cr": 8396.36,
+          "nii_difference_cr": 1535.6399999999994,
+          "candidate_net_profit_cr": 3420.0,
+          "reported_group_pat_cr": 3420.06,
+          "group_pat_difference_cr": -0.05999999999994543,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "CREDITACC",
+      "isin": "INE741K01010",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 4154.0,
+          "reported_nii_cr": 3863.56,
+          "nii_difference_cr": 290.44000000000005,
+          "candidate_net_profit_cr": 778.0,
+          "reported_group_pat_cr": 777.64,
+          "group_pat_difference_cr": 0.36000000000001364,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 3797.0,
+          "reported_nii_cr": 3599.2,
+          "nii_difference_cr": 197.80000000000018,
+          "candidate_net_profit_cr": 531.0,
+          "reported_group_pat_cr": 531.4,
+          "group_pat_difference_cr": -0.39999999999997726,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 3429.0,
+          "reported_nii_cr": 3167.67,
+          "nii_difference_cr": 261.3299999999999,
+          "candidate_net_profit_cr": 1446.0,
+          "reported_group_pat_cr": 1445.93,
+          "group_pat_difference_cr": 0.06999999999993634,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "CUB",
+      "isin": "INE491A01021",
+      "model": "bank",
+      "saved_screener_scope": "standalone",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 2830.0,
+          "reported_nii_cr": 2829.8304,
+          "nii_difference_cr": 0.16960000000017317,
+          "candidate_net_profit_cr": 1326.0,
+          "reported_group_pat_cr": 1326.231,
+          "group_pat_difference_cr": -0.23099999999999454,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 2316.0,
+          "reported_nii_cr": 2315.7134,
+          "nii_difference_cr": 0.2865999999999076,
+          "candidate_net_profit_cr": 1124.0,
+          "reported_group_pat_cr": 1123.6262,
+          "group_pat_difference_cr": 0.37380000000007385,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 2124.0,
+          "reported_nii_cr": 2123.4644,
+          "nii_difference_cr": 0.5356000000001586,
+          "candidate_net_profit_cr": 1016.0,
+          "reported_group_pat_cr": 1015.7309,
+          "group_pat_difference_cr": 0.26909999999998035,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "isin": "INE171A01029",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 11902.0,
+          "reported_nii_cr": 11902.54,
+          "nii_difference_cr": -0.5400000000008731,
+          "candidate_net_profit_cr": 4491.0,
+          "reported_group_pat_cr": 4483.38,
+          "group_pat_difference_cr": 7.619999999999891,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 10475.0,
+          "reported_nii_cr": 10474.81,
+          "nii_difference_cr": 0.19000000000050932,
+          "candidate_net_profit_cr": 4234.0,
+          "reported_group_pat_cr": 4201.49,
+          "group_pat_difference_cr": 32.51000000000022,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 9070.0,
+          "reported_nii_cr": 9070.8,
+          "nii_difference_cr": -0.7999999999992724,
+          "candidate_net_profit_cr": 3964.0,
+          "reported_group_pat_cr": 3927.53,
+          "group_pat_difference_cr": 36.4699999999998,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "FIVESTAR",
+      "isin": "INE128S01021",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": false,
+      "saved_screener_year_labels": [
+        "Mar 2015",
+        "Mar 2016",
+        "Mar 2017",
+        "Mar 2018",
+        "Mar 2019"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "HDBFS",
+      "isin": "INE756I01012",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": false,
+      "saved_screener_year_labels": [
+        "Mar 2018",
+        "Mar 2019",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "HDFCBANK",
+      "isin": "INE040A01034",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 163124,
+          "reported_nii_cr": 163123.92,
+          "nii_difference_cr": 0.07999999998719431,
+          "candidate_net_profit_cr": 79219,
+          "reported_group_pat_cr": 76025.97,
+          "group_pat_difference_cr": 3193.029999999999,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 152473,
+          "reported_nii_cr": 152473.23,
+          "nii_difference_cr": -0.23000000001047738,
+          "candidate_net_profit_cr": 73440,
+          "reported_group_pat_cr": 70792.25,
+          "group_pat_difference_cr": 2647.75,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 129510,
+          "reported_nii_cr": 129510.47,
+          "nii_difference_cr": -0.47000000000116415,
+          "candidate_net_profit_cr": 65446,
+          "reported_group_pat_cr": 64062.04,
+          "group_pat_difference_cr": 1383.9599999999991,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "HOMEFIRST",
+      "isin": "INE481N01025",
+      "model": "nbfc",
+      "saved_screener_scope": "standalone",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 1125.0,
+          "reported_nii_cr": 871.697,
+          "nii_difference_cr": 253.303,
+          "candidate_net_profit_cr": 540.0,
+          "reported_group_pat_cr": 540.383,
+          "group_pat_difference_cr": -0.3830000000000382,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 820.0,
+          "reported_nii_cr": 638.76,
+          "nii_difference_cr": 181.24,
+          "candidate_net_profit_cr": 382.0,
+          "reported_group_pat_cr": 382.068,
+          "group_pat_difference_cr": -0.06799999999998363,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 654.0,
+          "reported_nii_cr": 527.828,
+          "nii_difference_cr": 126.17200000000003,
+          "candidate_net_profit_cr": 306.0,
+          "reported_group_pat_cr": 305.717,
+          "group_pat_difference_cr": 0.28300000000001546,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "HUDCO",
+      "isin": "INE031A01017",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 4219.0,
+          "reported_nii_cr": 4165.56,
+          "nii_difference_cr": 53.4399999999996,
+          "candidate_net_profit_cr": 4034.0,
+          "reported_group_pat_cr": 4034.37,
+          "group_pat_difference_cr": -0.36999999999989086,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 3598.0,
+          "reported_nii_cr": 3452.88,
+          "nii_difference_cr": 145.1199999999999,
+          "candidate_net_profit_cr": 2709.0,
+          "reported_group_pat_cr": 2709.14,
+          "group_pat_difference_cr": -0.13999999999987267,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 2870.0,
+          "reported_nii_cr": null,
+          "nii_difference_cr": null,
+          "candidate_net_profit_cr": 2117.0,
+          "reported_group_pat_cr": 2116.69,
+          "group_pat_difference_cr": 0.30999999999994543,
+          "nii_within_one_cr": null,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "ICICIBANK",
+      "isin": "INE090A01021",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 106189,
+          "reported_nii_cr": 106189.88,
+          "nii_difference_cr": -0.8800000000046566,
+          "candidate_net_profit_cr": 57936,
+          "reported_group_pat_cr": 57673.4,
+          "group_pat_difference_cr": 262.59999999999854,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 97303,
+          "reported_nii_cr": 97303.82,
+          "nii_difference_cr": -0.8200000000069849,
+          "candidate_net_profit_cr": 54569,
+          "reported_group_pat_cr": 54418.72,
+          "group_pat_difference_cr": 150.27999999999884,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 85408,
+          "reported_nii_cr": 85407.76,
+          "nii_difference_cr": 0.2400000000052387,
+          "candidate_net_profit_cr": 46081,
+          "reported_group_pat_cr": 45006.74,
+          "group_pat_difference_cr": 1074.260000000002,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "IDBI",
+      "isin": "INE008A01015",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 13546.0,
+          "reported_nii_cr": 13545.11,
+          "nii_difference_cr": 0.8899999999994179,
+          "candidate_net_profit_cr": 9237.0,
+          "reported_group_pat_cr": 9211.46,
+          "group_pat_difference_cr": 25.540000000000873,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 14660.0,
+          "reported_nii_cr": 14660.52,
+          "nii_difference_cr": -0.5200000000004366,
+          "candidate_net_profit_cr": 7656.0,
+          "reported_group_pat_cr": 7588.99,
+          "group_pat_difference_cr": 67.01000000000022,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 14220.0,
+          "reported_nii_cr": 14219.3,
+          "nii_difference_cr": 0.7000000000007276,
+          "candidate_net_profit_cr": 5814.0,
+          "reported_group_pat_cr": 5763.41,
+          "group_pat_difference_cr": 50.590000000000146,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "isin": "INE092T01019",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 21216.0,
+          "reported_nii_cr": 21215.77,
+          "nii_difference_cr": 0.22999999999956344,
+          "candidate_net_profit_cr": 1611.0,
+          "reported_group_pat_cr": 1610.56,
+          "group_pat_difference_cr": 0.44000000000005457,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 19294.0,
+          "reported_nii_cr": 19293.84,
+          "nii_difference_cr": 0.15999999999985448,
+          "candidate_net_profit_cr": 1490.0,
+          "reported_group_pat_cr": 1490.35,
+          "group_pat_difference_cr": -0.34999999999990905,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 16455.0,
+          "reported_nii_cr": 16454.81,
+          "nii_difference_cr": 0.18999999999869033,
+          "candidate_net_profit_cr": 2942.0,
+          "reported_group_pat_cr": 2942.35,
+          "group_pat_difference_cr": -0.34999999999990905,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "IFCI",
+      "isin": "INE039A01010",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 1661.0,
+          "reported_nii_cr": 44.06,
+          "nii_difference_cr": 1616.94,
+          "candidate_net_profit_cr": 435.0,
+          "reported_group_pat_cr": 434.71,
+          "group_pat_difference_cr": 0.29000000000002046,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 1486.0,
+          "reported_nii_cr": -42.43,
+          "nii_difference_cr": 1528.43,
+          "candidate_net_profit_cr": 349.0,
+          "reported_group_pat_cr": 348.61,
+          "group_pat_difference_cr": 0.38999999999998636,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 1417.0,
+          "reported_nii_cr": -17.3,
+          "nii_difference_cr": 1434.3,
+          "candidate_net_profit_cr": 241.0,
+          "reported_group_pat_cr": 241.05,
+          "group_pat_difference_cr": -0.05000000000001137,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "IIFL",
+      "isin": "INE530B01024",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 7630.0,
+          "reported_nii_cr": 6036.35,
+          "nii_difference_cr": 1593.6499999999996,
+          "candidate_net_profit_cr": 1817.0,
+          "reported_group_pat_cr": 1816.7,
+          "group_pat_difference_cr": 0.2999999999999545,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 6037.0,
+          "reported_nii_cr": 5334.77,
+          "nii_difference_cr": 702.2299999999996,
+          "candidate_net_profit_cr": 578.0,
+          "reported_group_pat_cr": 578.16,
+          "group_pat_difference_cr": -0.15999999999996817,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 6576.0,
+          "reported_nii_cr": 5955.724,
+          "nii_difference_cr": 620.2759999999998,
+          "candidate_net_profit_cr": 1974.0,
+          "reported_group_pat_cr": 1974.215,
+          "group_pat_difference_cr": -0.21499999999991815,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "INDIANB",
+      "isin": "INE562A01011",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 26965.0,
+          "reported_nii_cr": 26965.43,
+          "nii_difference_cr": -0.43000000000029104,
+          "candidate_net_profit_cr": 11707.0,
+          "reported_group_pat_cr": 11460.4,
+          "group_pat_difference_cr": 246.60000000000036,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 25213.0,
+          "reported_nii_cr": 25213.18,
+          "nii_difference_cr": -0.18000000000029104,
+          "candidate_net_profit_cr": 11264.0,
+          "reported_group_pat_cr": 10994.87,
+          "group_pat_difference_cr": 269.1299999999992,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 23309.0,
+          "reported_nii_cr": 23308.97,
+          "nii_difference_cr": 0.029999999998835847,
+          "candidate_net_profit_cr": 8423.0,
+          "reported_group_pat_cr": 8129.15,
+          "group_pat_difference_cr": 293.85000000000036,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "isin": "INE095A01012",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 17983.0,
+          "reported_nii_cr": 17982.32,
+          "nii_difference_cr": 0.680000000000291,
+          "candidate_net_profit_cr": 889.0,
+          "reported_group_pat_cr": 889.19,
+          "group_pat_difference_cr": -0.19000000000005457,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 19032.0,
+          "reported_nii_cr": 19031.31,
+          "nii_difference_cr": 0.6899999999986903,
+          "candidate_net_profit_cr": 2576.0,
+          "reported_group_pat_cr": 2575.41,
+          "group_pat_difference_cr": 0.5900000000001455,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 20616.0,
+          "reported_nii_cr": 20615.92,
+          "nii_difference_cr": 0.08000000000174623,
+          "candidate_net_profit_cr": 8977.0,
+          "reported_group_pat_cr": 8976.99,
+          "group_pat_difference_cr": 0.010000000000218279,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "IOB",
+      "isin": "INE565A01014",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 12574.0,
+          "reported_nii_cr": 12573.64,
+          "nii_difference_cr": 0.3600000000005821,
+          "candidate_net_profit_cr": 5418.0,
+          "reported_group_pat_cr": 5208.03,
+          "group_pat_difference_cr": 209.97000000000025,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 10900.0,
+          "reported_nii_cr": 10899.16,
+          "nii_difference_cr": 0.8400000000001455,
+          "candidate_net_profit_cr": 3396.0,
+          "reported_group_pat_cr": 3395.51,
+          "group_pat_difference_cr": 0.4899999999997817,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 9840.0,
+          "reported_nii_cr": 9839.17,
+          "nii_difference_cr": 0.8299999999999272,
+          "candidate_net_profit_cr": 2666.0,
+          "reported_group_pat_cr": 2665.66,
+          "group_pat_difference_cr": 0.3400000000001455,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "IREDA",
+      "isin": "INE202E01016",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2020",
+        "Mar 2021",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 3434.0,
+          "reported_nii_cr": 3275.78,
+          "nii_difference_cr": 158.2199999999998,
+          "candidate_net_profit_cr": 1874.0,
+          "reported_group_pat_cr": 1874.0,
+          "group_pat_difference_cr": 0.0,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 2614.0,
+          "reported_nii_cr": 2435.25,
+          "nii_difference_cr": 178.75,
+          "candidate_net_profit_cr": 1698.0,
+          "reported_group_pat_cr": 1698.34,
+          "group_pat_difference_cr": -0.33999999999991815,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "IRFC",
+      "isin": "INE053F01010",
+      "model": "nbfc",
+      "saved_screener_scope": "standalone",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 7280.0,
+          "reported_nii_cr": -10465.43,
+          "nii_difference_cr": 17745.43,
+          "candidate_net_profit_cr": 7009.0,
+          "reported_group_pat_cr": 7009.17,
+          "group_pat_difference_cr": -0.17000000000007276,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 6658.0,
+          "reported_nii_cr": -12775.4,
+          "nii_difference_cr": 19433.4,
+          "candidate_net_profit_cr": 6502.0,
+          "reported_group_pat_cr": 6502.0,
+          "group_pat_difference_cr": 0.0,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 6549.0,
+          "reported_nii_cr": -11277.638,
+          "nii_difference_cr": 17826.638,
+          "candidate_net_profit_cr": 6412.0,
+          "reported_group_pat_cr": 6412.104,
+          "group_pat_difference_cr": -0.10400000000026921,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "J&KBANK",
+      "isin": "INE168A01041",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 5882.0,
+          "reported_nii_cr": 5882.11,
+          "nii_difference_cr": -0.10999999999967258,
+          "candidate_net_profit_cr": 2360.0,
+          "reported_group_pat_cr": 2367.58,
+          "group_pat_difference_cr": -7.579999999999927,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 5800.0,
+          "reported_nii_cr": 5799.82,
+          "nii_difference_cr": 0.18000000000029104,
+          "candidate_net_profit_cr": 2082.0,
+          "reported_group_pat_cr": 2086.25,
+          "group_pat_difference_cr": -4.25,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 5205.0,
+          "reported_nii_cr": 5205.27,
+          "nii_difference_cr": -0.27000000000043656,
+          "candidate_net_profit_cr": 1771.0,
+          "reported_group_pat_cr": 1769.9,
+          "group_pat_difference_cr": 1.099999999999909,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "isin": "INE036D01028",
+      "model": "bank",
+      "saved_screener_scope": "standalone",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 4938.0,
+          "reported_nii_cr": 4938.55,
+          "nii_difference_cr": -0.5500000000001819,
+          "candidate_net_profit_cr": 2510.0,
+          "reported_group_pat_cr": 2510.33,
+          "group_pat_difference_cr": -0.32999999999992724,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "isin": "INE237A01036",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 40161,
+          "reported_nii_cr": 40161.23,
+          "nii_difference_cr": -0.23000000000320142,
+          "candidate_net_profit_cr": 19288,
+          "reported_group_pat_cr": 19180.62,
+          "group_pat_difference_cr": 107.38000000000102,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 37398,
+          "reported_nii_cr": 37394.28,
+          "nii_difference_cr": 3.720000000001164,
+          "candidate_net_profit_cr": 22126,
+          "reported_group_pat_cr": 21945.74,
+          "group_pat_difference_cr": 180.2599999999984,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 33670,
+          "reported_nii_cr": 33669.39,
+          "nii_difference_cr": 0.6100000000005821,
+          "candidate_net_profit_cr": 18213,
+          "reported_group_pat_cr": 17976.83,
+          "group_pat_difference_cr": 236.16999999999825,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "isin": "INE115A01026",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 9067.0,
+          "reported_nii_cr": 8463.47,
+          "nii_difference_cr": 603.5300000000007,
+          "candidate_net_profit_cr": 5604.0,
+          "reported_group_pat_cr": 5604.24,
+          "group_pat_difference_cr": -0.23999999999978172,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 8566.0,
+          "reported_nii_cr": 8161.02,
+          "nii_difference_cr": 404.97999999999956,
+          "candidate_net_profit_cr": 5443.0,
+          "reported_group_pat_cr": 5442.7,
+          "group_pat_difference_cr": 0.3000000000001819,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 8889.0,
+          "reported_nii_cr": 8682.22,
+          "nii_difference_cr": 206.78000000000065,
+          "candidate_net_profit_cr": 4763.0,
+          "reported_group_pat_cr": 4763.32,
+          "group_pat_difference_cr": -0.31999999999970896,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "LTF",
+      "isin": "INE498L01015",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 11180.0,
+          "reported_nii_cr": 9895.93,
+          "nii_difference_cr": 1284.0699999999997,
+          "candidate_net_profit_cr": 2983.0,
+          "reported_group_pat_cr": 2982.87,
+          "group_pat_difference_cr": 0.13000000000010914,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 9917.0,
+          "reported_nii_cr": 8666.53,
+          "nii_difference_cr": 1250.4699999999993,
+          "candidate_net_profit_cr": 2643.0,
+          "reported_group_pat_cr": 2643.42,
+          "group_pat_difference_cr": -0.42000000000007276,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 8865.0,
+          "reported_nii_cr": 7536.74,
+          "nii_difference_cr": 1328.2600000000002,
+          "candidate_net_profit_cr": 2317.0,
+          "reported_group_pat_cr": 2317.13,
+          "group_pat_difference_cr": -0.13000000000010914,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "M&MFIN",
+      "isin": "INE774D01024",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 12107.0,
+          "reported_nii_cr": 9494.55,
+          "nii_difference_cr": 2612.4500000000007,
+          "candidate_net_profit_cr": 2861.0,
+          "reported_group_pat_cr": 2861.11,
+          "group_pat_difference_cr": -0.11000000000012733,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 10104.0,
+          "reported_nii_cr": 8150.97,
+          "nii_difference_cr": 1953.0299999999997,
+          "candidate_net_profit_cr": 2261.0,
+          "reported_group_pat_cr": 2260.87,
+          "group_pat_difference_cr": 0.13000000000010914,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 9004.0,
+          "reported_nii_cr": 7453.13,
+          "nii_difference_cr": 1550.87,
+          "candidate_net_profit_cr": 1943.0,
+          "reported_group_pat_cr": 1943.05,
+          "group_pat_difference_cr": -0.049999999999954525,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "MAHABANK",
+      "isin": "INE457A01014",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 13666.0,
+          "reported_nii_cr": 13665.59,
+          "nii_difference_cr": 0.4099999999998545,
+          "candidate_net_profit_cr": 7017.0,
+          "reported_group_pat_cr": 7020.64,
+          "group_pat_difference_cr": -3.6400000000003274,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 11667.0,
+          "reported_nii_cr": 11667.01,
+          "nii_difference_cr": -0.010000000000218279,
+          "candidate_net_profit_cr": 5542.0,
+          "reported_group_pat_cr": 5520.87,
+          "group_pat_difference_cr": 21.13000000000011,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 9823.0,
+          "reported_nii_cr": 9823.02,
+          "nii_difference_cr": -0.020000000000436557,
+          "candidate_net_profit_cr": 4072.0,
+          "reported_group_pat_cr": 4055.84,
+          "group_pat_difference_cr": 16.159999999999854,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "MANAPPURAM",
+      "isin": "INE522D01027",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 5723.0,
+          "reported_nii_cr": 5465.0,
+          "nii_difference_cr": 258.0,
+          "candidate_net_profit_cr": 993.0,
+          "reported_group_pat_cr": 993.14,
+          "group_pat_difference_cr": -0.13999999999998636,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 6471.0,
+          "reported_nii_cr": 6224.97,
+          "nii_difference_cr": 246.02999999999975,
+          "candidate_net_profit_cr": 1204.0,
+          "reported_group_pat_cr": 1203.88,
+          "group_pat_difference_cr": 0.11999999999989086,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 5982.0,
+          "reported_nii_cr": 5588.89,
+          "nii_difference_cr": 393.1099999999997,
+          "candidate_net_profit_cr": 2197.0,
+          "reported_group_pat_cr": 2197.48,
+          "group_pat_difference_cr": -0.4800000000000182,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "MUTHOOTFIN",
+      "isin": "INE414G01012",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 20155.0,
+          "reported_nii_cr": 19371.281,
+          "nii_difference_cr": 783.719000000001,
+          "candidate_net_profit_cr": 10607.0,
+          "reported_group_pat_cr": 10606.867,
+          "group_pat_difference_cr": 0.13299999999981083,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 12753.0,
+          "reported_nii_cr": 12250.582,
+          "nii_difference_cr": 502.41799999999967,
+          "candidate_net_profit_cr": 5352.0,
+          "reported_group_pat_cr": 5352.361,
+          "group_pat_difference_cr": -0.3609999999998763,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 9610.0,
+          "reported_nii_cr": 9115.623,
+          "nii_difference_cr": 494.3770000000004,
+          "candidate_net_profit_cr": 4468.0,
+          "reported_group_pat_cr": 4467.594,
+          "group_pat_difference_cr": 0.40599999999994907,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "PFC",
+      "isin": "INE134E01011",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 46035.0,
+          "reported_nii_cr": 43546.12,
+          "nii_difference_cr": 2488.8799999999974,
+          "candidate_net_profit_cr": 33625.0,
+          "reported_group_pat_cr": 33625.34,
+          "group_pat_difference_cr": -0.33999999999650754,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 41858.0,
+          "reported_nii_cr": 40331.03,
+          "nii_difference_cr": 1526.9700000000012,
+          "candidate_net_profit_cr": 30514.0,
+          "reported_group_pat_cr": 30514.4,
+          "group_pat_difference_cr": -0.4000000000014552,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 33540.0,
+          "reported_nii_cr": 32123.2,
+          "nii_difference_cr": 1416.7999999999993,
+          "candidate_net_profit_cr": 26461.0,
+          "reported_group_pat_cr": 26461.18,
+          "group_pat_difference_cr": -0.18000000000029104,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "PIRAMALFIN",
+      "isin": "INE202B01038",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 5524.0,
+          "reported_nii_cr": 4244.58,
+          "nii_difference_cr": 1279.42,
+          "candidate_net_profit_cr": 1506.0,
+          "reported_group_pat_cr": 1506.14,
+          "group_pat_difference_cr": -0.14000000000010004,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "PNB",
+      "isin": "INE160A01022",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 42703.0,
+          "reported_nii_cr": 42702.69,
+          "nii_difference_cr": 0.3099999999976717,
+          "candidate_net_profit_cr": 18467.0,
+          "reported_group_pat_cr": 17095.77,
+          "group_pat_difference_cr": 1371.2299999999996,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 43306.0,
+          "reported_nii_cr": 43306.01,
+          "nii_difference_cr": -0.010000000002037268,
+          "candidate_net_profit_cr": 18553.0,
+          "reported_group_pat_cr": 17439.63,
+          "group_pat_difference_cr": 1113.369999999999,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 40531.0,
+          "reported_nii_cr": 40530.42,
+          "nii_difference_cr": 0.5800000000017462,
+          "candidate_net_profit_cr": 9157.0,
+          "reported_group_pat_cr": 8328.91,
+          "group_pat_difference_cr": 828.0900000000001,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "PNBHOUSING",
+      "isin": "INE572E01012",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 3493.0,
+          "reported_nii_cr": 3070.93,
+          "nii_difference_cr": 422.07000000000016,
+          "candidate_net_profit_cr": 2291.0,
+          "reported_group_pat_cr": 2291.24,
+          "group_pat_difference_cr": -0.23999999999978172,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 3133.0,
+          "reported_nii_cr": 2722.33,
+          "nii_difference_cr": 410.6700000000001,
+          "candidate_net_profit_cr": 1936.0,
+          "reported_group_pat_cr": 1936.14,
+          "group_pat_difference_cr": -0.14000000000010004,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 2790.0,
+          "reported_nii_cr": 2481.09,
+          "nii_difference_cr": 308.90999999999985,
+          "candidate_net_profit_cr": 1508.0,
+          "reported_group_pat_cr": 1508.01,
+          "group_pat_difference_cr": -0.009999999999990905,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "POONAWALLA",
+      "isin": "INE511C01022",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 4023.0,
+          "reported_nii_cr": 3374.14,
+          "nii_difference_cr": 648.8600000000001,
+          "candidate_net_profit_cr": 542.0,
+          "reported_group_pat_cr": 541.81,
+          "group_pat_difference_cr": 0.19000000000005457,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 2675.0,
+          "reported_nii_cr": 2359.41,
+          "nii_difference_cr": 315.59000000000015,
+          "candidate_net_profit_cr": -98.0,
+          "reported_group_pat_cr": -98.34,
+          "group_pat_difference_cr": 0.3400000000000034,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 4468.0,
+          "reported_nii_cr": 1949.26,
+          "nii_difference_cr": 2518.74,
+          "candidate_net_profit_cr": 1683.0,
+          "reported_group_pat_cr": 1683.06,
+          "group_pat_difference_cr": -0.05999999999994543,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "RBLBANK",
+      "isin": "INE976G01028",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 6362.0,
+          "reported_nii_cr": 6362.09,
+          "nii_difference_cr": -0.09000000000014552,
+          "candidate_net_profit_cr": 879.0,
+          "reported_group_pat_cr": 879.05,
+          "group_pat_difference_cr": -0.049999999999954525,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 6465.0,
+          "reported_nii_cr": 6464.92,
+          "nii_difference_cr": 0.07999999999992724,
+          "candidate_net_profit_cr": 717.0,
+          "reported_group_pat_cr": 717.06,
+          "group_pat_difference_cr": -0.05999999999994543,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 6044.0,
+          "reported_nii_cr": 6043.75,
+          "nii_difference_cr": 0.25,
+          "candidate_net_profit_cr": 1260.0,
+          "reported_group_pat_cr": 1259.89,
+          "group_pat_difference_cr": 0.10999999999989996,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "RECLTD",
+      "isin": "INE020B01018",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 23348.0,
+          "reported_nii_cr": 21622.37,
+          "nii_difference_cr": 1725.630000000001,
+          "candidate_net_profit_cr": 16308.0,
+          "reported_group_pat_cr": 16308.17,
+          "group_pat_difference_cr": -0.17000000000007276,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 22238.0,
+          "reported_nii_cr": 20973.91,
+          "nii_difference_cr": 1264.0900000000001,
+          "candidate_net_profit_cr": 15884.0,
+          "reported_group_pat_cr": 15884.23,
+          "group_pat_difference_cr": -0.22999999999956344,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 17569.0,
+          "reported_nii_cr": 16483.7,
+          "nii_difference_cr": 1085.2999999999993,
+          "candidate_net_profit_cr": 14145.0,
+          "reported_group_pat_cr": 14145.46,
+          "group_pat_difference_cr": -0.4599999999991269,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "SAMMAANCAP",
+      "isin": "INE148I01020",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 2553.0,
+          "reported_nii_cr": -31.45,
+          "nii_difference_cr": 2584.45,
+          "candidate_net_profit_cr": -7145.0,
+          "reported_group_pat_cr": -7144.56,
+          "group_pat_difference_cr": -0.4399999999995998,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 3885.0,
+          "reported_nii_cr": 2388.32,
+          "nii_difference_cr": 1496.6799999999998,
+          "candidate_net_profit_cr": -1807.0,
+          "reported_group_pat_cr": -1807.46,
+          "group_pat_difference_cr": 0.4600000000000364,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 3272.0,
+          "reported_nii_cr": 1476.86,
+          "nii_difference_cr": 1795.14,
+          "candidate_net_profit_cr": 1214.0,
+          "reported_group_pat_cr": 1214.39,
+          "group_pat_difference_cr": -0.39000000000010004,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "SBICARD",
+      "isin": "INE018E01016",
+      "model": "nbfc",
+      "saved_screener_scope": "standalone",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 16829.0,
+          "reported_nii_cr": 6829.55,
+          "nii_difference_cr": 9999.45,
+          "candidate_net_profit_cr": 2167.0,
+          "reported_group_pat_cr": 2166.71,
+          "group_pat_difference_cr": 0.2899999999999636,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 14896.0,
+          "reported_nii_cr": 6168.91,
+          "nii_difference_cr": 8727.09,
+          "candidate_net_profit_cr": 1916.0,
+          "reported_group_pat_cr": 1916.41,
+          "group_pat_difference_cr": -0.41000000000008185,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 14391.0,
+          "reported_nii_cr": 5331.893,
+          "nii_difference_cr": 9059.107,
+          "candidate_net_profit_cr": 2408.0,
+          "reported_group_pat_cr": 2407.88,
+          "group_pat_difference_cr": 0.11999999999989086,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "SBIN",
+      "isin": "INE062A01020",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 199928,
+          "reported_nii_cr": 199927.78,
+          "nii_difference_cr": 0.22000000000116415,
+          "candidate_net_profit_cr": 86666,
+          "reported_group_pat_cr": 85168.47,
+          "group_pat_difference_cr": 1497.5299999999988,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 189370,
+          "reported_nii_cr": 189994.46,
+          "nii_difference_cr": -624.4599999999919,
+          "candidate_net_profit_cr": 80523,
+          "reported_group_pat_cr": 79017.16,
+          "group_pat_difference_cr": 1505.8399999999965,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 179453,
+          "reported_nii_cr": 179452.46,
+          "nii_difference_cr": 0.5400000000081491,
+          "candidate_net_profit_cr": 69543,
+          "reported_group_pat_cr": 68138.26,
+          "group_pat_difference_cr": 1404.7400000000052,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "isin": "INE721A01047",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 26549,
+          "reported_nii_cr": 25136.8,
+          "nii_difference_cr": 1412.2000000000007,
+          "candidate_net_profit_cr": 10024,
+          "reported_group_pat_cr": 10024.15,
+          "group_pat_difference_cr": -0.1499999999996362,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 25412,
+          "reported_nii_cr": 21853.06,
+          "nii_difference_cr": 3558.9399999999987,
+          "candidate_net_profit_cr": 9576,
+          "reported_group_pat_cr": 9576.32,
+          "group_pat_difference_cr": -0.31999999999970896,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 20800,
+          "reported_nii_cr": 19176.65,
+          "nii_difference_cr": 1623.3499999999985,
+          "candidate_net_profit_cr": 7399,
+          "reported_group_pat_cr": 7398.89,
+          "group_pat_difference_cr": 0.10999999999967258,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "SUNDARMFIN",
+      "isin": "INE660A01013",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 5107.0,
+          "reported_nii_cr": 3529.99,
+          "nii_difference_cr": 1577.0100000000002,
+          "candidate_net_profit_cr": 2059.0,
+          "reported_group_pat_cr": 2058.86,
+          "group_pat_difference_cr": 0.13999999999987267,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "TATACAP",
+      "isin": "INE976I01016",
+      "model": "nbfc",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 15581.0,
+          "reported_nii_cr": 12666.93,
+          "nii_difference_cr": 2914.0699999999997,
+          "candidate_net_profit_cr": 4891.0,
+          "reported_group_pat_cr": 4890.91,
+          "group_pat_difference_cr": 0.09000000000014552,
+          "nii_within_one_cr": false,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "UCOBANK",
+      "isin": "INE691A01018",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "standalone",
+      "scope_label_agrees": false,
+      "saved_screener_year_labels": [
+        "Mar 2021",
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 9630.0,
+          "reported_nii_cr": 9630.07,
+          "nii_difference_cr": -0.06999999999970896,
+          "candidate_net_profit_cr": 2468.0,
+          "reported_group_pat_cr": 2444.96,
+          "group_pat_difference_cr": 23.039999999999964,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 8100.0,
+          "reported_nii_cr": 8100.78,
+          "nii_difference_cr": -0.7799999999997453,
+          "candidate_net_profit_cr": 1672.0,
+          "reported_group_pat_cr": 1653.74,
+          "group_pat_difference_cr": 18.25999999999999,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": false,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "UNIONBANK",
+      "isin": "INE692A01016",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 37322.0,
+          "reported_nii_cr": 37321.56,
+          "nii_difference_cr": 0.4400000000023283,
+          "candidate_net_profit_cr": 19430.0,
+          "reported_group_pat_cr": 18780.62,
+          "group_pat_difference_cr": 649.380000000001,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 37684.0,
+          "reported_nii_cr": 37683.96,
+          "nii_difference_cr": 0.040000000000873115,
+          "candidate_net_profit_cr": 18027.0,
+          "reported_group_pat_cr": 17921.17,
+          "group_pat_difference_cr": 105.83000000000175,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 37012.0,
+          "reported_nii_cr": 37011.86,
+          "nii_difference_cr": 0.13999999999941792,
+          "candidate_net_profit_cr": 13797.0,
+          "reported_group_pat_cr": 13708.94,
+          "group_pat_difference_cr": 88.05999999999949,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": false
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": false,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    },
+    {
+      "symbol": "YESBANK",
+      "isin": "INE528G01035",
+      "model": "bank",
+      "saved_screener_scope": "consolidated",
+      "saved_annual_scope": "consolidated",
+      "scope_label_agrees": true,
+      "saved_screener_year_labels": [
+        "Mar 2022",
+        "Mar 2023",
+        "Mar 2024",
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "at_least_four_labels": true,
+      "explicit_NII_row": false,
+      "explicit_group_PAT_attribution": false,
+      "exact_flow_start_end_months_in_screener": false,
+      "duplicate_row_labels": [],
+      "overlap_observations": [
+        {
+          "period_end": "2026-03-31",
+          "candidate_revenue_minus_interest_cr": 9758.0,
+          "reported_nii_cr": 9758.17,
+          "nii_difference_cr": -0.17000000000007276,
+          "candidate_net_profit_cr": 3512.0,
+          "reported_group_pat_cr": 3512.05,
+          "group_pat_difference_cr": -0.0500000000001819,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2025-03-31",
+          "candidate_revenue_minus_interest_cr": 8921.0,
+          "reported_nii_cr": 8920.44,
+          "nii_difference_cr": 0.5599999999994907,
+          "candidate_net_profit_cr": 2447.0,
+          "reported_group_pat_cr": 2446.6,
+          "group_pat_difference_cr": 0.40000000000009095,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        },
+        {
+          "period_end": "2024-03-31",
+          "candidate_revenue_minus_interest_cr": 8079.0,
+          "reported_nii_cr": 8078.62,
+          "nii_difference_cr": 0.38000000000010914,
+          "candidate_net_profit_cr": 1285.0,
+          "reported_group_pat_cr": 1285.2,
+          "group_pat_difference_cr": -0.20000000000004547,
+          "nii_within_one_cr": true,
+          "pat_within_one_cr": true
+        }
+      ],
+      "all_overlap_NII_within_one_cr": true,
+      "all_overlap_PAT_within_one_cr": true,
+      "production_extension_ready": false,
+      "blockers": [
+        "Revenue/Interest source labels do not certify bank interest-income/expense or NBFC NII definition",
+        "Net Profit label does not establish group versus owners attribution and associate treatment",
+        "Year labels alone do not certify annual flow duration, restatements or merger comparability",
+        "Do not splice an older point from one provider into a newer-provider growth series"
+      ]
+    }
+  ],
+  "source_manifest": [
+    {
+      "path": "data/dvmg/current/nifty500/screener/AADHARHFC-profit_loss.json",
+      "sha256": "f6096997de1f809d0e9a5fa5b646e2f3dff2ef3d2274b6e154befb8b7a754788"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/AADHARHFC-annual.json",
+      "sha256": "58ec2a008767d65e77372c4263e8d3c4eef41b407d9381408ea5c9a1281417ab"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/AAVAS-profit_loss.json",
+      "sha256": "729c3ee081bcb22469de3eee8884509d72e64d51a7ec371e7026008d9f99e93c"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/AAVAS-annual.json",
+      "sha256": "c590bdf02bbcdaeda40e1eb16f41a4600062df378d4c74c154575c6e792067a0"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/AIIL-profit_loss.json",
+      "sha256": "dcc84699a20c78194e1e8543342de6b853f1a036591c3cfe9dca1ec55b31a083"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/AIIL-annual.json",
+      "sha256": "c68403fe1bf686d11d241ebd015899cdffc8614b711405cd9c9c04c9a0fe9571"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/APTUS-profit_loss.json",
+      "sha256": "a584ebe8408461caaa604c8b49e66ec30b5ef695c4ae36912c399fd5b255764e"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/APTUS-annual.json",
+      "sha256": "d16fc0ff6e50e469fb6939e7643b9084a5be53b9bd45a2361391ff7c2a1e76e2"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/AUBANK-profit_loss.json",
+      "sha256": "d8c3d8f63cedc0d9dfb8f72840eb33471e449b6fe75326365ae2ce5e540665bb"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/AUBANK-annual.json",
+      "sha256": "7b2e412437567146a53b59d141f69996994f757b2728b006fefd2b4fe317346c"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/AXISBANK-profit_loss.json",
+      "sha256": "defe5c38cf19170ebc409ff904d677eabcc818e28500c49553252deb74d0c79a"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/AXISBANK-annual.json",
+      "sha256": "eb38ca32cbe6325edc75dd516a26679263edb19ae0131a92eed9817143ff94ee"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/BAJAJHFL-profit_loss.json",
+      "sha256": "51c98e36c13cd48c30328f8f5a2b8a9551783e89367d4f98d3975e13a34ae1de"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/BAJAJHFL-annual.json",
+      "sha256": "703f6ae0d9f876663ad7307263bb63bdd57a071e9bea956d096547e7b78d26ff"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/BAJFINANCE-profit_loss.json",
+      "sha256": "9126b031da29a69883131ebd832ceccaac18b727def4726f65108daa45cc45de"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/BAJFINANCE-annual.json",
+      "sha256": "76796be322bf23ab356d2d87f612f1b97514bac348670ea6a22c18779cca545d"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/BANDHANBNK-profit_loss.json",
+      "sha256": "70ab66545f901a6aa88d41f157d2236bc947356b6259c2ab207f55f41fdcce0a"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/BANDHANBNK-annual.json",
+      "sha256": "286a5575cd20d950335f0827f9f20ea2959f7d8c93ace5a168ade3886b1ddd93"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/BANKBARODA-profit_loss.json",
+      "sha256": "d3d1ad647170417b31d4023902e78b28a5bd1e33a12c2e7dec498764a5044332"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/BANKBARODA-annual.json",
+      "sha256": "ac9b32bf257dcc6b4c3f35c2734758b520121e9d5fe9b98ad8cce3b3360621be"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/BANKINDIA-profit_loss.json",
+      "sha256": "6e52c2364f903ef7099f9db1f0e294ae2c0cbfb153a61d966d058ad939074f67"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/BANKINDIA-annual.json",
+      "sha256": "810ddd98c2861eda31ed5b8f283a00357f461ff5a6a7f08be5c7b171ef991165"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/CANBK-profit_loss.json",
+      "sha256": "95cfc8e4de84ff3cbbb2e340ba21a7646b561d03d174ce612f35f6dad4532fb8"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/CANBK-annual.json",
+      "sha256": "eba55232f1124a0d6da4800add114881c0a9c5c20eab633b50e66181232df6d9"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/CANFINHOME-profit_loss.json",
+      "sha256": "b53fc333e2a7c75288f63d54fa1560759b94e69ba1be845d2b3b38b132191027"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/CANFINHOME-annual.json",
+      "sha256": "628766a72fce9539f940e3325e3edb5d7f78e1b6b96b06bde822f6f7f7ae08fb"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/CENTRALBK-profit_loss.json",
+      "sha256": "41450f3554c9f346fdc95e19c85dfc67426849f78b9a9288f5bbd253da449699"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/CENTRALBK-annual.json",
+      "sha256": "4b41af302f1cff9c6f0dc118607201bb5153872afdc6d935e305e4114129dd5e"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/CGCL-profit_loss.json",
+      "sha256": "03f281aa41e8b01b4c1cf38d79f37eefb3557567fb0243907a724214cca85bab"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/CGCL-annual.json",
+      "sha256": "cc0b9cc72f23a289bf9cd1898eec5d1c3c3c3978b08c0fa5103bea0e8ad420ac"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/CHOLAFIN-profit_loss.json",
+      "sha256": "1bba1245098223cc919fa36cd4c95cfb6335e464294f4186440d09fc373b41c8"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/CHOLAFIN-annual.json",
+      "sha256": "b4bd779b2330d835f4db65299696bb2843ccf7fe8fddd8d8386423f2448c15dd"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/CREDITACC-profit_loss.json",
+      "sha256": "be3c0ef00f889b68d5dd7fc254b23f5f79db53e45b04dc38890df4c4dd9d6166"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/CREDITACC-annual.json",
+      "sha256": "3376132e2cf510f24d0cec9643e91b50498ae06f977ada512f1500d6d8d0b890"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/CUB-profit_loss.json",
+      "sha256": "7968c441a35c3ac0cd5f7d9cd6bb42251bd2f508c88dd1372783f74d3c5fb063"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/CUB-annual.json",
+      "sha256": "56e82ddd6de00632e8490e44362e2e10138d323672bfcdbaf84372dd87139023"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/FEDERALBNK-profit_loss.json",
+      "sha256": "117d5d9af4ec69456976d2ac0f0e96ebe50dbffda5681059201102721e71e9ec"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/FEDERALBNK-annual.json",
+      "sha256": "5e6418feefee08f59c2214643c066971a918a3abac3e8f5a87868092d84412a1"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/FIVESTAR-profit_loss.json",
+      "sha256": "a801d9d4b14333d6945e21945ec1b58ec24bdad7f8747cf7ea436e9e92f69f0c"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/FIVESTAR-annual.json",
+      "sha256": "129b8cc32be89381bc88dceb65a716688d13d003ccc4d7d4f097b0852e50c6d4"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/HDBFS-profit_loss.json",
+      "sha256": "355854b7b18a57c5b79b8d6d6e30162d198888d2443ba6927ab2629f9f6ba499"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/HDBFS-annual.json",
+      "sha256": "c4fd8430bcd529c14760c99e1a592832e0d2666ce8ef6775ccfdea01d45bd2f5"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/HDFCBANK-profit_loss.json",
+      "sha256": "2684a71b068d84a62ef3926ea21c7fdd7d4aa43c18aa19ba1fee3270d6aceb70"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/HDFCBANK-annual.json",
+      "sha256": "a7f29b8f3fcbb983bd94522de428c201ac1c7658f692b06017b63b01437c04a6"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/HOMEFIRST-profit_loss.json",
+      "sha256": "8a88249c6f6701774b9f14a053335181062ad7786ac9158de1f9e6b3bb458e39"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/HOMEFIRST-annual.json",
+      "sha256": "922c93a486faaa0b668281dc43edcf7edf1420b8363e983bbda46019a5884a19"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/HUDCO-profit_loss.json",
+      "sha256": "6aa292fcbe486209c6d4750c45f6c658a3b4b759e35fc51331fc3e840155ab07"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/HUDCO-annual.json",
+      "sha256": "f931fa9110e4f5aeb8dcb6be3257bebd712e3627b47bd4620ca7badb9c2745e3"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/ICICIBANK-profit_loss.json",
+      "sha256": "76e9d491376e7451a8ad18a2bf301fbab63e8465b07693e9a43b6b077829c4fd"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/ICICIBANK-annual.json",
+      "sha256": "d307a317d51dc08c86d139c040455d25e8e54bf81253438ea1f170a28eb1151a"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/IDBI-profit_loss.json",
+      "sha256": "9f859061ea6a73937d9f09bfb1c9331a9486a8bf2c9dcc27fa3e12f1f503e655"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/IDBI-annual.json",
+      "sha256": "f1fe1a5537b13cca45c92520b2a4315eaa70db854fae7e180e292ec5773b6600"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/IDFCFIRSTB-profit_loss.json",
+      "sha256": "8131a3f46a987b7487520493a2bb1b4c58cd08fbdcc3a5b869467f6f18a35dba"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/IDFCFIRSTB-annual.json",
+      "sha256": "fba01d838c15a54378740b3c64e98817588fc8e8d81c9233a795e09c6e182dcc"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/IFCI-profit_loss.json",
+      "sha256": "28416224942547f03ac9db03d9cc09148ae99bd561df9cb8c5add870d463e2c7"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/IFCI-annual.json",
+      "sha256": "d60dcdd871a88e3fcd320d8f0111731ba4af71ea85378b2f815e9b73acc03bb7"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/IIFL-profit_loss.json",
+      "sha256": "b55e5d9f14548ae80f0443beed06d69582fc6da646faf9ba530220d715965355"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/IIFL-annual.json",
+      "sha256": "d788308cc80421f67f1cc68fd7ca989fcd77ec4b4949927c1c080fca5c32cedb"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/INDIANB-profit_loss.json",
+      "sha256": "5f4ae8644c6963b004a76ae18577e63672bd22fa2cf0112967455cefcf2cdcc6"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/INDIANB-annual.json",
+      "sha256": "5a223fa195b30d2e85424d4643ff113bc2fa281104ab621abaddf276cf48079a"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/INDUSINDBK-profit_loss.json",
+      "sha256": "7c3c41e9ed7c2efb1be45816fa8bcbbf8884c2c1758af2f94268e73970d184d6"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/INDUSINDBK-annual.json",
+      "sha256": "4f486805787a8c54500e0b9403cb659f0e0e8c9a00801c58b4afd024fb693c74"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/IOB-profit_loss.json",
+      "sha256": "fce7f3c25c144085f5eadede2af62452f9723b1cf5939fd311751a1fc0db5f2e"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/IOB-annual.json",
+      "sha256": "396eddfc6881d9be0d9930e9fb277335b4da5e9930b0367ccd2fb016155f5ed4"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/IREDA-profit_loss.json",
+      "sha256": "f2284a3e894746e4ca4b3e316dac546dd51cd7546f4c7c2d500a33260ae8d74a"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/IREDA-annual.json",
+      "sha256": "ab8545bcaf3bf56544c94936aa9ee9ea64275e66a320bb1459bca2dc3aa2dd75"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/IRFC-profit_loss.json",
+      "sha256": "15cb03f4945b3fe425b64fffda3fe170e614e60796d1ff2d2c32a0c435117c2d"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/IRFC-annual.json",
+      "sha256": "0aae2cb470522b5ef6162703a648e29c5764ba4c405dced33a65dde93ae6fd1f"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/J&KBANK-profit_loss.json",
+      "sha256": "ada8601bb135df22f4541fc266aa375ab731279ef9ef868544139e09da61fc13"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/J&KBANK-annual.json",
+      "sha256": "26bcf224104fc25a31adf770f6654535dddf0be863d73e57f94ff36f67d69563"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/KARURVYSYA-profit_loss.json",
+      "sha256": "d4896ec56809a5bb98e3887e81a0bc317459c2cd82f447ff14b80575a1c83af9"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/KARURVYSYA-annual.json",
+      "sha256": "71e1541e7676d117e881924e1aed8f9ab6a5d6e8da81c104204367d11ff32ce6"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/KOTAKBANK-profit_loss.json",
+      "sha256": "912ad714ec2611e2fb87d794ab84c71ff2710a290850561f4cad88bab08d04b5"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/KOTAKBANK-annual.json",
+      "sha256": "002ad21c76fc6e97cc9dfc6f78480eaedbc6dba619da2fef7f01ffe2ffd2ec0e"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/LICHSGFIN-profit_loss.json",
+      "sha256": "2c29b44a42006f6acc9575ac8609293d38893b4e60ebc7457d05544e70449f15"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/LICHSGFIN-annual.json",
+      "sha256": "256a7631c90f176ea0a8695c26c9117acac17b195c705eaf1eba1605c8c2dcfd"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/LTF-profit_loss.json",
+      "sha256": "d5e90fe04030179d6d882d70fcdd309a9eb31ae9193ca2e99052da64577745be"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/LTF-annual.json",
+      "sha256": "3399cba6275f558ea8607fe50130cbbc16f81c2e06919e5cf6d734d25526ec97"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/M&MFIN-profit_loss.json",
+      "sha256": "4042dafb96f8aa6958d8748f242a1ee68b1c2cd9d8f967481f62478b7eeacd9a"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/M&MFIN-annual.json",
+      "sha256": "60db6d3002aeea87a261eb6b4f36d2b735218b29861466968da9ff09d5bb29a2"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/MAHABANK-profit_loss.json",
+      "sha256": "725de30160a80c52b63b9db23842f6b4215ba6999a186e3be9482b68bddea350"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/MAHABANK-annual.json",
+      "sha256": "c84b2ff1bd5de893959bb3344370b09a08d6b2a62e7766a951d89e29665a8251"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/MANAPPURAM-profit_loss.json",
+      "sha256": "9c96502ae4ad617dff62012a692b4a2c4e8fd7fe0eab3457bb06e08c350a7143"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/MANAPPURAM-annual.json",
+      "sha256": "17553bda4d62ab400b02f9b3ced96d83d0ce5bec14fbe960d01f9f19b8a642b6"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/MUTHOOTFIN-profit_loss.json",
+      "sha256": "a03a9f627b25ca29c615462383ad013ce4edb590c66936f91852f1bc08724c19"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/MUTHOOTFIN-annual.json",
+      "sha256": "8d83b65d49f7c612f0a5814745fce026b79eee524d62c47b3acec90c537eca1b"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/PFC-profit_loss.json",
+      "sha256": "15007c6fef5466d79cbdda5c4320c22eddd47eea251d3d2ba2923cff3a3673f7"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/PFC-annual.json",
+      "sha256": "dc1700a2b39966dcec2bdfea9a757c78b78e51520694f18ef4c06bb59c07572f"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/PIRAMALFIN-profit_loss.json",
+      "sha256": "701efecbcc8dcd6a617ada9077978aa5d527b4444881fc76902506540537e644"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/PIRAMALFIN-annual.json",
+      "sha256": "d285e7b5c18a74c332d4e9d0286e15f86ad2b3e641cec6d977bfb8475c86f516"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/PNB-profit_loss.json",
+      "sha256": "04d822c7590020176d63e0930ce992965cf1d02d84426f72c7c0bcc541665ec5"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/PNB-annual.json",
+      "sha256": "490ed62c6ef04da27ea93f74a3cf8cd4127ef2f9a858eb322a14e4d3d0d93f7f"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/PNBHOUSING-profit_loss.json",
+      "sha256": "7c2a3cca95824dc6b9b59c2f56404f1fbd4f9172bf313deaee292a47947c9279"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/PNBHOUSING-annual.json",
+      "sha256": "ee3543a235cdce144deca121bbf79fe0dfaac8bf011f89cc447ed597381fc08d"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/POONAWALLA-profit_loss.json",
+      "sha256": "f82f904e710437bacf5fb78fa04dbd348fbf05a64bcbc543ef63c8f8d405fa12"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/POONAWALLA-annual.json",
+      "sha256": "a6baf5f56423abac9a1f9791d2d00973d9426a786c24c3e8cdca6c8f59881e9f"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/RBLBANK-profit_loss.json",
+      "sha256": "d4eaca5882265c14a8c9af5d0dd1263df07fb2a08e03a7190a81741bb375ae25"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/RBLBANK-annual.json",
+      "sha256": "b3af640b25806ecf8a6769cdbc4a97c27c186d0b7364db6f825534c7aeed0187"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/RECLTD-profit_loss.json",
+      "sha256": "dfd4c67d5b6aa1a963eb8243408a6188f17f0beb5966d4f8a226689d9ca3f899"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/RECLTD-annual.json",
+      "sha256": "f6444094a8022d17d6ec612698a58fbf0b63bf6dacce9a6f558fc2c41c7d4e46"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/SAMMAANCAP-profit_loss.json",
+      "sha256": "12c8abe1398b16fb4b8e358aa2e4797b65055e9d4637d59f01f4156530ea20f5"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/SAMMAANCAP-annual.json",
+      "sha256": "2604508224a8ee503dc915631e677bd0ac695ee3d97c6516c4ab32405748c2c5"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/SBICARD-profit_loss.json",
+      "sha256": "62218e18384993fa85da3b80169e2384ddc126e6fe9ba05251cdc500b966eeee"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/SBICARD-annual.json",
+      "sha256": "4d1da19e03f21ef0e11c95ab6d52194980da0e3a60aa1d554d8cc6db09f07584"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/SBIN-profit_loss.json",
+      "sha256": "64b4b1ee275f0b5255cf6a4e9757cfba47f7ed94c89dc33ac232c9148c913c19"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/SBIN-annual.json",
+      "sha256": "0630272e7a0065c59667f62d76851878f42031b0cf8d7dc5161474c77523c5dd"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/SHRIRAMFIN-profit_loss.json",
+      "sha256": "791e6c70f4697c4907539da66f3436027eb3aedd612b76718ef1be9e071e711b"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/SHRIRAMFIN-annual.json",
+      "sha256": "3e29275125ee95ebf10e3de38d592d33c1fe81769be6e463f76cd069898f64ed"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/SUNDARMFIN-profit_loss.json",
+      "sha256": "e257803f8206ade5e73c50fe1295352030abb5ea2ad1a55d90220860fbb6a72c"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/SUNDARMFIN-annual.json",
+      "sha256": "ae4129029ff502a6239dd63abd130005c5efdbf65199fcfdbfe5350b3f0b63f6"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/TATACAP-profit_loss.json",
+      "sha256": "35803d81111a39e0c4920e688993a3936471a5c224d0a85ed310d7062fbf3e31"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/TATACAP-annual.json",
+      "sha256": "3d11bf32097fba8f47fca278029ee8a0db2f57e5b93ee654ce00c6e7de80fdf6"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/UCOBANK-profit_loss.json",
+      "sha256": "c0283728886f1e8e5b8c4906a06f1526d8e7053438328acc35a8c8e330ac7612"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/UCOBANK-annual.json",
+      "sha256": "1f4b1c8708c8e7e8a7a43dec9bc3d3539b604f10a6a711b78b4a7bd4c41d1234"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/UNIONBANK-profit_loss.json",
+      "sha256": "d4053a724cceb23a3bba4885c22c5481e856c088c6e3ba7e90b73a9364552215"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/UNIONBANK-annual.json",
+      "sha256": "3e2d5dffbd59fff4f8d2cb647d63037bc936f16024cb8dacaf1df504b4890824"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/screener/YESBANK-profit_loss.json",
+      "sha256": "0c74f2e9db8860b182c82b28d1ffddfc2fb8a720bc8fe7ed0accffaad8377cc0"
+    },
+    {
+      "path": "data/dvmg/current/nifty500/lenders/YESBANK-annual.json",
+      "sha256": "ef0c1dbd6d0009bab3351842cb788f042df102ad45430054bb32ede446a80ae1"
+    }
+  ],
+  "active_snapshot_sha256": "f6d1e04713344794075b4c003633f124999e3af6cc1d42308bfe2223a57867a9",
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603"
+}

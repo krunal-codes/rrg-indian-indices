@@ -7,6 +7,7 @@ import calendar
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -24,6 +25,7 @@ OUT_TERMINAL = ROOT / "src" / "data" / "terminalIntelligence.json"
 OUT_CRISIS = ROOT / "src" / "data" / "crisisReplay.json"
 
 sys.path.insert(0, str(SCRIPTS))
+from provider_snapshots import cached_get
 from generate_rrg_data import format_sharpely_date  # noqa: E402
 from rrg_math import (  # noqa: E402
     classify_quadrant,
@@ -138,22 +140,25 @@ def _map_sector_rrg(sector_name: str) -> list[str]:
 
 
 def _fetch_fred_series(series_id: str) -> pd.Series:
-    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
-    resp = requests.get(url, timeout=18)
-    resp.raise_for_status()
-    lines = resp.text.strip().splitlines()
-    if len(lines) < 2:
-        return pd.Series(dtype=float, name=series_id)
-    records = {}
-    for line in lines[1:]:
-        parts = line.split(",")
-        if len(parts) != 2 or parts[1] in ("", "."):
-            continue
-        try:
-            records[pd.to_datetime(parts[0])] = float(parts[1])
-        except ValueError:
-            continue
-    return pd.Series(records, name=series_id, dtype=float).sort_index()
+    from incremental_cache import read_frame, save_frame, merge_observed
+    path=ROOT/f'data/terminal-provider/fred-{series_id}.csv.gz'
+    old=read_frame(path)
+    if not old.empty and time.time()-path.stat().st_mtime<3600:return old.iloc[:,0].dropna().rename(series_id)
+    url=f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}'
+    params={}
+    if not old.empty:params['cosd']=str((old.index.max()-pd.Timedelta(days=90)).date())
+    try:
+        response=cached_get(requests.get,url,params=params,timeout=18)
+        response.raise_for_status()
+        from io import StringIO
+        data=pd.read_csv(StringIO(response.text),index_col=0,parse_dates=True)
+        data=data.apply(pd.to_numeric,errors='coerce').dropna(how='all')
+        merged=merge_observed(old,data)
+        if not merged.empty:save_frame(path,merged)
+    except Exception:
+        if old.empty:raise
+        merged=old
+    return merged.iloc[:,0].dropna().rename(series_id) if not merged.empty else pd.Series(dtype=float,name=series_id)
 
 
 def _transform_series(raw: pd.Series, transform: str) -> pd.Series:
@@ -167,17 +172,27 @@ def _transform_series(raw: pd.Series, transform: str) -> pd.Series:
 
 
 def _fetch_world_bank_indicator(ind_id: str) -> list[dict]:
-    url = f"https://api.worldbank.org/v2/country/IND/indicator/{ind_id}?format=json&per_page=10"
-    resp = requests.get(url, timeout=15)
-    resp.raise_for_status()
-    payload = resp.json()
-    if not isinstance(payload, list) or len(payload) < 2:
-        return []
-    out = []
-    for row in payload[1]:
-        if row.get("value") is not None:
-            out.append({"date": f"{row['date']}-12-31", "year": str(row["date"]), "value": round(float(row["value"]), 2)})
-    return sorted(out, key=lambda x: x["year"])
+    path=ROOT/f'data/terminal-provider/world-bank-{ind_id}.json'
+    try:old=json.loads(path.read_text())
+    except (OSError,ValueError):old=[]
+    if old and time.time()-path.stat().st_mtime<3600:return old
+    from datetime import datetime, timezone
+    latest=max((int(row['year']) for row in old),default=datetime.now(timezone.utc).year-10)
+    url=f'https://api.worldbank.org/v2/country/IND/indicator/{ind_id}'
+    try:
+        response=cached_get(requests.get,url,params={'format':'json','per_page':100,'date':f'{latest-1}:{datetime.now(timezone.utc).year}'},timeout=15)
+        response.raise_for_status();payload=response.json()
+        rows={row['year']:row for row in old}
+        if isinstance(payload,list) and len(payload)>1 and isinstance(payload[1],list):
+            for row in payload[1]:
+                if row.get('value') is not None:rows[str(row['date'])]={'date':f"{row['date']}-12-31",'year':str(row['date']),'value':round(float(row['value']),2)}
+        result=sorted(rows.values(),key=lambda row:row['year'])
+        if result:
+            path.parent.mkdir(parents=True,exist_ok=True);temp=path.with_suffix('.tmp');temp.write_text(json.dumps(result));temp.replace(path)
+        return result
+    except Exception:
+        if old:return old
+        raise
 
 
 def _nse_session() -> requests.Session | None:
@@ -232,7 +247,7 @@ def _fetch_nsdl_sector_fpi_1y(today_ts: pd.Timestamp) -> dict:
             continue
         url = f"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/{slug}"
         try:
-            r = creq.get(url, impersonate="chrome", timeout=12)
+            r = cached_get(creq.get,url, impersonate="chrome", timeout=12)
             if r.status_code != 200 or "Net Investment" not in r.text:
                 continue
             soup = BeautifulSoup(r.text, "html.parser")
@@ -333,7 +348,7 @@ def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
     daily_mtd: list[dict] = []
 
     try:
-        r_yr = creq.get("https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6", impersonate="chrome", timeout=15)
+        r_yr = cached_get(creq.get,"https://www.fpi.nsdl.co.in/web/Reports/Yearwise.aspx?RptType=6", impersonate="chrome", timeout=15)
         if r_yr.status_code == 200:
             soup = BeautifulSoup(r_yr.text, "html.parser")
             tables = soup.find_all("table")
@@ -353,7 +368,7 @@ def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
 
     try:
         # Table 0 = Cash Investments (Debt/Equity/Hybrid); Table 1 = Derivatives (F&O) — strictly skipped.
-        r_m = creq.get("https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx", impersonate="chrome", timeout=15)
+        r_m = cached_get(creq.get,"https://www.fpi.nsdl.co.in/web/Reports/Monthly.aspx", impersonate="chrome", timeout=15)
         if r_m.status_code == 200:
             soup = BeautifulSoup(r_m.text, "html.parser")
             tables = soup.find_all("table")
@@ -409,14 +424,14 @@ def _fetch_nsdl_monthly_fpi_summary() -> tuple[list[dict], list[dict]]:
 def _fetch_monthly_cash_fii_dii() -> list[dict]:
     """Fetch ten years of paired cash-market monthly flows, preserving cached history."""
     from cash_flow_history import fetch_monthly_cash_history
-    return fetch_monthly_cash_history()
+    return fetch_monthly_cash_history(get=lambda url,**kwargs:cached_get(requests.get,url,**kwargs))
 
 
 def _fetch_moneycontrol_cash_fii_dii() -> list[dict]:
     """Fetch up to 30 trading days of Cash Market (Equity-only, excludes F&O & Debt) FII & DII flows."""
     url = "https://www.moneycontrol.com/markets/fii-dii-data/cash/"
     try:
-        r = requests.get(
+        r = cached_get(requests.get,
             url,
             headers={
                 "User-Agent": (
@@ -538,7 +553,7 @@ def _compute_universe_breadths() -> tuple[dict | None, dict[str, dict]]:
     for key, label, target_cnt, cache_path, url in specs:
         try:
             if not cache_path.exists():
-                r = requests.get(url, headers={"User-Agent": NSE_UA}, timeout=12)
+                r = cached_get(requests.get,url, headers={"User-Agent": NSE_UA}, timeout=12)
                 if r.status_code == 200 and "Symbol" in r.text:
                     cache_path.parent.mkdir(parents=True, exist_ok=True)
                     cache_path.write_text(r.text, encoding="utf-8")
@@ -1119,16 +1134,14 @@ def main() -> None:
         except Exception:
             pass
 
-    mkt_hist: dict[str, pd.Series] = {}
-    for sym in ["^VIX", "^INDIAVIX", "BZ=F", "DX-Y.NYB", "INR=X", "^NSEI", "^CRSLDX"]:
-        try:
-            h = yf.Ticker(sym).history(period="11y" if sym == "^CRSLDX" else "2y", auto_adjust=True)
-            if not h.empty:
-                s = h["Close"].copy()
-                s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
-                mkt_hist[sym] = s.dropna()
-        except Exception:
-            pass
+    from registry import fetch_yfinance_incremental
+    market_symbols=["^VIX", "^INDIAVIX", "BZ=F", "DX-Y.NYB", "INR=X", "^NSEI", "^CRSLDX"]
+    crisis_symbols=["^GSPC", "^BSESN", "^NSEI", "EEM", "GLD", "TLT", "HYG", "^VIX", "INR=X"]
+    # One persistent provider cache feeds both daily panels and historical crisis calculations.
+    # Uncached series need one initial backfill; subsequent runs request per-symbol deltas.
+    provider_prices,price_warnings=fetch_yfinance_incremental(list(dict.fromkeys(market_symbols+crisis_symbols)),
+        ROOT/'data/terminal-provider/daily-prices.csv.gz',start_date='2000-01-01',cache_dir=ROOT/'world-rrg/.yf-cache')
+    mkt_hist={symbol:provider_prices[symbol].dropna() for symbol in market_symbols if symbol in provider_prices}
 
     n500_daily = mkt_hist.get("^CRSLDX", pd.Series(dtype=float)).copy()
     if INDIA_INDICES_CACHE.exists():
@@ -1291,16 +1304,7 @@ def main() -> None:
         ("2020_covid", "2020 COVID Market Crash", "2020-03-31", "Global lockdowns, VIX >50 spike, followed by unprecedented Fed/RBI liquidity."),
         ("2022_tightening", "2022 Global Monetary Tightening", "2022-06-30", "40-year high inflation and rapid synchronized central bank tightening."),
     ]
-    long_px: dict[str, pd.Series] = {}
-    for sym in ["^GSPC", "^BSESN", "^NSEI", "EEM", "GLD", "TLT", "HYG", "^VIX", "INR=X"]:
-        try:
-            h = yf.Ticker(sym).history(period="max", auto_adjust=True)
-            if not h.empty:
-                s = h["Close"].copy()
-                s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
-                long_px[sym] = s.dropna()
-        except Exception:
-            pass
+    long_px={symbol:provider_prices[symbol].dropna() for symbol in crisis_symbols if symbol in provider_prices}
     long_df = pd.DataFrame(long_px).sort_index()
     long_df = long_df.loc[long_df.index.day_of_week < 5].ffill(limit=5)
     if "^BSESN" in long_df and "INR=X" in long_df:

@@ -1,0 +1,1582 @@
+{
+  "status": "success",
+  "data": {
+    "status": "ok",
+    "stale": [],
+    "stuck": [],
+    "warnings": [],
+    "checked_at": "2026-12-10T17:48:31.203138+00:00",
+    "company_freshness": {
+      "scope": "This reports the health of background refresh jobs, not of one company. The envelope's `stale` means some job is unhealthy.",
+      "for_a_company": "To know whether one company's figures are current, read the `freshness` block on that company's own response. A failed job matters for a company only when that response shows the reason code listed here for the job.",
+      "jobs": {
+        "refresh_financials_delta": {
+          "reason_code": "source_check_old",
+          "surfaces": [
+            "get_financials",
+            "get_financial_trends",
+            "get_company_report"
+          ]
+        },
+        "refresh_shareholding_sweep": {
+          "reason_code": "source_check_old",
+          "surfaces": [
+            "get_shareholding",
+            "get_pledge_trend"
+          ]
+        },
+        "refresh_quotes": {
+          "reason_code": "price_feed_behind",
+          "surfaces": [
+            "get_stock_quote",
+            "get_batch_quotes",
+            "screens",
+            "get_company_report"
+          ]
+        },
+        "refresh_quotes_bse": {
+          "reason_code": "price_feed_behind",
+          "surfaces": [
+            "get_stock_quote",
+            "get_batch_quotes"
+          ]
+        },
+        "refresh_announcements_poll": {
+          "reason_code": "source_check_old",
+          "surfaces": [
+            "get_stock_events",
+            "get_company_documents"
+          ]
+        },
+        "refresh_announcements": {
+          "reason_code": "source_check_old",
+          "surfaces": [
+            "get_stock_events",
+            "get_company_documents"
+          ]
+        },
+        "refresh_corporate_actions": {
+          "reason_code": "source_check_old",
+          "surfaces": [
+            "get_corporate_actions"
+          ]
+        },
+        "refresh_company_page_claims": {
+          "reason_code": "source_check_old",
+          "surfaces": [
+            "get_company_page"
+          ]
+        }
+      }
+    },
+    "structured_results": {
+      "watching": 0,
+      "waiting_over_6h": 0,
+      "ingested_today": 4,
+      "last_run_at": "2026-12-10T17:47:38.940000+00:00",
+      "latency_window_days": 7,
+      "latency": {
+        "delta": {
+          "filings": 5,
+          "from_filing_minutes": {
+            "p50": 59.2,
+            "p90": 235.5
+          },
+          "from_announcement_minutes": {
+            "p50": 59.7,
+            "p90": 243.5
+          },
+          "index_lag_minutes": {
+            "p50": null,
+            "p90": null
+          }
+        },
+        "intraday": {
+          "filings": 29,
+          "from_filing_minutes": {
+            "p50": 26.3,
+            "p90": 126
+          },
+          "from_announcement_minutes": {
+            "p50": 35.1,
+            "p90": 1133.5
+          },
+          "index_lag_minutes": {
+            "p50": 32.9,
+            "p90": 126
+          }
+        },
+        "nse_intraday": {
+          "filings": 5,
+          "from_filing_minutes": {
+            "p50": 9.1,
+            "p90": 78.7
+          },
+          "from_announcement_minutes": {
+            "p50": 3,
+            "p90": 22.8
+          },
+          "index_lag_minutes": {
+            "p50": 3,
+            "p90": 16.8
+          }
+        },
+        "sweep": {
+          "filings": 22,
+          "from_filing_minutes": {
+            "p50": 242.2,
+            "p90": 525.5
+          },
+          "from_announcement_minutes": {
+            "p50": 51971.2,
+            "p90": 214801.9
+          },
+          "index_lag_minutes": {
+            "p50": null,
+            "p90": null
+          }
+        }
+      }
+    },
+    "jobs": {
+      "backfill_announcements_history": {
+        "last_status": "success",
+        "last_success_at": "2026-07-24T02:57:34+00:00",
+        "age_hours": 3350.85,
+        "stale": false,
+        "stuck": false
+      },
+      "backup_cache_db": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T10:43:01+00:00",
+        "age_hours": 7.09,
+        "stale": false,
+        "stuck": false
+      },
+      "check_capture_continuity": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:18+00:00",
+        "age_hours": 2.69,
+        "stale": false,
+        "stuck": false
+      },
+      "company_intelligence_quality_digest": {
+        "last_status": "success",
+        "last_success_at": "2026-12-07T09:31:36+00:00",
+        "age_hours": 80.28,
+        "stale": false,
+        "stuck": false
+      },
+      "db_retention": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:10:01+00:00",
+        "age_hours": 3.64,
+        "stale": false,
+        "stuck": false
+      },
+      "extraction_degraded_retry": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T02:20:02+00:00",
+        "age_hours": 15.47,
+        "stale": false,
+        "stuck": false
+      },
+      "extraction_eager": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:58:42+00:00",
+        "age_hours": 0.83,
+        "stale": false,
+        "stuck": false
+      },
+      "insurer_pdf_results": {
+        "last_status": "success",
+        "last_success_at": "2026-11-13T04:48:36+00:00",
+        "age_hours": 661,
+        "stale": false,
+        "stuck": false
+      },
+      "legacy_event_replay": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:44:42+00:00",
+        "age_hours": 20.06,
+        "stale": false,
+        "stuck": false
+      },
+      "llm_usage_digest": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T02:06:19+00:00",
+        "age_hours": 15.7,
+        "stale": false,
+        "stuck": false
+      },
+      "observatory_digest": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:27:56+00:00",
+        "age_hours": 93.34,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_announcements_history": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T02:56:31+00:00",
+        "age_hours": 14.87,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_annual_report_text": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:07:15+00:00",
+        "age_hours": 3.69,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_brsr_reparse": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T10:57:33+00:00",
+        "age_hours": 6.85,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_bse_bhavcopy": {
+        "last_status": "success",
+        "last_success_at": "2026-12-07T06:44:04+00:00",
+        "age_hours": 83.07,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_bse_xbrl_documents": {
+        "last_status": "success",
+        "last_success_at": "2026-12-02T08:49:17+00:00",
+        "age_hours": 200.99,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_cm_volatility": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T11:12:05+00:00",
+        "age_hours": 102.61,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_company_type": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T08:36:04+00:00",
+        "age_hours": 33.21,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_corporate_actions": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T01:34:19+00:00",
+        "age_hours": 16.24,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_document_type": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:30:12+00:00",
+        "age_hours": 1.31,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_fo_bhavcopy": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T11:12:23+00:00",
+        "age_hours": 102.6,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_fo_participant_activity": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T11:24:03+00:00",
+        "age_hours": 102.41,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_fx_reference_rates": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T11:13:12+00:00",
+        "age_hours": 102.59,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_index_daily": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T11:11:09+00:00",
+        "age_hours": 102.62,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_kpi_sheets": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T06:08:12+00:00",
+        "age_hours": 35.67,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_lender_ratios": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T06:06:13+00:00",
+        "age_hours": 35.71,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_name_alias_seed": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T10:04:52+00:00",
+        "age_hours": 7.73,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_nse_daily_files": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T11:12:13+00:00",
+        "age_hours": 102.61,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_nse_results_history": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T02:56:29+00:00",
+        "age_hours": 14.87,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_policy_documents_nppa": {
+        "last_status": "success",
+        "last_success_at": "2026-12-08T13:00:06+00:00",
+        "age_hours": 52.81,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_pr_bundle": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T11:12:20+00:00",
+        "age_hours": 102.6,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_results_history": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T05:20:42+00:00",
+        "age_hours": 12.46,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_session_gaps": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T10:06:10+00:00",
+        "age_hours": 31.71,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_share_count_repair": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T10:37:18+00:00",
+        "age_hours": 31.19,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_shareholding_history": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T06:47:23+00:00",
+        "age_hours": 11.02,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_shareholding_holders": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T05:39:47+00:00",
+        "age_hours": 12.15,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_valuation_history": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:39:13+00:00",
+        "age_hours": 3.16,
+        "stale": false,
+        "stuck": false
+      },
+      "offload_backfill_week52_official": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T11:14:04+00:00",
+        "age_hours": 102.57,
+        "stale": false,
+        "stuck": false
+      },
+      "prune_campaign_sends": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:08:55+00:00",
+        "age_hours": 93.66,
+        "stale": false,
+        "stuck": false
+      },
+      "prune_llm_ledger": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:55:27+00:00",
+        "age_hours": 93.88,
+        "stale": false,
+        "stuck": false
+      },
+      "rebuild_index_membership": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T22:03:03+00:00",
+        "age_hours": 19.76,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_amfi_index_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:09+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_analyst_ratings": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T08:45:06+00:00",
+        "age_hours": 9.06,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_announcements": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:49:24+00:00",
+        "age_hours": 2.99,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_announcements_poll": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T17:47:39+00:00",
+        "age_hours": 0.01,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_annual_report_index": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T20:57:03+00:00",
+        "age_hours": 20.86,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_apply_approvals": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:48:53+00:00",
+        "age_hours": 19.99,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_audit_sample": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T22:02:22+00:00",
+        "age_hours": 19.77,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_auto_accept": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:11+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_brief_empty_watchlist_nudges": {
+        "last_status": "success",
+        "last_success_at": "2026-12-07T03:33:54+00:00",
+        "age_hours": 86.24,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_brief_enrollment_notices": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T01:39:34+00:00",
+        "age_hours": 40.15,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_brief_feedback_log": {
+        "last_status": "success",
+        "last_success_at": "2026-12-07T04:02:08+00:00",
+        "age_hours": 85.77,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_brief_waitlist_auto_enroll": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T01:32:56+00:00",
+        "age_hours": 16.26,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_brief_waitlist_reminders": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T01:32:56+00:00",
+        "age_hours": 16.26,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_brsr": {
+        "last_status": "success",
+        "last_success_at": "2026-12-05T07:06:08+00:00",
+        "age_hours": 130.71,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_bse_attachments": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T22:02:22+00:00",
+        "age_hours": 19.77,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_bse_deals": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:10+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_bse_index_membership": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:51:39+00:00",
+        "age_hours": 19.95,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_bse_notice_index_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:09+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_bulk_block_deals": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:53:00+00:00",
+        "age_hours": 2.93,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_change_feed": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:58:09+00:00",
+        "age_hours": 19.84,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_checkpoints": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:45:21+00:00",
+        "age_hours": 20.05,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_circuit_band": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:17+00:00",
+        "age_hours": 2.69,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_classification": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:29:30+00:00",
+        "age_hours": 94.32,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_cm_bhavcopy": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:51:03+00:00",
+        "age_hours": 2.96,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_cm_bhavcopy_backfill": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:50:51+00:00",
+        "age_hours": 93.96,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_cm_volatility": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:47+00:00",
+        "age_hours": 2.68,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_cm_volatility_backfill": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:50:58+00:00",
+        "age_hours": 93.96,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_company_intelligence": {
+        "last_status": "running",
+        "last_success_at": "2026-12-09T20:28:09+00:00",
+        "age_hours": 21.34,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_company_intelligence_repair": {
+        "last_status": "success",
+        "last_success_at": "2026-12-07T03:33:30+00:00",
+        "age_hours": 86.25,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_company_page_claims": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T20:41:17+00:00",
+        "age_hours": 21.12,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_company_page_claims_day": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T09:13:31+00:00",
+        "age_hours": 8.58,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_company_page_migration": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T17:46:48+00:00",
+        "age_hours": 0.03,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_company_page_tidy": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T20:47:20+00:00",
+        "age_hours": 21.02,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_company_profile_extras": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:09:12+00:00",
+        "age_hours": 20.66,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_company_proposals": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:44:08+00:00",
+        "age_hours": 20.07,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_corporate_actions": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:48:38+00:00",
+        "age_hours": 3,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_dataset_quality": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T16:33:35+00:00",
+        "age_hours": 25.25,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_delivery": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:47:16+00:00",
+        "age_hours": 3.02,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_disclosure_deltas": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:14:34+00:00",
+        "age_hours": 20.57,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_drhp_financials": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:20:08+00:00",
+        "age_hours": 2.47,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_end_market_exposures": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:48:33+00:00",
+        "age_hours": 20,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_event_families": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:49:00+00:00",
+        "age_hours": 19.99,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_extraction_outbox": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:15:18+00:00",
+        "age_hours": 1.55,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fbil_history": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:30:57+00:00",
+        "age_hours": 1.29,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fbil_rates": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:04+00:00",
+        "age_hours": 2.69,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fii_dii": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:52:17+00:00",
+        "age_hours": 2.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fii_fpi_stock": {
+        "last_status": "success",
+        "last_success_at": "2026-12-04T14:57:20+00:00",
+        "age_hours": 146.85,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_financial_history_bootstrap": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:48:53+00:00",
+        "age_hours": 19.99,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_financial_history_coverage": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:37:51+00:00",
+        "age_hours": 93.18,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_financials": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T16:30:02+00:00",
+        "age_hours": 97.31,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_financials_delta": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:30:12+00:00",
+        "age_hours": 2.31,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_financials_metadata": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T18:49:06+00:00",
+        "age_hours": 94.99,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_financials_recompute": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T11:50:59+00:00",
+        "age_hours": 5.96,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_financials_sweep": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:36:38+00:00",
+        "age_hours": 2.2,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_first_query_nudges": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T11:47:36+00:00",
+        "age_hours": 6.02,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fo_bhavcopy": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:12+00:00",
+        "age_hours": 2.69,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fo_circular_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T22:01:31+00:00",
+        "age_hours": 19.78,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fo_list_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:06+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fo_participant_activity": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:13+00:00",
+        "age_hours": 2.69,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fo_secban": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:14+00:00",
+        "age_hours": 2.69,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_foreign_limits": {
+        "last_status": "success",
+        "last_success_at": "2026-12-05T04:50:16+00:00",
+        "age_hours": 132.97,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fpi_sector_flow": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:21+00:00",
+        "age_hours": 2.69,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_ftse_index_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:11+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_fund_mirror": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T22:02:22+00:00",
+        "age_hours": 19.77,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_guidance_track": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:45:30+00:00",
+        "age_hours": 20.05,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_index_daily": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:54:00+00:00",
+        "age_hours": 2.91,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_index_daily_backfill": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:40:03+00:00",
+        "age_hours": 94.14,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_index_event_metrics": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T22:12:43+00:00",
+        "age_hours": 19.6,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_index_membership": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:48:53+00:00",
+        "age_hours": 19.99,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_index_tracking_assets": {
+        "last_status": "success",
+        "last_success_at": "2026-12-07T13:00:24+00:00",
+        "age_hours": 76.8,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_index_weights": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:09+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_insider_trades_formc": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T17:45:52+00:00",
+        "age_hours": 0.04,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_insider_trades_sdd": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T07:43:57+00:00",
+        "age_hours": 10.08,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_ipo_documents": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:18:41+00:00",
+        "age_hours": 2.5,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_ipo_gmp": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T13:01:46+00:00",
+        "age_hours": 4.78,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_ipo_subscriptions": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T13:30:04+00:00",
+        "age_hours": 4.31,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_ipos": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:18:40+00:00",
+        "age_hours": 2.5,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_llm_ledger": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:21:19+00:00",
+        "age_hours": 1.45,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_market_breadth": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:55:01+00:00",
+        "age_hours": 2.89,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_market_breadth_derived": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:43+00:00",
+        "age_hours": 2.68,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_metrics": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:27:34+00:00",
+        "age_hours": 1.35,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_model_batch_lane": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T12:14:17+00:00",
+        "age_hours": 5.57,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_mospi_cpi": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:11:55+00:00",
+        "age_hours": 93.61,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_mospi_gdp": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:12:02+00:00",
+        "age_hours": 93.61,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_mospi_iip": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:12:01+00:00",
+        "age_hours": 93.61,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_mospi_wpi": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:11:58+00:00",
+        "age_hours": 93.61,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_msci_index_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:06+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_name_aliases": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:09:00+00:00",
+        "age_hours": 2.66,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_name_changes": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T09:25:42+00:00",
+        "age_hours": 8.38,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_name_misses": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:20:41+00:00",
+        "age_hours": 1.46,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_name_relations": {
+        "last_status": null,
+        "last_success_at": null,
+        "age_hours": null,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_news_ingest": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T13:20:45+00:00",
+        "age_hours": 4.46,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_news_match": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T13:20:46+00:00",
+        "age_hours": 4.46,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_news_score": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T13:30:05+00:00",
+        "age_hours": 4.31,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_nse_financials": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:10:08+00:00",
+        "age_hours": 2.64,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_nse_financials_sweep": {
+        "last_status": "success",
+        "last_success_at": "2026-12-07T04:04:26+00:00",
+        "age_hours": 85.73,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_nse_indices": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:28:04+00:00",
+        "age_hours": 93.34,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_nse_press_index_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:52:08+00:00",
+        "age_hours": 19.94,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_observatory": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:14:27+00:00",
+        "age_hours": 20.57,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_pdf_archive": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T22:43:01+00:00",
+        "age_hours": 19.09,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_policy_live_check": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:11:53+00:00",
+        "age_hours": 93.61,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_policy_rates": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:11:01+00:00",
+        "age_hours": 2.63,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_policy_sources": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:14:20+00:00",
+        "age_hours": 2.57,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_policy_watch": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:12:00+00:00",
+        "age_hours": 2.61,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_ppac_crude_basket": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:12:05+00:00",
+        "age_hours": 93.61,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_pr_bundle": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:07:45+00:00",
+        "age_hours": 2.68,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_pr_bundle_backfill": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:50:54+00:00",
+        "age_hours": 93.96,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_preset_screens": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T17:02:13+00:00",
+        "age_hours": 0.77,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_price_history": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:39:09+00:00",
+        "age_hours": 94.16,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_projection_sweep": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:21:19+00:00",
+        "age_hours": 1.45,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_prospectus_documents": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:19:47+00:00",
+        "age_hours": 3.48,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_quote_enrichment": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:20:38+00:00",
+        "age_hours": 1.46,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_quotes": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:45:59+00:00",
+        "age_hours": 3.04,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_quotes_bse": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:46:02+00:00",
+        "age_hours": 3.04,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_reporting_basis": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:21:19+00:00",
+        "age_hours": 1.45,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_research_discover": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T10:13:17+00:00",
+        "age_hours": 7.59,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_research_expire": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:13:00+00:00",
+        "age_hours": 2.59,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_research_fetch": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T10:44:06+00:00",
+        "age_hours": 7.07,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_results_calendar": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:15:00+00:00",
+        "age_hours": 2.56,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_results_documents": {
+        "last_status": "success",
+        "last_success_at": "2026-12-08T19:26:47+00:00",
+        "age_hours": 46.36,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_results_xbrl_watch": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T11:48:32+00:00",
+        "age_hours": 6,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_scorecard_market": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T17:02:13+00:00",
+        "age_hours": 0.77,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_scorecard_snapshots": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:25:19+00:00",
+        "age_hours": 20.39,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_screen_alert_delivery": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T16:34:31+00:00",
+        "age_hours": 25.23,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_screen_snapshots": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T16:34:02+00:00",
+        "age_hours": 25.24,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_search_facets": {
+        "last_status": "success",
+        "last_success_at": "2026-12-08T07:18:53+00:00",
+        "age_hours": 58.49,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_search_index": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:58:39+00:00",
+        "age_hours": 0.83,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_security_master": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:30:36+00:00",
+        "age_hours": 3.3,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_shareholding": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:55:27+00:00",
+        "age_hours": 93.88,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_shareholding_detail": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T20:32:45+00:00",
+        "age_hours": 93.26,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_shareholding_revisions": {
+        "last_status": "success",
+        "last_success_at": "2026-12-08T20:59:19+00:00",
+        "age_hours": 44.82,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_shareholding_sweep": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T16:22:04+00:00",
+        "age_hours": 25.44,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_tag_shares": {
+        "last_status": null,
+        "last_success_at": null,
+        "age_hours": null,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_trust_results": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:20:57+00:00",
+        "age_hours": 1.46,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_ttm_restatements": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:40:01+00:00",
+        "age_hours": 2.14,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_unlisted_securities": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:18:37+00:00",
+        "age_hours": 20.5,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_valuation_history": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T16:11:20+00:00",
+        "age_hours": 1.62,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_week52": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:50:23+00:00",
+        "age_hours": 2.97,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_week52_official": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T15:08:04+00:00",
+        "age_hours": 2.67,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_week52_official_backfill": {
+        "last_status": "success",
+        "last_success_at": "2026-12-06T19:51:04+00:00",
+        "age_hours": 93.96,
+        "stale": false,
+        "stuck": false
+      },
+      "refresh_weekly_brief_delivery": {
+        "last_status": "success",
+        "last_success_at": "2026-12-07T03:58:26+00:00",
+        "age_hours": 85.83,
+        "stale": false,
+        "stuck": false
+      },
+      "reguard_management_events": {
+        "last_status": "success",
+        "last_success_at": "2026-11-11T06:53:22+00:00",
+        "age_hours": 706.92,
+        "stale": false,
+        "stuck": false
+      },
+      "rematch_unresolved_index_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T22:02:55+00:00",
+        "age_hours": 19.76,
+        "stale": false,
+        "stuck": false
+      },
+      "report_narratives": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:58:09+00:00",
+        "age_hours": 19.84,
+        "stale": false,
+        "stuck": false
+      },
+      "restore_collided_facts": {
+        "last_status": "success",
+        "last_success_at": "2026-09-29T03:50:45+00:00",
+        "age_hours": 1741.96,
+        "stale": false,
+        "stuck": false
+      },
+      "retire_false_guidance_events": {
+        "last_status": "success",
+        "last_success_at": "2026-09-29T11:21:14+00:00",
+        "age_hours": 1734.45,
+        "stale": false,
+        "stuck": false
+      },
+      "seed_index_events": {
+        "last_status": "success",
+        "last_success_at": "2026-12-09T21:48:53+00:00",
+        "age_hours": 19.99,
+        "stale": false,
+        "stuck": false
+      },
+      "text_offload": {
+        "last_status": "success",
+        "last_success_at": "2026-12-10T14:15:08+00:00",
+        "age_hours": 3.56,
+        "stale": false,
+        "stuck": false
+      }
+    },
+    "datasets": {
+      "cdsl_sector_flow": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "cdsl_stock_flow": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fo_bhavcopy": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fo_participant_activity": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fx": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fx:AED/INR": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fx:EUR/INR": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fx:GBP/INR": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fx:IDR/INR": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fx:JPY/INR": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fx:RUB/INR": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "fx:USD/INR": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "ipo_gmp": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "ipo_subscriptions": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "ipos": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "macro:cpi": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "macro:crude_basket": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "macro:gdp": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "macro:iip": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "macro:wpi": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "nsdl_sector_flow": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "price_history": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "quotes": {
+        "status": "degraded",
+        "failing_checks": []
+      },
+      "reporting_basis": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "securities": {
+        "status": "healthy",
+        "failing_checks": []
+      },
+      "valuation_history": {
+        "status": "healthy",
+        "failing_checks": []
+      }
+    }
+  },
+  "cached_at": "2026-12-10T17:48:31.203138+00:00",
+  "source": "job_runs",
+  "stale": false,
+  "error": null,
+  "reason_code": null,
+  "data_age_seconds": 1.381,
+  "reading_notes": [
+    "`structured_results.latency` is, per route, the 7-day p50 and p90 delay in minutes from the exchange's filing time (or the announcement, if later) to DalalOS storing the filing; `index_lag_minutes` is how long the exchange took to list it."
+  ]
+}

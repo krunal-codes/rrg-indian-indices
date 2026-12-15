@@ -1,0 +1,2304 @@
+{
+  "asOf": "2026-12-15",
+  "stocks": 3273,
+  "mapped": 3273,
+  "unclassified": 0,
+  "coverage": {
+    "sector": {
+      "groups": 22,
+      "weeklyReady": 21,
+      "priorities": {
+        "P1": 0,
+        "P2": 0,
+        "P3": 0,
+        "P4": 0
+      }
+    },
+    "industry": {
+      "groups": 59,
+      "weeklyReady": 54,
+      "priorities": {
+        "P1": 0,
+        "P2": 1,
+        "P3": 0,
+        "P4": 0
+      }
+    },
+    "basic": {
+      "groups": 197,
+      "weeklyReady": 147,
+      "priorities": {
+        "P1": 0,
+        "P2": 1,
+        "P3": 0,
+        "P4": 2
+      }
+    }
+  },
+  "confirmedChecks": 377,
+  "fingerprint": "07dbf58472fe4102fff6df0a2a63cf9bc0f99c2075226f4e5ff740b1462642f0",
+  "checks": [
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0201",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0201",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0702",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0702",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0701",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0701",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0202",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0202",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0206",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0206",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0401",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0401",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0501",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0501",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0104",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0601",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0601",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0801",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0801",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0204",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0301",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0301",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN1101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN1101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0205",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0205",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0901",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN1001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN1001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0203",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN0203",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "sector",
+      "id": "SEC_NSE_IN1102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070201",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070201",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070202",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070202",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010203",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010203",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN090104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN030104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020201",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020201",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040107",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040107",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070203",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070203",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN090101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020402",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020402",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010301",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010301",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050105",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN030101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN030101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN060102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN060103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN060103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040106",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040106",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN080103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN080103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN080102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN080102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN080101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN080101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070204",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070204",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070205",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN070205",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050104",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN050104",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020601",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020601",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020401",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010305",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010305",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010304",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010304",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN030102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN030102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010204",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010204",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020602",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN110201",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010401",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN010401",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040105",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN040105",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN030103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN030103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN060101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN060101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN110101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN110101",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020403",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020403",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020501",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020501",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020603",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020603",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN100102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN100102",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN100101",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020301",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN020301",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN090103",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN090103",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "industry",
+      "id": "IND_NSE_IN090102",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020101002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205016",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205016",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020401001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070201001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070201001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090103001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010302001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010302001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205014",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090104005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010203001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010203001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201019",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201019",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070202002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205017",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205017",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN080101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN080103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN080103001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070202003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090104002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070202004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020402002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020402002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090104004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040107001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040107001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020603003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020602002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020603004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020602001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205018",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205018",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010301001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020402001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050105001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201017",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201017",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201018",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020301001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020301001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050104001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050104001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205013",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201020",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201020",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN060103003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN060103003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN060103002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN060103002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070203001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070203001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101006",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN060103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020601001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020601001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201007",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201007",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040106001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040106001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN080102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN080102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010304001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010304001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070204008",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070204008",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN110101005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN110101005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020603005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020603005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010301004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010301004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205015",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205015",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010401003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030101003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050104002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050104002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030103002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030103002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040104006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040104006",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020402003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN060102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101007",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050101007",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030102002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030102004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030102003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040101004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050102003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040102002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103007",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010204001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010204001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020602004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070203002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040104003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205012",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN100101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020301002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020301002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040104004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040104004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205008",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205008",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201015",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201015",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010401001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010401001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040105001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040105001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010102002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101006",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN060101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN060101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020603002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201011",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201011",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205009",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201012",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020201012",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090103002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN110101003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN110101003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN110101004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN110101004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020401004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020401004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020403001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020403001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050102002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050102002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020501003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020501002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030103001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN030103001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020501001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020501001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020601002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020601002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090103004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090103004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090102004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070205011",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090102005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090102005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020603001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020603001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010301003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040106004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040106004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN050103006",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN040101002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020402004",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020402004",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN100101001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN100101001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN100102001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN100102001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN100101002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020601005",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020601005",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070202001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN070202001",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090104001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020102007",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020102007",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010101008",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010305001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010305002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN010305002",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020301003",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020301003",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN090102006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020102006",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN110201002",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN110201001",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "level": "basic",
+      "id": "SUB_NSE_IN020601004",
+      "timeframe": "weekly",
+      "match": true
+    }
+  ]
+}

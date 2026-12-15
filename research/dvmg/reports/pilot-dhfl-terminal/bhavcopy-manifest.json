@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "nse-bhavcopy-20210611",
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm11JUN2021bhav.csv.zip",
+      "requested_date": "2021-06-11",
+      "retrieved_at": "2026-12-11T03:01:34.132294+00:00",
+      "http_status": 200,
+      "final_url": "https://archives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm11JUN2021bhav.csv.zip",
+      "status": "archive_bytes_preserved",
+      "sha256": "906d47cf21cf9f637040a1d80451ded2317d454f9bc368b5e5eb653d438cde75",
+      "bytes": 77425,
+      "local_path": "data/dvmg/raw/906d47cf21cf9f637040a1d80451ded2317d454f9bc368b5e5eb653d438cde75.zip"
+    },
+    {
+      "id": "nse-bhavcopy-20210614",
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm14JUN2021bhav.csv.zip",
+      "requested_date": "2021-06-14",
+      "retrieved_at": "2026-12-11T03:01:36.387192+00:00",
+      "http_status": 200,
+      "final_url": "https://archives.nseindia.com/content/historical/EQUITIES/2021/JUN/cm14JUN2021bhav.csv.zip",
+      "status": "archive_bytes_preserved",
+      "sha256": "3cec326982f40cb8becc0a18dcd42731395838d64d686290920e55a23e31c9a3",
+      "bytes": 78865,
+      "local_path": "data/dvmg/raw/3cec326982f40cb8becc0a18dcd42731395838d64d686290920e55a23e31c9a3.zip"
+    }
+  ]
+}

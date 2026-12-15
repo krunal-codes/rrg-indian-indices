@@ -1,0 +1,1407 @@
+{
+  "as_of": "2026-12-11T10:22:18.361312Z",
+  "scope": "Observed pilot evidence, plus separately labelled two-date cohort candidates",
+  "cohort_status": "not_supplied",
+  "rows": [
+    {
+      "entity_ref": "pilot:APARINDS",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 11,
+      "numeric_observations": 11,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [],
+      "specialized_model_required": false,
+      "missing_scope_fields": {
+        "accounting_model": 11,
+        "accounting_regime": 11,
+        "period_kind": 11
+      },
+      "observations_with_incomplete_scope": 11,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 11,
+      "stored_definition_missing": 11,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 11,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_missing_accounting_or_period_metadata",
+        "review_source_definitions_without_rewriting_records",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:BAJFINANCE",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 16,
+      "numeric_observations": 16,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "nbfc"
+      ],
+      "specialized_model_required": true,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 16,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 16,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 4,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_source_definitions_without_rewriting_records",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:BSE",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 7,
+      "numeric_observations": 7,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 3,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_exact_source_balance_sheet_contexts",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:DHFL",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 18,
+      "numeric_observations": 18,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "nbfc"
+      ],
+      "specialized_model_required": true,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 18,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 18,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2020-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 3,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_source_definitions_without_rewriting_records",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:HDFCBANK",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 2,
+      "numeric_observations": 2,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [],
+      "specialized_model_required": false,
+      "missing_scope_fields": {
+        "accounting_model": 2,
+        "accounting_regime": 2,
+        "period_kind": 2
+      },
+      "observations_with_incomplete_scope": 2,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 2,
+      "stored_definition_missing": 2,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 2,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2026-09-30"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_missing_accounting_or_period_metadata",
+        "review_source_definitions_without_rewriting_records",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:IDEA",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 7,
+      "numeric_observations": 6,
+      "missing_value_observations": 1,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 3,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_exact_source_balance_sheet_contexts",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:INDHOTEL",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 7,
+      "numeric_observations": 7,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 3,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_exact_source_balance_sheet_contexts",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:KEI",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 11,
+      "numeric_observations": 11,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [],
+      "specialized_model_required": false,
+      "missing_scope_fields": {
+        "accounting_model": 11,
+        "accounting_regime": 11,
+        "period_kind": 11
+      },
+      "observations_with_incomplete_scope": 11,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 11,
+      "stored_definition_missing": 11,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 11,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2026-03-31",
+        "2026-06-30",
+        "2026-09-30"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_missing_accounting_or_period_metadata",
+        "review_source_definitions_without_rewriting_records",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:LODHA",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 7,
+      "numeric_observations": 7,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 3,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_exact_source_balance_sheet_contexts",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 29,
+      "numeric_observations": 29,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {
+        "accounting_model": 8,
+        "accounting_regime": 8,
+        "period_kind": 8
+      },
+      "observations_with_incomplete_scope": 8,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 8,
+      "stored_definition_missing": 8,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 8,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 3,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 21,
+      "validated_window_periods": 3,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 3,
+      "stored_instant_observations": 6,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_missing_accounting_or_period_metadata",
+        "review_source_definitions_without_rewriting_records",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POWERINDIA",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 7,
+      "numeric_observations": 6,
+      "missing_value_observations": 1,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 3,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_exact_source_balance_sheet_contexts",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:RECLTD",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 7,
+      "numeric_observations": 6,
+      "missing_value_observations": 1,
+      "accounting_models_recorded": [
+        "nbfc"
+      ],
+      "specialized_model_required": true,
+      "missing_scope_fields": {
+        "accounting_regime": 7
+      },
+      "observations_with_incomplete_scope": 7,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 7,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 3,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_missing_accounting_or_period_metadata",
+        "review_exact_source_balance_sheet_contexts",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:SHREECEM",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 7,
+      "numeric_observations": 7,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 3,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_exact_source_balance_sheet_contexts",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:SUZLON",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 5,
+      "numeric_observations": 5,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [],
+      "specialized_model_required": false,
+      "missing_scope_fields": {
+        "accounting_model": 5,
+        "accounting_regime": 5,
+        "period_kind": 5
+      },
+      "observations_with_incomplete_scope": 5,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 5,
+      "stored_definition_missing": 5,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 5,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2026-03-31",
+        "2026-09-30"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_missing_accounting_or_period_metadata",
+        "review_source_definitions_without_rewriting_records",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TATASTEEL",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 12,
+      "numeric_observations": 12,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 12,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 12,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 3,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_source_definitions_without_rewriting_records",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 32,
+      "numeric_observations": 32,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 16,
+      "validated_separate_definition_supports": 5,
+      "definition_reviews_pending": 11,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 21,
+      "validated_window_periods": 3,
+      "visible_definition_claim_events": 5,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 12,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_source_definitions_without_rewriting_records",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:UNITDSPR",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 7,
+      "numeric_observations": 7,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 3,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 3,
+      "explicit_period_ends": [
+        "2026-03-31"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_exact_source_balance_sheet_contexts",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:VAML",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 0,
+      "numeric_observations": 0,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [],
+      "specialized_model_required": false,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 0,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 0,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    },
+    {
+      "entity_ref": "pilot:YESBANK",
+      "cohort_candidate_isins": [],
+      "cohort_association": "no_unique_cohort_association_at_cutoff",
+      "financial_observations": 10,
+      "numeric_observations": 10,
+      "missing_value_observations": 0,
+      "accounting_models_recorded": [
+        "bank"
+      ],
+      "specialized_model_required": true,
+      "missing_scope_fields": {},
+      "observations_with_incomplete_scope": 0,
+      "validated_separate_metadata_supports": 0,
+      "metadata_reviews_pending": 0,
+      "stored_definition_missing": 10,
+      "validated_separate_definition_supports": 0,
+      "definition_reviews_pending": 10,
+      "balance_scope_candidates": 0,
+      "validated_separate_instant_supports": 0,
+      "balance_scope_reviews_pending": 0,
+      "explicit_period_ends": [
+        "2026-09-30"
+      ],
+      "observations_without_explicit_period_end": 0,
+      "validated_window_cells": 0,
+      "validated_window_periods": null,
+      "visible_definition_claim_events": 0,
+      "visible_scope_claim_events": 0,
+      "stored_instant_observations": 0,
+      "complete_statements_certified": false,
+      "historical_identity_certified": false,
+      "original_publication_certified": false,
+      "uniform_feature_inputs_certified": false,
+      "phase4_ready": false,
+      "next_evidence_actions": [
+        "review_source_definitions_without_rewriting_records",
+        "establish_bounded_history_after_scope_review",
+        "obtain_independent_publication_and_identifier_evidence"
+      ]
+    }
+  ],
+  "summary": {
+    "pilot_entities_visible": 19,
+    "financial_issuers": 18,
+    "financial_observations": 202,
+    "observations_with_incomplete_scope": 44,
+    "validated_separate_metadata_supports": 0,
+    "metadata_reviews_pending": 44,
+    "stored_definition_missing": 109,
+    "validated_separate_definition_supports": 5,
+    "definition_reviews_pending": 104,
+    "balance_scope_candidates": 27,
+    "validated_separate_instant_supports": 3,
+    "balance_scope_reviews_pending": 24,
+    "issuers_with_pending_balance_scope_reviews": 8,
+    "validated_three_period_windows": 2,
+    "specialized_accounting_model_entities": 4,
+    "phase4_ready_issuers": 0
+  },
+  "balance_scope_candidates": [
+    {
+      "entity_ref": "pilot:BSE",
+      "observation_key": "5b28a868e20f47e01e56d1f73be24786df0af2d11980c9f6f9d0d6c1bc7dd3d9",
+      "source_concept": "Assets",
+      "source_sha256": "4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:BSE",
+      "observation_key": "01eb761157dd93bbb5852802205e6d0dff2703e6d2bbcf90ca8038adf8399eb4",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:BSE",
+      "observation_key": "69a3713afd529468744cf39287837abcd584d16f03688e8ebe99bedb0a271e58",
+      "source_concept": "Liabilities",
+      "source_sha256": "4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:IDEA",
+      "observation_key": "6fa388562c8ee82ae55f70c03154c53c291778239abbc41be7792144c0b4eb8c",
+      "source_concept": "Assets",
+      "source_sha256": "765aa5741bb06340bed2035b677232135446cb49bd5f69eee615e72456bcb63c",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:IDEA",
+      "observation_key": "7e5769c8a28a2ba7bd449f9305315f224f5a1fff3706b814f4436ea43b079072",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "765aa5741bb06340bed2035b677232135446cb49bd5f69eee615e72456bcb63c",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:IDEA",
+      "observation_key": "9a6dc0b9ddf06b29c3f60c8c04599984a43c2dc883f419cfb923429b4dae2bb2",
+      "source_concept": "Liabilities",
+      "source_sha256": "765aa5741bb06340bed2035b677232135446cb49bd5f69eee615e72456bcb63c",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:INDHOTEL",
+      "observation_key": "ab2bbdbf27d73f2d27a4194a0f84f0d90a01dd7b6d4e7aa3ddb80493b4ed45a2",
+      "source_concept": "Assets",
+      "source_sha256": "d69c5c59b36b057c24840273f23522aa0a6987539038dcdfdc797262722c0f19",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:INDHOTEL",
+      "observation_key": "4ad95f537bdc196dba5846eee132ac4b907ece98dce0c2ba94c047366001c37e",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "d69c5c59b36b057c24840273f23522aa0a6987539038dcdfdc797262722c0f19",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:INDHOTEL",
+      "observation_key": "5e516beb119dcbb06d24eb88d1326f8530f4ddff76a61229acb571b00de8cd86",
+      "source_concept": "Liabilities",
+      "source_sha256": "d69c5c59b36b057c24840273f23522aa0a6987539038dcdfdc797262722c0f19",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:LODHA",
+      "observation_key": "6d3f243d4ee9b56ad30fd469169c732499140533d569beee9828e1efeffb7bad",
+      "source_concept": "Assets",
+      "source_sha256": "3bbf327cee3625adc8d8a110feb95a6d24713e1408cb769d1b02b0513fb213b4",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:LODHA",
+      "observation_key": "0bef730663c1f460e48223a963ae6358d177ea4f2cf5e63650c2365b41cf99d7",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "3bbf327cee3625adc8d8a110feb95a6d24713e1408cb769d1b02b0513fb213b4",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:LODHA",
+      "observation_key": "dce2bfca563a89d514b7f8cdce6bea90340aa96f272e051cd34b9e931cb0689f",
+      "source_concept": "Liabilities",
+      "source_sha256": "3bbf327cee3625adc8d8a110feb95a6d24713e1408cb769d1b02b0513fb213b4",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "observation_key": "7d632e5e0369bcee32e6c33e5c63eacd61e5069b7e3e53084af85a056df20180",
+      "source_concept": "Assets",
+      "source_sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": true,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "observation_key": "1a52e5db87a2bf4a01f727612d63a83c3159b70ef93708677390c7503ca5cc5c",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": true,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "observation_key": "69464f86b912a7de7ff816674e04358eeb7df70005b4c3aac2d4272f383c557e",
+      "source_concept": "Liabilities",
+      "source_sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": true,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:POWERINDIA",
+      "observation_key": "4758658db715f47a7d7f7627ad9a501b48c8092baeed573df514e334b187f1f9",
+      "source_concept": "Assets",
+      "source_sha256": "5894fffa75b4aa22ac956472544e0299d95d9961651e0522f6393d55d481ddd1",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:POWERINDIA",
+      "observation_key": "59597905ca4a2e1537af6034313397df6dad549f19644b1b89c7d4631cefa4fd",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "5894fffa75b4aa22ac956472544e0299d95d9961651e0522f6393d55d481ddd1",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:POWERINDIA",
+      "observation_key": "3a274eb9ae2775b65deddead68ce224975fe18554c7d6877b99e24246c19ad47",
+      "source_concept": "Liabilities",
+      "source_sha256": "5894fffa75b4aa22ac956472544e0299d95d9961651e0522f6393d55d481ddd1",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:RECLTD",
+      "observation_key": "5c8d07e822908a4284c3977ab1616861dfdf7554a4679428b46620c125f097e2",
+      "source_concept": "Assets",
+      "source_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:RECLTD",
+      "observation_key": "c9b262386c28e8ebf7c8bdf9b336d525d22c0752b776c8692e1fa5a678a89032",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:RECLTD",
+      "observation_key": "30ac1a2792d19090499839c29d5a1dd8cfdc54ee88e09c36b2b3fea541b83037",
+      "source_concept": "Liabilities",
+      "source_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:SHREECEM",
+      "observation_key": "f796452951542c5b707fc18fa52e8b2a24c6d8e468f02545cc9520411714d3ef",
+      "source_concept": "Assets",
+      "source_sha256": "63af96779d905e4e8840b1755e1b811e5bc94c66835c563d0786c18403ab8845",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:SHREECEM",
+      "observation_key": "796247e5d39a246ca6db5add3b34583f4c9cca6b3cd6246a3f6d3fecee77537a",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "63af96779d905e4e8840b1755e1b811e5bc94c66835c563d0786c18403ab8845",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:SHREECEM",
+      "observation_key": "f73020198e5bc2cc2b85a2e7ad61382bbbfbd0493984d7c130b12ebb1b3d30a7",
+      "source_concept": "Liabilities",
+      "source_sha256": "63af96779d905e4e8840b1755e1b811e5bc94c66835c563d0786c18403ab8845",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:UNITDSPR",
+      "observation_key": "8a1a86652944fc24bd8c3ec8e28e9eaf9e9103561f8e0eae0f58aa53403663ab",
+      "source_concept": "Assets",
+      "source_sha256": "519ff92cd4ff3870c3f045542649166253bad3544bda7c18fe209e2f53fd17f9",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:UNITDSPR",
+      "observation_key": "e12dadd1e853d74183698382b527cc1c24cfe01a8da8b9cb341184a2cd10a23b",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "source_sha256": "519ff92cd4ff3870c3f045542649166253bad3544bda7c18fe209e2f53fd17f9",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "entity_ref": "pilot:UNITDSPR",
+      "observation_key": "3e94fbf2aea79ad553d4ea28f43630b74af92bbd17b60879f1ffa76a9b72532a",
+      "source_concept": "Liabilities",
+      "source_sha256": "519ff92cd4ff3870c3f045542649166253bad3544bda7c18fe209e2f53fd17f9",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "separate_instant_scope_supported": false,
+      "assessment": "Stored label conflicts with balance-sheet concept convention; exact-source review required before any annotation.",
+      "automatic_rewrite_allowed": false
+    }
+  ],
+  "acquisition_queue": {
+    "accounting_scope_reviews": [
+      {
+        "entity_ref": "pilot:APARINDS",
+        "observations": 11,
+        "accounting_models_recorded": [],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:HDFCBANK",
+        "observations": 2,
+        "accounting_models_recorded": [],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:KEI",
+        "observations": 11,
+        "accounting_models_recorded": [],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:POLYCAB",
+        "observations": 8,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:RECLTD",
+        "observations": 7,
+        "accounting_models_recorded": [
+          "nbfc"
+        ],
+        "specialized_model_required": true
+      },
+      {
+        "entity_ref": "pilot:SUZLON",
+        "observations": 5,
+        "accounting_models_recorded": [],
+        "specialized_model_required": false
+      }
+    ],
+    "balance_context_reviews": [
+      {
+        "entity_ref": "pilot:BSE",
+        "observations": 3,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:IDEA",
+        "observations": 3,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:INDHOTEL",
+        "observations": 3,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:LODHA",
+        "observations": 3,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:POWERINDIA",
+        "observations": 3,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:RECLTD",
+        "observations": 3,
+        "accounting_models_recorded": [
+          "nbfc"
+        ],
+        "specialized_model_required": true
+      },
+      {
+        "entity_ref": "pilot:SHREECEM",
+        "observations": 3,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:UNITDSPR",
+        "observations": 3,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      }
+    ],
+    "definition_reviews": [
+      {
+        "entity_ref": "pilot:APARINDS",
+        "observations": 11,
+        "accounting_models_recorded": [],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:BAJFINANCE",
+        "observations": 16,
+        "accounting_models_recorded": [
+          "nbfc"
+        ],
+        "specialized_model_required": true
+      },
+      {
+        "entity_ref": "pilot:DHFL",
+        "observations": 18,
+        "accounting_models_recorded": [
+          "nbfc"
+        ],
+        "specialized_model_required": true
+      },
+      {
+        "entity_ref": "pilot:HDFCBANK",
+        "observations": 2,
+        "accounting_models_recorded": [],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:KEI",
+        "observations": 11,
+        "accounting_models_recorded": [],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:POLYCAB",
+        "observations": 8,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:SUZLON",
+        "observations": 5,
+        "accounting_models_recorded": [],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:TATASTEEL",
+        "observations": 12,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:TCS",
+        "observations": 11,
+        "accounting_models_recorded": [
+          "non_financial"
+        ],
+        "specialized_model_required": false
+      },
+      {
+        "entity_ref": "pilot:YESBANK",
+        "observations": 10,
+        "accounting_models_recorded": [
+          "bank"
+        ],
+        "specialized_model_required": true
+      }
+    ],
+    "ordering": "Queues are alphabetical worklists, not financial quality rankings or automatic provider requests.",
+    "bounded_next_step": "Review pending pilot:BSE balance-sheet contexts using preserved sources; keep specialized financial models separate.",
+    "publication_constraint": "Require a new independent witness before repeating exhausted publication probes.",
+    "uncovered_cohort_identities": []
+  },
+  "cohort_coverage_summary": {
+    "observation_counts": {
+      "event": 44,
+      "evidence_issue": 5,
+      "financial": 202,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "definition_claims_by_entity": {
+      "pilot:TCS": 5
+    },
+    "scope_claims_by_entity": {
+      "pilot:POLYCAB": 3
+    },
+    "reviewed_financial_windows": [
+      {
+        "entity": "pilot:POLYCAB",
+        "period_ends": [
+          "2024-03-31",
+          "2025-03-31",
+          "2026-03-31"
+        ],
+        "new_financial_observations": 14,
+        "existing_observations_supported": 7,
+        "complete_statement_verified": false,
+        "original_publication_certified": false
+      },
+      {
+        "entity": "pilot:TCS",
+        "period_ends": [
+          "2024-03-31",
+          "2025-03-31",
+          "2026-03-31"
+        ],
+        "new_financial_observations": 16,
+        "existing_observations_supported": 5,
+        "complete_statement_verified": false,
+        "original_publication_certified": false
+      }
+    ],
+    "numeric_financial_observations": 199,
+    "unavailable_financial_observations": 3,
+    "financial_issuers": 18,
+    "publication_lineage_observations_by_entity": {
+      "pilot:KEI": 2
+    },
+    "cohort_identities": 0,
+    "cohort_identities_with_symbol_matched_financials": 0,
+    "cohort_identities_without_symbol_matched_financials": 0,
+    "cohort_symbol_matched_financial_observations": 0,
+    "supplementary_financial_observations": 202,
+    "supplementary_issuer_rows": 19,
+    "certified_original_vintage_financial_observations": 0,
+    "complete_statements_verified": 0,
+    "historical_security_mappings_certified": 0,
+    "evidence_issues_unresolved": 4,
+    "evidence_issues_with_recovery_evidence": 1
+  },
+  "phase4_ready": false,
+  "limitations": [
+    "Known balance-sheet concepts flag candidate scope conflicts; they do not certify source contexts.",
+    "Missing definitions mean absent stored metadata, not absence of definitions in the underlying disclosures.",
+    "Multiple values or periods do not establish complete statements, accounting comparability or original vintages.",
+    "Only the explicit TCS/Polycab windows and explicitly profiled issuer scope reviews validate annotations; event counts alone do not.",
+    "Cohort association is symbol-candidate evidence only, without historical ISIN-join permission."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "captured_at": "2026-12-11T08:56:10.120826Z",
+  "provider": {
+    "sha256": "91f0084fdfd5c7fc720fde81d4668cabd7c355b9265812a9fddf3afff73a026d",
+    "bytes": 31369,
+    "local_path": "data/dvmg/raw/91f0084fdfd5c7fc720fde81d4668cabd7c355b9265812a9fddf3afff73a026d.json"
+  },
+  "provider_calls": 1,
+  "credits_charged": 2,
+  "scope": "Three explicit annual consolidated POLYCAB filing URLs",
+  "attempts": [
+    {
+      "period_end": "2026-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:56:10.121701Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+      "bytes": 307288,
+      "local_path": "data/dvmg/raw/b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789.html",
+      "retrieved_at": "2026-12-11T08:56:10.509822Z"
+    },
+    {
+      "period_end": "2025-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:56:10.510538Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+      "bytes": 300124,
+      "local_path": "data/dvmg/raw/3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429.html",
+      "retrieved_at": "2026-12-11T08:56:11.372641Z"
+    },
+    {
+      "period_end": "2024-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+      "retrieval_started_at": "2026-12-11T08:56:11.373147Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+      "content_type": "text/xml",
+      "sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+      "bytes": 88817,
+      "local_path": "data/dvmg/raw/7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7.xml",
+      "retrieved_at": "2026-12-11T08:56:11.545274Z"
+    }
+  ]
+}

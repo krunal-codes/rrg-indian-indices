@@ -1,0 +1,51 @@
+{
+  "model_version": "current-1.0.2",
+  "status": "released",
+  "as_of": "2026-12-12",
+  "url": "http://127.0.0.1:5184/?module=dvmg",
+  "snapshot_sha256": "9cc885533d8f8d796817d8bd1bb2aa18f4ae188cdd63b2fdff10c5fdcae2687a",
+  "tests": {
+    "python": 592,
+    "js_ts": 43,
+    "production_build": "passed"
+  },
+  "browser": {
+    "release_label": true,
+    "decision_filters": true,
+    "independent_growth_explanation": true,
+    "three_and_five_year_pe": true,
+    "risk_evidence": true,
+    "unsupported_bank_growth_withheld": true,
+    "csv_download_rows": 12,
+    "reset_full_universe": 501,
+    "console_errors": 0
+  },
+  "counts": {
+    "total": 501,
+    "eligibility": {
+      "eligible": 475,
+      "pending": 22,
+      "not_eligible": 4
+    },
+    "queues": {
+      "insufficient_data": 211,
+      "not_shortlisted": 131,
+      "primary": 127,
+      "borderline": 28,
+      "not_eligible": 4
+    },
+    "standard_scores": {
+      "D": 353,
+      "V": 286,
+      "M": 471,
+      "G": 325
+    }
+  },
+  "selection_counts": {
+    "retain": 150,
+    "review": 339,
+    "exclude": 12,
+    "candidates": 69
+  },
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603"
+}

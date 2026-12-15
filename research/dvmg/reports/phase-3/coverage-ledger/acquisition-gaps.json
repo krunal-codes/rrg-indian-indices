@@ -1,0 +1,1126 @@
+{
+  "as_of": "2026-12-11T19:41:04.878505Z",
+  "purpose": "Evidence acquisition priorities, not stock rankings or score thresholds",
+  "completed_bounded_financial_windows": [
+    {
+      "entity": "pilot:POLYCAB",
+      "period_ends": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "new_financial_observations": 14,
+      "existing_observations_supported": 7,
+      "complete_statement_verified": false,
+      "original_publication_certified": false
+    },
+    {
+      "entity": "pilot:TCS",
+      "period_ends": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "new_financial_observations": 16,
+      "existing_observations_supported": 5,
+      "complete_statement_verified": false,
+      "original_publication_certified": false
+    }
+  ],
+  "completed_bounded_publication_probe": {
+    "issuer": "KEI",
+    "observations": 2,
+    "result": "insufficient_for_original_vintage",
+    "next_action": "Require a new independently verifiable witness before repeating the same recapture/index checks"
+  },
+  "global_work": [
+    {
+      "order": 1,
+      "work": "Publication/version lineage of one already preserved financial filing pair",
+      "bounded_start": "KEI original/revision metadata and exact source bytes; no automatic PIT promotion"
+    },
+    {
+      "order": 2,
+      "work": "Review one uniform multi-period statement window on explicit accounting basis",
+      "constraint": "Selected facts do not establish complete statements; banks/NBFCs stay separate"
+    },
+    {
+      "order": 3,
+      "work": "Historical identifier validity beyond sampled session observations",
+      "constraint": "No name-only or current-symbol historical joins"
+    },
+    {
+      "order": 4,
+      "work": "Broader cohort acquisition after validating a repeatable coverage unit",
+      "constraint": "Do not bulk-fetch all uncovered names before source/period/publication checks"
+    }
+  ],
+  "cohort_without_symbol_matched_financials": [
+    {
+      "isin": "INE002A01018",
+      "symbols": [
+        "RELIANCE"
+      ],
+      "membership_claims": {
+        "2026-09-29": "RELIANCE",
+        "2026-09-30": "RELIANCE"
+      }
+    },
+    {
+      "isin": "INE003A01024",
+      "symbols": [
+        "SIEMENS"
+      ],
+      "membership_claims": {
+        "2026-09-29": "SIEMENS",
+        "2026-09-30": "SIEMENS"
+      }
+    },
+    {
+      "isin": "INE009A01021",
+      "symbols": [
+        "INFY"
+      ],
+      "membership_claims": {
+        "2026-09-29": "INFY",
+        "2026-09-30": "INFY"
+      }
+    },
+    {
+      "isin": "INE010B01027",
+      "symbols": [
+        "ZYDUSLIFE"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ZYDUSLIFE",
+        "2026-09-30": "ZYDUSLIFE"
+      }
+    },
+    {
+      "isin": "INE018A01030",
+      "symbols": [
+        "LT"
+      ],
+      "membership_claims": {
+        "2026-09-29": "LT",
+        "2026-09-30": "LT"
+      }
+    },
+    {
+      "isin": "INE019A01038",
+      "symbols": [
+        "JSWSTEEL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "JSWSTEEL",
+        "2026-09-30": "JSWSTEEL"
+      }
+    },
+    {
+      "isin": "INE021A01026",
+      "symbols": [
+        "ASIANPAINT"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ASIANPAINT",
+        "2026-09-30": "ASIANPAINT"
+      }
+    },
+    {
+      "isin": "INE027H01010",
+      "symbols": [
+        "MAXHEALTH"
+      ],
+      "membership_claims": {
+        "2026-09-29": "MAXHEALTH",
+        "2026-09-30": "MAXHEALTH"
+      }
+    },
+    {
+      "isin": "INE028A01039",
+      "symbols": [
+        "BANKBARODA"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BANKBARODA",
+        "2026-09-30": "BANKBARODA"
+      }
+    },
+    {
+      "isin": "INE029A01011",
+      "symbols": [
+        "BPCL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BPCL",
+        "2026-09-30": "BPCL"
+      }
+    },
+    {
+      "isin": "INE030A01027",
+      "symbols": [
+        "HINDUNILVR"
+      ],
+      "membership_claims": {
+        "2026-09-29": "HINDUNILVR",
+        "2026-09-30": "HINDUNILVR"
+      }
+    },
+    {
+      "isin": "INE038A01020",
+      "symbols": [
+        "HINDALCO"
+      ],
+      "membership_claims": {
+        "2026-09-29": "HINDALCO",
+        "2026-09-30": "HINDALCO"
+      }
+    },
+    {
+      "isin": "INE044A01036",
+      "symbols": [
+        "SUNPHARMA"
+      ],
+      "membership_claims": {
+        "2026-09-29": "SUNPHARMA",
+        "2026-09-30": "SUNPHARMA"
+      }
+    },
+    {
+      "isin": "INE047A01021",
+      "symbols": [
+        "GRASIM"
+      ],
+      "membership_claims": {
+        "2026-09-29": "GRASIM",
+        "2026-09-30": "GRASIM"
+      }
+    },
+    {
+      "isin": "INE053F01010",
+      "symbols": [
+        "IRFC"
+      ],
+      "membership_claims": {
+        "2026-09-29": "IRFC",
+        "2026-09-30": "IRFC"
+      }
+    },
+    {
+      "isin": "INE059A01026",
+      "symbols": [
+        "CIPLA"
+      ],
+      "membership_claims": {
+        "2026-09-29": "CIPLA",
+        "2026-09-30": "CIPLA"
+      }
+    },
+    {
+      "isin": "INE062A01020",
+      "symbols": [
+        "SBIN"
+      ],
+      "membership_claims": {
+        "2026-09-29": "SBIN",
+        "2026-09-30": "SBIN"
+      }
+    },
+    {
+      "isin": "INE066A01021",
+      "symbols": [
+        "EICHERMOT"
+      ],
+      "membership_claims": {
+        "2026-09-29": "EICHERMOT",
+        "2026-09-30": "EICHERMOT"
+      }
+    },
+    {
+      "isin": "INE066F01020",
+      "symbols": [
+        "HAL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "HAL",
+        "2026-09-30": "HAL"
+      }
+    },
+    {
+      "isin": "INE067A01029",
+      "symbols": [
+        "CGPOWER"
+      ],
+      "membership_claims": {
+        "2026-09-29": "CGPOWER",
+        "2026-09-30": "CGPOWER"
+      }
+    },
+    {
+      "isin": "INE075A01022",
+      "symbols": [
+        "WIPRO"
+      ],
+      "membership_claims": {
+        "2026-09-29": "WIPRO",
+        "2026-09-30": "WIPRO"
+      }
+    },
+    {
+      "isin": "INE079A01024",
+      "symbols": [
+        "AMBUJACEM"
+      ],
+      "membership_claims": {
+        "2026-09-29": "AMBUJACEM",
+        "2026-09-30": "AMBUJACEM"
+      }
+    },
+    {
+      "isin": "INE089A01031",
+      "symbols": [
+        "DRREDDY"
+      ],
+      "membership_claims": {
+        "2026-09-29": "DRREDDY",
+        "2026-09-30": "DRREDDY"
+      }
+    },
+    {
+      "isin": "INE090A01021",
+      "symbols": [
+        "ICICIBANK"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ICICIBANK",
+        "2026-09-30": "ICICIBANK"
+      }
+    },
+    {
+      "isin": "INE0V6F01027",
+      "symbols": [
+        "HYUNDAI"
+      ],
+      "membership_claims": {
+        "2026-09-29": "HYUNDAI",
+        "2026-09-30": "HYUNDAI"
+      }
+    },
+    {
+      "isin": "INE101A01026",
+      "symbols": [
+        "M&M"
+      ],
+      "membership_claims": {
+        "2026-09-29": "M&M",
+        "2026-09-30": "M&M"
+      }
+    },
+    {
+      "isin": "INE102D01028",
+      "symbols": [
+        "GODREJCP"
+      ],
+      "membership_claims": {
+        "2026-09-29": "GODREJCP",
+        "2026-09-30": "GODREJCP"
+      }
+    },
+    {
+      "isin": "INE117A01022",
+      "symbols": [
+        "ABB"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ABB",
+        "2026-09-30": "ABB"
+      }
+    },
+    {
+      "isin": "INE118A01012",
+      "symbols": [
+        "BAJAJHLDNG"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BAJAJHLDNG",
+        "2026-09-30": "BAJAJHLDNG"
+      }
+    },
+    {
+      "isin": "INE121A01024",
+      "symbols": [
+        "CHOLAFIN"
+      ],
+      "membership_claims": {
+        "2026-09-29": "CHOLAFIN",
+        "2026-09-30": "CHOLAFIN"
+      }
+    },
+    {
+      "isin": "INE123W01016",
+      "symbols": [
+        "SBILIFE"
+      ],
+      "membership_claims": {
+        "2026-09-29": "SBILIFE",
+        "2026-09-30": "SBILIFE"
+      }
+    },
+    {
+      "isin": "INE127D01025",
+      "symbols": [
+        "HDFCAMC"
+      ],
+      "membership_claims": {
+        "2026-09-29": "HDFCAMC",
+        "2026-09-30": "HDFCAMC"
+      }
+    },
+    {
+      "isin": "INE129A01019",
+      "symbols": [
+        "GAIL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "GAIL",
+        "2026-09-30": "GAIL"
+      }
+    },
+    {
+      "isin": "INE134E01011",
+      "symbols": [
+        "PFC"
+      ],
+      "membership_claims": {
+        "2026-09-29": "PFC",
+        "2026-09-30": "PFC"
+      }
+    },
+    {
+      "isin": "INE154A01025",
+      "symbols": [
+        "ITC"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ITC",
+        "2026-09-30": "ITC"
+      }
+    },
+    {
+      "isin": "INE155A01022",
+      "symbols": [
+        "TMPV"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TMPV",
+        "2026-09-30": "TMPV"
+      }
+    },
+    {
+      "isin": "INE160A01022",
+      "symbols": [
+        "PNB"
+      ],
+      "membership_claims": {
+        "2026-09-29": "PNB",
+        "2026-09-30": "PNB"
+      }
+    },
+    {
+      "isin": "INE192A01025",
+      "symbols": [
+        "TATACONSUM"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TATACONSUM",
+        "2026-09-30": "TATACONSUM"
+      }
+    },
+    {
+      "isin": "INE192R01011",
+      "symbols": [
+        "DMART"
+      ],
+      "membership_claims": {
+        "2026-09-29": "DMART",
+        "2026-09-30": "DMART"
+      }
+    },
+    {
+      "isin": "INE1CDF01017",
+      "symbols": [
+        "VAML"
+      ],
+      "membership_claims": {
+        "2026-09-30": "VAML"
+      }
+    },
+    {
+      "isin": "INE1NPP01017",
+      "symbols": [
+        "ENRIN"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ENRIN",
+        "2026-09-30": "ENRIN"
+      }
+    },
+    {
+      "isin": "INE1TAE01010",
+      "symbols": [
+        "TMCV"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TMCV",
+        "2026-09-30": "TMCV"
+      }
+    },
+    {
+      "isin": "INE200M01039",
+      "symbols": [
+        "VBL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "VBL",
+        "2026-09-30": "VBL"
+      }
+    },
+    {
+      "isin": "INE205A01025",
+      "symbols": [
+        "VEDL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "VEDL",
+        "2026-09-30": "VEDL"
+      }
+    },
+    {
+      "isin": "INE213A01029",
+      "symbols": [
+        "ONGC"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ONGC",
+        "2026-09-30": "ONGC"
+      }
+    },
+    {
+      "isin": "INE214T01019",
+      "symbols": [
+        "LTM"
+      ],
+      "membership_claims": {
+        "2026-09-29": "LTM",
+        "2026-09-30": "LTM"
+      }
+    },
+    {
+      "isin": "INE216A01030",
+      "symbols": [
+        "BRITANNIA"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BRITANNIA",
+        "2026-09-30": "BRITANNIA"
+      }
+    },
+    {
+      "isin": "INE237A01036",
+      "symbols": [
+        "KOTAKBANK"
+      ],
+      "membership_claims": {
+        "2026-09-29": "KOTAKBANK",
+        "2026-09-30": "KOTAKBANK"
+      }
+    },
+    {
+      "isin": "INE238A01034",
+      "symbols": [
+        "AXISBANK"
+      ],
+      "membership_claims": {
+        "2026-09-29": "AXISBANK",
+        "2026-09-30": "AXISBANK"
+      }
+    },
+    {
+      "isin": "INE239A01024",
+      "symbols": [
+        "NESTLEIND"
+      ],
+      "membership_claims": {
+        "2026-09-29": "NESTLEIND",
+        "2026-09-30": "NESTLEIND"
+      }
+    },
+    {
+      "isin": "INE242A01010",
+      "symbols": [
+        "IOC"
+      ],
+      "membership_claims": {
+        "2026-09-29": "IOC",
+        "2026-09-30": "IOC"
+      }
+    },
+    {
+      "isin": "INE245A01021",
+      "symbols": [
+        "TATAPOWER"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TATAPOWER",
+        "2026-09-30": "TATAPOWER"
+      }
+    },
+    {
+      "isin": "INE249Z01020",
+      "symbols": [
+        "MAZDOCK"
+      ],
+      "membership_claims": {
+        "2026-09-29": "MAZDOCK",
+        "2026-09-30": "MAZDOCK"
+      }
+    },
+    {
+      "isin": "INE263A01024",
+      "symbols": [
+        "BEL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BEL",
+        "2026-09-30": "BEL"
+      }
+    },
+    {
+      "isin": "INE267A01025",
+      "symbols": [
+        "HINDZINC"
+      ],
+      "membership_claims": {
+        "2026-09-29": "HINDZINC",
+        "2026-09-30": "HINDZINC"
+      }
+    },
+    {
+      "isin": "INE271C01023",
+      "symbols": [
+        "DLF"
+      ],
+      "membership_claims": {
+        "2026-09-29": "DLF",
+        "2026-09-30": "DLF"
+      }
+    },
+    {
+      "isin": "INE280A01028",
+      "symbols": [
+        "TITAN"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TITAN",
+        "2026-09-30": "TITAN"
+      }
+    },
+    {
+      "isin": "INE298A01020",
+      "symbols": [
+        "CUMMINSIND"
+      ],
+      "membership_claims": {
+        "2026-09-29": "CUMMINSIND",
+        "2026-09-30": "CUMMINSIND"
+      }
+    },
+    {
+      "isin": "INE318A01026",
+      "symbols": [
+        "PIDILITIND"
+      ],
+      "membership_claims": {
+        "2026-09-29": "PIDILITIND",
+        "2026-09-30": "PIDILITIND"
+      }
+    },
+    {
+      "isin": "INE323A01026",
+      "symbols": [
+        "BOSCHLTD"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BOSCHLTD",
+        "2026-09-30": "BOSCHLTD"
+      }
+    },
+    {
+      "isin": "INE343H01029",
+      "symbols": [
+        "SOLARINDS"
+      ],
+      "membership_claims": {
+        "2026-09-29": "SOLARINDS",
+        "2026-09-30": "SOLARINDS"
+      }
+    },
+    {
+      "isin": "INE361B01024",
+      "symbols": [
+        "DIVISLAB"
+      ],
+      "membership_claims": {
+        "2026-09-29": "DIVISLAB",
+        "2026-09-30": "DIVISLAB"
+      }
+    },
+    {
+      "isin": "INE364U01010",
+      "symbols": [
+        "ADANIGREEN"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ADANIGREEN",
+        "2026-09-30": "ADANIGREEN"
+      }
+    },
+    {
+      "isin": "INE397D01024",
+      "symbols": [
+        "BHARTIARTL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BHARTIARTL",
+        "2026-09-30": "BHARTIARTL"
+      }
+    },
+    {
+      "isin": "INE414G01012",
+      "symbols": [
+        "MUTHOOTFIN"
+      ],
+      "membership_claims": {
+        "2026-09-29": "MUTHOOTFIN",
+        "2026-09-30": "MUTHOOTFIN"
+      }
+    },
+    {
+      "isin": "INE423A01024",
+      "symbols": [
+        "ADANIENT"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ADANIENT",
+        "2026-09-30": "ADANIENT"
+      }
+    },
+    {
+      "isin": "INE437A01024",
+      "symbols": [
+        "APOLLOHOSP"
+      ],
+      "membership_claims": {
+        "2026-09-29": "APOLLOHOSP",
+        "2026-09-30": "APOLLOHOSP"
+      }
+    },
+    {
+      "isin": "INE476A01022",
+      "symbols": [
+        "CANBK"
+      ],
+      "membership_claims": {
+        "2026-09-29": "CANBK",
+        "2026-09-30": "CANBK"
+      }
+    },
+    {
+      "isin": "INE481G01011",
+      "symbols": [
+        "ULTRACEMCO"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ULTRACEMCO",
+        "2026-09-30": "ULTRACEMCO"
+      }
+    },
+    {
+      "isin": "INE494B01023",
+      "symbols": [
+        "TVSMOTOR"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TVSMOTOR",
+        "2026-09-30": "TVSMOTOR"
+      }
+    },
+    {
+      "isin": "INE522F01014",
+      "symbols": [
+        "COALINDIA"
+      ],
+      "membership_claims": {
+        "2026-09-29": "COALINDIA",
+        "2026-09-30": "COALINDIA"
+      }
+    },
+    {
+      "isin": "INE585B01010",
+      "symbols": [
+        "MARUTI"
+      ],
+      "membership_claims": {
+        "2026-09-29": "MARUTI",
+        "2026-09-30": "MARUTI"
+      }
+    },
+    {
+      "isin": "INE646L01027",
+      "symbols": [
+        "INDIGO"
+      ],
+      "membership_claims": {
+        "2026-09-29": "INDIGO",
+        "2026-09-30": "INDIGO"
+      }
+    },
+    {
+      "isin": "INE669C01036",
+      "symbols": [
+        "TECHM"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TECHM",
+        "2026-09-30": "TECHM"
+      }
+    },
+    {
+      "isin": "INE685A01028",
+      "symbols": [
+        "TORNTPHARM"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TORNTPHARM",
+        "2026-09-30": "TORNTPHARM"
+      }
+    },
+    {
+      "isin": "INE692A01016",
+      "symbols": [
+        "UNIONBANK"
+      ],
+      "membership_claims": {
+        "2026-09-29": "UNIONBANK",
+        "2026-09-30": "UNIONBANK"
+      }
+    },
+    {
+      "isin": "INE721A01047",
+      "symbols": [
+        "SHRIRAMFIN"
+      ],
+      "membership_claims": {
+        "2026-09-29": "SHRIRAMFIN",
+        "2026-09-30": "SHRIRAMFIN"
+      }
+    },
+    {
+      "isin": "INE733E01010",
+      "symbols": [
+        "NTPC"
+      ],
+      "membership_claims": {
+        "2026-09-29": "NTPC",
+        "2026-09-30": "NTPC"
+      }
+    },
+    {
+      "isin": "INE742F01042",
+      "symbols": [
+        "ADANIPORTS"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ADANIPORTS",
+        "2026-09-30": "ADANIPORTS"
+      }
+    },
+    {
+      "isin": "INE749A01030",
+      "symbols": [
+        "JINDALSTEL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "JINDALSTEL",
+        "2026-09-30": "JINDALSTEL"
+      }
+    },
+    {
+      "isin": "INE752E01010",
+      "symbols": [
+        "POWERGRID"
+      ],
+      "membership_claims": {
+        "2026-09-29": "POWERGRID",
+        "2026-09-30": "POWERGRID"
+      }
+    },
+    {
+      "isin": "INE758E01017",
+      "symbols": [
+        "JIOFIN"
+      ],
+      "membership_claims": {
+        "2026-09-29": "JIOFIN",
+        "2026-09-30": "JIOFIN"
+      }
+    },
+    {
+      "isin": "INE758T01015",
+      "symbols": [
+        "ETERNAL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ETERNAL",
+        "2026-09-30": "ETERNAL"
+      }
+    },
+    {
+      "isin": "INE775A01035",
+      "symbols": [
+        "MOTHERSON"
+      ],
+      "membership_claims": {
+        "2026-09-29": "MOTHERSON",
+        "2026-09-30": "MOTHERSON"
+      }
+    },
+    {
+      "isin": "INE795G01014",
+      "symbols": [
+        "HDFCLIFE"
+      ],
+      "membership_claims": {
+        "2026-09-29": "HDFCLIFE",
+        "2026-09-30": "HDFCLIFE"
+      }
+    },
+    {
+      "isin": "INE814H01029",
+      "symbols": [
+        "ADANIPOWER"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ADANIPOWER",
+        "2026-09-30": "ADANIPOWER"
+      }
+    },
+    {
+      "isin": "INE849A01020",
+      "symbols": [
+        "TRENT"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TRENT",
+        "2026-09-30": "TRENT"
+      }
+    },
+    {
+      "isin": "INE860A01027",
+      "symbols": [
+        "HCLTECH"
+      ],
+      "membership_claims": {
+        "2026-09-29": "HCLTECH",
+        "2026-09-30": "HCLTECH"
+      }
+    },
+    {
+      "isin": "INE917I01010",
+      "symbols": [
+        "BAJAJ-AUTO"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BAJAJ-AUTO",
+        "2026-09-30": "BAJAJ-AUTO"
+      }
+    },
+    {
+      "isin": "INE918I01026",
+      "symbols": [
+        "BAJAJFINSV"
+      ],
+      "membership_claims": {
+        "2026-09-29": "BAJAJFINSV",
+        "2026-09-30": "BAJAJFINSV"
+      }
+    },
+    {
+      "isin": "INE931S01010",
+      "symbols": [
+        "ADANIENSOL"
+      ],
+      "membership_claims": {
+        "2026-09-29": "ADANIENSOL",
+        "2026-09-30": "ADANIENSOL"
+      }
+    },
+    {
+      "isin": "INE976I01016",
+      "symbols": [
+        "TATACAP"
+      ],
+      "membership_claims": {
+        "2026-09-29": "TATACAP",
+        "2026-09-30": "TATACAP"
+      }
+    }
+  ],
+  "existing_financial_entities": [
+    {
+      "entity": "pilot:RECLTD",
+      "unavailable_metrics": [
+        "revenue_from_operations"
+      ],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:HDFCBANK",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 0,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:INDHOTEL",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:SHREECEM",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:POWERINDIA",
+      "unavailable_metrics": [
+        "profit_attributable_to_parent"
+      ],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:TATASTEEL",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:BSE",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:BAJFINANCE",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:POLYCAB",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 3,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:TCS",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 3,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:IDEA",
+      "unavailable_metrics": [
+        "profit_attributable_to_parent"
+      ],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:LODHA",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    },
+    {
+      "entity": "pilot:UNITDSPR",
+      "unavailable_metrics": [],
+      "reviewed_annual_scope_groups": 1,
+      "complete_statements_verified": false
+    }
+  ],
+  "issue_queue": [
+    {
+      "observation_key": "60a8baefed3fec27a0a158209a329a4d6a33e5b35ad817f03c9455bf4858f3ed",
+      "entity_ref": "evidence",
+      "natural_key": "research/dvmg/reports/pilot-dhfl-terminal/browser-artifact-manifest.json#/quarantined_exports/0",
+      "status": "unresolved",
+      "resolution_observation_keys": [],
+      "quality": [
+        "not_original_evidence",
+        "quarantined_document_identity"
+      ]
+    },
+    {
+      "observation_key": "530fc1cad423ecb1d846d650ca441d9d2af1706d7a31a258438f3f58856e118f",
+      "entity_ref": "index:nse:nifty_500",
+      "natural_key": "uti-candidate-table",
+      "status": "unresolved",
+      "resolution_observation_keys": [],
+      "quality": [
+        "no_historical_membership_admission",
+        "no_isin",
+        "quarantined_date_and_scope"
+      ]
+    },
+    {
+      "observation_key": "2227f79084971462b2f1130d704161479547977cb88b9a1237d2cccdb9d43445",
+      "entity_ref": "pilot:KEI",
+      "natural_key": "publication-lineage-gap",
+      "status": "unresolved",
+      "resolution_observation_keys": [],
+      "quality": [
+        "contemporary_exact_byte_witness_unverified",
+        "revision_history_completeness_unverified"
+      ]
+    },
+    {
+      "observation_key": "83d0345a805a4cc70c576514ab1fb512542fbfc17ee176b171630b14bcb15369",
+      "entity_ref": "pilot:LODHA",
+      "natural_key": "legacy-name-ambiguity",
+      "status": "unresolved",
+      "resolution_observation_keys": [],
+      "quality": [
+        "ambiguous_name_only_lookup",
+        "no_automatic_alias_merge"
+      ]
+    },
+    {
+      "observation_key": "f505871bf1075574d2bbd590fe1655c113802155ac9390ead52e367778fdb81c",
+      "entity_ref": "pilot:VAML",
+      "natural_key": "identity:listing-circular-unavailable",
+      "status": "recovery_evidence_recorded",
+      "resolution_observation_keys": [
+        "a0d72b34669e5f97818d5187464229ad553df1ed0bc251016d4ccda2706857d2"
+      ],
+      "quality": [
+        "not_evidence_of_no_listing",
+        "original_listing_notice_unavailable"
+      ]
+    }
+  ],
+  "phase4_ready": false
+}

@@ -1,4 +1,5 @@
 import React from 'react';
+import {nseGroupDrillId} from '../data/nseClassification';
 import { X } from 'lucide-react';
 import { getTerminalIntelligence } from '../data/terminalData';
 import type { RrgInstrument, Timeframe } from '../types/rrg';
@@ -36,11 +37,11 @@ export const SectorInspectorCard: React.FC<SectorInspectorCardProps> = ({
   );
 
   const isSub = instrument.id.startsWith('SUB_');
-  const drillId = isSub
+  const drillId = nseGroupDrillId(instrument.id) ?? (isSub
     ? `sub:${instrument.name}`
     : rotRow?.constituentCount && rotRow.constituentCount > 0
       ? instrument.id
-      : null;
+      : null);
 
   const breadthVal = timeframe === 'monthly'
     ? (rotRow?.pctAbove200DmaMonthly ?? rotRow?.pctAbove200Dma)

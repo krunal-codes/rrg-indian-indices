@@ -1,0 +1,162 @@
+{
+  "view": "separate_financial_metadata",
+  "entity_ref": "pilot:SUZLON",
+  "as_of": "2026-12-11T14:09:50.421810Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "1a14d0fff4e9d43910b4ce4c13e8615ae0e5983489f05f7e23e684f1e28ec179",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:SUZLON",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "16679.11",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf",
+      "pdf_page_1_based": 1,
+      "classification_basis": "Research non-financial model from current-period wind/renewable solutions, maintenance and foundry/forging segment disclosure. Framework comes from separate consolidated audit/review, matched to original statement.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e129188f-dafb-49e9-a073-acc0f0e5e226.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:09:47.763126Z",
+      "claim_observation_key": "8da01ebd9ae8f62ee6fc0f4537b43dc22df55d01675b3bd65d58c5a2710a77fa"
+    },
+    {
+      "observation_key": "4edc56a3556962fa64aaa62473b6b5ff2c71ccbe05d22a7513fd3b426960eab0",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:SUZLON",
+      "metric": "profit_after_tax",
+      "value_inr_crore": "3163.39",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf",
+      "pdf_page_1_based": 1,
+      "classification_basis": "Research non-financial model from current-period wind/renewable solutions, maintenance and foundry/forging segment disclosure. Framework comes from separate consolidated audit/review, matched to original statement.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e129188f-dafb-49e9-a073-acc0f0e5e226.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:09:47.763126Z",
+      "claim_observation_key": "3dda0a23fa96a4ef531c890bd84693b808a5488bc07b3028520edf45d6199db5"
+    },
+    {
+      "observation_key": "563a6d4fc97206c8e95d7d434a78bc28813e2a856cb7b9bb51b4e3d99275d72e",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:SUZLON",
+      "metric": "net_operating_cash_flow",
+      "value_inr_crore": "1202.06",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf",
+      "pdf_page_1_based": 6,
+      "classification_basis": "Research non-financial model from current-period wind/renewable solutions, maintenance and foundry/forging segment disclosure. Framework comes from separate consolidated audit/review, matched to original statement.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e129188f-dafb-49e9-a073-acc0f0e5e226.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:09:47.763126Z",
+      "claim_observation_key": "4930bfae79cea511e517566324cd95d24c6543cf21e5feb4aacb8b1d38c22506"
+    },
+    {
+      "observation_key": "6551ccd793db9fdf3d46a0b82b72ed1388f59b46657b344ae1b8ef3f17ebd462",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS 34",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:SUZLON",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "4869.05",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-09-30",
+        "period_kind": null,
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.suzlon.com/uploads/Results_3bfbe8a4ce.pdf?v=2026-10-29T11%3A52%3A01.144Z",
+      "pdf_page_1_based": 1,
+      "classification_basis": "Research non-financial model from current-period wind/renewable solutions, maintenance and foundry/forging segment disclosure. Framework comes from separate consolidated audit/review, matched to original statement.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4f4aa25d-7a9e-42d3-99c2-6defc0b12e65.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:09:47.763126Z",
+      "claim_observation_key": "4a0e7dd386c057a973c7149a01e22d2a7ab8d6046a065a56da58f3ac70015ec4"
+    },
+    {
+      "observation_key": "dd70e6ea6d290716a86da82a7e2b750d2ff3950f5f03ac014dd816efcc4f161d",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS 34",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:SUZLON",
+      "metric": "profit_after_tax",
+      "value_inr_crore": "394.15",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-09-30",
+        "period_kind": null,
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.suzlon.com/uploads/Results_3bfbe8a4ce.pdf?v=2026-10-29T11%3A52%3A01.144Z",
+      "pdf_page_1_based": 1,
+      "classification_basis": "Research non-financial model from current-period wind/renewable solutions, maintenance and foundry/forging segment disclosure. Framework comes from separate consolidated audit/review, matched to original statement.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4f4aa25d-7a9e-42d3-99c2-6defc0b12e65.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:09:47.763126Z",
+      "claim_observation_key": "b3d36668f68df0f1894cf3e807acf037a2a523e7371b74187d286125bd5d9f3b"
+    }
+  ],
+  "supported_metadata_count": 5,
+  "stored_metadata_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

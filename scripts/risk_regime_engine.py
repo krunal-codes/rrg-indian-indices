@@ -19,6 +19,7 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from incremental_cache import serialize_cache
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -220,40 +221,27 @@ def fetch_gold_bees_complete(start_fetch: pd.Timestamp) -> pd.Series:
     return gb_yahoo
 
 
+@serialize_cache(lambda *args,**kwargs:TRI_CACHE_PATH)
 def refresh_risk_regime_tri_cache(force_full: bool = False) -> tuple[pd.DataFrame, list[str]]:
     """Fetch/incrementally update daily TRI + Gold BeES + India VIX cache."""
     warnings: list[str] = []
-    cached = pd.DataFrame()
-    if TRI_CACHE_PATH.exists() and not force_full:
-        cached = pd.read_csv(TRI_CACHE_PATH, parse_dates=["date"], index_col="date").sort_index()
-
-    start_fetch = HISTORY_START
-    if not cached.empty:
-        # Check whether all expected columns exist
-        expected = set(TRI_INDEX_SPECS.keys()) | {"GOLD_BEES_TR", "INDIA_VIX"}
-        if expected.issubset(set(cached.columns)):
-            start_fetch = pd.Timestamp(cached.index[-1]) - pd.Timedelta(days=20)
-        else:
-            cached = pd.DataFrame()
-
-    fetched: dict[str, pd.Series] = {}
+    from incremental_cache import update_start, settled_session, save_frame, read_frame
+    cached=read_frame(TRI_CACHE_PATH)
+    target=settled_session(india=True)
+    expected=set(TRI_INDEX_SPECS)|{'GOLD_BEES_TR','INDIA_VIX'}
+    starts={col:HISTORY_START if force_full else update_start(cached[col] if col in cached else pd.Series(dtype=float),HISTORY_START,target) for col in expected}
+    fetched={}
     with ThreadPoolExecutor(max_workers=6) as pool:
-        futs = {
-            pool.submit(fetch_official_tri_series, spec["officialName"], start_fetch): col
-            for col, spec in TRI_INDEX_SPECS.items()
-        }
-        futs[pool.submit(fetch_gold_bees_complete, start_fetch)] = "GOLD_BEES_TR"
-        futs[pool.submit(fetch_yahoo_close, "^INDIAVIX", str(start_fetch.date()))] = "INDIA_VIX"
+        futs={pool.submit(fetch_official_tri_series,spec['officialName'],starts[col]):col for col,spec in TRI_INDEX_SPECS.items() if starts[col] is not None}
+        if starts['GOLD_BEES_TR'] is not None:futs[pool.submit(fetch_gold_bees_complete,starts['GOLD_BEES_TR'])]='GOLD_BEES_TR'
+        if starts['INDIA_VIX'] is not None:futs[pool.submit(fetch_yahoo_close,'^INDIAVIX',str(starts['INDIA_VIX'].date()))]='INDIA_VIX'
         for fut in as_completed(futs):
-            col = futs[fut]
+            col=futs[fut]
             try:
-                s = fut.result()
-                if not s.empty:
-                    fetched[col] = s
-                else:
-                    warnings.append(f"{col}: empty update")
-            except Exception as exc:
-                warnings.append(f"{col}: {exc}")
+                values=fut.result().loc[:target]
+                if not values.empty:fetched[col]=values
+                else:warnings.append(f'{col}: no new observations; saved history retained')
+            except Exception as exc:warnings.append(f'{col}: {exc}; saved history retained')
 
     new_df = pd.DataFrame(fetched)
     if not cached.empty and not new_df.empty:
@@ -267,7 +255,7 @@ def refresh_risk_regime_tri_cache(force_full: bool = False) -> tuple[pd.DataFram
     combined.index.name = "date"
     combined = combined.sort_index()
     TRI_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    combined.to_csv(TRI_CACHE_PATH, compression="gzip")
+    if not combined.empty:save_frame(TRI_CACHE_PATH,combined)
     return combined, warnings
 
 

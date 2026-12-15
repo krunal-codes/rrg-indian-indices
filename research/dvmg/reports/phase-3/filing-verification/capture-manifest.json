@@ -1,0 +1,23 @@
+{
+  "captured_no_later_than": "2026-12-11T04:51:51.337926+00:00",
+  "clock_basis": "Conservative local manifest creation, not historical publication",
+  "tool": "DalalOS get_financials",
+  "arguments": {
+    "query": "INE854D01024",
+    "period_type": "annual",
+    "statement_type": "consolidated",
+    "from_fy": 2026,
+    "to_fy": 2026,
+    "limit": 1
+  },
+  "provider_calls": 1,
+  "provider_payments_inr": 0,
+  "measured_total_credits": null,
+  "artifacts": [
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-verification/UNITDSPR-retry-response.json",
+      "sha256": "b629cc5063cabea47217b3c150b138db8fe7624ef387e6a02df7625aca50a99e",
+      "bytes": 20644
+    }
+  ]
+}

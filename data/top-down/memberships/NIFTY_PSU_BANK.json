@@ -1,0 +1,178 @@
+{
+  "index": "NIFTY_PSU_BANK",
+  "source": "NSE Indices membership via DalalOS",
+  "sourceUrl": "https://www.niftyindices.com/indices/equity/sectoral-indices",
+  "retrievedOn": "2026-12-14",
+  "membershipAsOf": "2026-12-13",
+  "symbols": [
+    "SBIN",
+    "PNB",
+    "UNIONBANK",
+    "BANKBARODA",
+    "INDIANB",
+    "CANBK",
+    "MAHABANK",
+    "BANKINDIA",
+    "IOB",
+    "CENTRALBK",
+    "UCOBANK",
+    "PSB"
+  ],
+  "identities": [
+    {
+      "isin": "INE062A01020",
+      "nse_symbol": "SBIN"
+    },
+    {
+      "isin": "INE160A01022",
+      "nse_symbol": "PNB"
+    },
+    {
+      "isin": "INE692A01016",
+      "nse_symbol": "UNIONBANK"
+    },
+    {
+      "isin": "INE028A01039",
+      "nse_symbol": "BANKBARODA"
+    },
+    {
+      "isin": "INE562A01011",
+      "nse_symbol": "INDIANB"
+    },
+    {
+      "isin": "INE476A01022",
+      "nse_symbol": "CANBK"
+    },
+    {
+      "isin": "INE457A01014",
+      "nse_symbol": "MAHABANK"
+    },
+    {
+      "isin": "INE084A01016",
+      "nse_symbol": "BANKINDIA"
+    },
+    {
+      "isin": "INE565A01014",
+      "nse_symbol": "IOB"
+    },
+    {
+      "isin": "INE483A01010",
+      "nse_symbol": "CENTRALBK"
+    },
+    {
+      "isin": "INE691A01018",
+      "nse_symbol": "UCOBANK"
+    },
+    {
+      "isin": "INE608A01012",
+      "nse_symbol": "PSB"
+    }
+  ],
+  "raw": {
+    "status": "success",
+    "data": {
+      "index": "NIFTY PSU BANK",
+      "count": 12,
+      "total_members": 12,
+      "offset": 0,
+      "has_more": false,
+      "next_offset": null,
+      "membership_source": "securities.indices:niftyindices",
+      "membership_as_of": "2026-12-13",
+      "constituents": [
+        {
+          "isin": "INE062A01020",
+          "nse_symbol": "SBIN"
+        },
+        {
+          "isin": "INE160A01022",
+          "nse_symbol": "PNB"
+        },
+        {
+          "isin": "INE692A01016",
+          "nse_symbol": "UNIONBANK"
+        },
+        {
+          "isin": "INE028A01039",
+          "nse_symbol": "BANKBARODA"
+        },
+        {
+          "isin": "INE562A01011",
+          "nse_symbol": "INDIANB"
+        },
+        {
+          "isin": "INE476A01022",
+          "nse_symbol": "CANBK"
+        },
+        {
+          "isin": "INE457A01014",
+          "nse_symbol": "MAHABANK"
+        },
+        {
+          "isin": "INE084A01016",
+          "nse_symbol": "BANKINDIA"
+        },
+        {
+          "isin": "INE565A01014",
+          "nse_symbol": "IOB"
+        },
+        {
+          "isin": "INE483A01010",
+          "nse_symbol": "CENTRALBK"
+        },
+        {
+          "isin": "INE691A01018",
+          "nse_symbol": "UCOBANK"
+        },
+        {
+          "isin": "INE608A01012",
+          "nse_symbol": "PSB"
+        }
+      ],
+      "membership_metadata": {
+        "publication_state": "published",
+        "expected_member_count": null,
+        "published_member_count": 12,
+        "published_at": "2026-12-12 19:43:15",
+        "last_source_attempt_at": "2026-12-12 19:43:15",
+        "last_source_attempt_status": "published",
+        "last_source_member_count": 12,
+        "last_source_resolved_member_count": 12,
+        "last_source_unresolved_member_count": 0,
+        "last_source_error": null,
+        "source_file_date": "2026-12-13"
+      },
+      "total_rows": 12,
+      "returned_rows": 12,
+      "truncated": false,
+      "next_cursor": null,
+      "page": {
+        "number": 1,
+        "rows_before": 0,
+        "rows_after": 0,
+        "walk": "next",
+        "first_key": [
+          "INE062A01020"
+        ],
+        "last_key": [
+          "INE608A01012"
+        ],
+        "cut_by": null,
+        "next_charged": false
+      },
+      "fields": [
+        "isin",
+        "nse_symbol"
+      ]
+    },
+    "cached_at": "2026-12-13T14:45:02+00:00",
+    "source": "niftyindices",
+    "stale": false,
+    "error": null,
+    "reason_code": null,
+    "data_age_seconds": 16714.736,
+    "meta": {
+      "credits_charged": 1
+    }
+  }
+}

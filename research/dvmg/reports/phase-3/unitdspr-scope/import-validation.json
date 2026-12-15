@@ -1,0 +1,25 @@
+{
+  "before_logical_sha256": "f277788e7c00bb7d6ceee70299da5bcfa004d5b93fdc8cde1718eb108be696b0",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 68,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 169,
+  "artifacts": 135,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "ac3dd42005151f33b3731d1792d397792e78f6ceaa3e3fc7a410347708abaf79",
+  "batch_observation_keys": [
+    "d2e4d14d77023e52b1eb24358eb26d96a020954d4c0688d96400e411a6133fc3",
+    "b94ed1519b51d99634097243990cc569fb9114d5bd14aaad20823b0e4e1c3429",
+    "8159f9439b4fac8766193aa24f408e429184d140449c574de5cfc0b2b048991a"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-unitdspr-scope-2026-12-11T124925539061Z.sqlite",
+  "import_observed_at": "2026-12-11T12:49:25.553238Z"
+}

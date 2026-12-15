@@ -1,0 +1,18 @@
+{
+  "members": [
+    {
+      "archive_sha256": "f42ef87f6552be32f4eb8ca75bf413bd433d4c34cad8c8f1182c8893323b99e0",
+      "archive_member": "CML74659.pdf",
+      "sha256": "11fd62ac60e12cdee59accd03ad58960483596d3b33d2f7a22cf7194fca97865",
+      "bytes": 289558,
+      "local_path": "data/dvmg/raw/11fd62ac60e12cdee59accd03ad58960483596d3b33d2f7a22cf7194fca97865.pdf"
+    },
+    {
+      "archive_sha256": "f42ef87f6552be32f4eb8ca75bf413bd433d4c34cad8c8f1182c8893323b99e0",
+      "archive_member": "SHP_VAML.pdf",
+      "sha256": "cecc1805e0def570216f1ebc03cd5a2582134d011302d37c3433ec3ac744e594",
+      "bytes": 2687760,
+      "local_path": "data/dvmg/raw/cecc1805e0def570216f1ebc03cd5a2582134d011302d37c3433ec3ac744e594.pdf"
+    }
+  ]
+}

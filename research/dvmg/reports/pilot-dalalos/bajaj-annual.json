@@ -1,0 +1,427 @@
+{
+  "status": "success",
+  "data": {
+    "isin": "INE296A01032",
+    "name": "Bajaj Finance Limited",
+    "nse_symbol": "BAJFINANCE",
+    "bse_code": "500034",
+    "sector": "Financial Services",
+    "industry": "Non Banking Financial Company (NBFC)",
+    "company_type": "nbfc",
+    "statement_type": "consolidated",
+    "statement_scope": {
+      "requested": "consolidated",
+      "served": "consolidated",
+      "reason": "forced_by_policy",
+      "consolidated_latest": "2026-03-31",
+      "standalone_latest": "2026-03-31"
+    },
+    "period_type": "annual",
+    "currency": "INR",
+    "periods": [
+      {
+        "period_end": "2026-03-31",
+        "fiscal_label": "FY26",
+        "structural_events": [
+          {
+            "event_type": "split",
+            "ex_date": "2025-06-16",
+            "ratio_text": "2:1",
+            "affects": [
+              "per_share"
+            ]
+          },
+          {
+            "event_type": "bonus",
+            "ex_date": "2025-06-16",
+            "ratio_text": "4:1",
+            "affects": [
+              "per_share"
+            ]
+          }
+        ],
+        "filed_at": "2026-04-29T22:44:37+05:30",
+        "source": "bse-xbrl",
+        "period_start": "2025-04-01",
+        "months": 12,
+        "flow_basis": "annual",
+        "balance_sheet_as_of": "2026-03-31",
+        "source_document_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC_500034_2942026224437_IFNBFC.xml",
+        "data_basis": "as_filed",
+        "document_check": {
+          "status": "not_confirmed",
+          "reason": "quarterly_results_only"
+        },
+        "income": {
+          "total_revenue": 819895000000,
+          "net_interest_income": 441100600000,
+          "interest_income": 727760100000,
+          "interest_expense": 286659500000,
+          "operating_profit": 355472600000,
+          "provisions": 94818500000,
+          "pretax_income": 258001900000,
+          "net_income": 193323600000,
+          "net_income_owners": 190173900000,
+          "net_income_nci": 3149700000,
+          "attribution_status": "reconciled",
+          "eps": 30.6,
+          "diluted_eps": 30.51,
+          "eps_basis": "reported",
+          "eps_adjusted": 30.6,
+          "eps_adjustment_factor": 1
+        },
+        "balance_sheet": {
+          "total_assets": 5599523600000,
+          "total_liabilities": 4429668200000,
+          "stockholders_equity": 1139990200000,
+          "total_debt": 1706425300000,
+          "cash": 18969000000,
+          "shares_outstanding": 6217900000,
+          "shares_outstanding_basis": "capital_over_face_value",
+          "share_count_status": "verified",
+          "share_count_anchor": "bse_shp_total:2026-03-31"
+        },
+        "ratios": {
+          "net_margin_on_total_income": 0.2358,
+          "net_margin": 0.2358
+        },
+        "balance_sheet_available": true,
+        "cash_flow_available": true,
+        "cash_flow": {
+          "operating_cash_flow": -657898000000,
+          "investing_cash_flow": -33886300000,
+          "financing_cash_flow": 674328700000,
+          "capex": 5600300000,
+          "net_change_in_cash": -17455600000,
+          "free_cash_flow": -663498300000
+        }
+      }
+    ],
+    "ttm": null,
+    "total_rows": 3,
+    "returned_rows": 1,
+    "truncated": true,
+    "definitions": {
+      "income.total_revenue": {
+        "measure": "Total income line as filed (the top line for a lender or insurer)",
+        "basis": "disclosed",
+        "unit": "INR",
+        "glossary": "total_income"
+      },
+      "income.pretax_income": {
+        "measure": "Profit before tax as the exchange files it, before the share of profit of associates and joint ventures. It is not the profit before tax a company prints when that share sits above the tax line: that printed line is pretax_income_after_associates",
+        "basis": "disclosed",
+        "unit": "INR",
+        "glossary": "pretax_income"
+      },
+      "income.net_income": {
+        "measure": "Profit after tax of the whole group, including non-controlling interests where the figures are consolidated",
+        "basis": "disclosed",
+        "unit": "INR",
+        "glossary": "net_profit"
+      },
+      "income.net_income_owners": {
+        "measure": "Profit after tax attributable to owners of the parent, as filed",
+        "basis": "disclosed",
+        "unit": "INR",
+        "glossary": "net_profit_owners"
+      },
+      "income.eps": {
+        "measure": "Basic EPS as filed, on profit attributable to owners",
+        "basis": "disclosed",
+        "formula": {
+          "numerator": "income.net_income_owners",
+          "denominator": "weighted average shares"
+        },
+        "unit": "INR per share",
+        "glossary": "eps"
+      },
+      "ratios.net_margin": {
+        "measure": "Net profit as a fraction of revenue",
+        "basis": "computed",
+        "formula": {
+          "numerator": "income.net_income",
+          "denominator": "income.total_revenue"
+        },
+        "unit": "fraction",
+        "glossary": "net_margin"
+      },
+      "ratios.net_margin_on_total_income": {
+        "measure": "Net profit as a fraction of total income",
+        "basis": "computed",
+        "formula": {
+          "numerator": "income.net_income",
+          "denominator": "income.total_revenue"
+        },
+        "unit": "fraction",
+        "glossary": "net_margin"
+      },
+      "balance_sheet.stockholders_equity": {
+        "measure": "Equity attributable to owners of the parent; total equity where the filing gives no owners' figure",
+        "basis": "disclosed",
+        "unit": "INR",
+        "glossary": "equity"
+      },
+      "balance_sheet.total_debt": {
+        "measure": "Current plus non-current borrowings; lease liabilities are excluded",
+        "basis": "disclosed",
+        "unit": "INR",
+        "glossary": "total_debt"
+      }
+    },
+    "growth": {
+      "revenue": {
+        "yoy": 0.1759,
+        "yoy_base": 697247800000,
+        "yoy_base_period": "2025-03-31",
+        "yoy_end_period": "2026-03-31",
+        "cagr_3y": 0.2557,
+        "cagr_3y_base": 414056900000,
+        "cagr_3y_base_period": "2023-03-31",
+        "cagr_5y": 0.2517,
+        "cagr_5y_base": 266830500000,
+        "cagr_5y_base_period": "2021-03-31",
+        "base_effect": false,
+        "line": "total_revenue",
+        "cautions": {},
+        "null_reasons": {},
+        "latest_period": "2026-03-31"
+      },
+      "net_income": {
+        "yoy": 0.1521,
+        "yoy_base": 167794800000,
+        "yoy_base_period": "2025-03-31",
+        "yoy_end_period": "2026-03-31",
+        "cagr_3y": 0.1888,
+        "cagr_3y_base": 115076900000,
+        "cagr_3y_base_period": "2023-03-31",
+        "cagr_5y": 0.3433,
+        "cagr_5y_base": 44198200000,
+        "cagr_5y_base_period": "2021-03-31",
+        "base_effect": false,
+        "line": "net_income",
+        "cautions": {},
+        "null_reasons": {},
+        "latest_period": "2026-03-31"
+      },
+      "eps": {
+        "yoy": 0.1378,
+        "yoy_base": 26.894,
+        "yoy_base_period": "2025-03-31",
+        "yoy_end_period": "2026-03-31",
+        "cagr_3y": 0.1711,
+        "cagr_3y_base": 19.053,
+        "cagr_3y_base_period": "2023-03-31",
+        "cagr_5y": 0.3298,
+        "cagr_5y_base": 7.358,
+        "cagr_5y_base_period": "2021-03-31",
+        "base_effect": false,
+        "line": "basic_eps",
+        "cautions": {},
+        "null_reasons": {},
+        "latest_period": "2026-03-31"
+      }
+    },
+    "growth_rule": {
+      "rule_version": 1,
+      "small_base_when": "the start value is under 10% of the largest level of the same line in the comparison window",
+      "non_adjacent_when": "a year-on-year span outside 0.75-1.25 years"
+    },
+    "piotroski_f_score": null,
+    "piotroski_f_score_evaluable_criteria": 0,
+    "piotroski_f_score_criteria": {},
+    "piotroski_f_score_note": "Piotroski F-Score is not computed for banks/NBFCs/insurers: 2 of its 9 criteria (current-ratio change, gross-margin change) assume a general trading/manufacturing balance-sheet and P&L shape that does not describe a deposit/loan-funded financial institution or a premium-funded insurer (see docs/RATIOS_EDGE_CASES.md Part C).",
+    "altman_z_score": null,
+    "altman_z_score_note": "Altman Z-Score is not computed for banks/NBFCs/insurers: the classic model's working-capital and asset-turnover terms assume a trading/manufacturing balance sheet (inventory, receivables, fixed-asset turnover), which does not describe a deposit/loan-funded financial institution or a premium-funded insurer -- there is no well-established, citable Altman variant designed for financials (see docs/RATIOS_EDGE_CASES.md Part C).",
+    "book_value_history": [
+      {
+        "period_end": "2019-03-31",
+        "bvps": 341.4583,
+        "price_date": null,
+        "price": null,
+        "pb": null
+      },
+      {
+        "period_end": "2020-03-31",
+        "bvps": 538.8387,
+        "price_date": null,
+        "price": null,
+        "pb": null
+      },
+      {
+        "period_end": "2021-03-31",
+        "bvps": 613.6704,
+        "price_date": null,
+        "price": null,
+        "pb": null
+      },
+      {
+        "period_end": "2022-03-31",
+        "bvps": 724.5598,
+        "price_date": null,
+        "price": null,
+        "pb": null
+      },
+      {
+        "period_end": "2023-03-31",
+        "bvps": 899.5282,
+        "price_date": null,
+        "price": null,
+        "pb": null
+      },
+      {
+        "period_end": "2024-03-31",
+        "bvps": 1241.0251,
+        "price_date": null,
+        "price": null,
+        "pb": null
+      },
+      {
+        "period_end": "2025-03-31",
+        "bvps": 1557.4272,
+        "price_date": null,
+        "price": null,
+        "pb": null
+      },
+      {
+        "period_end": "2026-03-31",
+        "bvps": 183.3401,
+        "price_date": "2026-03-30",
+        "price": 801.55,
+        "pb": 4.3719
+      }
+    ],
+    "working_capital_ratios": {
+      "inventory_days": null,
+      "receivable_days": null,
+      "payable_days": null,
+      "cash_conversion_cycle": null,
+      "material_cost": null,
+      "inventory_days_material_cost": null,
+      "payable_days_material_cost": null,
+      "note": "Working-capital efficiency ratios are general-company metrics. Bank, NBFC, and insurer XBRL templates do not describe inventory/COGS working capital, so these ratios are not applicable to this company type."
+    },
+    "structural_events": [
+      {
+        "event_type": "split",
+        "ex_date": "2025-06-16",
+        "ratio_text": "2:1",
+        "affects": [
+          "per_share"
+        ]
+      },
+      {
+        "event_type": "bonus",
+        "ex_date": "2025-06-16",
+        "ratio_text": "4:1",
+        "affects": [
+          "per_share"
+        ]
+      }
+    ],
+    "bank_ratios": {
+      "net_interest_margin": {
+        "metric": "net_interest_margin",
+        "label": "Net interest margin",
+        "periods": [],
+        "reason_code": "not_found_in_indexed_documents",
+        "reason": "No net interest margin is stored for this company: none was found in the results presentations or results press releases indexed so far, and no average interest-earning assets figure was disclosed to compute one from. The results XBRL does not carry it."
+      }
+    },
+    "series_coverage": {
+      "scope": "security",
+      "history_start": "2019-03-31",
+      "history_end": "2026-03-31",
+      "source_start": null,
+      "requested_from": null,
+      "requested_to": "2026-12-10",
+      "first_point": "2026-03-31",
+      "last_point": "2026-03-31",
+      "points": 3,
+      "reason_code": null,
+      "reason": null,
+      "listing_date": "2003-04-01",
+      "basis_starts": null,
+      "points_needed": null,
+      "symbol_changed": false,
+      "previous_symbols": null,
+      "isin_changed": false,
+      "previous_isins": null
+    },
+    "next_cursor": null,
+    "has_more": false,
+    "page": {
+      "number": 1,
+      "rows_before": 0,
+      "rows_after": 0,
+      "walk": "older",
+      "first_key": [
+        "2026-03-31"
+      ],
+      "last_key": [
+        "2026-03-31"
+      ],
+      "cut_by": "limit",
+      "next_charged": false
+    },
+    "response_note": "Showing 1 of 3 periods (2026-03-31 to 2026-03-31). The rest lie outside this request's limit or range."
+  },
+  "cached_at": "2026-12-10T03:04:46+00:00",
+  "source": "bse-xbrl",
+  "stale": false,
+  "error": null,
+  "reason_code": null,
+  "data_age_seconds": 53039.983,
+  "as_of": "2026-03-31",
+  "freshness": {
+    "version": 1,
+    "stale": false,
+    "period": {
+      "as_of": "2026-03-31",
+      "label": "FY26",
+      "filed_at": "2026-04-29T22:44:37+05:30",
+      "latest_ended": "2026-03-31",
+      "latest_due": "2026-03-31",
+      "status": "latest_filed",
+      "first_available_at": "2026-10-21T11:09:05+00:00",
+      "first_available_route": "seeded",
+      "xbrl_filed_at": "2026-04-29T22:44:37+05:30",
+      "announced_at": null,
+      "latency_trusted": false
+    },
+    "source_check": {
+      "company_fetched_at": "2026-12-10T03:04:46+00:00",
+      "last_changed_at": "2026-12-10T03:04:46+00:00",
+      "results_feed_checked_through": "2026-12-10",
+      "results_watch_last_run_at": "2026-12-10T17:48:38.947000+00:00",
+      "company_last_checked_at": "2026-10-21T11:05:59+00:00",
+      "status": "recent"
+    },
+    "newer_filing": null,
+    "reason_codes": [
+      "latest_period_on_file"
+    ],
+    "reason_text": "Results for the latest filed year (FY26, filed 29 Apr 2026). Company filings last read 10 Dec 2026; the exchange results feed was checked through 10 Dec 2026 and shows no newer results."
+  },
+  "meta": {
+    "history": {
+      "requested_from": null,
+      "requested_to": "2026-12-10",
+      "effective_from": "2023-12-10",
+      "effective_to": "2026-03-31",
+      "earliest_available": "2019-03-31",
+      "latest_available": "2026-03-31",
+      "plan_max_history_years": 3,
+      "clipped_by_plan": false,
+      "note": null
+    },
+    "credits_charged": 1,
+    "next_cursor": null
+  },
+  "exchange_prices": "not_for_redistribution",
+  "reading_notes": [
+    "`definitions` says what each figure is. `net_income`, `ebitda` and `pretax_income` are not the measures a company headlines (group profit, EBITDA with other income, profit before associates). The printed profit before tax is `pretax_income_after_associates`; the operating profit a company quotes is `ebit_ex_other_income`.",
+    "`statement_scope.served` says whether these figures are consolidated (with subsidiaries) or standalone (the parent alone). Say which one a figure is on; do not compare across.",
+    "The trailing-twelve-month block is given only with quarterly periods."
+  ]
+}

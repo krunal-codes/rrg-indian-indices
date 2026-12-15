@@ -1,0 +1,27 @@
+{
+  "verifiedOn": "2026-12-14",
+  "marketStepsComplete": 6,
+  "marketSeconds": 395,
+  "marketWarnings": 10,
+  "pacedSourcesLast": true,
+  "pacedTargets": 47,
+  "pacedUnavailable": 47,
+  "pacedState": "complete",
+  "observedRequests": 47,
+  "minimumSpacingSeconds": 6.000249147415161,
+  "maxRollingMinuteRequests": 10,
+  "overviewAfterRefresh": {
+    "heading": "Market Overview",
+    "charts": 14,
+    "asOf": "2026-12-14",
+    "alerts": 0,
+    "consoleErrors": 0,
+    "historicalDate": "2020-03-31",
+    "weeklyAndLatestControls": "passed",
+    "resourcesDialog": "passed"
+  },
+  "limitations": [
+    "Yahoo throttled stock requests; cached dates retained",
+    "47 Screener targets had no usable new consolidated update; missing data remains explicit"
+  ]
+}

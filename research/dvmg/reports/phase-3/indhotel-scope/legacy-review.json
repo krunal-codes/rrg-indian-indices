@@ -1,0 +1,62 @@
+{
+  "reviewed_at": "2026-12-11T12:42:34.130300Z",
+  "rows": [
+    {
+      "observation": {
+        "observation_key": "4ad95f537bdc196dba5846eee132ac4b907ece98dce0c2ba94c047366001c37e",
+        "kind": "financial",
+        "entity_ref": "pilot:INDHOTEL",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE053A01029\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"130522900000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"d69c5c59b36b057c24840273f23522aa0a6987539038dcdfdc797262722c0f19\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_500850_11052026080338_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"INDHOTEL\",\"value_inr_crore\":\"13052.29\"}"
+      },
+      "original_sources": [
+        "0d571b32f5d552d1d31d2f60a8023e5efd93d5375b7e6f6b9f5486aab1e60fff"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "5e516beb119dcbb06d24eb88d1326f8530f4ddff76a61229acb571b00de8cd86",
+        "kind": "financial",
+        "entity_ref": "pilot:INDHOTEL",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Liabilities",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE053A01029\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"53576600000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"d69c5c59b36b057c24840273f23522aa0a6987539038dcdfdc797262722c0f19\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_500850_11052026080338_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"INDHOTEL\",\"value_inr_crore\":\"5357.66\"}"
+      },
+      "original_sources": [
+        "0d571b32f5d552d1d31d2f60a8023e5efd93d5375b7e6f6b9f5486aab1e60fff"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "ab2bbdbf27d73f2d27a4194a0f84f0d90a01dd7b6d4e7aa3ddb80493b4ed45a2",
+        "kind": "financial",
+        "entity_ref": "pilot:INDHOTEL",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Assets",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE053A01029\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"202969800000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"d69c5c59b36b057c24840273f23522aa0a6987539038dcdfdc797262722c0f19\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_500850_11052026080338_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"INDHOTEL\",\"value_inr_crore\":\"20296.98\"}"
+      },
+      "original_sources": [
+        "0d571b32f5d552d1d31d2f60a8023e5efd93d5375b7e6f6b9f5486aab1e60fff"
+      ]
+    }
+  ]
+}

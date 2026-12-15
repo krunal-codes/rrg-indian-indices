@@ -1,0 +1,30 @@
+{
+  "before_logical_sha256": "5d53a45f1c62d1e1cc8098ce92891057ba22db3b1f1f0c813e726a30902d7686",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 100,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 216,
+  "artifacts": 174,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "23ce76b3dba71dd6612531e73af58d83b42db0a053c1fe6f28cce374616eb8d2",
+  "batch_observation_keys": [
+    "04a009e06b99adcbdac90d9da6aeec2a4f078ac4990d1ef58a854775a4cc93ea",
+    "094db027a72b2d2c1610c99b5519d6999ba3c54fc3a0a366b8480fd8f1da3f2e",
+    "34c83b9d19feddf490d654e22541a30f744f5793282d5e969764bbf360724a7e",
+    "fc1869da2127ea54dfbb7a7e86033a1ef0e8a682583b692bfb3c37d8b06b5b1b",
+    "b0d845cd3d5d36eabf26a8b723294c7297b7f2f4272871238ca96214ab4e5a0c",
+    "443ef6cf36b7d0d1f838684080c559c3ec5157b48b6fcd879b39f4af17434b1b",
+    "a2d444ce8d5c9297270fbee57575d43891d278bdee9f7db90b32c185f22e5816",
+    "c9dcc95071ce5821f9641576e5ed6ca010f57ec9b1fa698487fbd17f09fe6242"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-polycab-metadata-scope-2026-12-11T135449255369Z.sqlite",
+  "import_observed_at": "2026-12-11T13:54:49.278156Z"
+}

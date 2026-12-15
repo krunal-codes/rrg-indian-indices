@@ -2,7 +2,7 @@ export type RrgUniverse = 'india' | 'world';
 
 export type CurrencyMode = 'usd' | 'local';
 
-export type ReturnBasis = 'PR' | 'TR' | 'ETF' | 'FX' | 'FUT';
+export type ReturnBasis = 'PR' | 'TR' | 'ADJ' | 'ETF' | 'FX' | 'FUT';
 
 export type AssetType = 'Index' | 'Stock' | 'ETF';
 
@@ -33,6 +33,8 @@ export interface RrgInstrument {
   returnBasis?: ReturnBasis;
   provider?: string;
   dataStatus?: 'ok' | 'short_window' | 'stale';
+  observationAsOf?: string;
+  coverageNote?: string | null;
   color: string;
   changePct: number;
   localChangePct?: number;

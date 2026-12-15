@@ -1,0 +1,476 @@
+{
+  "reviewed_at": "2026-12-11T07:48:20.626530Z",
+  "sources": [
+    {
+      "id": "exchange-metadata",
+      "url": "https://www.nseindia.com/api/integrated-filing-results?index=equities&symbol=KEI&from_date=03-08-2026&to_date=03-08-2026&type=Integrated+Filing-+Financials&page=1&size=20&period_ended=all",
+      "retrieved_at": "2026-12-11T07:46:10.368553+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.nseindia.in/api/integrated-filing-results?index=equities&symbol=KEI&from_date=03-08-2026&to_date=03-08-2026&type=Integrated+Filing-+Financials&page=1&size=20&period_ended=all",
+      "response_headers": {
+        "Date": "Fri, 11 Dec 2026 07:46:10 GMT",
+        "Last-Modified": null,
+        "ETag": null,
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "2384"
+      },
+      "sha256": "481f657e923cc9204cfbb7ae03cd1faefd94924fcc3441371544cce5d611bed0",
+      "bytes": 2384,
+      "local_path": "data/dvmg/raw/481f657e923cc9204cfbb7ae03cd1faefd94924fcc3441371544cce5d611bed0.json"
+    },
+    {
+      "id": "181927",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+      "retrieved_at": "2026-12-11T07:46:10.636299+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+      "response_headers": {
+        "Date": "Fri, 11 Dec 2026 07:46:10 GMT",
+        "Last-Modified": "Mon, 03 Aug 2026 15:18:40 GMT",
+        "ETag": "W/\"40759-1785770320955\"",
+        "Content-Type": "application/xml",
+        "Content-Length": "40759"
+      },
+      "sha256": "976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d",
+      "bytes": 40759,
+      "local_path": "data/dvmg/raw/976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d.xml"
+    },
+    {
+      "id": "181957",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+      "retrieved_at": "2026-12-11T07:46:10.849321+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+      "response_headers": {
+        "Date": "Fri, 11 Dec 2026 07:46:11 GMT",
+        "Last-Modified": "Mon, 03 Aug 2026 16:50:30 GMT",
+        "ETag": "W/\"40777-1785775830725\"",
+        "Content-Type": "application/xml",
+        "Content-Length": "40777"
+      },
+      "sha256": "d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4",
+      "bytes": 40777,
+      "local_path": "data/dvmg/raw/d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4.xml"
+    }
+  ],
+  "prior_xml_sources": [
+    {
+      "sequence_id": "181927",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+      "retrieved_at": "2026-12-11T02:28:26.500621+00:00",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+      "content_type": "application/xml",
+      "sha256": "976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d",
+      "bytes": 40759,
+      "local_path": "data/dvmg/raw/976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d.xml",
+      "status": "bytes_preserved_not_yet_parsed"
+    },
+    {
+      "sequence_id": "181957",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+      "retrieved_at": "2026-12-11T02:28:28.611539+00:00",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+      "content_type": "application/xml",
+      "sha256": "d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4",
+      "bytes": 40777,
+      "local_path": "data/dvmg/raw/d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4.xml",
+      "status": "bytes_preserved_not_yet_parsed"
+    }
+  ],
+  "prior_metadata_source": {
+    "symbol": "KEI",
+    "legacy": false,
+    "url": "https://www.nseindia.com/api/integrated-filing-results?index=equities&symbol=KEI&from_date=01-01-2026&to_date=10-12-2026&type=Integrated+Filing-+Financials&page=1&size=20&period_ended=all",
+    "retrieved_at": "2026-12-10T16:55:54.052501+00:00",
+    "http_status": 200,
+    "final_url": "https://www.nseindia.in/api/integrated-filing-results?index=equities&symbol=KEI&from_date=01-01-2026&to_date=10-12-2026&type=Integrated+Filing-+Financials&page=1&size=20&period_ended=all",
+    "sha256": "ba5f6f63ea95e440290a8279a2fa61d3532908bb78958146802b43b0d78f3756",
+    "bytes": 6876,
+    "local_path": "data/dvmg/raw/ba5f6f63ea95e440290a8279a2fa61d3532908bb78958146802b43b0d78f3756.json",
+    "records": [
+      {
+        "symbol": "KEI",
+        "period_end_raw": "30-SEP-2026",
+        "statement_basis": "Consolidated",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": "2026-10-21T20:48:20+05:30",
+        "disseminated_at": "2026-10-21T20:48:46+05:30",
+        "conservative_metadata_available_at": "2026-10-21T20:48:46+05:30",
+        "clock_gap_seconds": 26.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "202901",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1743589_21102026084846_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_202901_21102026204846_iXBRL_WEB.html",
+        "pdf_url": null,
+        "financial_values_validated": false
+      },
+      {
+        "symbol": "KEI",
+        "period_end_raw": "30-SEP-2026",
+        "statement_basis": "Standalone",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": "2026-10-21T20:48:15+05:30",
+        "disseminated_at": "2026-10-21T20:48:30+05:30",
+        "conservative_metadata_available_at": "2026-10-21T20:48:30+05:30",
+        "clock_gap_seconds": 15.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "202900",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1743588_21102026084829_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_202900_21102026204829_iXBRL_WEB.html",
+        "pdf_url": null,
+        "financial_values_validated": false
+      },
+      {
+        "symbol": "KEI",
+        "period_end_raw": "30-JUN-2026",
+        "statement_basis": "Standalone",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": null,
+        "disseminated_at": "2026-08-03T22:20:25+05:30",
+        "conservative_metadata_available_at": "2026-08-03T22:20:25+05:30",
+        "clock_gap_seconds": null,
+        "revision_label_raw": "Revision",
+        "revision_date_raw": "03-AUG-2026 22:20:25",
+        "revision_remark_raw": "The figures are left blank inadvertently and revised file is being uploaded_",
+        "sequence_id": "181957",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181957_03082026222025_iXBRL_WEB.html",
+        "pdf_url": null,
+        "financial_values_validated": false
+      },
+      {
+        "symbol": "KEI",
+        "period_end_raw": "30-JUN-2026",
+        "statement_basis": "Consolidated",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": "2026-08-03T20:52:12+05:30",
+        "disseminated_at": "2026-08-03T20:52:12+05:30",
+        "conservative_metadata_available_at": "2026-08-03T20:52:12+05:30",
+        "clock_gap_seconds": 0.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "181931",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707270_03082026085212_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181931_03082026205212_iXBRL_WEB.html",
+        "pdf_url": "https://nsearchives.nseindia.in/corporate/KEI_03082026205133_SignedOutcome.pdf",
+        "financial_values_validated": false
+      },
+      {
+        "symbol": "KEI",
+        "period_end_raw": "30-JUN-2026",
+        "statement_basis": "Standalone",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": "2026-08-03T20:48:35+05:30",
+        "disseminated_at": "2026-08-03T20:48:35+05:30",
+        "conservative_metadata_available_at": "2026-08-03T20:48:35+05:30",
+        "clock_gap_seconds": 0.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "181927",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181927_03082026204835_iXBRL_WEB.html",
+        "pdf_url": "https://nsearchives.nseindia.in/corporate/KEI_03082026204448_SignedOutcome.pdf",
+        "financial_values_validated": false
+      },
+      {
+        "symbol": "KEI",
+        "period_end_raw": "31-MAR-2026",
+        "statement_basis": "Consolidated",
+        "audit_status_raw": "Audited",
+        "broadcast_at": "2026-05-04T21:20:20+05:30",
+        "disseminated_at": "2026-05-04T21:20:25+05:30",
+        "conservative_metadata_available_at": "2026-05-04T21:20:25+05:30",
+        "clock_gap_seconds": 5.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "155511",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663459_04052026092025_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155511_04052026212025_iXBRL_WEB.html",
+        "pdf_url": null,
+        "financial_values_validated": false
+      },
+      {
+        "symbol": "KEI",
+        "period_end_raw": "31-MAR-2026",
+        "statement_basis": "Standalone",
+        "audit_status_raw": "Audited",
+        "broadcast_at": "2026-05-04T21:19:19+05:30",
+        "disseminated_at": "2026-05-04T21:19:20+05:30",
+        "conservative_metadata_available_at": "2026-05-04T21:19:20+05:30",
+        "clock_gap_seconds": 1.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "155508",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663456_04052026091920_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155508_04052026211920_iXBRL_WEB.html",
+        "pdf_url": null,
+        "financial_values_validated": false
+      },
+      {
+        "symbol": "KEI",
+        "period_end_raw": "31-DEC-2025",
+        "statement_basis": "Consolidated",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": "2026-01-21T18:25:23+05:30",
+        "disseminated_at": "2026-01-21T18:25:31+05:30",
+        "conservative_metadata_available_at": "2026-01-21T18:25:31+05:30",
+        "clock_gap_seconds": 8.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "136499",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1607504_21012026062530_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_136499_21012026182530_iXBRL_WEB.html",
+        "pdf_url": null,
+        "financial_values_validated": false
+      },
+      {
+        "symbol": "KEI",
+        "period_end_raw": "31-DEC-2025",
+        "statement_basis": "Standalone",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": "2026-01-21T18:25:20+05:30",
+        "disseminated_at": "2026-01-21T18:25:25+05:30",
+        "conservative_metadata_available_at": "2026-01-21T18:25:25+05:30",
+        "clock_gap_seconds": 5.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "136498",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1607503_21012026062525_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_136498_21012026182525_iXBRL_WEB.html",
+        "pdf_url": null,
+        "financial_values_validated": false
+      }
+    ],
+    "total_count": 9,
+    "page_complete": true,
+    "status": "metadata_observed"
+  },
+  "archive_source": {
+    "service": "Internet Archive CDX",
+    "url": "https://web.archive.org/cdx/search/cdx?url=https%3A%2F%2Fnsearchives.nseindia.in%2Fcorporate%2Fxbrl%2FINTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml&output=json&filter=statuscode%3A200&from=20260803&to=20260804&limit=2&fl=timestamp%2Coriginal%2Cstatuscode%2Cmimetype%2Cdigest",
+    "target_source_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+    "scope": "One original-labelled XML URL; two-day window; at most two index rows",
+    "retrieved_at": "2026-12-11T07:46:34.878521+00:00",
+    "status": "index_response_preserved_not_capture_validation",
+    "http_status": 200,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3,
+    "local_path": "data/dvmg/raw/37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570.json"
+  },
+  "records": [
+    {
+      "source_id": "181927",
+      "payload": {
+        "sequence_id": "181927",
+        "record_type": "publication_lineage_observation",
+        "issuer": "KEI",
+        "isin": "INE878B01027",
+        "statement_basis": "standalone",
+        "period_end": "2026-06-30",
+        "exchange_metadata": {
+          "symbol": "KEI",
+          "period_end_raw": "30-JUN-2026",
+          "statement_basis": "Standalone",
+          "audit_status_raw": "Un-Audited",
+          "broadcast_at": "2026-08-03T20:48:35+05:30",
+          "disseminated_at": "2026-08-03T20:48:35+05:30",
+          "conservative_metadata_available_at": "2026-08-03T20:48:35+05:30",
+          "clock_gap_seconds": 0.0,
+          "revision_label_raw": "Original",
+          "revision_date_raw": null,
+          "revision_remark_raw": null,
+          "sequence_id": "181927",
+          "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+          "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181927_03082026204835_iXBRL_WEB.html",
+          "pdf_url": "https://nsearchives.nseindia.in/corporate/KEI_03082026204448_SignedOutcome.pdf",
+          "financial_values_validated": false
+        },
+        "metadata_event_time_claim": "2026-08-03T20:48:35+05:30",
+        "current_xml_sha256": "976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d",
+        "prior_xml_sha256": "976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d",
+        "current_bytes_match_prior_capture": true,
+        "prior_local_retrieved_at": "2026-12-11T02:28:26.500621+00:00",
+        "current_local_retrieved_at": "2026-12-11T07:46:10.636299+00:00",
+        "http_last_modified_claim": "2026-08-03T15:18:40+00:00",
+        "last_modified_seconds_after_metadata_claim": 5.0,
+        "http_etag": "W/\"40759-1785770320955\"",
+        "http_etag_is_weak": true,
+        "http_headers_are_publication_attestation": false,
+        "xml_filename": {
+          "filename": "INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+          "clock_text": "2026-08-03T08:48:35",
+          "timezone_certified": false,
+          "seconds_from_metadata_if_read_as_local_24h": -43200.0,
+          "interpretation": "Literal unzoned filename; no AM/PM/timezone correction or availability inference"
+        },
+        "html_filename": {
+          "filename": "INTEGRATED_FILING_INDAS_181927_03082026204835_iXBRL_WEB.html",
+          "clock_text": "2026-08-03T20:48:35",
+          "timezone_certified": false,
+          "seconds_from_metadata_if_read_as_local_24h": 0.0,
+          "interpretation": "Literal unzoned filename; no AM/PM/timezone correction or availability inference"
+        },
+        "archive_index_result_rows": 0,
+        "archive_capture_bytes_verified": false,
+        "publication_assessment": "insufficient_for_original_vintage",
+        "blocking_requirements": [
+          "Contemporary exact-byte availability witness not verified",
+          "Complete intervening revision chain not verified"
+        ],
+        "certified_public_available_at": null,
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "original_vintage_certified": false,
+        "historical_trade_start": null,
+        "metadata_fields_match_prior_capture": true,
+        "archive_query_covers_this_url": true
+      }
+    },
+    {
+      "source_id": "181957",
+      "payload": {
+        "sequence_id": "181957",
+        "record_type": "publication_lineage_observation",
+        "issuer": "KEI",
+        "isin": "INE878B01027",
+        "statement_basis": "standalone",
+        "period_end": "2026-06-30",
+        "exchange_metadata": {
+          "symbol": "KEI",
+          "period_end_raw": "30-JUN-2026",
+          "statement_basis": "Standalone",
+          "audit_status_raw": "Un-Audited",
+          "broadcast_at": null,
+          "disseminated_at": "2026-08-03T22:20:25+05:30",
+          "conservative_metadata_available_at": "2026-08-03T22:20:25+05:30",
+          "clock_gap_seconds": null,
+          "revision_label_raw": "Revision",
+          "revision_date_raw": "03-AUG-2026 22:20:25",
+          "revision_remark_raw": "The figures are left blank inadvertently and revised file is being uploaded_",
+          "sequence_id": "181957",
+          "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+          "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181957_03082026222025_iXBRL_WEB.html",
+          "pdf_url": null,
+          "financial_values_validated": false
+        },
+        "metadata_event_time_claim": "2026-08-03T22:20:25+05:30",
+        "current_xml_sha256": "d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4",
+        "prior_xml_sha256": "d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4",
+        "current_bytes_match_prior_capture": true,
+        "prior_local_retrieved_at": "2026-12-11T02:28:28.611539+00:00",
+        "current_local_retrieved_at": "2026-12-11T07:46:10.849321+00:00",
+        "http_last_modified_claim": "2026-08-03T16:50:30+00:00",
+        "last_modified_seconds_after_metadata_claim": 5.0,
+        "http_etag": "W/\"40777-1785775830725\"",
+        "http_etag_is_weak": true,
+        "http_headers_are_publication_attestation": false,
+        "xml_filename": {
+          "filename": "INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+          "clock_text": "2026-08-03T10:20:24",
+          "timezone_certified": false,
+          "seconds_from_metadata_if_read_as_local_24h": -43201.0,
+          "interpretation": "Literal unzoned filename; no AM/PM/timezone correction or availability inference"
+        },
+        "html_filename": {
+          "filename": "INTEGRATED_FILING_INDAS_181957_03082026222025_iXBRL_WEB.html",
+          "clock_text": "2026-08-03T22:20:25",
+          "timezone_certified": false,
+          "seconds_from_metadata_if_read_as_local_24h": 0.0,
+          "interpretation": "Literal unzoned filename; no AM/PM/timezone correction or availability inference"
+        },
+        "archive_index_result_rows": null,
+        "archive_capture_bytes_verified": false,
+        "publication_assessment": "insufficient_for_original_vintage",
+        "blocking_requirements": [
+          "Contemporary exact-byte availability witness not verified",
+          "Complete intervening revision chain not verified"
+        ],
+        "certified_public_available_at": null,
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "original_vintage_certified": false,
+        "historical_trade_start": null,
+        "metadata_fields_match_prior_capture": true,
+        "archive_query_covers_this_url": false
+      }
+    }
+  ],
+  "gap_issue": {
+    "record_type": "publication_lineage_gap",
+    "issuer": "KEI",
+    "sequence_ids": [
+      "181927",
+      "181957"
+    ],
+    "gap": "Contemporary exact-byte witness and complete revision chain unverified",
+    "archive_scope": "One original-labelled XML URL; two-day window; at most two index rows",
+    "archive_target_source_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+    "archive_index_rows": 0,
+    "archive_index_status": "index_response_preserved_not_capture_validation",
+    "interpretation": "Scoped empty/unavailable index is not proof that no historical capture exists elsewhere",
+    "public_available_at": null,
+    "point_in_time_ready": false
+  },
+  "inputs": [
+    {
+      "local_path": "data/dvmg/raw/37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "local_path": "data/dvmg/raw/481f657e923cc9204cfbb7ae03cd1faefd94924fcc3441371544cce5d611bed0.json",
+      "sha256": "481f657e923cc9204cfbb7ae03cd1faefd94924fcc3441371544cce5d611bed0",
+      "bytes": 2384
+    },
+    {
+      "local_path": "data/dvmg/raw/976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d.xml",
+      "sha256": "976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d",
+      "bytes": 40759
+    },
+    {
+      "local_path": "data/dvmg/raw/ba5f6f63ea95e440290a8279a2fa61d3532908bb78958146802b43b0d78f3756.json",
+      "sha256": "ba5f6f63ea95e440290a8279a2fa61d3532908bb78958146802b43b0d78f3756",
+      "bytes": 6876
+    },
+    {
+      "local_path": "data/dvmg/raw/d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4.xml",
+      "sha256": "d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4",
+      "bytes": 40777
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/kei-publication/archive-attempt.json",
+      "sha256": "ecd1be66d9616ebf86b5c0f693dfecb3e5b71e8c220a5033c54492870d9cdcc4",
+      "bytes": 884
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/kei-publication/recapture-manifest.json",
+      "sha256": "94d70e896d15ee6f59c3e922cc3d06f21fd0970b03599c55e1aba2ded5d83789",
+      "bytes": 2920
+    },
+    {
+      "local_path": "research/dvmg/reports/pilot/metadata-discovery.json",
+      "sha256": "3112d364720efe8a6c0964f9984461fc3b4c272ce411e7a1499fccd9a1c0cb27",
+      "bytes": 99844
+    },
+    {
+      "local_path": "research/dvmg/reports/pilot-kei-revision/xml-retrieval.json",
+      "sha256": "7c2a61873c02d2fb5ad53f7c4227039f5d4d39e77b2abb918745984733aad379",
+      "bytes": 1468
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "previous_rows_retained": true,
+  "financial_rows_unchanged_at_admission": true,
+  "old_target_rows_and_clocks_unchanged": true,
+  "new_scope_events": 3,
+  "current_supported_scopes": 3,
+  "pre_admission_cutoff": "2026-12-11T12:49:25.553237+00:00",
+  "scope_claims_hidden_before_admission": true,
+  "readiness_pending_decrease_at_admission": 3,
+  "original_vintage_view_empty": true,
+  "stored_scopes_rewritten": false,
+  "historical_uniformity_certified": false,
+  "checked_at": "2026-12-11T12:49:26.568595Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 68,
+      "evidence_issue": 5,
+      "financial": 202,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 169,
+    "artifacts": 135,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "ac3dd42005151f33b3731d1792d397792e78f6ceaa3e3fc7a410347708abaf79"
+  },
+  "rebuild_and_replay": "passed"
+}

@@ -1,0 +1,105 @@
+{
+  "status": "success",
+  "data": {
+    "isin": "INE878B01027",
+    "nse_symbol": "KEI",
+    "name": "KEI Industries Limited",
+    "days": null,
+    "document_type": "results",
+    "document_types": [
+      {
+        "type": "presentation",
+        "label": "Presentations and investor decks",
+        "count": 1
+      },
+      {
+        "type": "recording",
+        "label": "Call recordings",
+        "count": 1
+      },
+      {
+        "type": "board_meeting",
+        "label": "Board meetings",
+        "count": 1
+      },
+      {
+        "type": "agm_egm",
+        "label": "AGM, EGM and postal ballots",
+        "count": 2
+      },
+      {
+        "type": "management_change",
+        "label": "Management and director changes",
+        "count": 2
+      },
+      {
+        "type": "deal",
+        "label": "Deals, orders and financing",
+        "count": 1
+      },
+      {
+        "type": "investor_meet",
+        "label": "Analyst and investor meet notices",
+        "count": 1
+      },
+      {
+        "type": "compliance",
+        "label": "Compliance filings and notices",
+        "count": 1
+      }
+    ],
+    "total": 10,
+    "other_count": 0,
+    "without_source": 0,
+    "documents": [],
+    "statement_note": null,
+    "count": 0,
+    "total_rows": 0,
+    "returned_rows": 0,
+    "truncated": false,
+    "next_cursor": null,
+    "has_more": false,
+    "page": {
+      "number": 1,
+      "rows_before": 0,
+      "rows_after": 0,
+      "walk": "older",
+      "first_key": [],
+      "last_key": [],
+      "cut_by": null,
+      "next_charged": false
+    },
+    "note": "no documents in window"
+  },
+  "cached_at": null,
+  "source": "bse-announcements",
+  "stale": false,
+  "error": null,
+  "reason_code": null,
+  "freshness": {
+    "version": 1,
+    "stale": false,
+    "source_check": {
+      "refresh_announcements_poll": "2026-12-10T17:48:40+00:00",
+      "refresh_announcements": "2026-12-10T14:49:24+00:00",
+      "status": "recent"
+    },
+    "reason_codes": [],
+    "reason_text": ""
+  },
+  "meta": {
+    "history": {
+      "requested_from": "2026-08-01",
+      "requested_to": "2026-08-05",
+      "effective_from": "2026-08-01",
+      "effective_to": "2026-08-05",
+      "earliest_available": "2016-04-07",
+      "latest_available": "2026-11-27",
+      "plan_max_history_years": 3,
+      "clipped_by_plan": false,
+      "note": null
+    },
+    "credits_charged": 0,
+    "next_cursor": null
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "checked_at": "2026-12-11T08:02:22.182200Z",
+  "scope": "TCS consolidated FY2024\u201326, seven selected monetary fields",
+  "retrieval_manifest": "research/dvmg/reports/phase-3/tcs-window/network-recovery.json",
+  "rows": [
+    {
+      "period_start": "2023-04-01",
+      "period_end": "2024-03-31",
+      "statement_basis": "consolidated",
+      "source": {
+        "period_end": "2024-03-31",
+        "url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "retrieval_started_at": "2026-12-11T08:01:06.558871Z",
+        "status": "bytes_preserved_unreviewed",
+        "http_status": 200,
+        "final_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "content_type": "text/xml",
+        "sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+        "bytes": 93827,
+        "local_path": "data/dvmg/raw/f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c.xml",
+        "retrieved_at": "2026-12-11T08:01:06.656260Z"
+      },
+      "comparisons": [
+        {
+          "concept": "RevenueFromOperations",
+          "provider_field": "income.revenue_from_operations",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "2408930000000",
+          "provider_value_inr": "2408930000000.0",
+          "difference_inr": "0.0"
+        },
+        {
+          "concept": "ProfitLossForPeriod",
+          "provider_field": "income.net_income",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "460990000000",
+          "provider_value_inr": "460990000000.0",
+          "difference_inr": "0.0"
+        },
+        {
+          "concept": "ProfitOrLossAttributableToOwnersOfParent",
+          "provider_field": "income.net_income_owners",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "459080000000",
+          "provider_value_inr": "459080000000.0",
+          "difference_inr": "0.0"
+        },
+        {
+          "concept": "Assets",
+          "provider_field": "balance_sheet.total_assets",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "1464490000000",
+          "provider_value_inr": "1464490000000.0",
+          "difference_inr": "0.0"
+        },
+        {
+          "concept": "Liabilities",
+          "provider_field": "balance_sheet.total_liabilities",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "551300000000",
+          "provider_value_inr": "551300000000.0",
+          "difference_inr": "0.0"
+        },
+        {
+          "concept": "EquityAttributableToOwnersOfParent",
+          "provider_field": "balance_sheet.stockholders_equity",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "904890000000",
+          "provider_value_inr": "904890000000.0",
+          "difference_inr": "0.0"
+        },
+        {
+          "concept": "CashFlowsFromUsedInOperatingActivities",
+          "provider_field": "cash_flow.operating_cash_flow",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "443380000000",
+          "provider_value_inr": "443380000000.0",
+          "difference_inr": "0.0"
+        }
+      ],
+      "filed_at_vendor_claim": "2024-04-15T15:15:27+05:30",
+      "public_available_at": null,
+      "point_in_time_ready": false,
+      "complete_statement_verified": false
+    },
+    {
+      "period_start": "2024-04-01",
+      "period_end": "2025-03-31",
+      "statement_basis": "consolidated",
+      "source": {
+        "period_end": "2025-03-31",
+        "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "retrieval_started_at": "2026-12-11T08:01:06.390478Z",
+        "status": "bytes_preserved_unreviewed",
+        "http_status": 200,
+        "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "content_type": "text/html",
+        "sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+        "bytes": 305653,
+        "local_path": "data/dvmg/raw/1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4.html",
+        "retrieved_at": "2026-12-11T08:01:06.558297Z"
+      },
+      "comparisons": [
+        {
+          "concept": "RevenueFromOperations",
+          "provider_field": "income.revenue_from_operations",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "2553240000000.00",
+          "provider_value_inr": "2553240000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "ProfitLossForPeriod",
+          "provider_field": "income.net_income",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "487970000000.00",
+          "provider_value_inr": "487970000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "ProfitOrLossAttributableToOwnersOfParent",
+          "provider_field": "income.net_income_owners",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "485530000000.00",
+          "provider_value_inr": "485530000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "Assets",
+          "provider_field": "balance_sheet.total_assets",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "1596290000000.00",
+          "provider_value_inr": "1596290000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "Liabilities",
+          "provider_field": "balance_sheet.total_liabilities",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "638580000000.00",
+          "provider_value_inr": "638580000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "EquityAttributableToOwnersOfParent",
+          "provider_field": "balance_sheet.stockholders_equity",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "947560000000.00",
+          "provider_value_inr": "947560000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "CashFlowsFromUsedInOperatingActivities",
+          "provider_field": "cash_flow.operating_cash_flow",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "489080000000.00",
+          "provider_value_inr": "489080000000.0",
+          "difference_inr": "0.00"
+        }
+      ],
+      "filed_at_vendor_claim": "2025-06-10T19:16:48+05:30",
+      "public_available_at": null,
+      "point_in_time_ready": false,
+      "complete_statement_verified": false
+    },
+    {
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "statement_basis": "consolidated",
+      "source": {
+        "period_end": "2026-03-31",
+        "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+        "retrieval_started_at": "2026-12-11T08:01:06.241315Z",
+        "status": "bytes_preserved_unreviewed",
+        "http_status": 200,
+        "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+        "content_type": "text/html",
+        "sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+        "bytes": 336047,
+        "local_path": "data/dvmg/raw/0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f.html",
+        "retrieved_at": "2026-12-11T08:01:06.390107Z"
+      },
+      "comparisons": [
+        {
+          "concept": "RevenueFromOperations",
+          "provider_field": "income.revenue_from_operations",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "2670210000000.00",
+          "provider_value_inr": "2670210000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "ProfitLossForPeriod",
+          "provider_field": "income.net_income",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "494540000000.00",
+          "provider_value_inr": "494540000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "ProfitOrLossAttributableToOwnersOfParent",
+          "provider_field": "income.net_income_owners",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "492100000000.00",
+          "provider_value_inr": "492100000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "Assets",
+          "provider_field": "balance_sheet.total_assets",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "1823720000000.00",
+          "provider_value_inr": "1823720000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "Liabilities",
+          "provider_field": "balance_sheet.total_liabilities",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "738940000000.00",
+          "provider_value_inr": "738940000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "EquityAttributableToOwnersOfParent",
+          "provider_field": "balance_sheet.stockholders_equity",
+          "status": "exact_match",
+          "context_id": "OneI",
+          "primary_value_inr": "1072400000000.00",
+          "provider_value_inr": "1072400000000.0",
+          "difference_inr": "0.00"
+        },
+        {
+          "concept": "CashFlowsFromUsedInOperatingActivities",
+          "provider_field": "cash_flow.operating_cash_flow",
+          "status": "exact_match",
+          "context_id": "FourD",
+          "primary_value_inr": "520940000000.00",
+          "provider_value_inr": "520940000000.0",
+          "difference_inr": "0.00"
+        }
+      ],
+      "filed_at_vendor_claim": "2026-04-09T23:40:50+05:30",
+      "public_available_at": null,
+      "point_in_time_ready": false,
+      "complete_statement_verified": false
+    }
+  ],
+  "comparative_presentations": [
+    {
+      "period_end": "2024-03-31",
+      "presented_in_filing_year": "2025-03-31",
+      "comparisons_against_prior_source_checked_vendor": [
+        {
+          "concept": "RevenueFromOperations",
+          "provider_field": "income.revenue_from_operations",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "ProfitLossForPeriod",
+          "provider_field": "income.net_income",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "ProfitOrLossAttributableToOwnersOfParent",
+          "provider_field": "income.net_income_owners",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "Assets",
+          "provider_field": "balance_sheet.total_assets",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "Liabilities",
+          "provider_field": "balance_sheet.total_liabilities",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "EquityAttributableToOwnersOfParent",
+          "provider_field": "balance_sheet.stockholders_equity",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "CashFlowsFromUsedInOperatingActivities",
+          "provider_field": "cash_flow.operating_cash_flow",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        }
+      ],
+      "vintage_selection_allowed": false,
+      "note": "Later comparative presentation is separate evidence; never backfill the earlier vintage."
+    },
+    {
+      "period_end": "2025-03-31",
+      "presented_in_filing_year": "2026-03-31",
+      "comparisons_against_prior_source_checked_vendor": [
+        {
+          "concept": "RevenueFromOperations",
+          "provider_field": "income.revenue_from_operations",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "ProfitLossForPeriod",
+          "provider_field": "income.net_income",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "ProfitOrLossAttributableToOwnersOfParent",
+          "provider_field": "income.net_income_owners",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "Assets",
+          "provider_field": "balance_sheet.total_assets",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "Liabilities",
+          "provider_field": "balance_sheet.total_liabilities",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "EquityAttributableToOwnersOfParent",
+          "provider_field": "balance_sheet.stockholders_equity",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        },
+        {
+          "concept": "CashFlowsFromUsedInOperatingActivities",
+          "provider_field": "cash_flow.operating_cash_flow",
+          "status": "unavailable",
+          "primary_present": false,
+          "provider_present": true
+        }
+      ],
+      "vintage_selection_allowed": false,
+      "note": "Later comparative presentation is separate evidence; never backfill the earlier vintage."
+    }
+  ],
+  "summary": {
+    "annual_periods": 3,
+    "selected_fields_per_period": 7,
+    "comparison_status_counts": {
+      "exact_match": 21
+    },
+    "later_comparative_status_counts": {
+      "unavailable": 14
+    },
+    "original_vintage_certified": false,
+    "admitted_financial_observations": 0
+  },
+  "provider_history_limits": {
+    "requested_from": "2023-04-01",
+    "requested_to": "2026-03-31",
+    "effective_from": "2023-12-11",
+    "effective_to": "2026-03-31",
+    "earliest_available": "2019-03-31",
+    "latest_available": "2026-03-31",
+    "plan_max_history_years": 3,
+    "clipped_by_plan": true,
+    "note": "Your plan includes 3 years of history; Plus includes 5 and Pro 10."
+  },
+  "provider_cached_at": "2026-12-10T03:14:04+00:00",
+  "provider_stale_flag": false,
+  "provider_latency_trusted": false,
+  "database_logical_sha256": "36da2dd4c6bfcd05e3236440420048dbf957c39c12981240ba9960d4f10f8c36",
+  "limitations": [
+    "Current bytes only; original publication and version history unverified.",
+    "Three annual observations span two growth intervals, not a three-year CAGR.",
+    "Selected fields and later comparative equality do not certify complete statements.",
+    "No historical identity join, financial ratios, scores or backtest acceptance."
+  ],
+  "database_unchanged": true
+}

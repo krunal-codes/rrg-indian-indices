@@ -1,0 +1,28 @@
+{
+  "before_logical_sha256": "ac3dd42005151f33b3731d1792d397792e78f6ceaa3e3fc7a410347708abaf79",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 74,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 176,
+  "artifacts": 141,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "fcee695466b144da4524835bed4f0647926585359a63d3bf9ec1acca66c51118",
+  "batch_observation_keys": [
+    "0b735ddf0eb9e350870442f6e5e782553218eac04ec631150921442662e362cd",
+    "2366e409506c157aed32ed2891dda8f77bc73805e37beaa5b5a7f9abab2f3105",
+    "a3cb619b57f07adc5f1714dc6c623c131e447c71587bc0ac596fd3cb661f1d2c",
+    "ea6e90cc416bdfe25a39891b43d67ae1663bd4bf93bd64f30aa9356bff8d3407",
+    "4ca9794f28a89f8f2884a19aaba92c1d31f4db12e6ced1f49d6bc3de084b58bb",
+    "8bdabfe9024ff5de50b16f1a065427256f0657b9ab3b149ca8e4abfcef5843c9"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-apar-annual-metadata-scope-2026-12-11T132332348405Z.sqlite",
+  "import_observed_at": "2026-12-11T13:23:32.378318Z"
+}

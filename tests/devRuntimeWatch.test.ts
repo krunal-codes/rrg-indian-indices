@@ -8,7 +8,7 @@ import {runtimeWatchIgnored} from '../scripts/dev_runtime_watch.ts';
 
 test('background atomic cache and progress writes do not trigger Vite reloads; source edits still do',async()=>{
   const root=await mkdtemp(join(tmpdir(),'rrg-watch-'));
-  for(const dir of ['data','.runtime','src'])await mkdir(join(root,dir));
+  for(const dir of ['data','.runtime','src','src/data'])await mkdir(join(root,dir));
   await writeFile(join(root,'src','main.ts'),'export const value=1');
   const server=await createServer({root,configFile:false,logLevel:'silent',server:{watch:{ignored:runtimeWatchIgnored(root)}}});
   const events:string[]=[];
@@ -18,6 +18,7 @@ test('background atomic cache and progress writes do not trigger Vite reloads; s
     await writeFile(join(root,'data','.dvm-result.tmp'),'{}');
     await rename(join(root,'data','.dvm-result.tmp'),join(root,'data','trendlyne_dvm.json'));
     await writeFile(join(root,'.runtime','dvm-status.json'),'{"completed":1}');
+    await writeFile(join(root,'src/data','stage2Stocks.json'),'{"asOfDate":"test"}');
     await writeFile(join(root,'src','main.ts'),'export const value=2');
     const deadline=Date.now()+3000;
     while(!events.some(path=>path.endsWith('main.ts')) && Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,25));

@@ -1,0 +1,50 @@
+{
+  "retrieved_at": "2026-12-10T17:26:42.386642+00:00",
+  "artifacts": [
+    {
+      "id": "tcs-annual-mirror",
+      "symbol": "TCS",
+      "document_kind": "annual-report",
+      "period_end": "2026-03-31",
+      "url": "https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf",
+      "provenance_limit": "mirror of issuer filing; exact primary-host bytes not compared",
+      "retrieved_at": "2026-12-10T17:26:42.386925+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf",
+      "status": "original_pdf_preserved",
+      "sha256": "d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8",
+      "bytes": 17427580,
+      "local_path": "data/dvmg/raw/d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8.pdf"
+    },
+    {
+      "id": "yesbank-q2-mirror",
+      "symbol": "YESBANK",
+      "document_kind": "quarterly-results",
+      "period_end": "2026-09-30",
+      "url": "https://cdn.financialreports.eu/financialreports/media/filings/61580/2026/RNS/61580_rns_2026-10-17_7e2bbedd-582d-417e-9ef2-d3d5a66c7073.pdf",
+      "provenance_limit": "mirror of signed exchange filing; exact primary-host bytes not compared",
+      "retrieved_at": "2026-12-10T17:26:56.579666+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.financialreports.eu/financialreports/media/filings/61580/2026/RNS/61580_rns_2026-10-17_7e2bbedd-582d-417e-9ef2-d3d5a66c7073.pdf",
+      "status": "original_pdf_preserved",
+      "sha256": "c2d266a71e30ddeb946f4f443eceb5bccb3c4f56159642dad4a11ceb7bf3a1c0",
+      "bytes": 11996576,
+      "local_path": "data/dvmg/raw/c2d266a71e30ddeb946f4f443eceb5bccb3c4f56159642dad4a11ceb7bf3a1c0.pdf"
+    },
+    {
+      "id": "bajaj-qip",
+      "symbol": "BAJFINANCE",
+      "document_kind": "placement-document-with-statements",
+      "period_end": "2026-09-30",
+      "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-limited-ppd-2026?fmt=pdf&scl=1",
+      "provenance_limit": "issuer-hosted later compilation; older periods are not original vintage",
+      "retrieved_at": "2026-12-10T17:27:08.703389+00:00",
+      "http_status": 200,
+      "final_url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-limited-ppd-2026?fmt=pdf&scl=1",
+      "status": "original_pdf_preserved",
+      "sha256": "6751ca483337fe748457aae89d9e23982b000756def566a25fdf328a9a68f6ee",
+      "bytes": 14108009,
+      "local_path": "data/dvmg/raw/6751ca483337fe748457aae89d9e23982b000756def566a25fdf328a9a68f6ee.pdf"
+    }
+  ]
+}

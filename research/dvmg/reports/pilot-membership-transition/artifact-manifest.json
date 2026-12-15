@@ -1,0 +1,25 @@
+{
+  "retrieved_at": "2026-12-11T02:40:56.987457+00:00",
+  "artifacts": [
+    {
+      "id": "uti-nifty500-sid-amfi",
+      "document_kind": "scheme-information-document",
+      "url": "https://portal.amfiindia.com/spages/14548.pdf",
+      "retrieved_at": "2026-12-11T02:40:56.987726+00:00",
+      "http_status": 200,
+      "final_url": "https://portal.amfiindia.com/spages/14548.pdf",
+      "status": "original_pdf_preserved",
+      "sha256": "6c36ca6e2c3493a9b8d642c3e2d2bafde022502ca4ae6c943eec03786cb76d14",
+      "bytes": 3955702,
+      "local_path": "data/dvmg/raw/6c36ca6e2c3493a9b8d642c3e2d2bafde022502ca4ae6c943eec03786cb76d14.pdf"
+    },
+    {
+      "id": "nifty-rebalance-20260810",
+      "document_kind": "official-index-rebalance-notice",
+      "url": "https://niftyindices.com/Press_Release/ind_prs10082026.pdf",
+      "retrieved_at": "2026-12-11T02:40:59.725282+00:00",
+      "status": "unavailable",
+      "error": "TimeoutError: The read operation timed out"
+    }
+  ]
+}

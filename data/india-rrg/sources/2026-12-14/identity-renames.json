@@ -1,0 +1,12 @@
+[
+  {
+    "oldSymbol": "INDINFR",
+    "newSymbol": "INTERISE",
+    "newName": "Interise Trust",
+    "isin": "INE790Z23019",
+    "effectiveOn": "2024-11-12",
+    "sourceUrl": "https://nsearchives.nseindia.com/content/circulars/CML64913.pdf",
+    "evidencePath": "data/india-rrg/sources/2026-12-14/CML64913.pdf",
+    "sha256": "db26b8589c8ab5785fc6333ae9f55381ffdd7e6e24d1d3fcce7d1c677ac9d8ba"
+  }
+]

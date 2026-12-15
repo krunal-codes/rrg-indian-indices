@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-11T13:29:58.687930Z",
+  "database_logical_sha256": "f076cf0cdfc5fd5cb3bad0e38fb8312cac65b29970524d98dcee92ca4c1ad4e4",
+  "database_unchanged": true,
+  "current_summary": {
+    "pilot_entities_visible": 19,
+    "financial_issuers": 18,
+    "financial_observations": 202,
+    "observations_with_incomplete_scope": 44,
+    "validated_separate_metadata_supports": 11,
+    "metadata_reviews_pending": 33,
+    "stored_definition_missing": 109,
+    "validated_separate_definition_supports": 5,
+    "definition_reviews_pending": 104,
+    "balance_scope_candidates": 27,
+    "validated_separate_instant_supports": 27,
+    "balance_scope_reviews_pending": 0,
+    "issuers_with_pending_balance_scope_reviews": 0,
+    "validated_three_period_windows": 2,
+    "specialized_accounting_model_entities": 4,
+    "phase4_ready_issuers": 0
+  },
+  "pre_polycab_cutoff": "2026-12-11T10:22:18.361311+00:00",
+  "at_polycab_admission": "2026-12-11T10:22:18.361312Z",
+  "new_financial_rows_at_boundary": 14,
+  "new_validated_scope_annotations_at_boundary": 3,
+  "summary_accounting_passed": true,
+  "provider_calls": 0,
+  "provider_payments_inr": 0
+}

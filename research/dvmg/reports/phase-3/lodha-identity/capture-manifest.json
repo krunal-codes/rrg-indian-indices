@@ -1,0 +1,23 @@
+{
+  "captured_no_later_than": "2026-12-11T07:30:22.404833+00:00",
+  "clock_basis": "Conservative local capture after tool response, not historical publication",
+  "tool": "DalalOS resolve_names",
+  "arguments": {
+    "names": [
+      "Macrotech Developers Limited",
+      "Lodha Developers Limited"
+    ],
+    "include_peers": false,
+    "limit_per_name": 2
+  },
+  "provider_calls": 1,
+  "provider_payments_inr": 0,
+  "measured_total_credits": null,
+  "artifacts": [
+    {
+      "local_path": "research/dvmg/reports/phase-3/lodha-identity/name-resolution-response.json",
+      "sha256": "ae806beecb8e78cf5d8dcbf342be3c852b12d0f088c532f4b9f66dc193a7c7df",
+      "bytes": 5997
+    }
+  ]
+}

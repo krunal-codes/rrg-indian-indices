@@ -1,0 +1,231 @@
+{
+  "as_of": "2026-12-12",
+  "model_version": "current-0.10",
+  "status": "passed",
+  "all_500_DVM_unchanged": true,
+  "all_nonbank_G_unchanged": true,
+  "only_raw_feature_changes": {
+    "HDFCBANK": [
+      "lender_nii_acceleration",
+      "lender_nii_consistency",
+      "lender_pat_acceleration"
+    ],
+    "ICICIBANK": [
+      "lender_nii_acceleration",
+      "lender_nii_consistency",
+      "lender_pat_acceleration"
+    ]
+  },
+  "bank_G_changes": [
+    {
+      "symbol": "AUBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 66.15,
+      "current_partial": 66.44
+    },
+    {
+      "symbol": "AXISBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 40.24,
+      "current_partial": 40.34
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 6.03,
+      "current_partial": 6.44
+    },
+    {
+      "symbol": "BANKBARODA",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 50.03,
+      "current_partial": 50.76
+    },
+    {
+      "symbol": "BANKINDIA",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 46.52,
+      "current_partial": 46.44
+    },
+    {
+      "symbol": "CANBK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 31.15,
+      "current_partial": 31.25
+    },
+    {
+      "symbol": "CENTRALBK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 48.98,
+      "current_partial": 49.58
+    },
+    {
+      "symbol": "CUB",
+      "previous_coverage": 0.3,
+      "current_coverage": 0.3,
+      "previous_partial": 89.58,
+      "current_partial": 89.58
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 68.8,
+      "current_partial": 68.41
+    },
+    {
+      "symbol": "HDFCBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.3,
+      "previous_partial": 54.06,
+      "current_partial": 55.56
+    },
+    {
+      "symbol": "ICICIBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.3,
+      "previous_partial": 56.06,
+      "current_partial": 56.94
+    },
+    {
+      "symbol": "IDBI",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 31.18,
+      "current_partial": 31.1
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 68.41,
+      "current_partial": 68.45
+    },
+    {
+      "symbol": "INDIANB",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 51.43,
+      "current_partial": 51.78
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 26.21,
+      "current_partial": 25.83
+    },
+    {
+      "symbol": "IOB",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 89.91,
+      "current_partial": 90.08
+    },
+    {
+      "symbol": "J&KBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 49.19,
+      "current_partial": 49.36
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "previous_coverage": 0.0,
+      "current_coverage": 0.0,
+      "previous_partial": null,
+      "current_partial": null
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 45.01,
+      "current_partial": 44.92
+    },
+    {
+      "symbol": "MAHABANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 81.9,
+      "current_partial": 82.01
+    },
+    {
+      "symbol": "PNB",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 18.97,
+      "current_partial": 19.02
+    },
+    {
+      "symbol": "RBLBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 44.87,
+      "current_partial": 44.85
+    },
+    {
+      "symbol": "SBIN",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 58.76,
+      "current_partial": 59.05
+    },
+    {
+      "symbol": "UCOBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 43.73,
+      "current_partial": 44.39
+    },
+    {
+      "symbol": "UNIONBANK",
+      "previous_coverage": 0.55,
+      "current_coverage": 0.55,
+      "previous_partial": 32.44,
+      "current_partial": 32.73
+    },
+    {
+      "symbol": "YESBANK",
+      "previous_coverage": 0.3,
+      "current_coverage": 0.3,
+      "previous_partial": 83.68,
+      "current_partial": 83.68
+    }
+  ],
+  "latest_changed_bank_NII_PAT_yoy_unchanged": true,
+  "source_manifest_verified": true,
+  "all_prior_observation_sources_unchanged": true,
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603",
+  "snapshot_sha256": "051d5fa2266e84e11e25fa1647cdc41f2f256dd57de855b6bd05dab4625a9abf",
+  "comparability_claims_sha256": "aeb3fadd9fce80e3cf43aada75f5e1c05f203e6bc990b39f7d966567edc30e7e",
+  "counts": {
+    "total": 500,
+    "eligibility": {
+      "eligible": 495,
+      "not_eligible": 4,
+      "pending": 1
+    },
+    "queues": {
+      "insufficient_data": 232,
+      "not_shortlisted": 190,
+      "primary": 59,
+      "borderline": 15,
+      "not_eligible": 4
+    },
+    "standard_scores": {
+      "D": 372,
+      "V": 290,
+      "M": 400,
+      "G": 328
+    }
+  },
+  "policy": "Current-vintage conservative exclusion. Four reported annual endpoints are not four certified comparable periods. No restatement, provider splice, historical admission or backtest."
+}

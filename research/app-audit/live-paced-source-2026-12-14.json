@@ -1,0 +1,644 @@
+{
+  "initialPid": 59138,
+  "events": [
+    {
+      "observedAt": "2026-12-14T11:13:08.379267+00:00",
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:18:48.712396+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 1,
+        "total": 47,
+        "failures": 1,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "TTKHLTCARE"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:18:53.717814+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 2,
+        "total": 47,
+        "failures": 2,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "AJAXENGG"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:03.727337+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 3,
+        "total": 47,
+        "failures": 3,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "STARHEALTH"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:08.732693+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 4,
+        "total": 47,
+        "failures": 4,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "DCBBANK"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:13.738141+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 5,
+        "total": 47,
+        "failures": 5,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "VRLLOG"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:18.743524+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 6,
+        "total": 47,
+        "failures": 6,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "BHARATSE"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:23.748900+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 7,
+        "total": 47,
+        "failures": 7,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "PATELRMART"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:33.760172+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 8,
+        "total": 47,
+        "failures": 8,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "SHRINGARMS"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:38.765372+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 9,
+        "total": 47,
+        "failures": 9,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "MANOMAY"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:43.771396+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 10,
+        "total": 47,
+        "failures": 10,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "MANBA"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:48.777550+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 11,
+        "total": 47,
+        "failures": 11,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "DHANBANK"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:19:53.779104+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 12,
+        "total": 47,
+        "failures": 12,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "AAREYDRUGS"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:03.787698+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 13,
+        "total": 47,
+        "failures": 13,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "BOSCH-HCIL"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:08.793182+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 14,
+        "total": 47,
+        "failures": 14,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "MAZDA"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:13.794321+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 15,
+        "total": 47,
+        "failures": 15,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "VMART"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:18.799768+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 16,
+        "total": 47,
+        "failures": 16,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "LGEINDIA"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:23.805269+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 17,
+        "total": 47,
+        "failures": 17,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "CASTROLIND"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:33.809450+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 18,
+        "total": 47,
+        "failures": 18,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "REGAAL"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:38.815031+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 19,
+        "total": 47,
+        "failures": 19,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "MAGADSUGAR"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:43.820570+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 20,
+        "total": 47,
+        "failures": 20,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "QUADFUTURE"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:48.826152+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 21,
+        "total": 47,
+        "failures": 21,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "KROSS"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:20:53.831684+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 22,
+        "total": 47,
+        "failures": 22,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "TASTYBITE"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:03.841041+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 23,
+        "total": 47,
+        "failures": 23,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "NRAIL"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:08.846751+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 24,
+        "total": 47,
+        "failures": 24,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "AMANTA"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:13.852377+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 25,
+        "total": 47,
+        "failures": 25,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "SGFIN"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:18.858068+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 26,
+        "total": 47,
+        "failures": 26,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "ESAFSFB"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:23.863763+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 27,
+        "total": 47,
+        "failures": 27,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "ROLEXRINGS"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:33.875842+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 28,
+        "total": 47,
+        "failures": 28,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "VENUSPIPES"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:38.883352+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 29,
+        "total": 47,
+        "failures": 29,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "BAHETI"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:43.889690+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 30,
+        "total": 47,
+        "failures": 30,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "GHCLTEXTIL"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:48.898430+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 31,
+        "total": 47,
+        "failures": 31,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "TIRUPATIFL"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:21:53.906887+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 32,
+        "total": 47,
+        "failures": 32,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "TIPSMUSIC"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:03.923573+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 33,
+        "total": 47,
+        "failures": 33,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "AVADHSUGAR"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:08.931459+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 34,
+        "total": 47,
+        "failures": 34,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "OMAXAUTO"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:13.938902+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 35,
+        "total": 47,
+        "failures": 35,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "EVONILE"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:18.946567+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 36,
+        "total": 47,
+        "failures": 36,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "KINGFA"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:23.954574+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 37,
+        "total": 47,
+        "failures": 37,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "SCPL"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:33.970640+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 38,
+        "total": 47,
+        "failures": 38,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "NITINSPIN"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:38.978203+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 39,
+        "total": 47,
+        "failures": 39,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "KRISHANA"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:43.984026+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 40,
+        "total": 47,
+        "failures": 40,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "ALIVUS"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:48.990612+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 41,
+        "total": 47,
+        "failures": 41,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "SPORTKING"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:22:53.998391+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 42,
+        "total": 47,
+        "failures": 42,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "STEELCAS"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:23:04.013972+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 43,
+        "total": 47,
+        "failures": 43,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "LOKESHMACH"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:23:09.022404+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 44,
+        "total": 47,
+        "failures": 44,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "KOVAI"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:23:14.031246+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 45,
+        "total": 47,
+        "failures": 45,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "MBAPL"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:23:19.038798+00:00",
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 46,
+        "total": 47,
+        "failures": 46,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "SALSTEEL"
+      }
+    },
+    {
+      "observedAt": "2026-12-14T11:23:24.045899+00:00",
+      "collector": {
+        "state": "complete",
+        "pid": 59995,
+        "completed": 47,
+        "total": 47,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:23:23.362149+00:00"
+      }
+    }
+  ],
+  "observedRequestStarts": [
+    1797246587.297434,
+    1797246593.3030322,
+    1797246599.308945,
+    1797246605.314832,
+    1797246611.3203661,
+    1797246617.325985,
+    1797246623.331212,
+    1797246629.335428,
+    1797246635.341002,
+    1797246641.346315,
+    1797247126.869107,
+    1797247132.8696709,
+    1797247138.86992,
+    1797247144.873686,
+    1797247150.878761,
+    1797247156.883831,
+    1797247162.8888881,
+    1797247168.893923,
+    1797247174.899501,
+    1797247180.905361,
+    1797247186.911016,
+    1797247192.912478,
+    1797247198.917519,
+    1797247204.9225652,
+    1797247210.9276211,
+    1797247216.932678,
+    1797247222.937751,
+    1797247228.9428082,
+    1797247234.947895,
+    1797247240.9529831,
+    1797247246.958072,
+    1797247252.958924,
+    1797247258.963992,
+    1797247264.9690409,
+    1797247270.974132,
+    1797247276.979244,
+    1797247282.9806259,
+    1797247288.985655,
+    1797247294.991603,
+    1797247300.997643,
+    1797247307.0036201,
+    1797247313.009609,
+    1797247319.015517,
+    1797247325.021355,
+    1797247331.0270662,
+    1797247337.033057,
+    1797247343.0390348,
+    1797247349.044579,
+    1797247355.050447,
+    1797247361.056363,
+    1797247367.062436,
+    1797247373.068434,
+    1797247379.074214,
+    1797247385.079713,
+    1797247391.085519,
+    1797247397.091435,
+    1797247403.0973701
+  ]
+}

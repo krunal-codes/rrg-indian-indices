@@ -39,3 +39,13 @@ def test_bulk_pagination_collects_target_symbols_without_fabricating_missing(tmp
     result = caps.refresh_market_caps(['ONE', 'TWO', 'MISSING'], path=tmp_path/'caps.json', screen=screen)
     assert calls == [0, 1]
     assert set(result) == {'ONE', 'TWO'}
+
+
+def test_display_enrichment_uses_only_verified_screener_caps_without_yahoo_fallback(monkeypatch):
+    import top_down
+    monkeypatch.setattr(top_down,'screener_caps',lambda _: {'REAL':{'marketCapCr':1234.5,'marketCapAsOf':'2026-12-11','marketCapSource':'Screener.in consolidated overview'}})
+    monkeypatch.setattr(caps,'refresh_market_caps',lambda *_: (_ for _ in ()).throw(AssertionError('No Yahoo request')))
+    rows=[{'symbol':'REAL','marketCapCr':999,'marketCapSource':'Yahoo Finance'},{'symbol':'UNKNOWN','marketCapCr':999,'marketCapSource':'Yahoo Finance'}]
+    caps.enrich_market_caps(rows,refresh=True)
+    assert rows[0]['marketCapCr']==1234.5 and rows[0]['marketCapSource'].startswith('Screener')
+    assert rows[1]['marketCapCr'] is None and rows[1]['marketCapSource'] is None

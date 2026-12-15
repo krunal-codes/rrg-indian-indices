@@ -1,0 +1,37 @@
+{
+  "prior_rows_retained": true,
+  "new_financial_observations": 16,
+  "new_review_events": 1,
+  "new_financial_counts_by_period": {
+    "2024-03-31": 7,
+    "2025-03-31": 7,
+    "2026-03-31": 2
+  },
+  "legacy_supports": 5,
+  "legacy_rows_and_clocks_unchanged": true,
+  "new_rows_hidden_before_admission": true,
+  "late_support_hidden_before_admission": true,
+  "tcs_financial_groups": 32,
+  "original_vintage_query_empty": true,
+  "historical_query_empty": true,
+  "instant_and_flow_scopes_valid": true,
+  "checked_at": "2026-12-11T08:12:11.717830Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 35,
+      "evidence_issue": 5,
+      "financial": 188,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 144,
+    "artifacts": 121,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "87ee5c86498d7815d19adb3cdd6adc843e2863e001272881407f5a00a8334585"
+  },
+  "rebuild_and_idempotent_replay": "passed"
+}

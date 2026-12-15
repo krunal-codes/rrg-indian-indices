@@ -1,0 +1,196 @@
+{
+  "index": "NIFTY_BANK",
+  "source": "NSE Indices membership via DalalOS",
+  "sourceUrl": "https://www.niftyindices.com/indices/equity/sectoral-indices",
+  "retrievedOn": "2026-12-14",
+  "membershipAsOf": "2026-12-13",
+  "symbols": [
+    "HDFCBANK",
+    "ICICIBANK",
+    "SBIN",
+    "KOTAKBANK",
+    "AXISBANK",
+    "PNB",
+    "UNIONBANK",
+    "BANKBARODA",
+    "CANBK",
+    "FEDERALBNK",
+    "INDUSINDBK",
+    "IDFCFIRSTB",
+    "AUBANK",
+    "YESBANK"
+  ],
+  "identities": [
+    {
+      "isin": "INE040A01034",
+      "nse_symbol": "HDFCBANK"
+    },
+    {
+      "isin": "INE090A01021",
+      "nse_symbol": "ICICIBANK"
+    },
+    {
+      "isin": "INE062A01020",
+      "nse_symbol": "SBIN"
+    },
+    {
+      "isin": "INE237A01036",
+      "nse_symbol": "KOTAKBANK"
+    },
+    {
+      "isin": "INE238A01034",
+      "nse_symbol": "AXISBANK"
+    },
+    {
+      "isin": "INE160A01022",
+      "nse_symbol": "PNB"
+    },
+    {
+      "isin": "INE692A01016",
+      "nse_symbol": "UNIONBANK"
+    },
+    {
+      "isin": "INE028A01039",
+      "nse_symbol": "BANKBARODA"
+    },
+    {
+      "isin": "INE476A01022",
+      "nse_symbol": "CANBK"
+    },
+    {
+      "isin": "INE171A01029",
+      "nse_symbol": "FEDERALBNK"
+    },
+    {
+      "isin": "INE095A01012",
+      "nse_symbol": "INDUSINDBK"
+    },
+    {
+      "isin": "INE092T01019",
+      "nse_symbol": "IDFCFIRSTB"
+    },
+    {
+      "isin": "INE949L01017",
+      "nse_symbol": "AUBANK"
+    },
+    {
+      "isin": "INE528G01035",
+      "nse_symbol": "YESBANK"
+    }
+  ],
+  "raw": {
+    "status": "success",
+    "data": {
+      "index": "NIFTY BANK",
+      "count": 14,
+      "total_members": 14,
+      "offset": 0,
+      "has_more": false,
+      "next_offset": null,
+      "membership_source": "securities.indices:niftyindices",
+      "membership_as_of": "2026-12-13",
+      "constituents": [
+        {
+          "isin": "INE040A01034",
+          "nse_symbol": "HDFCBANK"
+        },
+        {
+          "isin": "INE090A01021",
+          "nse_symbol": "ICICIBANK"
+        },
+        {
+          "isin": "INE062A01020",
+          "nse_symbol": "SBIN"
+        },
+        {
+          "isin": "INE237A01036",
+          "nse_symbol": "KOTAKBANK"
+        },
+        {
+          "isin": "INE238A01034",
+          "nse_symbol": "AXISBANK"
+        },
+        {
+          "isin": "INE160A01022",
+          "nse_symbol": "PNB"
+        },
+        {
+          "isin": "INE692A01016",
+          "nse_symbol": "UNIONBANK"
+        },
+        {
+          "isin": "INE028A01039",
+          "nse_symbol": "BANKBARODA"
+        },
+        {
+          "isin": "INE476A01022",
+          "nse_symbol": "CANBK"
+        },
+        {
+          "isin": "INE171A01029",
+          "nse_symbol": "FEDERALBNK"
+        },
+        {
+          "isin": "INE095A01012",
+          "nse_symbol": "INDUSINDBK"
+        },
+        {
+          "isin": "INE092T01019",
+          "nse_symbol": "IDFCFIRSTB"
+        },
+        {
+          "isin": "INE949L01017",
+          "nse_symbol": "AUBANK"
+        },
+        {
+          "isin": "INE528G01035",
+          "nse_symbol": "YESBANK"
+        }
+      ],
+      "membership_metadata": {
+        "publication_state": "published",
+        "expected_member_count": null,
+        "published_member_count": 14,
+        "published_at": "2026-12-12 19:43:15",
+        "last_source_attempt_at": "2026-12-12 19:43:15",
+        "last_source_attempt_status": "published",
+        "last_source_member_count": 14,
+        "last_source_resolved_member_count": 14,
+        "last_source_unresolved_member_count": 0,
+        "last_source_error": null,
+        "source_file_date": "2026-12-13"
+      },
+      "total_rows": 14,
+      "returned_rows": 14,
+      "truncated": false,
+      "next_cursor": null,
+      "page": {
+        "number": 1,
+        "rows_before": 0,
+        "rows_after": 0,
+        "walk": "next",
+        "first_key": [
+          "INE040A01034"
+        ],
+        "last_key": [
+          "INE528G01035"
+        ],
+        "cut_by": null,
+        "next_charged": false
+      },
+      "fields": [
+        "isin",
+        "nse_symbol"
+      ]
+    },
+    "cached_at": "2026-12-13T14:45:02+00:00",
+    "source": "niftyindices",
+    "stale": false,
+    "error": null,
+    "reason_code": null,
+    "data_age_seconds": 16712.5,
+    "meta": {
+      "credits_charged": 1
+    }
+  }
+}

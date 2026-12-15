@@ -1,0 +1,49 @@
+{
+  "before_logical_sha256": "98674c11352c38679a2518393b7ccec976b3882ef4e08e82ae33dafc7164598d",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 44,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 153,
+  "artifacts": 127,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "a2b56d2d1ac771fb98fbb7599187852b0f869797ebf3aaefa55da8f70a7393e0",
+  "batch_observation_keys": [
+    "dbe27cc9ff7afd9e4c2957f8f33a9b608498edd3f8f845b7a56484fc8b250697",
+    "5c0abd9697f5d527cf6dc9cc589d572d89bd58b59b90ce02a17bf9232e7b01d9",
+    "a532d83c09cd528d8147b53a82ca3b40c240d16f88e480cddd0d9c569a4b9bd0",
+    "9b054628225a2e3465db8bf0257cf45344daee4660d46a5dc5068d2a2ec4b5eb",
+    "80ec3884498018979bd0c1e44282a8a239f8b66627ef4c08c2295390ab08c90a",
+    "a83c14aa51da3e86f112c158974a0e4dbe76144c481d2d6dbff221bed4136bf4",
+    "2b93fcfe4e0d577ea5ed92cc00b4b65868a13d31a1e57ac32966358023fd55ad",
+    "a48958870bcd2d3a6db715c67e2c7307b7fa0443a0e2a3fe7b31d23005a57d5c",
+    "66e933ab98ebf4a814c384361ccd19bebf8156fb2654d110eb7c19c17a451af9",
+    "5d5e74b8134a7e0ce78b5c3b39b538b3ba6e8e10549267d88a75b4436360eb42",
+    "3b0e1c20d537aa41c2d6f9bdcca714ead9ce3cd2faaf903f19d33b429b3daaf4",
+    "f3f4118cc3a84f36623170efbbd6d92c2d8660d3e5b64d0369df7249213e0cba",
+    "9d94edb4f81b5afb7525abf6ab809f56715e15ab57e9c841c61c4d58d1540130",
+    "71672f979dd1f1a7be4275b8d20e1c6d4a684462330ad6993c518422a1b0bccd",
+    "eec40c6584447c73f1c2a7c4e3c7e7e4b39a1159ba9fdfb46583cc4a3b25a18e",
+    "99d5064e837e7bbb0830cf234e8425b6b025dc7285f1a2baef8f2eea23e52b29",
+    "8978fb94ffb8dd8726c812edda7ef81de4191076ea7f188677fa8d76ccf78406",
+    "530cf7d6c0f826bca753d03eefb257a4f633539b12596560782e0442e7a92334"
+  ],
+  "supported_legacy_observation_keys": [
+    "e40e545d817527149caf67d761137065caabd151d9f88d1796aa1f167db1f23a",
+    "c1c7a1818d52c30c4b32d82def9dfc5c2eda88a71b94de3381e114acdadad87d",
+    "bf7fe094a144dcadd5b93469c7364d5f036828a361497241e40df512c3ab2256",
+    "7d632e5e0369bcee32e6c33e5c63eacd61e5069b7e3e53084af85a056df20180",
+    "69464f86b912a7de7ff816674e04358eeb7df70005b4c3aac2d4272f383c557e",
+    "1a52e5db87a2bf4a01f727612d63a83c3159b70ef93708677390c7503ca5cc5c",
+    "80815885193c80934bb7d34b6e41c675bd2ea86b98c76619d2f4e3db66a20a29"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-polycab-2026-12-11T102218332872Z.sqlite",
+  "import_observed_at": "2026-12-11T10:22:18.361312Z"
+}

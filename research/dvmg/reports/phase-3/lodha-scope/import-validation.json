@@ -1,0 +1,25 @@
+{
+  "before_logical_sha256": "6b6ff39f318964887c2ed2cceb99bc53bcf92edf06b341410156f852a39670c5",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 56,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 161,
+  "artifacts": 131,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "48af41f598071d8a2eb89f3813ceb32c98da2832eff67f9d90edd2213f23b9e9",
+  "batch_observation_keys": [
+    "b217f51640b80b5cf5df43e65600a132b4f5472aef240890c2e1bf05132f5455",
+    "d97786292c2bac58c1f091ed33089ed72253fbc7ebd9d6257e9596e316dae39a",
+    "175b08ef035ccb65e58b791ef4dab6f76c75199e738d67932da4e0705e52c34e"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-lodha-scope-2026-12-11T124918158035Z.sqlite",
+  "import_observed_at": "2026-12-11T12:49:18.168987Z"
+}

@@ -1,0 +1,869 @@
+{
+  "view": "TCS_reviewed_financial_window",
+  "as_of": "2026-12-11T08:53:27.298854Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "metric": "equity_attributable_to_parent",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "period_end": "2024-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "equity_attributable_to_parent",
+      "stored_metric_definition": "equity_attributable_to_parent",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "90489",
+      "observation_key": "937279b070c71949e3bb71422fab9e65d7cc21f31830f5e26ac2acefe5a8027d",
+      "evidence": [
+        {
+          "source_key": "2eed55982819a2769e34776dff1383f44115669b195b155a622d0837fd846662",
+          "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+          "artifact_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.656260Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "net_operating_cash_flow",
+      "source_concept": "CashFlowsFromUsedInOperatingActivities",
+      "period_end": "2024-03-31",
+      "period_start": "2023-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "net_operating_cash_flow",
+      "stored_metric_definition": "net_operating_cash_flow",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "44338",
+      "observation_key": "b216ed4d2f8d04246cfd7b4f3b63790026cf924e383fb8e8cae485ff7b0adee8",
+      "evidence": [
+        {
+          "source_key": "2eed55982819a2769e34776dff1383f44115669b195b155a622d0837fd846662",
+          "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+          "artifact_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.656260Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "profit_after_tax_including_nci",
+      "source_concept": "ProfitLossForPeriod",
+      "period_end": "2024-03-31",
+      "period_start": "2023-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "profit_after_tax_including_nci",
+      "stored_metric_definition": "profit_after_tax_including_nci",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "46099",
+      "observation_key": "7c8d73c883433a1ce18103c73d5704be277ec2d3656d2943d6b244bea6bb67f3",
+      "evidence": [
+        {
+          "source_key": "2eed55982819a2769e34776dff1383f44115669b195b155a622d0837fd846662",
+          "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+          "artifact_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.656260Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "profit_attributable_to_parent",
+      "source_concept": "ProfitOrLossAttributableToOwnersOfParent",
+      "period_end": "2024-03-31",
+      "period_start": "2023-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "profit_attributable_to_parent",
+      "stored_metric_definition": "profit_attributable_to_parent",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "45908",
+      "observation_key": "57ee4e28cd5d52d01184ced9f8ae8e5032f97a75011adbac3cd547f989428035",
+      "evidence": [
+        {
+          "source_key": "2eed55982819a2769e34776dff1383f44115669b195b155a622d0837fd846662",
+          "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+          "artifact_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.656260Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "revenue_from_operations",
+      "source_concept": "RevenueFromOperations",
+      "period_end": "2024-03-31",
+      "period_start": "2023-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "revenue_from_operations",
+      "stored_metric_definition": "reported_revenue_scope_unverified",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "240893",
+      "observation_key": "6cac6cf84d4e82f95c4540ecc805f7fbe8fd2d5d997fa7dc20984948cc5032ff",
+      "evidence": [
+        {
+          "source_key": "2eed55982819a2769e34776dff1383f44115669b195b155a622d0837fd846662",
+          "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+          "artifact_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.656260Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "total_assets",
+      "source_concept": "Assets",
+      "period_end": "2024-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "total_assets",
+      "stored_metric_definition": "total_assets",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "146449",
+      "observation_key": "1bb703db1cfee74469feb1ed4efa715776aeb158ca52b86e4d4d5c5fbad97e8b",
+      "evidence": [
+        {
+          "source_key": "2eed55982819a2769e34776dff1383f44115669b195b155a622d0837fd846662",
+          "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+          "artifact_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.656260Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "total_liabilities",
+      "source_concept": "Liabilities",
+      "period_end": "2024-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "total_liabilities",
+      "stored_metric_definition": "total_liabilities",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "55130",
+      "observation_key": "c27572efe4c9d7e655cc8b5d4991c158879bf4387c38ea56d0a18688020ada0c",
+      "evidence": [
+        {
+          "source_key": "2eed55982819a2769e34776dff1383f44115669b195b155a622d0837fd846662",
+          "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+          "artifact_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.656260Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "equity_attributable_to_parent",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "period_end": "2025-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "equity_attributable_to_parent",
+      "stored_metric_definition": "equity_attributable_to_parent",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "94756",
+      "observation_key": "5d023b55dbf2bcb85afdc684d176b12f38ad4ade1294b857c6d6c366bbc176f3",
+      "evidence": [
+        {
+          "source_key": "258a626506b489cf47d12d3996291fea574144d6122ce7983e605fdfc0a967d2",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+          "artifact_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.558297Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "net_operating_cash_flow",
+      "source_concept": "CashFlowsFromUsedInOperatingActivities",
+      "period_end": "2025-03-31",
+      "period_start": "2024-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "net_operating_cash_flow",
+      "stored_metric_definition": "net_operating_cash_flow",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "48908",
+      "observation_key": "0ebc703c5429ceb737189448937fb86e2342748dd171cdfa3392443d55aa870e",
+      "evidence": [
+        {
+          "source_key": "258a626506b489cf47d12d3996291fea574144d6122ce7983e605fdfc0a967d2",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+          "artifact_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.558297Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "profit_after_tax_including_nci",
+      "source_concept": "ProfitLossForPeriod",
+      "period_end": "2025-03-31",
+      "period_start": "2024-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "profit_after_tax_including_nci",
+      "stored_metric_definition": "profit_after_tax_including_nci",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "48797",
+      "observation_key": "b98337bdacef1d1062fcbe74ebc7e743721d5f123f1990ed4cfb74aa9ed317ca",
+      "evidence": [
+        {
+          "source_key": "258a626506b489cf47d12d3996291fea574144d6122ce7983e605fdfc0a967d2",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+          "artifact_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.558297Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "profit_attributable_to_parent",
+      "source_concept": "ProfitOrLossAttributableToOwnersOfParent",
+      "period_end": "2025-03-31",
+      "period_start": "2024-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "profit_attributable_to_parent",
+      "stored_metric_definition": "profit_attributable_to_parent",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "48553",
+      "observation_key": "6f56092e14e4a05a52c37e003b6592411790240fc1d4674a03944ecb52549bb0",
+      "evidence": [
+        {
+          "source_key": "258a626506b489cf47d12d3996291fea574144d6122ce7983e605fdfc0a967d2",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+          "artifact_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.558297Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "revenue_from_operations",
+      "source_concept": "RevenueFromOperations",
+      "period_end": "2025-03-31",
+      "period_start": "2024-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "revenue_from_operations",
+      "stored_metric_definition": "reported_revenue_scope_unverified",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "255324",
+      "observation_key": "1d70d0cab7129fd084bd084db8a5ec6d42ca4fb79197963027f33a341dbe5fe6",
+      "evidence": [
+        {
+          "source_key": "258a626506b489cf47d12d3996291fea574144d6122ce7983e605fdfc0a967d2",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+          "artifact_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.558297Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "total_assets",
+      "source_concept": "Assets",
+      "period_end": "2025-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "total_assets",
+      "stored_metric_definition": "total_assets",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "159629",
+      "observation_key": "51a3db3a64b957434dea127ee07df6138c009cd02024fe9a18b1ca0e362e02cc",
+      "evidence": [
+        {
+          "source_key": "258a626506b489cf47d12d3996291fea574144d6122ce7983e605fdfc0a967d2",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+          "artifact_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.558297Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "total_liabilities",
+      "source_concept": "Liabilities",
+      "period_end": "2025-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "total_liabilities",
+      "stored_metric_definition": "total_liabilities",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "63858",
+      "observation_key": "d98540bd5bc7e615120e882d03b957f006d85ba37feac84ae79b2e62f236f094",
+      "evidence": [
+        {
+          "source_key": "258a626506b489cf47d12d3996291fea574144d6122ce7983e605fdfc0a967d2",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+          "artifact_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.558297Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "equity_attributable_to_parent",
+      "source_concept": "EquityAttributableToOwnersOfParent",
+      "period_end": "2026-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "equity_attributable_to_parent",
+      "stored_metric_definition": "equity_attributable_to_parent",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "107240",
+      "observation_key": "a5d274a55774d472530f0548ded841e6799a0deb6e9de7205d72784e0ad28a1a",
+      "evidence": [
+        {
+          "source_key": "9a9c24c9fd16afdd2505a5930b616a7b22f588674f82fa4594735a5070942be9",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+          "artifact_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.390107Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    },
+    {
+      "metric": "net_operating_cash_flow",
+      "source_concept": "CashFlowsFromUsedInOperatingActivities",
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "cash_flow_from_operations",
+      "stored_metric_definition": null,
+      "legacy_observation": true,
+      "reviewed_local_alias": true,
+      "definition_status": "legacy_definition_unrecorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "52094",
+      "observation_key": "26c521f10b5041f98a32108749afc7333d3c16bae0f6e44c8380eda746113b9e",
+      "evidence": [
+        {
+          "source_key": "9a9c24c9fd16afdd2505a5930b616a7b22f588674f82fa4594735a5070942be9",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+          "artifact_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+          "role": "supporting",
+          "retrieved_at": "2026-12-11T08:01:06.390107Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T03:59:17.649306Z",
+      "definition_review_status": "current_period_scope_supported",
+      "reviewed_definition": "Reported net operating cash flow after taxes paid net of refunds; not the earlier cash-generated subtotal.",
+      "definition_claim_observation_key": "9dd00e58472cfa273e2156d74130481fe36bfed509029ca59743a6d9175eb9b4",
+      "definition_claim_available_observed_at": "2026-12-11T08:53:05.828745Z",
+      "definition_review_pdf_page_1_based": 173,
+      "definition_review_source_label": "Net cash flows generated from operating activities",
+      "historical_uniformity_certified": false
+    },
+    {
+      "metric": "profit_after_tax_including_nci",
+      "source_concept": "ProfitLossForPeriod",
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "profit_after_tax",
+      "stored_metric_definition": null,
+      "legacy_observation": true,
+      "reviewed_local_alias": true,
+      "definition_status": "legacy_definition_unrecorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "49454",
+      "observation_key": "f8569cb72cf6d1d32d4ca11da498053efcb9ff89ae2b79458db162518a98f3af",
+      "evidence": [
+        {
+          "source_key": "9a9c24c9fd16afdd2505a5930b616a7b22f588674f82fa4594735a5070942be9",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+          "artifact_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+          "role": "supporting",
+          "retrieved_at": "2026-12-11T08:01:06.390107Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T03:59:17.649306Z",
+      "definition_review_status": "current_period_scope_supported",
+      "reviewed_definition": "Reported consolidated profit after tax including non-controlling interests; not owners-only profit or comprehensive income.",
+      "definition_claim_observation_key": "bf880537172f35da305c0d9425dd6ed80210929bedfff6b6958dccca48cd19df",
+      "definition_claim_available_observed_at": "2026-12-11T08:53:05.828745Z",
+      "definition_review_pdf_page_1_based": 168,
+      "definition_review_source_label": "PROFIT FOR THE YEAR",
+      "historical_uniformity_certified": false
+    },
+    {
+      "metric": "profit_attributable_to_parent",
+      "source_concept": "ProfitOrLossAttributableToOwnersOfParent",
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "profit_attributable_to_parent",
+      "stored_metric_definition": null,
+      "legacy_observation": true,
+      "reviewed_local_alias": false,
+      "definition_status": "legacy_definition_unrecorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "49210",
+      "observation_key": "e899a873c0228d16758670117580911ebe135f8bcab7c5d09ed87c53c33413a0",
+      "evidence": [
+        {
+          "source_key": "9a9c24c9fd16afdd2505a5930b616a7b22f588674f82fa4594735a5070942be9",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+          "artifact_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+          "role": "supporting",
+          "retrieved_at": "2026-12-11T08:01:06.390107Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T03:59:17.649306Z",
+      "definition_review_status": "current_period_scope_supported",
+      "reviewed_definition": "Reported share of annual consolidated profit attributable to shareholders of the Company, excluding non-controlling interests.",
+      "definition_claim_observation_key": "06ac2d622a9c570b219b1cefa1871bcf7c8123a466eb0387f3cbb49e8e45255c",
+      "definition_claim_available_observed_at": "2026-12-11T08:53:05.828745Z",
+      "definition_review_pdf_page_1_based": 168,
+      "definition_review_source_label": "Shareholders of the Company",
+      "historical_uniformity_certified": false
+    },
+    {
+      "metric": "revenue_from_operations",
+      "source_concept": "RevenueFromOperations",
+      "period_end": "2026-03-31",
+      "period_start": "2025-04-01",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "revenue_from_operations",
+      "stored_metric_definition": null,
+      "legacy_observation": true,
+      "reviewed_local_alias": false,
+      "definition_status": "legacy_definition_unrecorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "267021",
+      "observation_key": "121310060d2106ae2b38c3de1eae0be0a35c1a5c21348de21ce0217410449b98",
+      "evidence": [
+        {
+          "source_key": "9a9c24c9fd16afdd2505a5930b616a7b22f588674f82fa4594735a5070942be9",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+          "artifact_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+          "role": "supporting",
+          "retrieved_at": "2026-12-11T08:01:06.390107Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T03:59:17.649306Z",
+      "definition_review_status": "current_period_scope_supported",
+      "reviewed_definition": "Reported consolidated revenue from operations, excluding the separately presented other income line.",
+      "definition_claim_observation_key": "b7baab1ed1778d7fe65b2fa042c90b199ad65b2f17086eba5889c5489e359104",
+      "definition_claim_available_observed_at": "2026-12-11T08:53:05.828745Z",
+      "definition_review_pdf_page_1_based": 168,
+      "definition_review_source_label": "Revenue from operations",
+      "historical_uniformity_certified": false
+    },
+    {
+      "metric": "total_assets",
+      "source_concept": "Assets",
+      "period_end": "2026-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "total_assets",
+      "stored_metric_definition": null,
+      "legacy_observation": true,
+      "reviewed_local_alias": false,
+      "definition_status": "legacy_definition_unrecorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "182372",
+      "observation_key": "8555326f055b7a7741077b438676ecc0114afdb12c30bc0136a2d20bb3b56bdc",
+      "evidence": [
+        {
+          "source_key": "9a9c24c9fd16afdd2505a5930b616a7b22f588674f82fa4594735a5070942be9",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+          "artifact_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+          "role": "supporting",
+          "retrieved_at": "2026-12-11T08:01:06.390107Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T03:59:17.649306Z",
+      "definition_review_status": "current_period_scope_supported",
+      "reviewed_definition": "Reported consolidated total assets at the balance-sheet date, covering current and non-current assets.",
+      "definition_claim_observation_key": "a97f2f2f93ca834f78ef6ef8cd4ad316b346632d75d99ca9835ccce4a0e0017e",
+      "definition_claim_available_observed_at": "2026-12-11T08:53:05.828745Z",
+      "definition_review_pdf_page_1_based": 167,
+      "definition_review_source_label": "TOTAL ASSETS",
+      "historical_uniformity_certified": false
+    },
+    {
+      "metric": "total_liabilities",
+      "source_concept": "Liabilities",
+      "period_end": "2026-03-31",
+      "period_start": null,
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "accounting_model": "non_financial",
+      "accounting_regime": "Ind AS",
+      "stored_metric": "total_liabilities",
+      "stored_metric_definition": "total_liabilities",
+      "legacy_observation": false,
+      "reviewed_local_alias": false,
+      "definition_status": "recorded",
+      "status": "reviewed_observation",
+      "value_inr_crore": "73894",
+      "observation_key": "72815716807c6b21d138f10fe71975a51c186670f1e001b0f4dfc35f6b8a24d1",
+      "evidence": [
+        {
+          "source_key": "9a9c24c9fd16afdd2505a5930b616a7b22f588674f82fa4594735a5070942be9",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+          "artifact_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+          "role": "original",
+          "retrieved_at": "2026-12-11T08:01:06.390107Z",
+          "first_observed_at": "2026-12-11T08:10:51.132032Z",
+          "link_observed_at": "2026-12-11T08:10:51.132032Z"
+        }
+      ],
+      "available_observed_at": "2026-12-11T08:10:51.132032Z",
+      "definition_review_status": "not_observed",
+      "reviewed_definition": null,
+      "definition_claim_observation_key": null
+    }
+  ],
+  "status": "reviewed_window_visible",
+  "review_observation_key": "bdbcdb36a86c7d11d03780a3a4de19d59d7771416760587d2e5841e81d37bfed",
+  "summary": {
+    "displayed_cells": 21,
+    "available_cells": 21,
+    "cell_status_counts": {
+      "reviewed_observation": 21
+    },
+    "stored_metric_aliases": 2,
+    "legacy_definitions_unrecorded": 5
+  },
+  "global_alias_merge_allowed": false,
+  "uniform_feature_inputs_certified": false,
+  "original_publication_certified": false,
+  "historical_backtest_allowed": false,
+  "limitation": "A scoped evidence display; stored metrics/definitions and missing publication/comparatives remain explicit.",
+  "definition_claim_summary": {
+    "supported_current_period_cells": 5,
+    "stored_legacy_definitions_changed": false,
+    "historical_uniformity_certified": false
+  },
+  "review_available_observed_at": "2026-12-11T08:10:51.132032Z",
+  "comparative_presentations": [
+    {
+      "comparisons_against_prior_source_checked_vendor": [
+        {
+          "concept": "RevenueFromOperations",
+          "primary_present": false,
+          "provider_field": "income.revenue_from_operations",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "ProfitLossForPeriod",
+          "primary_present": false,
+          "provider_field": "income.net_income",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "ProfitOrLossAttributableToOwnersOfParent",
+          "primary_present": false,
+          "provider_field": "income.net_income_owners",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "Assets",
+          "primary_present": false,
+          "provider_field": "balance_sheet.total_assets",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "Liabilities",
+          "primary_present": false,
+          "provider_field": "balance_sheet.total_liabilities",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "EquityAttributableToOwnersOfParent",
+          "primary_present": false,
+          "provider_field": "balance_sheet.stockholders_equity",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "CashFlowsFromUsedInOperatingActivities",
+          "primary_present": false,
+          "provider_field": "cash_flow.operating_cash_flow",
+          "provider_present": true,
+          "status": "unavailable"
+        }
+      ],
+      "note": "Later comparative presentation is separate evidence; never backfill the earlier vintage.",
+      "period_end": "2024-03-31",
+      "presented_in_filing_year": "2025-03-31",
+      "vintage_selection_allowed": false
+    },
+    {
+      "comparisons_against_prior_source_checked_vendor": [
+        {
+          "concept": "RevenueFromOperations",
+          "primary_present": false,
+          "provider_field": "income.revenue_from_operations",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "ProfitLossForPeriod",
+          "primary_present": false,
+          "provider_field": "income.net_income",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "ProfitOrLossAttributableToOwnersOfParent",
+          "primary_present": false,
+          "provider_field": "income.net_income_owners",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "Assets",
+          "primary_present": false,
+          "provider_field": "balance_sheet.total_assets",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "Liabilities",
+          "primary_present": false,
+          "provider_field": "balance_sheet.total_liabilities",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "EquityAttributableToOwnersOfParent",
+          "primary_present": false,
+          "provider_field": "balance_sheet.stockholders_equity",
+          "provider_present": true,
+          "status": "unavailable"
+        },
+        {
+          "concept": "CashFlowsFromUsedInOperatingActivities",
+          "primary_present": false,
+          "provider_field": "cash_flow.operating_cash_flow",
+          "provider_present": true,
+          "status": "unavailable"
+        }
+      ],
+      "note": "Later comparative presentation is separate evidence; never backfill the earlier vintage.",
+      "period_end": "2025-03-31",
+      "presented_in_filing_year": "2026-03-31",
+      "vintage_selection_allowed": false
+    }
+  ],
+  "provider_history_limits": {
+    "clipped_by_plan": true,
+    "earliest_available": "2019-03-31",
+    "effective_from": "2023-12-11",
+    "effective_to": "2026-03-31",
+    "latest_available": "2026-03-31",
+    "note": "Your plan includes 3 years of history; Plus includes 5 and Pro 10.",
+    "plan_max_history_years": 3,
+    "requested_from": "2023-04-01",
+    "requested_to": "2026-03-31"
+  }
+}

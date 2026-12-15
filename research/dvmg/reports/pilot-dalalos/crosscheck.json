@@ -1,0 +1,248 @@
+{
+  "scope": "Selected consolidated FY26 figures only; no general accuracy certification",
+  "sources": [
+    {
+      "path": "research/dvmg/reports/pilot-dalalos/tcs-annual.json",
+      "sha256": "c4e396d1dce19ba6ab1489a786eb35f3dc5d0c793a4b486991b32174ddb392bb"
+    },
+    {
+      "path": "research/dvmg/reports/pilot-dalalos/bajaj-annual.json",
+      "sha256": "023a4a26aed93cba51db41b3d24d4cf0114046d70ca977acee2ec2ac6fe58ed8"
+    }
+  ],
+  "periods": [
+    {
+      "symbol": "TCS",
+      "as_of": "2026-03-31",
+      "cached_at": "2026-12-10T03:14:04+00:00",
+      "stale": false,
+      "freshness": {
+        "version": 1,
+        "stale": false,
+        "period": {
+          "as_of": "2026-03-31",
+          "label": "FY26",
+          "filed_at": "2026-04-09T23:40:50+05:30",
+          "latest_ended": "2026-03-31",
+          "latest_due": "2026-03-31",
+          "status": "latest_filed",
+          "first_available_at": "2026-10-21T10:32:54+00:00",
+          "first_available_route": "seeded",
+          "xbrl_filed_at": "2026-04-09T23:40:50+05:30",
+          "announced_at": null,
+          "latency_trusted": false
+        },
+        "source_check": {
+          "company_fetched_at": "2026-12-10T03:14:05+00:00",
+          "last_changed_at": "2026-12-10T03:14:05+00:00",
+          "results_feed_checked_through": "2026-12-10",
+          "results_watch_last_run_at": "2026-12-10T17:48:38.947000+00:00",
+          "company_last_checked_at": "2026-10-21T11:05:59+00:00",
+          "status": "recent"
+        },
+        "newer_filing": null,
+        "reason_codes": [
+          "latest_period_on_file"
+        ],
+        "reason_text": "Results for the latest filed year (FY26, filed 9 Apr 2026). Company filings last read 10 Dec 2026; the exchange results feed was checked through 10 Dec 2026 and shows no newer results."
+      },
+      "document_check": {
+        "status": "not_confirmed",
+        "reason": "quarterly_results_only"
+      },
+      "credits_charged": 1,
+      "point_in_time_ready": false
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "as_of": "2026-03-31",
+      "cached_at": "2026-12-10T03:04:46+00:00",
+      "stale": false,
+      "freshness": {
+        "version": 1,
+        "stale": false,
+        "period": {
+          "as_of": "2026-03-31",
+          "label": "FY26",
+          "filed_at": "2026-04-29T22:44:37+05:30",
+          "latest_ended": "2026-03-31",
+          "latest_due": "2026-03-31",
+          "status": "latest_filed",
+          "first_available_at": "2026-10-21T11:09:05+00:00",
+          "first_available_route": "seeded",
+          "xbrl_filed_at": "2026-04-29T22:44:37+05:30",
+          "announced_at": null,
+          "latency_trusted": false
+        },
+        "source_check": {
+          "company_fetched_at": "2026-12-10T03:04:46+00:00",
+          "last_changed_at": "2026-12-10T03:04:46+00:00",
+          "results_feed_checked_through": "2026-12-10",
+          "results_watch_last_run_at": "2026-12-10T17:48:38.947000+00:00",
+          "company_last_checked_at": "2026-10-21T11:05:59+00:00",
+          "status": "recent"
+        },
+        "newer_filing": null,
+        "reason_codes": [
+          "latest_period_on_file"
+        ],
+        "reason_text": "Results for the latest filed year (FY26, filed 29 Apr 2026). Company filings last read 10 Dec 2026; the exchange results feed was checked through 10 Dec 2026 and shows no newer results."
+      },
+      "document_check": {
+        "status": "not_confirmed",
+        "reason": "quarterly_results_only"
+      },
+      "credits_charged": 1,
+      "point_in_time_ready": false
+    }
+  ],
+  "comparisons": [
+    {
+      "symbol": "TCS",
+      "fact_id": "TCS:annual:2026-03-31:revenue_from_operations",
+      "vendor_field": "income.revenue_from_operations",
+      "vendor_value_inr_crore": "267021",
+      "reviewed_value_inr_crore": "267021",
+      "vendor_minus_reviewed_inr_crore": "0",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "TCS",
+      "fact_id": "TCS:annual:2026-03-31:total_income",
+      "vendor_field": "income.total_income",
+      "vendor_value_inr_crore": "271423",
+      "reviewed_value_inr_crore": "271423",
+      "vendor_minus_reviewed_inr_crore": "0",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "TCS",
+      "fact_id": "TCS:annual:2026-03-31:profit_after_tax",
+      "vendor_field": "income.net_income",
+      "vendor_value_inr_crore": "49454",
+      "reviewed_value_inr_crore": "49454",
+      "vendor_minus_reviewed_inr_crore": "0",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "TCS",
+      "fact_id": "TCS:annual:2026-03-31:profit_attributable_to_parent",
+      "vendor_field": "income.net_income_owners",
+      "vendor_value_inr_crore": "49210",
+      "reviewed_value_inr_crore": "49210",
+      "vendor_minus_reviewed_inr_crore": "0",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "TCS",
+      "fact_id": "TCS:annual:2026-03-31:profit_attributable_to_non_controlling_interests",
+      "vendor_field": "income.net_income_nci",
+      "vendor_value_inr_crore": "244",
+      "reviewed_value_inr_crore": "244",
+      "vendor_minus_reviewed_inr_crore": "0",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "TCS",
+      "fact_id": "TCS:annual:2026-03-31:profit_before_tax",
+      "vendor_field": "income.pretax_income",
+      "vendor_value_inr_crore": "65487",
+      "reviewed_value_inr_crore": "65487",
+      "vendor_minus_reviewed_inr_crore": "0",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "TCS",
+      "fact_id": "TCS:instant:2026-03-31:total_assets",
+      "vendor_field": "balance_sheet.total_assets",
+      "vendor_value_inr_crore": "182372",
+      "reviewed_value_inr_crore": "182372",
+      "vendor_minus_reviewed_inr_crore": "0",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "TCS",
+      "fact_id": "TCS:annual:2026-03-31:cash_flow_from_operations",
+      "vendor_field": "cash_flow.operating_cash_flow",
+      "vendor_value_inr_crore": "52094",
+      "reviewed_value_inr_crore": "52094",
+      "vendor_minus_reviewed_inr_crore": "0",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "fact_id": "BAJFINANCE:annual:2026-03-31:total_income",
+      "vendor_field": "income.total_revenue",
+      "vendor_value_inr_crore": "81989.5",
+      "reviewed_value_inr_crore": "81989.50",
+      "vendor_minus_reviewed_inr_crore": "0.00",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "fact_id": "BAJFINANCE:annual:2026-03-31:interest_income",
+      "vendor_field": "income.interest_income",
+      "vendor_value_inr_crore": "72776.01",
+      "reviewed_value_inr_crore": "72776.01",
+      "vendor_minus_reviewed_inr_crore": "0.00",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_after_tax",
+      "vendor_field": "income.net_income",
+      "vendor_value_inr_crore": "19332.36",
+      "reviewed_value_inr_crore": "19332.36",
+      "vendor_minus_reviewed_inr_crore": "0.00",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_before_tax",
+      "vendor_field": "income.pretax_income",
+      "vendor_value_inr_crore": "25800.19",
+      "reviewed_value_inr_crore": "25816.65",
+      "vendor_minus_reviewed_inr_crore": "-16.46",
+      "status": "unresolved_basis_or_value_difference"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_attributable_to_parent",
+      "vendor_field": "income.net_income_owners",
+      "vendor_value_inr_crore": "19017.39",
+      "reviewed_value_inr_crore": "19017.39",
+      "vendor_minus_reviewed_inr_crore": "0.00",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_attributable_to_non_controlling_interests",
+      "vendor_field": "income.net_income_nci",
+      "vendor_value_inr_crore": "314.97",
+      "reviewed_value_inr_crore": "314.97",
+      "vendor_minus_reviewed_inr_crore": "0.00",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "fact_id": "BAJFINANCE:instant:2026-03-31:total_assets",
+      "vendor_field": "balance_sheet.total_assets",
+      "vendor_value_inr_crore": "559952.36",
+      "reviewed_value_inr_crore": "559952.36",
+      "vendor_minus_reviewed_inr_crore": "0.00",
+      "status": "exact_match"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "fact_id": "BAJFINANCE:annual:2026-03-31:cash_flow_from_operations",
+      "vendor_field": "cash_flow.operating_cash_flow",
+      "vendor_value_inr_crore": "-65789.8",
+      "reviewed_value_inr_crore": "-65789.80",
+      "vendor_minus_reviewed_inr_crore": "0.00",
+      "status": "exact_match"
+    }
+  ],
+  "exact_matches": 15,
+  "differences": 1,
+  "pit_ready": false
+}

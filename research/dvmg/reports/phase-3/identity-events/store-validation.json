@@ -1,0 +1,45 @@
+{
+  "validated_at": "2026-12-11T05:05:31.162063Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 11,
+      "evidence_issue": 3,
+      "financial": 172,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 106,
+    "artifacts": 88,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "33ee61ec3421a52fab3307f873b6babcdfdcf34a5cd76c5ca349b2337cdb5d8f"
+  },
+  "previous_rows_retained_unchanged": {
+    "store_meta": true,
+    "artifacts": true,
+    "sources": true,
+    "securities": true,
+    "observations": true,
+    "evidence_links": true,
+    "membership_members": true,
+    "version_links": true,
+    "version_link_observations": true
+  },
+  "before_import_cutoff": "2026-12-11T05:05:02.481278Z",
+  "claims_before_import": 0,
+  "current_asserted_claims": 3,
+  "new_missing_source_issues": 1,
+  "historical_join_allowed": false,
+  "certified_validity_interval": null,
+  "original_vintage_claims": 0,
+  "financial_and_price_counts_unchanged": true,
+  "security_references_unchanged": true,
+  "stale_provider_evidence_is_candidate_support_only": true,
+  "vaml_financial_observations": 0,
+  "query_digest_unchanged": true,
+  "rebuild_and_repeat_import_same_digest": true,
+  "limitation": "Document assertions only, without certified historical publication or executed trade-series intervals."
+}

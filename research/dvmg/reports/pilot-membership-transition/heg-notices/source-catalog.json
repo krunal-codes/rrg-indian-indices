@@ -1,0 +1,14 @@
+{
+  "artifacts": [
+    {
+      "id": "heg-dummy-inclusion",
+      "document_kind": "official-demerger-index-notice",
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs03092026.pdf"
+    },
+    {
+      "id": "heg-dummy-exclusion",
+      "document_kind": "official-demerger-index-exclusion",
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs03122026.pdf"
+    }
+  ]
+}

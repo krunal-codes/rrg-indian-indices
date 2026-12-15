@@ -1,0 +1,17 @@
+{
+  "view": "POLYCAB_reviewed_financial_window",
+  "as_of": "2026-12-11T10:23:03.366530Z",
+  "mode": "original-vintage",
+  "rows": [],
+  "status": "review_not_observed",
+  "review_observation_key": null,
+  "summary": {
+    "displayed_cells": 0,
+    "available_cells": 0
+  },
+  "global_alias_merge_allowed": false,
+  "uniform_feature_inputs_certified": false,
+  "original_publication_certified": false,
+  "historical_backtest_allowed": false,
+  "limitation": "A scoped evidence display; stored metrics/definitions and missing publication/comparatives remain explicit."
+}

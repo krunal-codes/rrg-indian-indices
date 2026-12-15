@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "scope": "APARINDS-FY2026-six-annual-definition-claims",
+  "reviewed_at": "2026-12-11T19:05:35.747484Z",
+  "sources": [
+    {
+      "bytes": 16682535,
+      "document_kind": "annual-report",
+      "final_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "http_status": 200,
+      "id": "apar-annual",
+      "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+      "period_end": "2026-03-31",
+      "retrieved_at": "2026-12-10T16:59:22.267959+00:00",
+      "sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+      "status": "original_pdf_preserved",
+      "symbol": "APARINDS",
+      "url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf"
+    }
+  ],
+  "candidate_reviewed_at": "2026-12-11T19:02:55.876695Z",
+  "inputs": [
+    {
+      "bytes": 16682535,
+      "document_kind": "annual-report",
+      "final_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "http_status": 200,
+      "id": "apar-annual",
+      "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+      "period_end": "2026-03-31",
+      "retrieved_at": "2026-12-10T16:59:22.267959+00:00",
+      "sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+      "status": "original_pdf_preserved",
+      "symbol": "APARINDS",
+      "url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/apar-metadata/review-notes.json",
+      "sha256": "3d4f2a340cf345fcf0d03ade337e4e9e422b75b5988a7cd803c0c32e30c80161",
+      "bytes": 14222
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/apar-metadata/legacy-review.json",
+      "sha256": "490fa63af7e5c881ce7db5ddf7515822d73e1443fe86326b92855b6daf458114",
+      "bytes": 9300
+    },
+    {
+      "pdf_page_1_based": 185,
+      "printed_pages": [
+        366,
+        367
+      ],
+      "sha256": "864667fe0c5c9f37879ca6200432be3446de6e71e14707d4e1121b43cbdaf015",
+      "bytes": 686939,
+      "local_path": "data/dvmg/raw/864667fe0c5c9f37879ca6200432be3446de6e71e14707d4e1121b43cbdaf015.png"
+    },
+    {
+      "pdf_page_1_based": 186,
+      "printed_pages": [
+        368,
+        369
+      ],
+      "sha256": "1e88195d97229802499038af1c0cd603d442de1bf64fe76f4844432a65268a9f",
+      "bytes": 628919,
+      "local_path": "data/dvmg/raw/1e88195d97229802499038af1c0cd603d442de1bf64fe76f4844432a65268a9f.png"
+    },
+    {
+      "pdf_page_1_based": 187,
+      "printed_pages": [
+        370,
+        371
+      ],
+      "sha256": "dca4d48a80b1b889da64fc23cc052feb52ce7d3134ae12272a73e024ea0cfd0b",
+      "bytes": 680302,
+      "local_path": "data/dvmg/raw/dca4d48a80b1b889da64fc23cc052feb52ce7d3134ae12272a73e024ea0cfd0b.png"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/apar-annual-definition-review/review.json",
+      "sha256": "b7b0d6b6190fd9ac74d7ec58119034d3bf3af79fe498aba022c4a3260fe2b4f3",
+      "bytes": 25394
+    }
+  ],
+  "records": [
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:83278104803d4febfbe3a0dbe321a031f536bef79cbd4469eed0c1d002393b9f",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "83278104803d4febfbe3a0dbe321a031f536bef79cbd4469eed0c1d002393b9f",
+        "metric": "total_assets",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "instant",
+          "period_start": null,
+          "period_end": "2026-03-31"
+        },
+        "source_label": "TOTAL ASSETS",
+        "reviewed_definition": "Reported consolidated total assets at the balance-sheet date, comprising the presented current and non-current asset totals.",
+        "value_inr_crore": "13711.29",
+        "source_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+        "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+        "pdf_page_1_based": 185,
+        "printed_page": 366,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "83278104803d4febfbe3a0dbe321a031f536bef79cbd4469eed0c1d002393b9f",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "0068673c6b89e6b5332731cb5f13ad1d68f9ca442d36808b9e818d10cb67079b",
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"total_assets\",\"pdf_page_1_based\":185,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"13,711.29\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-annual\",\"source_sha256\":\"85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"13711.29\"}"
+        },
+        "original_sources": [
+          "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f"
+        ]
+      },
+      "quality": [
+        "current_source_line_item_only",
+        "stored_definition_unchanged",
+        "no_global_alias",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:206bd02fc6aacf14433b0d2204841311c139497a67d50b532b555c1cf02facfa",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "206bd02fc6aacf14433b0d2204841311c139497a67d50b532b555c1cf02facfa",
+        "metric": "revenue_from_operations",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "annual",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31"
+        },
+        "source_label": "Revenue from operations",
+        "reviewed_definition": "Reported consolidated annual revenue from operations, excluding the separately presented other income line; not total income.",
+        "value_inr_crore": "22902.12",
+        "source_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+        "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+        "pdf_page_1_based": 185,
+        "printed_page": 367,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "206bd02fc6aacf14433b0d2204841311c139497a67d50b532b555c1cf02facfa",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "07222e14d93b40da3dc65cb125b9087f79128b69981285c3086bc47aca16a738",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":185,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"22,902.12\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-annual\",\"source_sha256\":\"85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"22902.12\"}"
+        },
+        "original_sources": [
+          "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f"
+        ]
+      },
+      "quality": [
+        "current_source_line_item_only",
+        "stored_definition_unchanged",
+        "no_global_alias",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:a82b014da487c3c3c99f3ccbc2964f5f0fed6a989a985d934d4f4a93f75534c5",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "a82b014da487c3c3c99f3ccbc2964f5f0fed6a989a985d934d4f4a93f75534c5",
+        "metric": "profit_after_tax",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "annual",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31"
+        },
+        "source_label": "Profit for the year",
+        "reviewed_definition": "Reported consolidated annual profit after total tax expense and the presented share of associates, before other comprehensive income. No separately presented owners-only profit attribution is certified by this statement.",
+        "value_inr_crore": "976.93",
+        "source_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+        "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+        "pdf_page_1_based": 185,
+        "printed_page": 367,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "a82b014da487c3c3c99f3ccbc2964f5f0fed6a989a985d934d4f4a93f75534c5",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "07a5d4492b72831674c71b4644ab1e5900cdf11d28771e9917d297f92385f477",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":185,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"976.93\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-annual\",\"source_sha256\":\"85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"976.93\"}"
+        },
+        "original_sources": [
+          "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f"
+        ]
+      },
+      "quality": [
+        "current_source_line_item_only",
+        "stored_definition_unchanged",
+        "no_global_alias",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:6998efd068c70f9df616b8d25b393bb1b4f4c35a078e596fa6111a37267060cd",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "6998efd068c70f9df616b8d25b393bb1b4f4c35a078e596fa6111a37267060cd",
+        "metric": "net_operating_cash_flow",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "annual",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31"
+        },
+        "source_label": "Net cash generated from/(used in) operating activities",
+        "reviewed_definition": "Reported annual consolidated net operating cash flow under the indirect method, after working-capital changes and tax paid. Interest paid is presented in financing and investment interest received in investing; those lines are not operating-cash-flow aliases.",
+        "value_inr_crore": "967.58",
+        "source_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+        "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+        "pdf_page_1_based": 186,
+        "printed_page": 368,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "6998efd068c70f9df616b8d25b393bb1b4f4c35a078e596fa6111a37267060cd",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "c06cac720049bc78c64f3337984f2f6d339bf9e89f6838f61d989e412a64cdfe",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"net_operating_cash_flow\",\"pdf_page_1_based\":186,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"967.58\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-annual\",\"source_sha256\":\"85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"967.58\"}"
+        },
+        "original_sources": [
+          "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f"
+        ]
+      },
+      "quality": [
+        "current_source_line_item_only",
+        "stored_definition_unchanged",
+        "no_global_alias",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:44af853300c84edf95e41bafae0521be075439c06424dae5c18d9f08326fa940",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "44af853300c84edf95e41bafae0521be075439c06424dae5c18d9f08326fa940",
+        "metric": "total_equity",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "instant",
+          "period_start": null,
+          "period_end": "2026-03-31"
+        },
+        "source_label": "Total Equity",
+        "reviewed_definition": "Reported consolidated total equity comprising equity share capital and other equity. This statement does not separately present an NCI equity attribution; no owners-only alias is certified.",
+        "value_inr_crore": "5393.38",
+        "source_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+        "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+        "pdf_page_1_based": 185,
+        "printed_page": 366,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "44af853300c84edf95e41bafae0521be075439c06424dae5c18d9f08326fa940",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "c69896a1d533a7e0d01d0a384b59559f927c85b554e94ecef47ed4acd82c42e7",
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"total_equity\",\"pdf_page_1_based\":185,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"5,393.38\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-annual\",\"source_sha256\":\"85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"5393.38\"}"
+        },
+        "original_sources": [
+          "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f"
+        ]
+      },
+      "quality": [
+        "current_source_line_item_only",
+        "stored_definition_unchanged",
+        "no_global_alias",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:6ce133bc4af1aad981a5900a672d710506108df16e616ad0491005966ca7ab1c",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "6ce133bc4af1aad981a5900a672d710506108df16e616ad0491005966ca7ab1c",
+        "metric": "total_liabilities",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "instant",
+          "period_start": null,
+          "period_end": "2026-03-31"
+        },
+        "source_label": "Total liabilities",
+        "reviewed_definition": "Reported consolidated current plus non-current liabilities, excluding equity. This is not total debt or total equity and liabilities.",
+        "value_inr_crore": "8317.91",
+        "source_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+        "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+        "pdf_page_1_based": 185,
+        "printed_page": 366,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "6ce133bc4af1aad981a5900a672d710506108df16e616ad0491005966ca7ab1c",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "d5312f5247ee0291f9c538373a7bc0596e18b5b19ac10bf64e216b59756d20ca",
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"total_liabilities\",\"pdf_page_1_based\":185,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"8,317.91\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-annual\",\"source_sha256\":\"85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"8317.91\"}"
+        },
+        "original_sources": [
+          "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f"
+        ]
+      },
+      "quality": [
+        "current_source_line_item_only",
+        "stored_definition_unchanged",
+        "no_global_alias",
+        "uncertified_publication"
+      ]
+    }
+  ],
+  "source_diagnostics": {
+    "assets_current_plus_noncurrent": {
+      "current_inr_crore": "13711.29",
+      "comparative_inr_crore": "11263.55",
+      "matches": true
+    },
+    "equity_capital_plus_other_equity": {
+      "current_inr_crore": "5393.38",
+      "comparative_inr_crore": "4503.54",
+      "matches": true
+    },
+    "liabilities_current_plus_noncurrent": {
+      "current_inr_crore": "8317.91",
+      "comparative_inr_crore": "6760.01",
+      "matches": true
+    },
+    "assets_equal_equity_plus_liabilities": {
+      "current_inr_crore": "13711.29",
+      "comparative_inr_crore": "11263.55",
+      "matches": true
+    },
+    "revenue_plus_other_income": {
+      "current_inr_crore": "22966.89",
+      "comparative_inr_crore": "18661.83",
+      "matches": true
+    },
+    "profit_after_total_tax": {
+      "current_inr_crore": "976.93",
+      "comparative_inr_crore": "821.30",
+      "matches": true
+    },
+    "printed_profit_plus_oci_difference": {
+      "current_inr_crore": "0.01",
+      "comparative_inr_crore": "0.00",
+      "status": "source_printed_difference_retained",
+      "financial_correction_allowed": false
+    },
+    "net_operating_cash_after_working_capital_and_tax": {
+      "current_inr_crore": "967.58",
+      "comparative_inr_crore": "1291.33",
+      "matches": true
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "FORCEMOT": {
+    "period": "TTM to Sep 2026 \u00b7 Consolidated",
+    "sourceUrl": "https://www.screener.in/company/FORCEMOT/consolidated/",
+    "retrievedOn": "2026-12-13",
+    "collectionMode": "Dated pilot snapshot; not automatically recollected by market Refresh All",
+    "highlights": [
+      {
+        "id": "revenue",
+        "label": "Sales growth \u00b7 TTM",
+        "comparison": "16.4%",
+        "positive": true,
+        "detail": "Screener.in reported Sales growth ratio, reproduced from the user-provided Force Motors screenshot. Precision preserved as displayed; not recomputed from rounded quarterly sales. TTM through Sep 2026.",
+        "evidence": "User-provided Screener.in screenshot: Untitled 4.png (Force Motors summary ratios)"
+      },
+      {
+        "id": "profit",
+        "label": "Profit growth \u00b7 TTM",
+        "comparison": "27.2%",
+        "positive": true,
+        "detail": "Screener.in reported Profit growth ratio, reproduced from the user-provided Force Motors screenshot. Not the app\u2019s separately summed reported-PAT growth. Screener\u2019s internal adjustments have not been independently reconstructed. TTM through Sep 2026.",
+        "evidence": "User-provided Screener.in screenshot: Untitled 4.png (Force Motors summary ratios)"
+      },
+      {
+        "id": "returns",
+        "label": "ROCE improving \u00b7 FY25 \u2192 FY26",
+        "comparison": "30% \u2192 36%",
+        "positive": true,
+        "detail": "Screener.in Ratios table: Mar 2025 ROCE 30%, Mar 2026 ROCE 36%. Annual observations, not TTM. Values copied as displayed; no estimated TTM ROCE.",
+        "evidence": "Screener.in consolidated Ratios table, observed 2026-12-13"
+      }
+    ]
+  },
+  "CGCL": {
+    "period": "TTM to Sep 2026 \u00b7 Consolidated",
+    "sourceUrl": "https://www.screener.in/company/CGCL/consolidated/",
+    "retrievedOn": "2026-12-13",
+    "collectionMode": "Dated pilot snapshot; not automatically recollected by market Refresh All",
+    "highlights": [
+      {
+        "id": "revenue",
+        "label": "Revenue growth \u00b7 TTM",
+        "comparison": "53%",
+        "positive": true,
+        "detail": "Screener.in Compounded Sales Growth table, TTM row: 53%. Latest reported quarter Sep 2026. Source displays whole-percent precision; no invented decimal places.",
+        "evidence": "Screener.in consolidated Profit & Loss growth table, observed 2026-12-13"
+      },
+      {
+        "id": "profit",
+        "label": "Profit growth \u00b7 TTM",
+        "comparison": "83%",
+        "positive": true,
+        "detail": "Screener.in Compounded Profit Growth table, TTM row: 83%. Latest reported quarter Sep 2026. Source displays whole-percent precision; no calculation from rounded quarterly PAT.",
+        "evidence": "Screener.in consolidated Profit & Loss growth table, observed 2026-12-13"
+      },
+      {
+        "id": "margin",
+        "label": "Financing margin \u00b7 Sep25 \u2192 Sep26",
+        "comparison": "30% \u2192 33%",
+        "positive": true,
+        "detail": "Screener.in quarterly Financing Margin %: Sep 2025 30%, Sep 2026 33%. Quarterly YoY comparison, not TTM and not NIM. Values copied as displayed.",
+        "evidence": "Screener.in consolidated Quarterly Results table, observed 2026-12-13"
+      }
+    ]
+  }
+}

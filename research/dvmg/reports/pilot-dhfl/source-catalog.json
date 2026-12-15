@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "dhfl-fy2021",
+      "symbol": "DHFL",
+      "document_kind": "legacy-annual-report",
+      "period_end": "2021-03-31",
+      "url": "https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/annual-reports/pchfl-annual-report-fy-2020-21.pdf",
+      "provenance_limit": "Successor-hosted legacy DHFL report; verify report identity rather than filename"
+    }
+  ]
+}

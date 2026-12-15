@@ -1,0 +1,25 @@
+{
+  "before_logical_sha256": "1837d877901b8846c16c939527d928775b76c8d51ed9fa56227538fe8d6ff3bf",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 53,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 159,
+  "artifacts": 130,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "6b6ff39f318964887c2ed2cceb99bc53bcf92edf06b341410156f852a39670c5",
+  "batch_observation_keys": [
+    "0941c3c19192e4016ce0ffe96ea29114ea963e080fb94ffb0bea291f4d2ae134",
+    "456133c806fc96e39eb81669f8a8b35916f4e711cc5a998c40bd5d06f35f6d9c",
+    "bc54c380a540ca1db762403fb9d1b5e51a67a38699520d88bd67f6bfc6de67a1"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-indhotel-scope-2026-12-11T124306384069Z.sqlite",
+  "import_observed_at": "2026-12-11T12:43:06.398022Z"
+}

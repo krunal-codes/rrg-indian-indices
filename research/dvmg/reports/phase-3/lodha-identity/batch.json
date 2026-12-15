@@ -1,0 +1,299 @@
+{
+  "reviewed_at": "2026-12-11T07:30:22.582373Z",
+  "sources": [
+    {
+      "id": "exchange-name-change",
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML68976.pdf",
+      "retrieved_at": "2026-12-11T07:28:40.635479+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/circulars/CML68976.pdf",
+      "sha256": "38ae7f7daa7f0b1cc81a86f2e68e16d0612ba3531660aafd82754e694de1ae85",
+      "bytes": 161386,
+      "local_path": "data/dvmg/raw/38ae7f7daa7f0b1cc81a86f2e68e16d0612ba3531660aafd82754e694de1ae85.pdf"
+    },
+    {
+      "id": "issuer-name-change",
+      "url": "https://nsearchives.nseindia.com/corporate/LODHA_16062025180300_Lodha_Change_of_name_to_LDL_16062025.pdf",
+      "retrieved_at": "2026-12-11T07:28:40.780679+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/corporate/LODHA_16062025180300_Lodha_Change_of_name_to_LDL_16062025.pdf",
+      "sha256": "cc57bb30271a8031396942ef8d6985cdf39f167dc43ddd69ecda5e812b7d1ba1",
+      "bytes": 245976,
+      "local_path": "data/dvmg/raw/cc57bb30271a8031396942ef8d6985cdf39f167dc43ddd69ecda5e812b7d1ba1.pdf"
+    },
+    {
+      "id": "20250613",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250613_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T07:28:40.961089+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250613_F_0000.csv.zip",
+      "sha256": "381fc9d384cf646bc892367cde51dc33ce3f3865bdcd65376476dd049e71053a",
+      "bytes": 168603,
+      "local_path": "data/dvmg/raw/381fc9d384cf646bc892367cde51dc33ce3f3865bdcd65376476dd049e71053a.zip"
+    },
+    {
+      "id": "20250616",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250616_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T07:28:41.068819+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250616_F_0000.csv.zip",
+      "sha256": "cea6ea73f3a7c61cf1f5ec6656c9fca54a43451a7acac2afbf164f21a752c66e",
+      "bytes": 171313,
+      "local_path": "data/dvmg/raw/cea6ea73f3a7c61cf1f5ec6656c9fca54a43451a7acac2afbf164f21a752c66e.zip"
+    },
+    {
+      "id": "20250710",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250710_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T07:28:41.170843+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250710_F_0000.csv.zip",
+      "sha256": "d33f3a30466ba5700a9ca3ff6dd0619885553a125754886a95c10d48d99673ba",
+      "bytes": 170173,
+      "local_path": "data/dvmg/raw/d33f3a30466ba5700a9ca3ff6dd0619885553a125754886a95c10d48d99673ba.zip"
+    },
+    {
+      "id": "20250711",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250711_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T07:28:41.280487+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20250711_F_0000.csv.zip",
+      "sha256": "26e6924aeaaca52abf259b8bb9c30047e6e8bda81162be82d195e5697a7ba3cd",
+      "bytes": 170226,
+      "local_path": "data/dvmg/raw/26e6924aeaaca52abf259b8bb9c30047e6e8bda81162be82d195e5697a7ba3cd.zip"
+    }
+  ],
+  "records": [
+    {
+      "source_id": "exchange-name-change",
+      "payload": {
+        "record_type": "identity_name_change_claim",
+        "name_domain": "exchange_display_name",
+        "claimed_effective_date": "2025-07-11",
+        "old_name": "Macrotech Developers Limited",
+        "new_name": "Lodha Developers Limited",
+        "symbol": "LODHA",
+        "claimed_isin": null,
+        "identity_basis": "Document prints symbol, not ISIN; session identity checked separately",
+        "assertion_level": "exchange_announcement",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "full_name_validity_interval_certified": false
+      }
+    },
+    {
+      "source_id": "issuer-name-change",
+      "payload": {
+        "record_type": "identity_name_change_claim",
+        "name_domain": "legal_name_issuer_assertion",
+        "claimed_effective_date": "2025-06-16",
+        "old_name": "Macrotech Developers Limited",
+        "new_name": "Lodha Developers Limited",
+        "symbol": "LODHA",
+        "claimed_isin": null,
+        "identity_basis": "Document prints symbol, not ISIN; session identity checked separately",
+        "assertion_level": "issuer_statement_about_registry_approval",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "full_name_validity_interval_certified": false
+      }
+    },
+    {
+      "source_id": "20250613",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2025-06-13",
+        "symbol": "LODHA",
+        "isin": "INE670K01029",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "LODHA",
+            "isin": "INE670K01029",
+            "series": "EQ",
+            "csv_line_1_based": 1588,
+            "row_sha256": "16343ff1d797ab72806f88c6b55bf2348a124ef8355317a534d20ac6337ee988",
+            "trades_reported": true,
+            "source_name": "MACROTECH DEVELOPERS LTD"
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20250613_F_0000.csv",
+        "received_file_rows": 2992,
+        "series": "EQ",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20250616",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2025-06-16",
+        "symbol": "LODHA",
+        "isin": "INE670K01029",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "LODHA",
+            "isin": "INE670K01029",
+            "series": "EQ",
+            "csv_line_1_based": 1601,
+            "row_sha256": "624ce7ef0707b9f679028d82abaf02e61f46befe468d75bac3e9cefd32c45920",
+            "trades_reported": true,
+            "source_name": "MACROTECH DEVELOPERS LTD"
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20250616_F_0000.csv",
+        "received_file_rows": 3042,
+        "series": "EQ",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20250710",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2025-07-10",
+        "symbol": "LODHA",
+        "isin": "INE670K01029",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "LODHA",
+            "isin": "INE670K01029",
+            "series": "EQ",
+            "csv_line_1_based": 1587,
+            "row_sha256": "1a63410d353482ef7c03c483484ce29d5c69f660e47a691abd6fa1d369f17a0f",
+            "trades_reported": true,
+            "source_name": "MACROTECH DEVELOPERS LTD"
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20250710_F_0000.csv",
+        "received_file_rows": 3027,
+        "series": "EQ",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20250711",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2025-07-11",
+        "symbol": "LODHA",
+        "isin": "INE670K01029",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "LODHA",
+            "isin": "INE670K01029",
+            "series": "EQ",
+            "csv_line_1_based": 1582,
+            "row_sha256": "6ef0940ae15457ac6917f94e9ca50fb3adac6f8d08932d04487e9e3ba416cfd4",
+            "trades_reported": true,
+            "source_name": "LODHA DEVELOPERS LIMITED"
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20250711_F_0000.csv",
+        "received_file_rows": 3029,
+        "series": "EQ",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    }
+  ],
+  "capture": {
+    "captured_no_later_than": "2026-12-11T07:30:22.404833+00:00",
+    "clock_basis": "Conservative local capture after tool response, not historical publication",
+    "tool": "DalalOS resolve_names",
+    "arguments": {
+      "names": [
+        "Macrotech Developers Limited",
+        "Lodha Developers Limited"
+      ],
+      "include_peers": false,
+      "limit_per_name": 2
+    },
+    "provider_calls": 1,
+    "provider_payments_inr": 0,
+    "measured_total_credits": null,
+    "artifacts": [
+      {
+        "local_path": "research/dvmg/reports/phase-3/lodha-identity/name-resolution-response.json",
+        "sha256": "ae806beecb8e78cf5d8dcbf342be3c852b12d0f088c532f4b9f66dc193a7c7df",
+        "bytes": 5997
+      }
+    ]
+  },
+  "ambiguity_issue": {
+    "record_type": "ambiguous_name_lookup",
+    "query": "Macrotech Developers Limited",
+    "ambiguous": true,
+    "candidate_count": 2,
+    "selected_candidate": null,
+    "resolution_policy": "No automatic name-only join; original session identity is independent",
+    "public_available_at": null,
+    "point_in_time_ready": false
+  },
+  "inputs": [
+    {
+      "local_path": "data/dvmg/raw/26e6924aeaaca52abf259b8bb9c30047e6e8bda81162be82d195e5697a7ba3cd.zip",
+      "sha256": "26e6924aeaaca52abf259b8bb9c30047e6e8bda81162be82d195e5697a7ba3cd",
+      "bytes": 170226
+    },
+    {
+      "local_path": "data/dvmg/raw/381fc9d384cf646bc892367cde51dc33ce3f3865bdcd65376476dd049e71053a.zip",
+      "sha256": "381fc9d384cf646bc892367cde51dc33ce3f3865bdcd65376476dd049e71053a",
+      "bytes": 168603
+    },
+    {
+      "local_path": "data/dvmg/raw/38ae7f7daa7f0b1cc81a86f2e68e16d0612ba3531660aafd82754e694de1ae85.pdf",
+      "sha256": "38ae7f7daa7f0b1cc81a86f2e68e16d0612ba3531660aafd82754e694de1ae85",
+      "bytes": 161386
+    },
+    {
+      "local_path": "data/dvmg/raw/cc57bb30271a8031396942ef8d6985cdf39f167dc43ddd69ecda5e812b7d1ba1.pdf",
+      "sha256": "cc57bb30271a8031396942ef8d6985cdf39f167dc43ddd69ecda5e812b7d1ba1",
+      "bytes": 245976
+    },
+    {
+      "local_path": "data/dvmg/raw/cea6ea73f3a7c61cf1f5ec6656c9fca54a43451a7acac2afbf164f21a752c66e.zip",
+      "sha256": "cea6ea73f3a7c61cf1f5ec6656c9fca54a43451a7acac2afbf164f21a752c66e",
+      "bytes": 171313
+    },
+    {
+      "local_path": "data/dvmg/raw/d33f3a30466ba5700a9ca3ff6dd0619885553a125754886a95c10d48d99673ba.zip",
+      "sha256": "d33f3a30466ba5700a9ca3ff6dd0619885553a125754886a95c10d48d99673ba",
+      "bytes": 170173
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/lodha-identity/capture-manifest.json",
+      "sha256": "54adb5fe2ce537b693843744418129711b3dd81d60541c9dc82804d1b733c4a6",
+      "bytes": 687
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/lodha-identity/name-resolution-response.json",
+      "sha256": "ae806beecb8e78cf5d8dcbf342be3c852b12d0f088c532f4b9f66dc193a7c7df",
+      "bytes": 5997
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/lodha-identity/retrieval-manifest.json",
+      "sha256": "ecaa945689273161a62736a3ceaeef318d13449993c3175198aa2bc6cc2d264f",
+      "bytes": 3689
+    }
+  ]
+}

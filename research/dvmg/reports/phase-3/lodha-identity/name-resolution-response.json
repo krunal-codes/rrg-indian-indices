@@ -1,0 +1,127 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"status\":\"success\",\"data\":{\"contract_version\":\"names.v1\",\"resolver_version\":1,\"as_of\":\"2026-12-11\",\"results\":[{\"query\":\"Macrotech Developers Limited\",\"normalised\":\"macrotech developers\",\"ambiguous\":true,\"candidates\":[{\"kind\":\"unlisted\",\"label\":\"Macrotech Developers Limited (unlisted)\",\"covered\":null,\"part\":null,\"owner\":null,\"owners\":[],\"others\":[],\"since\":null,\"valid_to\":null,\"former_names\":[],\"confidence\":0.95,\"match\":{\"class\":\"name_exact\",\"alias\":\"Macrotech Developers Limited\",\"alias_source\":\"name\"},\"sources\":[]},{\"kind\":\"renamed\",\"label\":\"Lodha Developers Limited (renamed)\",\"covered\":{\"symbol\":\"LODHA\",\"nse_symbol\":\"LODHA\",\"bse_code\":\"543287\",\"isin\":\"INE670K01029\",\"name\":\"Lodha Developers Limited\",\"industry\":\"Residential, Commercial Projects\",\"sector\":\"Consumer Discretionary\",\"company_type\":\"general\",\"instrument\":\"equity\",\"lender\":false,\"listing_status\":null,\"brands\":[]},\"part\":null,\"owner\":null,\"owners\":[],\"others\":[],\"since\":null,\"valid_to\":null,\"former_names\":[\"Macrotech Developers Limited\"],\"confidence\":0.95,\"match\":{\"class\":\"name_exact\",\"alias\":\"Macrotech Developers Limited\",\"alias_source\":\"former\"},\"sources\":[]}],\"peers\":[],\"reason_code\":null},{\"query\":\"Lodha Developers Limited\",\"normalised\":\"lodha developers\",\"ambiguous\":false,\"candidates\":[{\"kind\":\"listed\",\"label\":\"Lodha Developers Limited\",\"covered\":{\"symbol\":\"LODHA\",\"nse_symbol\":\"LODHA\",\"bse_code\":\"543287\",\"isin\":\"INE670K01029\",\"name\":\"Lodha Developers Limited\",\"industry\":\"Residential, Commercial Projects\",\"sector\":\"Consumer Discretionary\",\"company_type\":\"general\",\"instrument\":\"equity\",\"lender\":false,\"listing_status\":null,\"brands\":[]},\"part\":null,\"owner\":null,\"owners\":[],\"others\":[],\"since\":null,\"valid_to\":null,\"former_names\":[],\"confidence\":0.95,\"match\":{\"class\":\"name_exact\",\"alias\":\"Lodha Developers Limited\",\"alias_source\":\"name\"},\"sources\":[]}],\"peers\":[],\"reason_code\":null}]},\"cached_at\":null,\"source\":\"cache\",\"stale\":false,\"error\":null,\"reason_code\":null}"
+    }
+  ],
+  "structuredContent": {
+    "status": "success",
+    "data": {
+      "contract_version": "names.v1",
+      "resolver_version": 1,
+      "as_of": "2026-12-11",
+      "results": [
+        {
+          "query": "Macrotech Developers Limited",
+          "normalised": "macrotech developers",
+          "ambiguous": true,
+          "candidates": [
+            {
+              "kind": "unlisted",
+              "label": "Macrotech Developers Limited (unlisted)",
+              "covered": null,
+              "part": null,
+              "owner": null,
+              "owners": [],
+              "others": [],
+              "since": null,
+              "valid_to": null,
+              "former_names": [],
+              "confidence": 0.95,
+              "match": {
+                "class": "name_exact",
+                "alias": "Macrotech Developers Limited",
+                "alias_source": "name"
+              },
+              "sources": []
+            },
+            {
+              "kind": "renamed",
+              "label": "Lodha Developers Limited (renamed)",
+              "covered": {
+                "symbol": "LODHA",
+                "nse_symbol": "LODHA",
+                "bse_code": "543287",
+                "isin": "INE670K01029",
+                "name": "Lodha Developers Limited",
+                "industry": "Residential, Commercial Projects",
+                "sector": "Consumer Discretionary",
+                "company_type": "general",
+                "instrument": "equity",
+                "lender": false,
+                "listing_status": null,
+                "brands": []
+              },
+              "part": null,
+              "owner": null,
+              "owners": [],
+              "others": [],
+              "since": null,
+              "valid_to": null,
+              "former_names": [
+                "Macrotech Developers Limited"
+              ],
+              "confidence": 0.95,
+              "match": {
+                "class": "name_exact",
+                "alias": "Macrotech Developers Limited",
+                "alias_source": "former"
+              },
+              "sources": []
+            }
+          ],
+          "peers": [],
+          "reason_code": null
+        },
+        {
+          "query": "Lodha Developers Limited",
+          "normalised": "lodha developers",
+          "ambiguous": false,
+          "candidates": [
+            {
+              "kind": "listed",
+              "label": "Lodha Developers Limited",
+              "covered": {
+                "symbol": "LODHA",
+                "nse_symbol": "LODHA",
+                "bse_code": "543287",
+                "isin": "INE670K01029",
+                "name": "Lodha Developers Limited",
+                "industry": "Residential, Commercial Projects",
+                "sector": "Consumer Discretionary",
+                "company_type": "general",
+                "instrument": "equity",
+                "lender": false,
+                "listing_status": null,
+                "brands": []
+              },
+              "part": null,
+              "owner": null,
+              "owners": [],
+              "others": [],
+              "since": null,
+              "valid_to": null,
+              "former_names": [],
+              "confidence": 0.95,
+              "match": {
+                "class": "name_exact",
+                "alias": "Lodha Developers Limited",
+                "alias_source": "name"
+              },
+              "sources": []
+            }
+          ],
+          "peers": [],
+          "reason_code": null
+        }
+      ]
+    },
+    "cached_at": null,
+    "source": "cache",
+    "stale": false,
+    "error": null,
+    "reason_code": null
+  },
+  "isError": false
+}

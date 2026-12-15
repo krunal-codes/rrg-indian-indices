@@ -1,0 +1,55 @@
+{
+  "view": "LODHA_exact_source_scope_review",
+  "as_of": "2026-12-11T12:49:19.156455Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "0bef730663c1f460e48223a963ae6358d177ea4f2cf5e63650c2365b41cf99d7",
+      "status": "source_instant_scope_supported",
+      "reviewed_source_period_kind": "instant",
+      "metric": "equity_attributable_to_parent",
+      "value_inr_crore": "23286.20",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "source_context_id": "OneI",
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543287_244202621358_IFIndAs.html",
+      "claim_observation_key": "b217f51640b80b5cf5df43e65600a132b4f5472aef240890c2e1bf05132f5455",
+      "claim_available_observed_at": "2026-12-11T12:49:18.168987Z"
+    },
+    {
+      "observation_key": "6d3f243d4ee9b56ad30fd469169c732499140533d569beee9828e1efeffb7bad",
+      "status": "source_instant_scope_supported",
+      "reviewed_source_period_kind": "instant",
+      "metric": "total_assets",
+      "value_inr_crore": "58936.60",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "source_context_id": "OneI",
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543287_244202621358_IFIndAs.html",
+      "claim_observation_key": "d97786292c2bac58c1f091ed33089ed72253fbc7ebd9d6257e9596e316dae39a",
+      "claim_available_observed_at": "2026-12-11T12:49:18.168987Z"
+    },
+    {
+      "observation_key": "dce2bfca563a89d514b7f8cdce6bea90340aa96f272e051cd34b9e931cb0689f",
+      "status": "source_instant_scope_supported",
+      "reviewed_source_period_kind": "instant",
+      "metric": "total_liabilities",
+      "value_inr_crore": "35507.40",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "source_context_id": "OneI",
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543287_244202621358_IFIndAs.html",
+      "claim_observation_key": "175b08ef035ccb65e58b791ef4dab6f76c75199e738d67932da4e0705e52c34e",
+      "claim_available_observed_at": "2026-12-11T12:49:18.168987Z"
+    }
+  ],
+  "supported_scope_count": 3,
+  "stored_scopes_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false,
+  "statement_basis": "consolidated",
+  "accounting_model": "non_financial"
+}

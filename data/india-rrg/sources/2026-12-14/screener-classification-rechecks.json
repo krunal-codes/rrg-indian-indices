@@ -1,0 +1,54 @@
+{
+  "observedOn": "2026-12-14",
+  "source": "Screener published NSE classification codes; classification only, no financial observations",
+  "records": [
+    {
+      "symbol": "DKEGL",
+      "name": "D.K. Enterprises Global Ltd",
+      "sourceUrl": "https://www.screener.in/company/DKEGL/consolidated/",
+      "exchangeUrl": "https://www.nseindia.com/get-quotes/equity?symbol=DKEGL",
+      "classificationLinks": [
+        {
+          "name": "Industrial Products",
+          "url": "https://www.screener.in/market/IN07/IN0702/IN070205/"
+        },
+        {
+          "name": "Packaging",
+          "url": "https://www.screener.in/market/IN07/IN0702/IN070205/IN070205008/"
+        }
+      ]
+    },
+    {
+      "symbol": "TIMESCAN",
+      "name": "Timescan Logistics (India) Ltd",
+      "sourceUrl": "https://www.screener.in/company/TIMESCAN/consolidated/",
+      "exchangeUrl": "https://www.nseindia.com/get-quotes/equity?symbol=TIMESCAN",
+      "classificationLinks": [
+        {
+          "name": "Transport Services",
+          "url": "https://www.screener.in/market/IN09/IN0901/IN090102/"
+        },
+        {
+          "name": "Logistics Solution Provider",
+          "url": "https://www.screener.in/market/IN09/IN0901/IN090102/IN090102002/"
+        }
+      ]
+    },
+    {
+      "symbol": "NIRMAN",
+      "name": "Nirman Agri Genetics Ltd",
+      "sourceUrl": "https://www.screener.in/company/NIRMAN/",
+      "exchangeUrl": "https://www.nseindia.com/get-quotes/equity?symbol=NIRMAN",
+      "classificationLinks": [
+        {
+          "name": "Agricultural Food & other Products",
+          "url": "https://www.screener.in/market/IN04/IN0401/IN040101/"
+        },
+        {
+          "name": "Other Agricultural Products",
+          "url": "https://www.screener.in/market/IN04/IN0401/IN040101/IN040101004/"
+        }
+      ]
+    }
+  ]
+}

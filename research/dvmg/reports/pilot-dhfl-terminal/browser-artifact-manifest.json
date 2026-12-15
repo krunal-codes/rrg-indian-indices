@@ -1,0 +1,43 @@
+{
+  "artifacts": [
+    {
+      "id": "dhfl-no-equity-consideration",
+      "document_kind": "issuer-shareholder-clarification",
+      "url": "https://nsearchives.nseindia.com/corporate/DHFL_09062021105829_1960_clarification__regarding_resolution_plan_status_dt_09062021.pdf",
+      "retrieved_at": "2026-12-11T03:01:59.246898+00:00",
+      "retrieval_method": "browser document export; content identity visually verified",
+      "status": "original_pdf_preserved",
+      "sha256": "4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb",
+      "bytes": 721046,
+      "local_path": "data/dvmg/raw/4626c8d1c921a1950dcdda807e60a3f56d8e470e538867b3e48f43ca7662a4cb.pdf"
+    },
+    {
+      "id": "dhfl-nse-suspension",
+      "document_kind": "equity-trading-suspension",
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML48571.pdf",
+      "retrieved_at": "2026-12-11T03:01:59.248085+00:00",
+      "retrieval_method": "browser document export; content identity visually verified",
+      "status": "original_pdf_preserved",
+      "sha256": "966f895f0da278b9c05d8eb0a00e9d077d197eab289372a7d1a7361a443b1d8d",
+      "bytes": 167407,
+      "local_path": "data/dvmg/raw/966f895f0da278b9c05d8eb0a00e9d077d197eab289372a7d1a7361a443b1d8d.pdf"
+    }
+  ],
+  "quarantined_exports": [
+    {
+      "requested_id": "pel-nov2021-results",
+      "requested_url": "https://nsearchives.nseindia.com/corporate/PEL_SE_BM_Outcome_11112021_signed_11112021151854.pdf",
+      "status": "quarantined_document_identity_mismatch",
+      "reason": "Export returned a one-page DHFL delisting circular rather than the 77-page PEL results; requested URL cannot certify origin of these bytes",
+      "sha256": "60c4da3315384fac46818aa98fec3949afa2602cd827934e1712515d7b38fdb6",
+      "bytes": 96498,
+      "local_path": "data/dvmg/raw/60c4da3315384fac46818aa98fec3949afa2602cd827934e1712515d7b38fdb6.pdf"
+    }
+  ],
+  "unavailable_exports": [
+    {
+      "id": "dhfl-nse-delisting",
+      "reason": "Primary and linked mirror export returned not cached; official web-reader evidence retained separately"
+    }
+  ]
+}

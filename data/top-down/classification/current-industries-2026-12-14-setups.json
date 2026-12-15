@@ -1,0 +1,4117 @@
+{
+  "version": 2,
+  "source": "Verified website industry classification export",
+  "sourceUrl": "https://trendlyne.com/tools/data-downloader/stock-data-downloader/",
+  "catalogUrl": "https://trendlyne.com/equity/sector-industry-analysis/industry/day/",
+  "observedOn": "2026-12-14",
+  "scope": "Current saved stocks only; partial mapping, not full industry constituents",
+  "rawFiles": [
+    {
+      "path": "/Users/krunal/Downloads/2026-12-14-multigroup-curtailed.xlsx",
+      "sha256": "8a73c0b096b1d118f3508647834366a263c9de8356a8c1ff87161f939d47ac25"
+    },
+    {
+      "path": "/Users/krunal/Downloads/data (1).csv",
+      "sha256": "928ebea2fe98849970a51072c52541a5f68487e6bdd0043a4a555a6b98cefae0"
+    },
+    {
+      "path": "/Users/krunal/Downloads/2026-12-14-waste-management.xlsx",
+      "sha256": "f61af4ba85c97ec86f8ecbef2e390236ccec7c1bd1a18f30d99e81327de48f57"
+    },
+    {
+      "path": "data/top-down/classification/sources/nifty-500-2026-12-14.xlsx",
+      "sha256": "12e23e9e2bb9b285254291f74e1a360dd6b3d8f1c541ffc6330cc884cc66753a",
+      "stockGroup": "Nifty 500",
+      "rows": 501,
+      "use": "Identity/classification only; 14 requested setup additions"
+    }
+  ],
+  "catalog": [
+    {
+      "name": "Edible Oils",
+      "sector": "FMCG",
+      "reportedMembers": 35
+    },
+    {
+      "name": "Waste Management",
+      "sector": "Utilities",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Telecom Cables",
+      "sector": "Telecommunications Equipment",
+      "reportedMembers": 6
+    },
+    {
+      "name": "Airlines",
+      "sector": "Transportation",
+      "reportedMembers": 4
+    },
+    {
+      "name": "Agrochemicals",
+      "sector": "Chemicals & Petrochemicals",
+      "reportedMembers": 35
+    },
+    {
+      "name": "IT Networking Equipment",
+      "sector": "Hardware Technology & Equipment",
+      "reportedMembers": 7
+    },
+    {
+      "name": "Data Processing Services",
+      "sector": "Software & Services",
+      "reportedMembers": 7
+    },
+    {
+      "name": "Auto Tyres & Rubber Products",
+      "sector": "Automobiles & Auto Components",
+      "reportedMembers": 30
+    },
+    {
+      "name": "Commodity Printing/Stationery",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Distributors",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 16
+    },
+    {
+      "name": "InvITs",
+      "sector": "Utilities",
+      "reportedMembers": 16
+    },
+    {
+      "name": "Restaurants",
+      "sector": "Hotels Restaurants & Tourism",
+      "reportedMembers": 16
+    },
+    {
+      "name": "Iron & Steel Products",
+      "sector": "Metals & Mining",
+      "reportedMembers": 91
+    },
+    {
+      "name": "2/3 Wheelers",
+      "sector": "Automobiles & Auto Components",
+      "reportedMembers": 12
+    },
+    {
+      "name": "Broadcasting & Cable TV",
+      "sector": "Media",
+      "reportedMembers": 28
+    },
+    {
+      "name": "Holding Companies",
+      "sector": "Diversified",
+      "reportedMembers": 15
+    },
+    {
+      "name": "Paper & Paper Products",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 48
+    },
+    {
+      "name": "Household Appliances",
+      "sector": "Consumer Durables",
+      "reportedMembers": 15
+    },
+    {
+      "name": "Consulting Services",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 34
+    },
+    {
+      "name": "Shipping",
+      "sector": "Transportation",
+      "reportedMembers": 14
+    },
+    {
+      "name": "Diversified",
+      "sector": "Diversified",
+      "reportedMembers": 9
+    },
+    {
+      "name": "Other Industrial Products",
+      "sector": "General Industrials",
+      "reportedMembers": 70
+    },
+    {
+      "name": "Commercial Vehicles",
+      "sector": "Automobiles & Auto Components",
+      "reportedMembers": 14
+    },
+    {
+      "name": "Oil Equipment & Services",
+      "sector": "Oil & Gas",
+      "reportedMembers": 7
+    },
+    {
+      "name": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components",
+      "reportedMembers": 147
+    },
+    {
+      "name": "Cigarettes-Tobacco Products",
+      "sector": "Food, Beverages & Tobacco",
+      "reportedMembers": 4
+    },
+    {
+      "name": "Paints",
+      "sector": "Consumer Durables",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Computer Hardware",
+      "sector": "Hardware Technology & Equipment",
+      "reportedMembers": 15
+    },
+    {
+      "name": "Special Consumer Services",
+      "sector": "Diversified Consumer Services",
+      "reportedMembers": 19
+    },
+    {
+      "name": "Biotechnology",
+      "sector": "Pharmaceuticals & Biotechnology",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Commodity Trading & Distribution",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 179
+    },
+    {
+      "name": "Healthcare Supplies",
+      "sector": "Healthcare",
+      "reportedMembers": 15
+    },
+    {
+      "name": "Internet & Catalogue Retail",
+      "sector": "Retailing",
+      "reportedMembers": 16
+    },
+    {
+      "name": "Cars & Utility Vehicles",
+      "sector": "Automobiles & Auto Components",
+      "reportedMembers": 7
+    },
+    {
+      "name": "Forest Products",
+      "sector": "Forest Materials",
+      "reportedMembers": 15
+    },
+    {
+      "name": "Telecom Equipment",
+      "sector": "Telecommunications Equipment",
+      "reportedMembers": 14
+    },
+    {
+      "name": "Ceramics",
+      "sector": "Consumer Durables",
+      "reportedMembers": 13
+    },
+    {
+      "name": "Fertilizers",
+      "sector": "Fertilizers",
+      "reportedMembers": 28
+    },
+    {
+      "name": "IT Software Products",
+      "sector": "Software & Services",
+      "reportedMembers": 47
+    },
+    {
+      "name": "Green & Renewable Energy",
+      "sector": "Utilities",
+      "reportedMembers": 22
+    },
+    {
+      "name": "Movies & Entertainment",
+      "sector": "Media",
+      "reportedMembers": 47
+    },
+    {
+      "name": "Aluminium and Aluminium Products",
+      "sector": "Metals & Mining",
+      "reportedMembers": 26
+    },
+    {
+      "name": "Hotels",
+      "sector": "Hotels Restaurants & Tourism",
+      "reportedMembers": 58
+    },
+    {
+      "name": "Heavy Electrical Equipment",
+      "sector": "General Industrials",
+      "reportedMembers": 58
+    },
+    {
+      "name": "Household Products",
+      "sector": "Consumer Durables",
+      "reportedMembers": 9
+    },
+    {
+      "name": "Banks",
+      "sector": "Banking and Finance",
+      "reportedMembers": 32
+    },
+    {
+      "name": "Realty",
+      "sector": "Realty",
+      "reportedMembers": 174
+    },
+    {
+      "name": "IT Consulting & Software",
+      "sector": "Software & Services",
+      "reportedMembers": 166
+    },
+    {
+      "name": "Other Leisure Facilities",
+      "sector": "Diversified Consumer Services",
+      "reportedMembers": 7
+    },
+    {
+      "name": "Specialty Retail",
+      "sector": "Retailing",
+      "reportedMembers": 36
+    },
+    {
+      "name": "Tea & Coffee",
+      "sector": "Food, Beverages & Tobacco",
+      "reportedMembers": 24
+    },
+    {
+      "name": "Exploration & Production",
+      "sector": "Oil & Gas",
+      "reportedMembers": 9
+    },
+    {
+      "name": "Fibres & Plastics",
+      "sector": "General Industrials",
+      "reportedMembers": 5
+    },
+    {
+      "name": "Misc. Commercial Services",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 76
+    },
+    {
+      "name": "Advertising & Media",
+      "sector": "Media",
+      "reportedMembers": 25
+    },
+    {
+      "name": "Breweries & Distilleries",
+      "sector": "Food, Beverages & Tobacco",
+      "reportedMembers": 20
+    },
+    {
+      "name": "Finance (including NBFCs)",
+      "sector": "Banking and Finance",
+      "reportedMembers": 274
+    },
+    {
+      "name": "Electrodes & Refractories",
+      "sector": "General & Industrial Manufacturing",
+      "reportedMembers": 12
+    },
+    {
+      "name": "Asset Management Cos.",
+      "sector": "Banking and Finance",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Abrasives & Bearings",
+      "sector": "General & Industrial Manufacturing",
+      "reportedMembers": 9
+    },
+    {
+      "name": "Photographic Products",
+      "sector": "General Industrials",
+      "reportedMembers": 4
+    },
+    {
+      "name": "Industrial Machinery",
+      "sector": "General Industrials",
+      "reportedMembers": 114
+    },
+    {
+      "name": "Roads & Highways",
+      "sector": "Cement and Construction",
+      "reportedMembers": 18
+    },
+    {
+      "name": "Gems & Jewellery",
+      "sector": "Textiles Apparels & Accessories",
+      "reportedMembers": 77
+    },
+    {
+      "name": "Textiles",
+      "sector": "Textiles Apparels & Accessories",
+      "reportedMembers": 263
+    },
+    {
+      "name": "Warehousing & Logistics",
+      "sector": "Transportation",
+      "reportedMembers": 69
+    },
+    {
+      "name": "Furniture-Furnishing",
+      "sector": "Diversified Consumer Services",
+      "reportedMembers": 22
+    },
+    {
+      "name": "IT Training Services",
+      "sector": "Software & Services",
+      "reportedMembers": 7
+    },
+    {
+      "name": "Containers & Packaging",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 77
+    },
+    {
+      "name": "Oil Marketing & Distribution",
+      "sector": "Oil & Gas",
+      "reportedMembers": 18
+    },
+    {
+      "name": "Refineries/Petro-Products",
+      "sector": "Oil & Gas",
+      "reportedMembers": 10
+    },
+    {
+      "name": "REITs",
+      "sector": "Realty",
+      "reportedMembers": 6
+    },
+    {
+      "name": "Industrial Gases",
+      "sector": "General Industrials",
+      "reportedMembers": 8
+    },
+    {
+      "name": "Construction & Engineering",
+      "sector": "Cement and Construction",
+      "reportedMembers": 148
+    },
+    {
+      "name": "Publishing",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 19
+    },
+    {
+      "name": "Capital Markets",
+      "sector": "Banking and Finance",
+      "reportedMembers": 46
+    },
+    {
+      "name": "Education",
+      "sector": "Diversified Consumer Services",
+      "reportedMembers": 27
+    },
+    {
+      "name": "Microfinance Institutions",
+      "sector": "Banking & Finance",
+      "reportedMembers": 15
+    },
+    {
+      "name": "Other Electrical Equipment/Products",
+      "sector": "Consumer Durables",
+      "reportedMembers": 72
+    },
+    {
+      "name": "Other Food & Beverages",
+      "sector": "Food, Beverages & Tobacco",
+      "reportedMembers": 66
+    },
+    {
+      "name": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals",
+      "reportedMembers": 115
+    },
+    {
+      "name": "Power - Electric Utilities",
+      "sector": "Utilities",
+      "reportedMembers": 52
+    },
+    {
+      "name": "Financial Institutions",
+      "sector": "Banking and Finance",
+      "reportedMembers": 8
+    },
+    {
+      "name": "Footwear",
+      "sector": "Retailing",
+      "reportedMembers": 18
+    },
+    {
+      "name": "Telecom Services",
+      "sector": "Telecom Services",
+      "reportedMembers": 9
+    },
+    {
+      "name": "Wires & Cables",
+      "sector": "Consumer Durables",
+      "reportedMembers": 23
+    },
+    {
+      "name": "Iron & Steel/Interm.Products",
+      "sector": "Metals & Mining",
+      "reportedMembers": 85
+    },
+    {
+      "name": "Jute & Jute Products",
+      "sector": "Forest Materials",
+      "reportedMembers": 5
+    },
+    {
+      "name": "Life Insurance",
+      "sector": "Banking and Finance",
+      "reportedMembers": 6
+    },
+    {
+      "name": "Medical Equipment",
+      "sector": "Healthcare",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Department Stores",
+      "sector": "Retailing",
+      "reportedMembers": 16
+    },
+    {
+      "name": "Healthcare Services",
+      "sector": "Healthcare",
+      "reportedMembers": 41
+    },
+    {
+      "name": "Consumer Electronics",
+      "sector": "Consumer Durables",
+      "reportedMembers": 25
+    },
+    {
+      "name": "Copper",
+      "sector": "Metals & Mining",
+      "reportedMembers": 9
+    },
+    {
+      "name": "Marine Port & Services",
+      "sector": "Transportation",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Plastic Products",
+      "sector": "General Industrials",
+      "reportedMembers": 89
+    },
+    {
+      "name": "Compressors & Pumps",
+      "sector": "General & Industrial Manufacturing",
+      "reportedMembers": 12
+    },
+    {
+      "name": "Houseware",
+      "sector": "Consumer Durables",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Sugar",
+      "sector": "Food, Beverages & Tobacco",
+      "reportedMembers": 41
+    },
+    {
+      "name": "Housing Finance",
+      "sector": "Banking and Finance",
+      "reportedMembers": 18
+    },
+    {
+      "name": "Personal Products",
+      "sector": "FMCG",
+      "reportedMembers": 28
+    },
+    {
+      "name": "Internet Software & Services",
+      "sector": "Software & Services",
+      "reportedMembers": 41
+    },
+    {
+      "name": "Transport Related Services",
+      "sector": "Transportation",
+      "reportedMembers": 15
+    },
+    {
+      "name": "Other Industrial Goods",
+      "sector": "General Industrials",
+      "reportedMembers": 18
+    },
+    {
+      "name": "Healthcare Facilities",
+      "sector": "Healthcare",
+      "reportedMembers": 38
+    },
+    {
+      "name": "Packaged Foods",
+      "sector": "FMCG",
+      "reportedMembers": 67
+    },
+    {
+      "name": "Petrochemicals",
+      "sector": "Chemicals & Petrochemicals",
+      "reportedMembers": 12
+    },
+    {
+      "name": "Construction Materials",
+      "sector": "Cement and Construction",
+      "reportedMembers": 28
+    },
+    {
+      "name": "Other Agricultural Products",
+      "sector": "Food, Beverages & Tobacco",
+      "reportedMembers": 62
+    },
+    {
+      "name": "Dyes & Pigments",
+      "sector": "Chemicals & Petrochemicals",
+      "reportedMembers": 14
+    },
+    {
+      "name": "BPO/KPO",
+      "sector": "Software & Services",
+      "reportedMembers": 18
+    },
+    {
+      "name": "Aerospace & Defence",
+      "sector": "General Industrials",
+      "reportedMembers": 30
+    },
+    {
+      "name": "General Insurance",
+      "sector": "Banking and Finance",
+      "reportedMembers": 6
+    },
+    {
+      "name": "Castings & Forgings",
+      "sector": "General & Industrial Manufacturing",
+      "reportedMembers": 29
+    },
+    {
+      "name": "Electronic Components",
+      "sector": "Commercial Services & Supplies",
+      "reportedMembers": 29
+    },
+    {
+      "name": "Other Apparels & Accessories",
+      "sector": "Textiles Apparels & Accessories",
+      "reportedMembers": 69
+    },
+    {
+      "name": "Other Financial Services",
+      "sector": "Banking and Finance",
+      "reportedMembers": 139
+    },
+    {
+      "name": "Surface Transportation",
+      "sector": "Transportation",
+      "reportedMembers": 11
+    },
+    {
+      "name": "Coal & Mining",
+      "sector": "Metals & Mining",
+      "reportedMembers": 17
+    },
+    {
+      "name": "Cement & Cement Products",
+      "sector": "Cement and Construction",
+      "reportedMembers": 45
+    },
+    {
+      "name": "Travel Support Services",
+      "sector": "Diversified Consumer Services",
+      "reportedMembers": 17
+    },
+    {
+      "name": "Utilities:Non-Electrical",
+      "sector": "Utilities",
+      "reportedMembers": 21
+    },
+    {
+      "name": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology",
+      "reportedMembers": 209
+    },
+    {
+      "name": "Other Non-Ferrous Metals",
+      "sector": "Metals & Mining",
+      "reportedMembers": 10
+    },
+    {
+      "name": "Other Telecom Services",
+      "sector": "Telecom Services",
+      "reportedMembers": 11
+    },
+    {
+      "name": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals",
+      "reportedMembers": 64
+    },
+    {
+      "name": "Investment Companies",
+      "sector": "Others",
+      "reportedMembers": 25
+    }
+  ],
+  "stocks": [
+    {
+      "symbol": "360ONE",
+      "name": "360 One Wam Ltd.",
+      "isin": "INE466L01038",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "3MINDIA",
+      "name": "3M India Ltd.",
+      "isin": "INE470A01017",
+      "industry": "Industrial Machinery",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "5PAISA",
+      "name": "5Paisa Capital Ltd.",
+      "isin": "INE618L01018",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "63MOONS",
+      "name": "63 Moons Technologies Ltd.",
+      "isin": "INE111B01023",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "AAATECH",
+      "name": "AAA Technologies Ltd.",
+      "isin": "INE0D0U01013",
+      "industry": "Consulting Services",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "ABB",
+      "name": "ABB India Ltd.",
+      "isin": "INE117A01022",
+      "industry": "Heavy Electrical Equipment",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ACC",
+      "name": "ACC Ltd.",
+      "isin": "INE012A01025",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "ACMESOLAR",
+      "name": "ACME Solar Holdings Ltd.",
+      "isin": "INE622W01025",
+      "industry": "Green & Renewable Energy",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "ADFFOODS",
+      "name": "ADF Foods Ltd.",
+      "isin": "INE982B01027",
+      "industry": "Packaged Foods",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "AGI",
+      "name": "AGI Greenpac Ltd.",
+      "isin": "INE415A01038",
+      "industry": "Containers & Packaging",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "AGIIL",
+      "name": "AGI Infra Ltd.",
+      "isin": "INE976R01033",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "AIAENG",
+      "name": "AIA Engineering Ltd.",
+      "isin": "INE212H01026",
+      "industry": "Castings & Forgings",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "APLAPOLLO",
+      "name": "APL Apollo Tubes Ltd.",
+      "isin": "INE702C01027",
+      "industry": "Iron & Steel Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "ASKAUTOLTD",
+      "name": "ASK Automotive Ltd.",
+      "isin": "INE491J01022",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "AVTNPL",
+      "name": "AVT Natural Products Ltd.",
+      "isin": "INE488D01021",
+      "industry": "Other Agricultural Products",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "AWL",
+      "name": "AWL Agri Business Ltd.",
+      "isin": "INE699H01024",
+      "industry": "Edible Oils",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "AXISCADES",
+      "name": "AXISCADES Technologies Ltd.",
+      "isin": "INE555B01013",
+      "industry": "Aerospace & Defence",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "AYMSYNTEX",
+      "name": "AYM Syntex Ltd.",
+      "isin": "INE193B01039",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "AADHARHFC",
+      "name": "Aadhar Housing Finance Ltd.",
+      "isin": "INE883F01010",
+      "industry": "Housing Finance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "AAREYDRUGS",
+      "name": "Aarey Drugs & Pharmaceuticals Ltd.",
+      "isin": "INE198H01019",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "AARTIDRUGS",
+      "name": "Aarti Drugs Ltd.",
+      "isin": "INE767A01016",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "AARTIIND",
+      "name": "Aarti Industries Ltd.",
+      "isin": "INE769A01020",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "AARTIPHARM",
+      "name": "Aarti Pharmalabs Ltd.",
+      "isin": "INE0LRU01027",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "AARTISURF",
+      "name": "Aarti Surfactants Ltd.",
+      "isin": "INE09EO01013",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "AAVAS",
+      "name": "Aavas Financiers Ltd.",
+      "isin": "INE216P01012",
+      "industry": "Housing Finance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "ABBOTINDIA",
+      "name": "Abbott India Ltd.",
+      "isin": "INE358A01014",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ACCELYA",
+      "name": "Accelya Solutions India Ltd.",
+      "isin": "INE793A01012",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "ACE",
+      "name": "Action Construction Equipment Ltd.",
+      "isin": "INE731H01025",
+      "industry": "Commercial Vehicles",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "ACUTAAS",
+      "name": "Acutaas Chemicals Ltd.",
+      "isin": "INE00FF01025",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "name": "Adani Energy Solutions Ltd.",
+      "isin": "INE931S01010",
+      "industry": "Power - Electric Utilities",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "ADANIENT",
+      "name": "Adani Enterprises Ltd.",
+      "isin": "INE423A01024",
+      "industry": "Commodity Trading & Distribution",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "name": "Adani Green Energy Ltd.",
+      "isin": "INE364U01010",
+      "industry": "Green & Renewable Energy",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "name": "Adani Ports & Special Economic Zone Ltd.",
+      "isin": "INE742F01042",
+      "industry": "Marine Port & Services",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "name": "Adani Power Ltd.",
+      "isin": "INE814H01029",
+      "industry": "Power - Electric Utilities",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "ATGL",
+      "name": "Adani Total Gas Ltd.",
+      "isin": "INE399L01023",
+      "industry": "Utilities:Non-Electrical",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "name": "Aditya Birla Capital Ltd.",
+      "isin": "INE674K01013",
+      "industry": "Holding Companies",
+      "sector": "Diversified"
+    },
+    {
+      "symbol": "ABFRL",
+      "name": "Aditya Birla Fashion and Retail Ltd.",
+      "isin": "INE647O01011",
+      "industry": "Department Stores",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "ABLBL",
+      "name": "Aditya Birla Lifestyle Brands Ltd.",
+      "isin": "INE14LE01019",
+      "industry": "Specialty Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "ABREL",
+      "name": "Aditya Birla Real Estate Ltd.",
+      "isin": "INE055A01016",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "ABSLAMC",
+      "name": "Aditya Birla Sun Life AMC Ltd.",
+      "isin": "INE404A01024",
+      "industry": "Asset Management Cos.",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CPPLUS",
+      "name": "Aditya Infotech Ltd.",
+      "isin": "INE819V01029",
+      "industry": "IT Networking Equipment",
+      "sector": "Hardware Technology & Equipment"
+    },
+    {
+      "symbol": "AVL",
+      "name": "Aditya Vision Ltd.",
+      "isin": "INE679V01027",
+      "industry": "Specialty Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "ADOR",
+      "name": "Ador Welding Ltd.",
+      "isin": "INE045A01017",
+      "industry": "Other Industrial Goods",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ADVANCE",
+      "name": "Advance Agrolife Ltd.",
+      "isin": "INE1B0W01010",
+      "industry": "Agrochemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "ADVENZYMES",
+      "name": "Advanced Enzyme Technologies Ltd.",
+      "isin": "INE837H01020",
+      "industry": "Biotechnology",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ADVENTHTL",
+      "name": "Advent Hotels International Ltd.",
+      "isin": "INE28GN01010",
+      "industry": "Hotels",
+      "sector": "Hotels Restaurants & Tourism"
+    },
+    {
+      "symbol": "AEGISLOG",
+      "name": "Aegis Logistics Ltd.",
+      "isin": "INE208C01025",
+      "industry": "Oil Marketing & Distribution",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "AEGISVOPAK",
+      "name": "Aegis Vopak Terminals Ltd.",
+      "isin": "INE0INX01018",
+      "industry": "Marine Port & Services",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "AEROENTER",
+      "name": "Aeroflex Enterprises Ltd.",
+      "isin": "INE065D01027",
+      "industry": "Iron & Steel Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "AEROFLEX",
+      "name": "Aeroflex Industries Ltd.",
+      "isin": "INE024001021",
+      "industry": "Iron & Steel Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "AERONEU",
+      "name": "Aeroflex Neu Ltd.",
+      "isin": "INE035801013",
+      "industry": "Containers & Packaging",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "AETHER",
+      "name": "Aether Industries Ltd.",
+      "isin": "INE0BWX01014",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "AFCONS",
+      "name": "Afcons Infrastructure Ltd.",
+      "isin": "INE101I01011",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "AFFLE",
+      "name": "Affle 3I Ltd.",
+      "isin": "INE00WC01027",
+      "industry": "Internet Software & Services",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "AGARIND",
+      "name": "Agarwal Industrial Corporation Ltd.",
+      "isin": "INE204E01012",
+      "industry": "Petrochemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "AHLUCONT",
+      "name": "Ahluwalia Contracts (India) Ltd.",
+      "isin": "INE758C01029",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "AJANTPHARM",
+      "name": "Ajanta Pharma Ltd.",
+      "isin": "INE031B01049",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "AJAXENGG",
+      "name": "Ajax Engineering Ltd.",
+      "isin": "INE274Y01021",
+      "industry": "Commercial Vehicles",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "AJMERA",
+      "name": "Ajmera Realty & Infra India Ltd.",
+      "isin": "INE298G01035",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "AKUMS",
+      "name": "Akums Drugs & Pharmaceuticals Ltd.",
+      "isin": "INE09XN01023",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ALEMBICLTD",
+      "name": "Alembic Ltd.",
+      "isin": "INE426A01027",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "APLLTD",
+      "name": "Alembic Pharmaceuticals Ltd.",
+      "isin": "INE901L01018",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ALICON",
+      "name": "Alicon Castalloy Ltd.",
+      "isin": "INE062D01024",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "ALIVUS",
+      "name": "Alivus Life Sciences Ltd.",
+      "isin": "INE03Q201024",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ALKEM",
+      "name": "Alkem Laboratories Ltd.",
+      "isin": "INE540L01014",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ALKYLAMINE",
+      "name": "Alkyl Amines Chemicals Ltd.",
+      "isin": "INE150B01039",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "ALLDIGI",
+      "name": "Alldigi Tech Ltd.",
+      "isin": "INE835G01018",
+      "industry": "BPO/KPO",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "ABDL",
+      "name": "Allied Blenders & Distillers Ltd.",
+      "isin": "INE552Z01027",
+      "industry": "Breweries & Distilleries",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "ADSL",
+      "name": "Allied Digital Services Ltd.",
+      "isin": "INE102I01027",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "AMANTA",
+      "name": "Amanta Healthcare Ltd.",
+      "isin": "INE084K01015",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ARE&M",
+      "name": "Amara Raja Energy & Mobility Ltd.",
+      "isin": "INE885A01032",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "AMBER",
+      "name": "Amber Enterprises India Ltd.",
+      "isin": "INE371P01015",
+      "industry": "Consumer Electronics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "AMBIKCO",
+      "name": "Ambika Cotton Mills Ltd.",
+      "isin": "INE540G01014",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "name": "Ambuja Cements Ltd.",
+      "isin": "INE079A01024",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "AMRUTANJAN",
+      "name": "Amrutanjan Health Care Ltd.",
+      "isin": "INE098F01031",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ARSSBL",
+      "name": "Anand Rathi Share & Stock Brokers Ltd.",
+      "isin": "INE549H01021",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "name": "Anand Rathi Wealth Ltd.",
+      "isin": "INE463V01026",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "ANANTRAJ",
+      "name": "Anant Raj Ltd.",
+      "isin": "INE242C01024",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "ANDHRSUGAR",
+      "name": "Andhra Sugars Ltd.",
+      "isin": "INE715B01021",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "ANGELONE",
+      "name": "Angel One Ltd.",
+      "isin": "INE732I01021",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "AHCL",
+      "name": "Anlon Healthcare Ltd.",
+      "isin": "INE0Y8W01025",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ANTELOPUS",
+      "name": "Antelopus Selan Energy Ltd.",
+      "isin": "INE818A01017",
+      "industry": "Exploration & Production",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "ANTHEM",
+      "name": "Anthem Biosciences Ltd.",
+      "isin": "INE0CZ201020",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "AWHCL",
+      "name": "Antony Waste Handling Cell Ltd.",
+      "isin": "INE01BK01022",
+      "industry": "Waste Management",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "ANURAS",
+      "name": "Anupam Rasayan India Ltd.",
+      "isin": "INE930P01018",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "APARINDS",
+      "name": "Apar Industries Ltd.",
+      "isin": "INE372A01015",
+      "industry": "Other Electrical Equipment/Products",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "APCOTEXIND",
+      "name": "Apcotex Industries Ltd.",
+      "isin": "INE116A01032",
+      "industry": "Auto Tyres & Rubber Products",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "PARKHOTELS",
+      "name": "Apeejay Surrendra Park Hotels Ltd.",
+      "isin": "INE988S01028",
+      "industry": "Hotels",
+      "sector": "Hotels Restaurants & Tourism"
+    },
+    {
+      "symbol": "APEX",
+      "name": "Apex Frozen Foods Ltd.",
+      "isin": "INE346W01013",
+      "industry": "Other Food & Beverages",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "name": "Apollo Hospitals Enterprise Ltd.",
+      "isin": "INE437A01024",
+      "industry": "Healthcare Facilities",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "APOLLO",
+      "name": "Apollo Micro Systems Ltd.",
+      "isin": "INE713T01028",
+      "industry": "Aerospace & Defence",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "APOLLOPIPE",
+      "name": "Apollo Pipes Ltd.",
+      "isin": "INE126J01016",
+      "industry": "Plastic Products",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "APOLLOTYRE",
+      "name": "Apollo Tyres Ltd.",
+      "isin": "INE438A01022",
+      "industry": "Auto Tyres & Rubber Products",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "APTUS",
+      "name": "Aptus Value Housing Finance India Ltd.",
+      "isin": "INE852O01025",
+      "industry": "Housing Finance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "ACI",
+      "name": "Archean Chemical Industries Ltd.",
+      "isin": "INE128X01021",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "ARFIN",
+      "name": "Arfin India Ltd.",
+      "isin": "INE784R01023",
+      "industry": "Aluminium and Aluminium Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "ARHAM",
+      "name": "Arham Technologies Ltd.",
+      "isin": "INE0L2Y01011",
+      "industry": "Consumer Electronics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "ARIHANTCAP",
+      "name": "Arihant Capital Markets Ltd.",
+      "isin": "INE420B01036",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "ARIS",
+      "name": "Arisinfra Solutions Ltd.",
+      "isin": "INE0H9P01028",
+      "industry": "Construction Materials",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "ARKADE",
+      "name": "Arkade Developers Ltd.",
+      "isin": "INE0QRL01017",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "ARMANFIN",
+      "name": "Arman Financial Services Ltd.",
+      "isin": "INE109C01017",
+      "industry": "Finance (including NBFCs)",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "ARROWGREEN",
+      "name": "Arrow Greentech Ltd.",
+      "isin": "INE570D01018",
+      "industry": "Plastic Products",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ARTEMISMED",
+      "name": "Artemis Medicare Services Ltd.",
+      "isin": "INE025R01021",
+      "industry": "Healthcare Facilities",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "ARVINDFASN",
+      "name": "Arvind Fashions Ltd.",
+      "isin": "INE955V01021",
+      "industry": "Other Apparels & Accessories",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "ARVIND",
+      "name": "Arvind Ltd.",
+      "isin": "INE034A01011",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "ARVSMART",
+      "name": "Arvind SmartSpaces Ltd.",
+      "isin": "INE034S01021",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "ASAHIINDIA",
+      "name": "Asahi India Glass Ltd.",
+      "isin": "INE439A01020",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "ASHAPURMIN",
+      "name": "Ashapura Minechem Ltd.",
+      "isin": "INE348A01023",
+      "industry": "Coal & Mining",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "ASHIANA",
+      "name": "Ashiana Housing Ltd.",
+      "isin": "INE365D01021",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "ASHOKLEY",
+      "name": "Ashok Leyland Ltd.",
+      "isin": "INE208A01029",
+      "industry": "Commercial Vehicles",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "ASHOKA",
+      "name": "Ashoka Buildcon Ltd.",
+      "isin": "INE442H01029",
+      "industry": "Roads & Highways",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "ASIANENE",
+      "name": "Asian Energy Services Ltd.",
+      "isin": "INE276G01015",
+      "industry": "Oil Equipment & Services",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "ASIANTILES",
+      "name": "Asian Granito India Ltd.",
+      "isin": "INE022I01019",
+      "industry": "Ceramics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "name": "Asian Paints Ltd.",
+      "isin": "INE021A01026",
+      "industry": "Paints",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "ASALCBR",
+      "name": "Associated Alcohols & Breweries Ltd.",
+      "isin": "INE073G01016",
+      "industry": "Breweries & Distilleries",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "ASTEC",
+      "name": "Astec Lifesciences Ltd.",
+      "isin": "INE563J01010",
+      "industry": "Agrochemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "ASTERDM",
+      "name": "Aster DM Quality Care Ltd.",
+      "isin": "INE914M01019",
+      "industry": "Healthcare Facilities",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "ASTRAMICRO",
+      "name": "Astra Microwave Products Ltd.",
+      "isin": "INE386C01029",
+      "industry": "Aerospace & Defence",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ASTRAZEN",
+      "name": "AstraZeneca Pharma India Ltd.",
+      "isin": "INE203A01020",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ASTRAL",
+      "name": "Astral Ltd.",
+      "isin": "INE006I01046",
+      "industry": "Plastic Products",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ATHERENERG",
+      "name": "Ather Energy Ltd.",
+      "isin": "INE0LEZ01016",
+      "industry": "2/3 Wheelers",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "ATLANTAELE",
+      "name": "Atlanta Electricals Ltd.",
+      "isin": "INE0Z4F01028",
+      "industry": "Heavy Electrical Equipment",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ATULAUTO",
+      "name": "Atul Auto Ltd.",
+      "isin": "INE951D01028",
+      "industry": "2/3 Wheelers",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "ATUL",
+      "name": "Atul Ltd.",
+      "isin": "INE100A01010",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "AUBANK",
+      "name": "Au Small Finance Bank Ltd.",
+      "isin": "INE949L01017",
+      "industry": "Microfinance Institutions",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "AURIONPRO",
+      "name": "Aurionpro Solutions Ltd.",
+      "isin": "INE132H01018",
+      "industry": "IT Software Products",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "name": "Aurobindo Pharma Ltd.",
+      "isin": "INE406A01037",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "AURUM",
+      "name": "Aurum Proptech Ltd.",
+      "isin": "INE898S01029",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "AIIL",
+      "name": "Authum Investment & Infrastructure Ltd.",
+      "isin": "INE206F01022",
+      "industry": "Finance (including NBFCs)",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "AUTOAXLES",
+      "name": "Automotive Axles Ltd.",
+      "isin": "INE449A01011",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "AVADHSUGAR",
+      "name": "Avadh Sugar & Energy Ltd.",
+      "isin": "INE349W01017",
+      "industry": "Sugar",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "AVALON",
+      "name": "Avalon Technologies Ltd.",
+      "isin": "INE0LCL01028",
+      "industry": "Heavy Electrical Equipment",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "AVANTEL",
+      "name": "Avantel Ltd.",
+      "isin": "INE005B01027",
+      "industry": "Telecom Equipment",
+      "sector": "Telecommunications Equipment"
+    },
+    {
+      "symbol": "AVANTIFEED",
+      "name": "Avanti Feeds Ltd.",
+      "isin": "INE871C01038",
+      "industry": "Other Food & Beverages",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "DMART",
+      "name": "Avenue Supermarts Ltd.",
+      "isin": "INE192R01011",
+      "industry": "Department Stores",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "CCAVENUE",
+      "name": "AvenuesAI Ltd.",
+      "isin": "INE483S01038",
+      "industry": "Internet Software & Services",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "AWFIS",
+      "name": "Awfis Space Solutions Ltd",
+      "isin": "INE108V01019",
+      "industry": "Special Consumer Services",
+      "sector": "Diversified Consumer Services"
+    },
+    {
+      "symbol": "AXISBANK",
+      "name": "Axis Bank Ltd.",
+      "isin": "INE238A01034",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "AZAD",
+      "name": "Azad Engineering Ltd.",
+      "isin": "INE02IJ01035",
+      "industry": "Industrial Machinery",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "BLKASHYAP",
+      "name": "B L Kashyap & Sons Ltd.",
+      "isin": "INE350H01032",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "BASF",
+      "name": "BASF India Ltd.",
+      "isin": "INE373A01013",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "BEML",
+      "name": "BEML Ltd.",
+      "isin": "INE258A01024",
+      "industry": "Commercial Vehicles",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "BFINVEST",
+      "name": "BF Investment Ltd.",
+      "isin": "INE878K01010",
+      "industry": "Holding Companies",
+      "sector": "Diversified"
+    },
+    {
+      "symbol": "BFUTILITIE",
+      "name": "BF Utilities Ltd.",
+      "isin": "INE243D01012",
+      "industry": "Power - Electric Utilities",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "BLSE",
+      "name": "BLS E-Services Ltd.",
+      "isin": "INE0NLT01028",
+      "industry": "Misc. Commercial Services",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "BLS",
+      "name": "BLS International Services Ltd.",
+      "isin": "INE153T01027",
+      "industry": "Travel Support Services",
+      "sector": "Diversified Consumer Services"
+    },
+    {
+      "symbol": "BSE",
+      "name": "BSE Ltd.",
+      "isin": "INE118H01025",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "STYLEBAAZA",
+      "name": "Baazar Style Retail Ltd.",
+      "isin": "INE01FR01028",
+      "industry": "Department Stores",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "BAGMANE",
+      "name": "Bagmane Prime Office REIT",
+      "isin": "INE2OVN25015",
+      "industry": "REITs",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "BAHETI",
+      "name": "Baheti Recycling Industries Ltd.",
+      "isin": "INE029Q01017",
+      "industry": "Aluminium and Aluminium Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "name": "Bajaj Auto Ltd.",
+      "isin": "INE917I01010",
+      "industry": "2/3 Wheelers",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "BAJAJCON",
+      "name": "Bajaj Consumer Care Ltd.",
+      "isin": "INE933K01021",
+      "industry": "Personal Products",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "BAJAJELEC",
+      "name": "Bajaj Electricals Ltd.",
+      "isin": "INE193E01025",
+      "industry": "Household Appliances",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "name": "Bajaj Finance Ltd.",
+      "isin": "INE296A01032",
+      "industry": "Finance (including NBFCs)",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "name": "Bajaj Finserv Ltd.",
+      "isin": "INE918I01026",
+      "industry": "Holding Companies",
+      "sector": "Diversified"
+    },
+    {
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Ltd.",
+      "isin": "INE411U01027",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "BAJAJHLDNG",
+      "name": "Bajaj Holdings & Investment Ltd.",
+      "isin": "INE118A01012",
+      "industry": "Holding Companies",
+      "sector": "Diversified"
+    },
+    {
+      "symbol": "BAJAJHFL",
+      "name": "Bajaj Housing Finance Ltd.",
+      "isin": "INE377Y01014",
+      "industry": "Housing Finance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Ltd.",
+      "isin": "INE0KQN01018",
+      "industry": "Heavy Electrical Equipment",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "BALAMINES",
+      "name": "Balaji Amines Ltd.",
+      "isin": "INE050E01027",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "BALAJITELE",
+      "name": "Balaji Telefilms Ltd.",
+      "isin": "INE794B01026",
+      "industry": "Broadcasting & Cable TV",
+      "sector": "Media"
+    },
+    {
+      "symbol": "BALKRISIND",
+      "name": "Balkrishna Industries Ltd.",
+      "isin": "INE787D01026",
+      "industry": "Auto Tyres & Rubber Products",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "BALMLAWRIE",
+      "name": "Balmer Lawrie & Company Ltd.",
+      "isin": "INE164A01016",
+      "industry": "Diversified",
+      "sector": "Diversified"
+    },
+    {
+      "symbol": "BALRAMCHIN",
+      "name": "Balrampur Chini Mills Ltd.",
+      "isin": "INE119A01028",
+      "industry": "Sugar",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "BALUFORGE",
+      "name": "Balu Forge Industries Ltd.",
+      "isin": "INE011E01029",
+      "industry": "Castings & Forgings",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "BANCOINDIA",
+      "name": "Banco Products (India) Ltd.",
+      "isin": "INE213C01025",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "name": "Bandhan Bank Ltd.",
+      "isin": "INE545U01014",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "BANKBARODA",
+      "name": "Bank of Baroda",
+      "isin": "INE028A01039",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "BANKINDIA",
+      "name": "Bank of India",
+      "isin": "INE084A01016",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "MAHABANK",
+      "name": "Bank of Maharashtra",
+      "isin": "INE457A01014",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "BANSALWIRE",
+      "name": "Bansal Wire Industries Ltd.",
+      "isin": "INE0B9K01033",
+      "industry": "Iron & Steel Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "BATAINDIA",
+      "name": "Bata India Ltd.",
+      "isin": "INE176A01028",
+      "industry": "Footwear",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "BAYERCROP",
+      "name": "Bayer Cropscience Ltd.",
+      "isin": "INE462A01022",
+      "industry": "Agrochemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "BELRISE",
+      "name": "Belrise Industries Ltd.",
+      "isin": "INE894V01022",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "BERGEPAINT",
+      "name": "Berger Paints (India) Ltd.",
+      "isin": "INE463A01038",
+      "industry": "Paints",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "BETA",
+      "name": "Beta Drugs Ltd.",
+      "isin": "INE351Y01019",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "BHAGERIA",
+      "name": "Bhageria Industries Ltd.",
+      "isin": "INE354C01027",
+      "industry": "Dyes & Pigments",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "BEPL",
+      "name": "Bhansali Engineering Polymers Ltd.",
+      "isin": "INE922A01025",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "BBL",
+      "name": "Bharat Bijlee Ltd.",
+      "isin": "INE464A01036",
+      "industry": "Other Electrical Equipment/Products",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "BHARATCOAL",
+      "name": "Bharat Coking Coal Ltd.",
+      "isin": "INE05XR01022",
+      "industry": "Coal & Mining",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "BDL",
+      "name": "Bharat Dynamics Ltd.",
+      "isin": "INE171Z01026",
+      "industry": "Aerospace & Defence",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "BEL",
+      "name": "Bharat Electronics Ltd.",
+      "isin": "INE263A01024",
+      "industry": "Aerospace & Defence",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "BHARATFORG",
+      "name": "Bharat Forge Ltd.",
+      "isin": "INE465A01025",
+      "industry": "Castings & Forgings",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "BHEL",
+      "name": "Bharat Heavy Electricals Ltd.",
+      "isin": "INE257A01026",
+      "industry": "Heavy Electrical Equipment",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "BPCL",
+      "name": "Bharat Petroleum Corporation Ltd.",
+      "isin": "INE029A01011",
+      "industry": "Refineries/Petro-Products",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "BHARATRAS",
+      "name": "Bharat Rasayan Ltd.",
+      "isin": "INE838B01021",
+      "industry": "Agrochemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "BHARATSE",
+      "name": "Bharat Seats Ltd.",
+      "isin": "INE415D01024",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "BHARATWIRE",
+      "name": "Bharat Wire Ropes Ltd.",
+      "isin": "INE316L01019",
+      "industry": "Iron & Steel Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "name": "Bharti Airtel Ltd.",
+      "isin": "INE397D01024",
+      "industry": "Telecom Services",
+      "sector": "Telecom Services"
+    },
+    {
+      "symbol": "BHARTIHEXA",
+      "name": "Bharti Hexacom Ltd.",
+      "isin": "INE343G01021",
+      "industry": "Other Telecom Services",
+      "sector": "Telecom Services"
+    },
+    {
+      "symbol": "BIL",
+      "name": "Bhartiya International Ltd.",
+      "isin": "INE828A01016",
+      "industry": "Other Apparels & Accessories",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "BIKAJI",
+      "name": "Bikaji Foods International Ltd.",
+      "isin": "INE00E101023",
+      "industry": "Packaged Foods",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "GROWW",
+      "name": "Billionbrains Garage Ventures Ltd.",
+      "isin": "INE0HOQ01053",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "BIOCON",
+      "name": "Biocon Ltd.",
+      "isin": "INE376G01013",
+      "industry": "Biotechnology",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "BIRLACABLE",
+      "name": "Birla Cable Ltd.",
+      "isin": "INE800A01015",
+      "industry": "Telecom Cables",
+      "sector": "Telecommunications Equipment"
+    },
+    {
+      "symbol": "BIRLACORPN",
+      "name": "Birla Corporation Ltd.",
+      "isin": "INE340A01012",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "BSOFT",
+      "name": "Birlasoft Ltd.",
+      "isin": "INE836A01035",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "BBOX",
+      "name": "Black Box Ltd.",
+      "isin": "INE676A01027",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "BLACKBUCK",
+      "name": "BlackBuck Ltd.",
+      "isin": "INE0UIZ01018",
+      "industry": "Transport Related Services",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "BLUEDART",
+      "name": "Blue Dart Express Ltd.",
+      "isin": "INE233B01017",
+      "industry": "Warehousing & Logistics",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "BLUEJET",
+      "name": "Blue Jet Healthcare Ltd",
+      "isin": "INE0KBH01020",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "name": "Blue Star Ltd.",
+      "isin": "INE472A01039",
+      "industry": "Consumer Electronics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "BLUESTONE",
+      "name": "Bluestone Jewellery and Lifestyle Ltd.",
+      "isin": "INE304W01038",
+      "industry": "Gems & Jewellery",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "BLUSPRING",
+      "name": "Bluspring Enterprises Ltd.",
+      "isin": "INE0U4101014",
+      "industry": "Misc. Commercial Services",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "BOMDYEING",
+      "name": "Bombay Dyeing & Manufacturing Company Ltd.",
+      "isin": "INE032A01023",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "BORANA",
+      "name": "Borana Weaves Ltd.",
+      "isin": "INE16SF01016",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "BOROLTD",
+      "name": "Borosil Ltd.",
+      "isin": "INE02PY01013",
+      "industry": "Houseware",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "BORORENEW",
+      "name": "Borosil Renewables Ltd.",
+      "isin": "INE666D01022",
+      "industry": "Houseware",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "BOSCH-HCIL",
+      "name": "Bosch Home Comfort India Ltd.",
+      "isin": "INE782A01015",
+      "industry": "Consumer Electronics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "name": "Bosch Ltd.",
+      "isin": "INE323A01026",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "FIRSTCRY",
+      "name": "Brainbees Solutions Ltd.",
+      "isin": "INE02RE01045",
+      "industry": "Internet & Catalogue Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "BRIGADE",
+      "name": "Brigade Enterprises Ltd.",
+      "isin": "INE791I01019",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "BRIGHOTEL",
+      "name": "Brigade Hotel Ventures Ltd.",
+      "isin": "INE03NU01014",
+      "industry": "Hotels",
+      "sector": "Hotels Restaurants & Tourism"
+    },
+    {
+      "symbol": "BRITANNIA",
+      "name": "Britannia Industries Ltd.",
+      "isin": "INE216A01030",
+      "industry": "Packaged Foods",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "BIRET",
+      "name": "Brookfield India Real Estate Trust",
+      "isin": "INE0FDU25010",
+      "industry": "REITs",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "MAPMYINDIA",
+      "name": "C.E. Info Systems Ltd.",
+      "isin": "INE0BV301023",
+      "industry": "Internet Software & Services",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "CARERATING",
+      "name": "CARE Ratings Ltd.",
+      "isin": "INE752H01013",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CCL",
+      "name": "CCL Products India Ltd.",
+      "isin": "INE421D01022",
+      "industry": "Tea & Coffee",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "CESC",
+      "name": "CESC Ltd.",
+      "isin": "INE486A01021",
+      "industry": "Power - Electric Utilities",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "CGPOWER",
+      "name": "CG Power and Industrial Solutions Ltd.",
+      "isin": "INE067A01029",
+      "industry": "Heavy Electrical Equipment",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "CIEINDIA",
+      "name": "CIE Automotive India Ltd.",
+      "isin": "INE536H01010",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "CMSINFO",
+      "name": "CMS Info Systems Ltd.",
+      "isin": "INE925R01014",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CSBBANK",
+      "name": "CSB Bank Ltd.",
+      "isin": "INE679A01013",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CAMLINFINE",
+      "name": "Camlin Fine Sciences Ltd.",
+      "isin": "INE052I01032",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "CAMPUS",
+      "name": "Campus Activewear Ltd.",
+      "isin": "INE278Y01022",
+      "industry": "Footwear",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "CANFINHOME",
+      "name": "Can Fin Homes Ltd.",
+      "isin": "INE477A01020",
+      "industry": "Housing Finance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CANBK",
+      "name": "Canara Bank",
+      "isin": "INE476A01022",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CANHLIFE",
+      "name": "Canara HSBC Life Insurance Company Ltd.",
+      "isin": "INE01TY01017",
+      "industry": "Life Insurance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CRAMC",
+      "name": "Canara Robeco Asset Management Company Ltd.",
+      "isin": "INE218I01013",
+      "industry": "Asset Management Cos.",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CANTABIL",
+      "name": "Cantabil Retail India Ltd.",
+      "isin": "INE068L01024",
+      "industry": "Other Apparels & Accessories",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "CAPACITE",
+      "name": "Capacit'e Infraprojects Ltd.",
+      "isin": "INE264T01014",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "CAPILLARY",
+      "name": "Capillary Technologies India Ltd.",
+      "isin": "INE0ILV01024",
+      "industry": "IT Software Products",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "CAPLIPOINT",
+      "name": "Caplin Point Laboratories Ltd.",
+      "isin": "INE475E01026",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "CGCL",
+      "name": "Capri Global Capital Ltd.",
+      "isin": "INE180C01042",
+      "industry": "Finance (including NBFCs)",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CARTRADE",
+      "name": "CarTrade Tech Ltd.",
+      "isin": "INE290S01011",
+      "industry": "Internet & Catalogue Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "CARBORUNIV",
+      "name": "Carborundum Universal Ltd.",
+      "isin": "INE120A01034",
+      "industry": "Abrasives & Bearings",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "CARRARO",
+      "name": "Carraro India Ltd.",
+      "isin": "INE0V7W01012",
+      "industry": "Commercial Vehicles",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "CARYSIL",
+      "name": "Carysil Ltd.",
+      "isin": "INE482D01024",
+      "industry": "Household Products",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "CASTROLIND",
+      "name": "Castrol India Ltd.",
+      "isin": "INE172A01027",
+      "industry": "Oil Marketing & Distribution",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "CEATLTD",
+      "name": "Ceat Ltd.",
+      "isin": "INE482A01020",
+      "industry": "Auto Tyres & Rubber Products",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "CEIGALL",
+      "name": "Ceigall India Ltd.",
+      "isin": "INE0AG901020",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "CELLO",
+      "name": "Cello World Ltd.",
+      "isin": "INE0LMW01024",
+      "industry": "Houseware",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "CEMPRO",
+      "name": "Cemindia Projects Ltd.",
+      "isin": "INE686A01026",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "CENTRALBK",
+      "name": "Central Bank of India",
+      "isin": "INE483A01010",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CDSL",
+      "name": "Central Depository Services (India) Ltd.",
+      "isin": "INE736A01011",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CMPDI",
+      "name": "Central Mine Planning & Design Institute Ltd.",
+      "isin": "INE05HV01027",
+      "industry": "Consulting Services",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "CENTRUM",
+      "name": "Centrum Capital Ltd.",
+      "isin": "INE660C01027",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CENTUM",
+      "name": "Centum Electronics Ltd.",
+      "isin": "INE320B01020",
+      "industry": "Electronic Components",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "CENTENKA",
+      "name": "Century Enka Ltd.",
+      "isin": "INE485A01015",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "CENTURYPLY",
+      "name": "Century Plyboards (India) Ltd.",
+      "isin": "INE348B01021",
+      "industry": "Forest Products",
+      "sector": "Forest Materials"
+    },
+    {
+      "symbol": "CERA",
+      "name": "Cera Sanitaryware Ltd.",
+      "isin": "INE739E01017",
+      "industry": "Ceramics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "CHALET",
+      "name": "Chalet Hotels Ltd.",
+      "isin": "INE427F01016",
+      "industry": "Hotels",
+      "sector": "Hotels Restaurants & Tourism"
+    },
+    {
+      "symbol": "CLSEL",
+      "name": "Chaman Lal Setia Exports Ltd.",
+      "isin": "INE419D01026",
+      "industry": "Other Agricultural Products",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "CHAMBLFERT",
+      "name": "Chambal Fertilisers & Chemicals Ltd.",
+      "isin": "INE085A01013",
+      "industry": "Fertilizers",
+      "sector": "Fertilizers"
+    },
+    {
+      "symbol": "CHEMPLASTS",
+      "name": "Chemplast Sanmar Ltd.",
+      "isin": "INE488A01050",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "CHENNPETRO",
+      "name": "Chennai Petroleum Corporation Ltd.",
+      "isin": "INE178A01016",
+      "industry": "Refineries/Petro-Products",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "CHOICEIN",
+      "name": "Choice International Ltd.",
+      "isin": "INE102B01014",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CHOLAHLDNG",
+      "name": "Cholamandalam Financial Holdings Ltd.",
+      "isin": "INE149A01033",
+      "industry": "Holding Companies",
+      "sector": "Diversified"
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "name": "Cholamandalam Investment & Finance Company Ltd.",
+      "isin": "INE121A01024",
+      "industry": "Finance (including NBFCs)",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CIPLA",
+      "name": "Cipla Ltd.",
+      "isin": "INE059A01026",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "CUB",
+      "name": "City Union Bank Ltd.",
+      "isin": "INE491A01021",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CLEANMAX",
+      "name": "Clean Max Enviro Energy Solutions Ltd.",
+      "isin": "INE647U01026",
+      "industry": "Green & Renewable Energy",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "CLEAN",
+      "name": "Clean Science & Technology Ltd.",
+      "isin": "INE227W01023",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "COALINDIA",
+      "name": "Coal India Ltd.",
+      "isin": "INE522F01014",
+      "industry": "Coal & Mining",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "COCHINSHIP",
+      "name": "Cochin Shipyard Ltd.",
+      "isin": "INE704P01025",
+      "industry": "Marine Port & Services",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "COFFEEDAY",
+      "name": "Coffee Day Enterprises Ltd.",
+      "isin": "INE335K01011",
+      "industry": "Restaurants",
+      "sector": "Hotels Restaurants & Tourism"
+    },
+    {
+      "symbol": "COFORGE",
+      "name": "Coforge Ltd.",
+      "isin": "INE591G01025",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "COHANCE",
+      "name": "Cohance Lifesciences Ltd.",
+      "isin": "INE03QK01018",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "COLPAL",
+      "name": "Colgate-Palmolive (India) Ltd.",
+      "isin": "INE259A01022",
+      "industry": "Personal Products",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "COMSYN",
+      "name": "Commercial Syn Bags Ltd.",
+      "isin": "INE073V01015",
+      "industry": "Containers & Packaging",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "CAMS",
+      "name": "Computer Age Management Services Ltd.",
+      "isin": "INE596I01020",
+      "industry": "Data Processing Services",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "CONCORDBIO",
+      "name": "Concord Biotech Ltd.",
+      "isin": "INE338H01029",
+      "industry": "Biotechnology",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "CEWATER",
+      "name": "Concord Enviro Systems Ltd.",
+      "isin": "INE037Z01029",
+      "industry": "Waste Management",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "CONFIPET",
+      "name": "Confidence Petroleum India Ltd.",
+      "isin": "INE552D01024",
+      "industry": "Oil Marketing & Distribution",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "CONCOR",
+      "name": "Container Corporation of India Ltd.",
+      "isin": "INE111A01025",
+      "industry": "Warehousing & Logistics",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "CONTROLPR",
+      "name": "Control Print Ltd.",
+      "isin": "INE663B01015",
+      "industry": "Computer Hardware",
+      "sector": "Hardware Technology & Equipment"
+    },
+    {
+      "symbol": "COROMANDEL",
+      "name": "Coromandel International Ltd.",
+      "isin": "INE169A01031",
+      "industry": "Fertilizers",
+      "sector": "Fertilizers"
+    },
+    {
+      "symbol": "COSMOFIRST",
+      "name": "Cosmo First Ltd.",
+      "isin": "INE757A01017",
+      "industry": "Containers & Packaging",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "CRAFTSMAN",
+      "name": "Craftsman Automation Ltd.",
+      "isin": "INE00LO01017",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "CNL",
+      "name": "Creative Newtech Ltd.",
+      "isin": "INE985W01018",
+      "industry": "Internet & Catalogue Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "CREDITACC",
+      "name": "CreditAccess Grameen Ltd.",
+      "isin": "INE741K01010",
+      "industry": "Microfinance Institutions",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CRISIL",
+      "name": "Crisil Ltd.",
+      "isin": "INE007A01025",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "CRIZAC",
+      "name": "Crizac Ltd.",
+      "isin": "INE0S4R01014",
+      "industry": "Education",
+      "sector": "Diversified Consumer Services"
+    },
+    {
+      "symbol": "CROMPTON",
+      "name": "Crompton Greaves Consumer Electricals Ltd.",
+      "isin": "INE299U01018",
+      "industry": "Household Appliances",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "CUMMINSIND",
+      "name": "Cummins India Ltd.",
+      "isin": "INE298A01020",
+      "industry": "Industrial Machinery",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "CUPID",
+      "name": "Cupid Ltd.",
+      "isin": "INE509F01029",
+      "industry": "Personal Products",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "CYIENTDLM",
+      "name": "Cyient DLM Ltd.",
+      "isin": "INE055S01018",
+      "industry": "Electronic Components",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "CYIENT",
+      "name": "Cyient Ltd.",
+      "isin": "INE136B01020",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "DLINKINDIA",
+      "name": "D-Link (India) Ltd.",
+      "isin": "INE250K01012",
+      "industry": "IT Networking Equipment",
+      "sector": "Hardware Technology & Equipment"
+    },
+    {
+      "symbol": "DAMCAPITAL",
+      "name": "DAM Capital Advisors Ltd.",
+      "isin": "INE284H01025",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "DCBBANK",
+      "name": "DCB Bank Ltd.",
+      "isin": "INE503A01015",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "DCMSHRIRAM",
+      "name": "DCM Shriram Ltd.",
+      "isin": "INE499A01024",
+      "industry": "Diversified",
+      "sector": "Diversified"
+    },
+    {
+      "symbol": "DCW",
+      "name": "DCW Ltd.",
+      "isin": "INE500A01029",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "DCXINDIA",
+      "name": "DCX Systems Ltd.",
+      "isin": "INE0KL801015",
+      "industry": "Aerospace & Defence",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "DEEDEV",
+      "name": "DEE Development Engineers Ltd.",
+      "isin": "INE841L01016",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "DLF",
+      "name": "DLF Ltd.",
+      "isin": "INE271C01023",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "DOMS",
+      "name": "DOMS Industries Ltd.",
+      "isin": "INE321T01012",
+      "industry": "Commodity Printing/Stationery",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "DABUR",
+      "name": "Dabur India Ltd.",
+      "isin": "INE016A01026",
+      "industry": "Personal Products",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "DALBHARAT",
+      "name": "Dalmia Bharat Ltd.",
+      "isin": "INE00R701025",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "DALMIASUG",
+      "name": "Dalmia Bharat Sugar and Industries Ltd.",
+      "isin": "INE495A01022",
+      "industry": "Sugar",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "DATAPATTNS",
+      "name": "Data Patterns (India) Ltd.",
+      "isin": "INE0IX101010",
+      "industry": "Aerospace & Defence",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "DATAMATICS",
+      "name": "Datamatics Global Services Ltd.",
+      "isin": "INE365B01017",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "DDEVPLSTIK",
+      "name": "Ddev Plastiks Industries Ltd.",
+      "isin": "INE0HR601026",
+      "industry": "Plastic Products",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "DEEPINDS",
+      "name": "Deep Industries Ltd.",
+      "isin": "INE0FHS01024",
+      "industry": "Oil Equipment & Services",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "DEEPAKFERT",
+      "name": "Deepak Fertilisers & Petrochemicals Corporation Ltd.",
+      "isin": "INE501A01019",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "DEEPAKNTR",
+      "name": "Deepak Nitrite Ltd.",
+      "isin": "INE288B01029",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "DELHIVERY",
+      "name": "Delhivery Ltd.",
+      "isin": "INE148O01028",
+      "industry": "Warehousing & Logistics",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "DELTACORP",
+      "name": "Delta Corp Ltd.",
+      "isin": "INE124G01033",
+      "industry": "Other Leisure Facilities",
+      "sector": "Diversified Consumer Services"
+    },
+    {
+      "symbol": "DENTA",
+      "name": "Denta Water and Infra Solutions Ltd.",
+      "isin": "INE0R4L01018",
+      "industry": "Utilities:Non-Electrical",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "DEVYANI",
+      "name": "Devyani International Ltd.",
+      "isin": "INE872J01023",
+      "industry": "Restaurants",
+      "sector": "Hotels Restaurants & Tourism"
+    },
+    {
+      "symbol": "DBOL",
+      "name": "Dhampur Bio Organics Ltd.",
+      "isin": "INE0I3401014",
+      "industry": "Sugar",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "DHAMPURSUG",
+      "name": "Dhampur Sugar Mills Ltd.",
+      "isin": "INE041A01016",
+      "industry": "Sugar",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "DHANBANK",
+      "name": "Dhanlaxmi Bank Ltd.",
+      "isin": "INE680A01011",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "DHANUKA",
+      "name": "Dhanuka Agritech Ltd.",
+      "isin": "INE435G01025",
+      "industry": "Agrochemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "DIACABS",
+      "name": "Diamond Power Infrastructure Ltd.",
+      "isin": "INE989C01038",
+      "industry": "Other Electrical Equipment/Products",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "DIFFNKG",
+      "name": "Diffusion Engineers Ltd.",
+      "isin": "INE184O01015",
+      "industry": "Other Industrial Goods",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "DIGITIDE",
+      "name": "Digitide Solutions Ltd.",
+      "isin": "INE0U4701011",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "DBL",
+      "name": "Dilip Buildcon Ltd.",
+      "isin": "INE917M01012",
+      "industry": "Roads & Highways",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "DCAL",
+      "name": "Dishman Carbogen Amcis Ltd.",
+      "isin": "INE385W01011",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "DIVGIITTS",
+      "name": "Divgi Torqtransfer Systems Ltd.",
+      "isin": "INE753U01022",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "DIVISLAB",
+      "name": "Divi's Laboratories Ltd.",
+      "isin": "INE361B01024",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "DIXON",
+      "name": "Dixon Technologies (India) Ltd.",
+      "isin": "INE935N01020",
+      "industry": "Consumer Electronics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "DODLA",
+      "name": "Dodla Dairy Ltd.",
+      "isin": "INE021O01019",
+      "industry": "Packaged Foods",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "DOLLAR",
+      "name": "Dollar Industries Ltd.",
+      "isin": "INE325C01035",
+      "industry": "Other Apparels & Accessories",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "DOLPHIN",
+      "name": "Dolphin Offshore Enterprises (India) Ltd.",
+      "isin": "INE920A01037",
+      "industry": "Oil Equipment & Services",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "AGARWALEYE",
+      "name": "Dr. Agarwals Health Care Ltd.",
+      "isin": "INE943P01029",
+      "industry": "Healthcare Facilities",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "LALPATHLAB",
+      "name": "Dr. Lal Pathlabs Ltd.",
+      "isin": "INE600L01024",
+      "industry": "Healthcare Services",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "DRREDDY",
+      "name": "Dr. Reddy's Laboratories Ltd.",
+      "isin": "INE089A01031",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "DREDGECORP",
+      "name": "Dredging Corporation Of India Ltd.",
+      "isin": "INE506A01018",
+      "industry": "Shipping",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "DWARKESH",
+      "name": "Dwarikesh Sugar Industries Ltd.",
+      "isin": "INE366A01041",
+      "industry": "Sugar",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "DSSL",
+      "name": "Dynacons Systems & Solutions Ltd.",
+      "isin": "INE417B01040",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "DYNAMATECH",
+      "name": "Dynamatic Technologies Ltd.",
+      "isin": "INE221B01012",
+      "industry": "Industrial Machinery",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "DYCL",
+      "name": "Dynamic Cables Ltd.",
+      "isin": "INE600Y01019",
+      "industry": "Wires & Cables",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "E2E",
+      "name": "E2E Networks Ltd.",
+      "isin": "INE255Z01027",
+      "industry": "Internet Software & Services",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "EFCIL",
+      "name": "EFC (I) Ltd.",
+      "isin": "INE886D01026",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "EIDPARRY",
+      "name": "EID Parry (India) Ltd.",
+      "isin": "INE126A01031",
+      "industry": "Other Food & Beverages",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "EIHOTEL",
+      "name": "EIH Ltd.",
+      "isin": "INE230A01023",
+      "industry": "Hotels",
+      "sector": "Hotels Restaurants & Tourism"
+    },
+    {
+      "symbol": "EMSLIMITED",
+      "name": "EMS Ltd.",
+      "isin": "INE0OV601013",
+      "industry": "Waste Management",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "EPACK",
+      "name": "EPACK Durables Ltd.",
+      "isin": "INE0G5901015",
+      "industry": "Consumer Electronics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "EPL",
+      "name": "EPL Ltd.",
+      "isin": "INE255A01020",
+      "industry": "Containers & Packaging",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "EPACKPEB",
+      "name": "EPack Prefab Technologies Ltd.",
+      "isin": "INE0MLS01022",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "ESAFSFB",
+      "name": "ESAF Small Finance Bank Ltd.",
+      "isin": "INE818W01011",
+      "industry": "Microfinance Institutions",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "EDELWEISS",
+      "name": "Edelweiss Financial Services Ltd.",
+      "isin": "INE532F01054",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "EICHERMOT",
+      "name": "Eicher Motors Ltd.",
+      "isin": "INE066A01021",
+      "industry": "2/3 Wheelers",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "EIMCOELECO",
+      "name": "Eimco Elecon (India) Ltd.",
+      "isin": "INE158B01016",
+      "industry": "Industrial Machinery",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ELECON",
+      "name": "Elecon Engineering Company Ltd.",
+      "isin": "INE205B01031",
+      "industry": "Industrial Machinery",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "EMIL",
+      "name": "Electronics Mart India Ltd.",
+      "isin": "INE02YR01019",
+      "industry": "Specialty Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "ELECTCAST",
+      "name": "Electrosteel Castings Ltd.",
+      "isin": "INE086A01029",
+      "industry": "Iron & Steel/Interm.Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "ELGIEQUIP",
+      "name": "Elgi Equipments Ltd.",
+      "isin": "INE285A01027",
+      "industry": "Compressors & Pumps",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ELIN",
+      "name": "Elin Electronics Ltd.",
+      "isin": "INE050401020",
+      "industry": "Household Appliances",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "ELLEN",
+      "name": "Ellenbarrie Industrial Gases Ltd.",
+      "isin": "INE236E01022",
+      "industry": "Industrial Gases",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "EMAMILTD",
+      "name": "Emami Ltd.",
+      "isin": "INE548C01032",
+      "industry": "Personal Products",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "EMBDL",
+      "name": "Embassy Developments Ltd.",
+      "isin": "INE069I01010",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "EMBASSY",
+      "name": "Embassy Office Parks REIT",
+      "isin": "INE041025011",
+      "industry": "REITs",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "EMCURE",
+      "name": "Emcure Pharmaceuticals Ltd.",
+      "isin": "INE168P01015",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "EMKAY",
+      "name": "Emkay Global Financial Services Ltd.",
+      "isin": "INE296H01011",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "EMMVEE",
+      "name": "Emmvee Photovoltaic Power Ltd.",
+      "isin": "INE1C6T01020",
+      "industry": "Other Electrical Equipment/Products",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "ENDURANCE",
+      "name": "Endurance Technologies Ltd.",
+      "isin": "INE913H01037",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "ENGINERSIN",
+      "name": "Engineers India Ltd.",
+      "isin": "INE510A01028",
+      "industry": "Consulting Services",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "ENTERO",
+      "name": "Entero Healthcare Solutions Ltd.",
+      "isin": "INE010601016",
+      "industry": "Healthcare Services",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "EIEL",
+      "name": "Enviro Infra Engineers Ltd.",
+      "isin": "INE0LLY01014",
+      "industry": "Utilities:Non-Electrical",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "EPIGRAL",
+      "name": "Epigral Ltd.",
+      "isin": "INE071N01016",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "EQUITASBNK",
+      "name": "Equitas Small Finance Bank Ltd.",
+      "isin": "INE063P01018",
+      "industry": "Microfinance Institutions",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "ERIS",
+      "name": "Eris Lifesciences Ltd.",
+      "isin": "INE406M01024",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ESABINDIA",
+      "name": "Esab India Ltd.",
+      "isin": "INE284A01012",
+      "industry": "Other Industrial Goods",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "ESCORTS",
+      "name": "Escorts Kubota Ltd.",
+      "isin": "INE042A01014",
+      "industry": "Commercial Vehicles",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "ETERNAL",
+      "name": "Eternal Ltd.",
+      "isin": "INE758T01015",
+      "industry": "Internet & Catalogue Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "ETHOSLTD",
+      "name": "Ethos Ltd.",
+      "isin": "INE04TZ01018",
+      "industry": "Specialty Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "EUREKAFORB",
+      "name": "Eureka Forbes Ltd.",
+      "isin": "INE0KCE01017",
+      "industry": "Consumer Electronics",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "EUROPRATIK",
+      "name": "Euro Pratik Sales Ltd.",
+      "isin": "INE198501012",
+      "industry": "Furniture-Furnishing",
+      "sector": "Diversified Consumer Services"
+    },
+    {
+      "symbol": "EVEREADY",
+      "name": "Eveready Industries India Ltd.",
+      "isin": "INE128A01029",
+      "industry": "Household Products",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "EKC",
+      "name": "Everest Kanto Cylinder Ltd.",
+      "isin": "INE184H01027",
+      "industry": "Other Industrial Products",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "PVP",
+      "name": "Evervie Health Ltd.",
+      "isin": "INE362A01016",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "EXCELSOFT",
+      "name": "Excelsoft Technologies Ltd.",
+      "isin": "INE606N01019",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "EXICOM",
+      "name": "Exicom Tele-Systems Ltd.",
+      "isin": "INE777F01014",
+      "industry": "Power - Electric Utilities",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "EXIDEIND",
+      "name": "Exide Industries Ltd.",
+      "isin": "INE302A01020",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "EXPLEOSOL",
+      "name": "Expleo Solutions Ltd.",
+      "isin": "INE201K01015",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "FDC",
+      "name": "FDC Ltd.",
+      "isin": "INE258B01022",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "FIEMIND",
+      "name": "FIEM Industries Ltd.",
+      "isin": "INE737H01014",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "NYKAA",
+      "name": "FSN E-Commerce Ventures Ltd.",
+      "isin": "INE388Y01029",
+      "industry": "Internet & Catalogue Retail",
+      "sector": "Retailing"
+    },
+    {
+      "symbol": "FABTECH",
+      "name": "Fabtech Technologies Ltd.",
+      "isin": "INE0HF201011",
+      "industry": "Misc. Commercial Services",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "FAZE3Q",
+      "name": "Faze Three Ltd.",
+      "isin": "INE963C01033",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "FEDFINA",
+      "name": "Fedbank Financial Services Ltd.",
+      "isin": "INE007N01010",
+      "industry": "Finance (including NBFCs)",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "name": "Federal Bank Ltd.",
+      "isin": "INE171A01029",
+      "industry": "Banks",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "FMGOETZE",
+      "name": "Federal-Mogul Goetze (India) Ltd.",
+      "isin": "INE529A01010",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "FILATEX",
+      "name": "Filatex India Ltd.",
+      "isin": "INE816B01035",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "FINEORG",
+      "name": "Fine Organic Industries Ltd.",
+      "isin": "INE686Y01026",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "FCL",
+      "name": "Fineotex Chemical Ltd.",
+      "isin": "INE045J01034",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "FINOPB",
+      "name": "Fino Payments Bank Ltd.",
+      "isin": "INE02NC01014",
+      "industry": "Microfinance Institutions",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "FINCABLES",
+      "name": "Finolex Cables Ltd.",
+      "isin": "INE235A01022",
+      "industry": "Wires & Cables",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "FINPIPE",
+      "name": "Finolex Industries Ltd.",
+      "isin": "INE183A01024",
+      "industry": "Plastic Products",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "FSL",
+      "name": "Firstsource Solutions Ltd.",
+      "isin": "INE684F01012",
+      "industry": "BPO/KPO",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "FISCHER",
+      "name": "Fischer Medical Ventures Ltd.",
+      "isin": "INE771F01041",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "FIVESTAR",
+      "name": "Five-Star Business Finance Ltd.",
+      "isin": "INE128S01021",
+      "industry": "Finance (including NBFCs)",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "FLAIR",
+      "name": "Flair Writing Industries Ltd",
+      "isin": "INE00Y201027",
+      "industry": "Commodity Printing/Stationery",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "FORCEMOT",
+      "name": "Force Motors Ltd.",
+      "isin": "INE451A01017",
+      "industry": "Cars & Utility Vehicles",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "FORTIS",
+      "name": "Fortis Healthcare Ltd.",
+      "isin": "INE061F01013",
+      "industry": "Healthcare Facilities",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "FOSECOIND",
+      "name": "Foseco India Ltd.",
+      "isin": "INE519A01011",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "FRACTAL",
+      "name": "Fractal Analytics Ltd.",
+      "isin": "INE212S01015",
+      "industry": "Internet Software & Services",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "UTLSOLAR",
+      "name": "Fujiyama Power Systems Ltd.",
+      "isin": "INE12UR01024",
+      "industry": "Other Electrical Equipment/Products",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "FUSION",
+      "name": "Fusion Finance Ltd.",
+      "isin": "INE139R01012",
+      "industry": "Microfinance Institutions",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "GMBREW",
+      "name": "G M Breweries Ltd.",
+      "isin": "INE075D01018",
+      "industry": "Breweries & Distilleries",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "GRINFRA",
+      "name": "G R Infraprojects Ltd.",
+      "isin": "INE201P01022",
+      "industry": "Roads & Highways",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "GAIL",
+      "name": "GAIL (India) Ltd.",
+      "isin": "INE129A01019",
+      "industry": "Utilities:Non-Electrical",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "GVPIL",
+      "name": "GE Power India Ltd.",
+      "isin": "INE878A01011",
+      "industry": "Heavy Electrical Equipment",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "GVT&D",
+      "name": "GE Vernova T&D India Ltd.",
+      "isin": "INE200A01026",
+      "industry": "Industrial Machinery",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "GHCL",
+      "name": "GHCL Ltd.",
+      "isin": "INE539A01019",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "name": "GHCL Textiles Ltd.",
+      "isin": "INE0PA801013",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "GICHSGFIN",
+      "name": "GIC Housing Finance Ltd.",
+      "isin": "INE289B01019",
+      "industry": "Housing Finance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "GKENERGY",
+      "name": "GK Energy Ltd.",
+      "isin": "INE1AG301022",
+      "industry": "Compressors & Pumps",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "GMMPFAUDLR",
+      "name": "GMM Pfaudler Ltd.",
+      "isin": "INE541A01023",
+      "industry": "Industrial Machinery",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "GMRAIRPORT",
+      "name": "GMR Airports Ltd.",
+      "isin": "INE776C01039",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "GMRP&UI",
+      "name": "GMR Power and Urban Infra Ltd.",
+      "isin": "INE0CU601026",
+      "industry": "Power - Electric Utilities",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "GNA",
+      "name": "GNA Axles Ltd.",
+      "isin": "INE934S01014",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "EBGNG",
+      "name": "GNG Electronics Ltd.",
+      "isin": "INE18JU01028",
+      "industry": "Computer Hardware",
+      "sector": "Hardware Technology & Equipment"
+    },
+    {
+      "symbol": "GPTHEALTH",
+      "name": "GPT Healthcare Ltd.",
+      "isin": "INE486R01017",
+      "industry": "Healthcare Facilities",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "GPTINFRA",
+      "name": "GPT Infraprojects Ltd.",
+      "isin": "INE390G01014",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "GRMOVER",
+      "name": "GRM Overseas Ltd.",
+      "isin": "INE192H01020",
+      "industry": "Other Agricultural Products",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "GABRIEL",
+      "name": "Gabriel India Ltd.",
+      "isin": "INE524A01029",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "GALAPREC",
+      "name": "Gala Precision Engineering Ltd.",
+      "isin": "INE0RE001014",
+      "industry": "Other Industrial Goods",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "GALAXYSURF",
+      "name": "Galaxy Surfactants Ltd.",
+      "isin": "INE600K01018",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "GALLANTT",
+      "name": "Gallantt Ispat Ltd.",
+      "isin": "INE297H01019",
+      "industry": "Iron & Steel/Interm.Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "GANDHAR",
+      "name": "Gandhar Oil Refinery (India) Ltd.",
+      "isin": "INE717W01049",
+      "industry": "Refineries/Petro-Products",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "GANESHCP",
+      "name": "Ganesh Consumer Products Ltd.",
+      "isin": "INE652V01016",
+      "industry": "Packaged Foods",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "GANESHHOU",
+      "name": "Ganesh Housing Ltd.",
+      "isin": "INE460C01014",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "GANECOS",
+      "name": "Ganesha Ecosphere Ltd.",
+      "isin": "INE845D01014",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "GRSE",
+      "name": "Garden Reach Shipbuilders & Engineers Ltd.",
+      "isin": "INE382Z01011",
+      "industry": "Aerospace & Defence",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "GARUDA",
+      "name": "Garuda Construction and Engineering Ltd.",
+      "isin": "INE0JVO01026",
+      "industry": "Construction & Engineering",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "GRWRHITECH",
+      "name": "Garware Hi-Tech Films Ltd.",
+      "isin": "INE291A01017",
+      "industry": "Containers & Packaging",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "GARFIBRES",
+      "name": "Garware Technical Fibres Ltd.",
+      "isin": "INE276A01018",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "GATEWAY",
+      "name": "Gateway Distriparks Ltd.",
+      "isin": "INE079J01017",
+      "industry": "Warehousing & Logistics",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "GICRE",
+      "name": "General Insurance Corporation of India",
+      "isin": "INE481Y01014",
+      "industry": "General Insurance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "GENESYS",
+      "name": "Genesys International Corporation Ltd.",
+      "isin": "INE727B01026",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "GENUSPOWER",
+      "name": "Genus Power Infrastructures Ltd.",
+      "isin": "INE955D01029",
+      "industry": "Other Electrical Equipment/Products",
+      "sector": "Consumer Durables"
+    },
+    {
+      "symbol": "GEOJITFSL",
+      "name": "Geojit Financial Services Ltd.",
+      "isin": "INE007B01023",
+      "industry": "Capital Markets",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "GILLETTE",
+      "name": "Gillette India Ltd.",
+      "isin": "INE322A01010",
+      "industry": "Personal Products",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "GLAND",
+      "name": "Gland Pharma Ltd.",
+      "isin": "INE068V01023",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "GLAXO",
+      "name": "GlaxoSmithKline Pharmaceuticals Ltd.",
+      "isin": "INE159A01016",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "GLENMARK",
+      "name": "Glenmark Pharmaceuticals Ltd.",
+      "isin": "INE935A01035",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "MEDANTA",
+      "name": "Global Health Ltd.",
+      "isin": "INE474Q01031",
+      "industry": "Healthcare Facilities",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "GLOBUSSPR",
+      "name": "Globus Spirits Ltd.",
+      "isin": "INE615I01010",
+      "industry": "Breweries & Distilleries",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "GODIGIT",
+      "name": "Go Digit General Insurance Ltd.",
+      "isin": "INE03JT01014",
+      "industry": "General Insurance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "GOCOLORS",
+      "name": "Go Fashion (India) Ltd.",
+      "isin": "INE0BJS01011",
+      "industry": "Other Apparels & Accessories",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "GODAVARIB",
+      "name": "Godavari Biorefineries Ltd.",
+      "isin": "INE497S01012",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "GPIL",
+      "name": "Godawari Power & Ispat Ltd.",
+      "isin": "INE177H01039",
+      "industry": "Iron & Steel/Interm.Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "GODFRYPHLP",
+      "name": "Godfrey Phillips India Ltd.",
+      "isin": "INE260B01028",
+      "industry": "Cigarettes-Tobacco Products",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "GODREJAGRO",
+      "name": "Godrej Agrovet Ltd.",
+      "isin": "INE850D01014",
+      "industry": "Other Agricultural Products",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "GODREJCP",
+      "name": "Godrej Consumer Products Ltd.",
+      "isin": "INE102D01028",
+      "industry": "Personal Products",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "GODREJIND",
+      "name": "Godrej Industries Ltd.",
+      "isin": "INE233A01035",
+      "industry": "Diversified",
+      "sector": "Diversified"
+    },
+    {
+      "symbol": "GODREJPROP",
+      "name": "Godrej Properties Ltd.",
+      "isin": "INE484J01027",
+      "industry": "Realty",
+      "sector": "Realty"
+    },
+    {
+      "symbol": "GOKEX",
+      "name": "Gokaldas Exports Ltd.",
+      "isin": "INE887G01027",
+      "industry": "Textiles",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "GOKULAGRO",
+      "name": "Gokul Agro Resources Ltd.",
+      "isin": "INE314T01033",
+      "industry": "Edible Oils",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "GOLDIAM",
+      "name": "Goldiam International Ltd.",
+      "isin": "INE025B01025",
+      "industry": "Gems & Jewellery",
+      "sector": "Textiles Apparels & Accessories"
+    },
+    {
+      "symbol": "GOODLUCK",
+      "name": "Goodluck India Ltd.",
+      "isin": "INE127I01024",
+      "industry": "Iron & Steel Products",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "GOPAL",
+      "name": "Gopal Snacks Ltd.",
+      "isin": "INE0L9R01028",
+      "industry": "Packaged Foods",
+      "sector": "FMCG"
+    },
+    {
+      "symbol": "GRANULES",
+      "name": "Granules India Ltd.",
+      "isin": "INE101D01020",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "GRAPHITE",
+      "name": "Graphite India Ltd.",
+      "isin": "INE371A01025",
+      "industry": "Electrodes & Refractories",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "GRASIM",
+      "name": "Grasim Industries Ltd.",
+      "isin": "INE047A01021",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "GRAVITA",
+      "name": "Gravita India Ltd.",
+      "isin": "INE024L01027",
+      "industry": "Other Non-Ferrous Metals",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "GESHIP",
+      "name": "Great Eastern Shipping Company Ltd.",
+      "isin": "INE017A01032",
+      "industry": "Shipping",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "GREAVESCOT",
+      "name": "Greaves Cotton Ltd.",
+      "isin": "INE224A01026",
+      "industry": "Auto Parts & Equipment",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "GREENLAM",
+      "name": "Greenlam Industries Ltd.",
+      "isin": "INE544R01021",
+      "industry": "Furniture-Furnishing",
+      "sector": "Diversified Consumer Services"
+    },
+    {
+      "symbol": "GREENPANEL",
+      "name": "Greenpanel Industries Ltd.",
+      "isin": "INE08ZM01014",
+      "industry": "Forest Products",
+      "sector": "Forest Materials"
+    },
+    {
+      "symbol": "GREENPLY",
+      "name": "Greenply Industries Ltd.",
+      "isin": "INE461C01038",
+      "industry": "Forest Products",
+      "sector": "Forest Materials"
+    },
+    {
+      "symbol": "GCSL",
+      "name": "Gretex Corporate Services Ltd.",
+      "isin": "INE199P01028",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "GRINDWELL",
+      "name": "Grindwell Norton Ltd.",
+      "isin": "INE536A01023",
+      "industry": "Abrasives & Bearings",
+      "sector": "General Industrials"
+    },
+    {
+      "symbol": "GUFICBIO",
+      "name": "Gufic BioSciences Ltd.",
+      "isin": "INE742B01025",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "GUJALKALI",
+      "name": "Gujarat Alkalies & Chemicals Ltd.",
+      "isin": "INE186A01019",
+      "industry": "Commodity Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "GAEL",
+      "name": "Gujarat Ambuja Exports Ltd.",
+      "isin": "INE036B01030",
+      "industry": "Other Agricultural Products",
+      "sector": "Food, Beverages & Tobacco"
+    },
+    {
+      "symbol": "GUJENERGY",
+      "name": "Gujarat Energy Ltd.",
+      "isin": "INE844O01030",
+      "industry": "Utilities:Non-Electrical",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "GIPCL",
+      "name": "Gujarat Industries Power Company Ltd.",
+      "isin": "INE162A01010",
+      "industry": "Power - Electric Utilities",
+      "sector": "Utilities"
+    },
+    {
+      "symbol": "GMDCLTD",
+      "name": "Gujarat Mineral Development Corporation Ltd.",
+      "isin": "INE131A01031",
+      "industry": "Coal & Mining",
+      "sector": "Metals & Mining"
+    },
+    {
+      "symbol": "GNFC",
+      "name": "Gujarat Narmada Valley Fertilizers & Chemicals Ltd.",
+      "isin": "INE113A01013",
+      "industry": "Fertilizers",
+      "sector": "Fertilizers"
+    },
+    {
+      "symbol": "GPPL",
+      "name": "Gujarat Pipavav Port Ltd.",
+      "isin": "INE517F01014",
+      "industry": "Marine Port & Services",
+      "sector": "Transportation"
+    },
+    {
+      "symbol": "GSFC",
+      "name": "Gujarat State Fertilizer & Chemicals Ltd.",
+      "isin": "INE026A01025",
+      "industry": "Fertilizers",
+      "sector": "Fertilizers"
+    },
+    {
+      "symbol": "GUJTHEM",
+      "name": "Gujarat Themis Biosyn Ltd.",
+      "isin": "INE942C01045",
+      "industry": "Pharmaceuticals",
+      "sector": "Pharmaceuticals & Biotechnology"
+    },
+    {
+      "symbol": "ECLERX",
+      "name": "eClerx Services Ltd.",
+      "isin": "INE738I01010",
+      "industry": "BPO/KPO",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "EMUDHRA",
+      "name": "eMudhra Ltd.",
+      "isin": "INE01QM01018",
+      "industry": "Misc. Commercial Services",
+      "sector": "Commercial Services & Supplies"
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "name": "HDFC Life Insurance Company Ltd.",
+      "isin": "INE795G01014",
+      "industry": "Life Insurance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "HINDPETRO",
+      "name": "Hindustan Petroleum Corporation Ltd.",
+      "isin": "INE094A01015",
+      "industry": "Refineries/Petro-Products",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "IOC",
+      "name": "Indian Oil Corporation Ltd.",
+      "isin": "INE242A01010",
+      "industry": "Oil Marketing & Distribution",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "INFY",
+      "name": "Infosys Ltd.",
+      "isin": "INE009A01021",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "KFINTECH",
+      "name": "KFIN Technologies Ltd.",
+      "isin": "INE138Y01010",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "LTM",
+      "name": "LTM Ltd.",
+      "isin": "INE214T01019",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "MRF",
+      "name": "MRF Ltd.",
+      "isin": "INE883A01011",
+      "industry": "Auto Tyres & Rubber Products",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "MPHASIS",
+      "name": "Mphasis Ltd.",
+      "isin": "INE356A01018",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "NUVOCO",
+      "name": "Nuvoco Vistas Corporation Ltd.",
+      "isin": "INE118D01016",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "SRF",
+      "name": "SRF Ltd.",
+      "isin": "INE647A01010",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "SAGILITY",
+      "name": "Sagility Ltd.",
+      "isin": "INE0W2G01015",
+      "industry": "Healthcare Services",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "SHREECEM",
+      "name": "Shree Cements Ltd.",
+      "isin": "INE070A01015",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "TCS",
+      "name": "Tata Consultancy Services Ltd.",
+      "isin": "INE467B01029",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "TATACONSUM",
+      "name": "Tata Consumer Products Ltd.",
+      "isin": "INE192A01025",
+      "industry": "Tea & Coffee",
+      "sector": "Food, Beverages & Tobacco"
+    }
+  ],
+  "rejected": [],
+  "previousClassification": {
+    "path": "data/top-down/classification/current-industries-2026-12-14.json",
+    "sha256": "2571deb97f732d3b0d2aa9933fab4d3b8838e8fef56fbc448831e2d40554a93e"
+  }
+}

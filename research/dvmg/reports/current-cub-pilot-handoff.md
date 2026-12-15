@@ -1,0 +1,11 @@
+# CUB primary history pilot handoff — December 12, 2026
+
+Three issuer annual PDFs (FY2024, FY2025, FY2026) frozen under `data/dvmg/current/nifty500/annual-history-staging/`. Three P&L and three scope pages visually reviewed;18 monetary cells reconstructed, four unique annual endpoints FY2023–FY2026, exact overlap checks FY2024/FY2025. Reusable `dvmg_primary_lender_history.py` and13 synthetic integrity tests added. The original three-year secondary series is not spliced with primary figures.
+
+Critical source finding: FY2025 annual report PDFp177 (printed169), note15 explicitly describes the April1,2024 investment-accounting change and states FY2024 is not comparable. Full page visually reviewed. Four reconstructed observations do not establish a homogeneous growth series. Current-only cross-boundary withholding is in progress; no historical normalisation or filing clocks are inferred.
+
+Before the overlap appeared,542Python/41JS-TS tests and build passed for the primary-history increment. The subsequently added comparability module's10 tests also passed (23 targeted tests including history). Full acceptance/browser for current0.8 is unfinished. A candidate build failed because two overlapping implementations imported different `apply_comparability` signatures. Another implementation then rewrote/deleted files and changed claim/config pins while this run was active. This run stopped editing scoring/claims/config files and asked whether another Codex chat is using the checkout; answer pending. Do not assume the current0.8 code, claim schema or pins match this run's earlier tests.
+
+Next: resolve concurrent ownership, inspect actual helper/schema/config hashes and frozen configurations, then run candidate build and appropriate full checks. Verify all D/V/M and nonbankG unchanged, published counts/queues preserved, CUB cross-boundary G inputs withheld with raw values retained, latest FY2026/FY2025 YoY preserved, and browser source link/warning. Keep historical evidence.sqlite byte-identical. No backtest/payment/admission occurred in this run.
+
+Last read-only active-pointer check: current-0.8, snapshot `nifty500/snapshot.json`, SHA valid=True. Preview servers25509/88640 were retained.

@@ -1,0 +1,95 @@
+{
+  "scope": "One split event only; price return excludes distributions, taxes and transaction costs",
+  "symbol": "TATASTEEL",
+  "new_shares_per_old_share": "10",
+  "ex_date": "2022-07-28",
+  "record_date": "2022-07-29",
+  "source_circular": {
+    "id": "tatasteel-split-circular",
+    "url": "https://archives.nseindia.com/content/circulars/FAOP53104.pdf",
+    "retrieved_at": "2026-12-10T17:19:25.317546+00:00",
+    "status": "bytes_preserved",
+    "http_status": 200,
+    "final_url": "https://archives.nseindia.com/content/circulars/FAOP53104.pdf",
+    "sha256": "4b54eb52f43eefa364ab70cbe1a4ed1c9569aaa24f59913a993848d5c7012183",
+    "bytes": 221575,
+    "local_path": "data/dvmg/raw/4b54eb52f43eefa364ab70cbe1a4ed1c9569aaa24f59913a993848d5c7012183.pdf"
+  },
+  "source_bhavcopies": [
+    {
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm27JUL2022bhav.csv.zip",
+      "retrieved_at": "2026-12-10T17:19:55.445450+00:00",
+      "status": "bytes_preserved",
+      "http_status": 200,
+      "final_url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm27JUL2022bhav.csv.zip",
+      "sha256": "728a2f0076c6332524ddaf25ebb966db505742b9f742d58e83d9748ff69ff52f",
+      "bytes": 82762,
+      "local_path": "data/dvmg/raw/728a2f0076c6332524ddaf25ebb966db505742b9f742d58e83d9748ff69ff52f.zip",
+      "selected_row": {
+        "SYMBOL": "TATASTEEL",
+        "SERIES": "EQ",
+        "OPEN": "951",
+        "HIGH": "961.55",
+        "LOW": "943.6",
+        "CLOSE": "959.4",
+        "LAST": "960.4",
+        "PREVCLOSE": "949.5",
+        "TOTTRDQTY": "5255902",
+        "TOTTRDVAL": "5011119637.7",
+        "TIMESTAMP": "27-JUL-2022",
+        "TOTALTRADES": "144783",
+        "ISIN": "INE081A01012",
+        "": ""
+      }
+    },
+    {
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm28JUL2022bhav.csv.zip",
+      "retrieved_at": "2026-12-10T17:19:57.624023+00:00",
+      "status": "bytes_preserved",
+      "http_status": 200,
+      "final_url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm28JUL2022bhav.csv.zip",
+      "sha256": "6efdacccfe775d2b21201eeb0e4531c0355de4d81b7eccdc170415bfd0dc36fe",
+      "bytes": 83253,
+      "local_path": "data/dvmg/raw/6efdacccfe775d2b21201eeb0e4531c0355de4d81b7eccdc170415bfd0dc36fe.zip",
+      "selected_row": {
+        "SYMBOL": "TATASTEEL",
+        "SERIES": "EQ",
+        "OPEN": "98.1",
+        "HIGH": "102",
+        "LOW": "97.15",
+        "CLOSE": "100.35",
+        "LAST": "100.2",
+        "PREVCLOSE": "959.4",
+        "TOTTRDQTY": "137156107",
+        "TOTTRDVAL": "13644336927.1",
+        "TIMESTAMP": "28-JUL-2022",
+        "TOTALTRADES": "628262",
+        "ISIN": "INE081A01012",
+        "": ""
+      }
+    }
+  ],
+  "cached_prices": {
+    "nifty500_stocks_daily.csv.gz": {
+      "sha256": "459de30dc08fe6dbfa229218a0278e03c69044ecb5e2e815c3d7dfdd7d49428f",
+      "observations": {
+        "2022-07-27": "87.1989974975586",
+        "2022-07-28": "91.20719909667969"
+      }
+    },
+    "nifty500_stocks_unadj_daily.csv.gz": {
+      "sha256": "f614b50f0d5e2b8f4498436fb9a186682e7ef30e8e72d038e626fe161397739c",
+      "observations": {
+        "2022-07-27": "95.94000244140625",
+        "2022-07-28": "100.3499984741211"
+      }
+    }
+  },
+  "as_traded_split_price_return": "0.045966228893058161350844278",
+  "split_adjusted_cache_price_return": "0.045966186371614710273869332",
+  "cache_mislabel_detected": true,
+  "interpretation": "The cache named unadj is already split-adjusted for this event; do not apply the split twice",
+  "identity_limit": "Both bhavcopies report INE081A01012; retain source identifiers, do not impose a current ISIN retrospectively",
+  "historical_financial_eps_share_basis_validated": false,
+  "complete_corporate_action_history": false
+}

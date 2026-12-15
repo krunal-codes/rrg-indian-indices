@@ -1,0 +1,46 @@
+{
+  "retrieved_at": "2026-12-10T17:28:42.585492+00:00",
+  "artifacts": [
+    {
+      "id": "bajaj-annual",
+      "symbol": "BAJFINANCE",
+      "document_kind": "annual-consolidated-statements",
+      "period_end": "2026-03-31",
+      "url": "https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf",
+      "provenance_limit": "issuer-hosted annual statements",
+      "retrieved_at": "2026-12-10T17:28:42.585767+00:00",
+      "http_status": 200,
+      "final_url": "https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf",
+      "status": "original_pdf_preserved",
+      "sha256": "2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777",
+      "bytes": 1339554,
+      "local_path": "data/dvmg/raw/2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777.pdf"
+    },
+    {
+      "id": "tatasteel-annual-results-mirror",
+      "symbol": "TATASTEEL",
+      "document_kind": "annual-results",
+      "period_end": "2026-03-31",
+      "url": "https://cdn.financialreports.eu/financialreports/media/filings/10565/2026/RNS/10565_rns_2026-05-15_4249af99-147f-4e76-b627-c413f4769958.pdf",
+      "provenance_limit": "mirror of signed issuer filing; canonical primary bytes not compared",
+      "retrieved_at": "2026-12-10T17:28:44.828177+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.financialreports.eu/financialreports/media/filings/10565/2026/RNS/10565_rns_2026-05-15_4249af99-147f-4e76-b627-c413f4769958.pdf",
+      "status": "original_pdf_preserved",
+      "sha256": "e54bd1b020873c1b41ec306c459f500bcab7ad2f5be0c5797996194db4020dba",
+      "bytes": 9170666,
+      "local_path": "data/dvmg/raw/e54bd1b020873c1b41ec306c459f500bcab7ad2f5be0c5797996194db4020dba.pdf"
+    },
+    {
+      "id": "yesbank-clarification",
+      "symbol": "YESBANK",
+      "document_kind": "auditor-wording-correction",
+      "period_end": "2026-09-30",
+      "url": "https://nsearchives.nseindia.com/corporate/YESBANK_20102026091917_YBL_SE_Intimation_Outcome_FR_Signed.pdf",
+      "provenance_limit": "exchange-hosted clarification; numbers unchanged per issuer",
+      "retrieved_at": "2026-12-10T17:28:51.875040+00:00",
+      "status": "unavailable",
+      "error": "TimeoutError: The read operation timed out"
+    }
+  ]
+}

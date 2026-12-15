@@ -1,0 +1,24 @@
+{
+  "verifiedOn": "2026-12-14",
+  "pythonTests": 665,
+  "frontendTests": 65,
+  "productionBuild": "passed",
+  "npmPublishedVulnerabilities": 0,
+  "desktopModules": 9,
+  "phoneModules": 9,
+  "phoneWidth": 390,
+  "consoleErrorsInFinalPaths": 0,
+  "pageOverflowInFinalPaths": false,
+  "savedStockRoundtripRestoredOriginal5": true,
+  "savedStockCsvRows": 5,
+  "dvmgFilteredCsvRows": 1,
+  "sharedConfirmedRrgChecks": 273,
+  "commercialLaunchReady": false,
+  "blockers": [
+    "accounts and tenant isolation",
+    "subscription billing and entitlements",
+    "commercial data permissions",
+    "managed hosting, backup, monitoring and capacity verification",
+    "remaining explicit source data gaps"
+  ]
+}

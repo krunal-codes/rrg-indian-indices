@@ -1,0 +1,16 @@
+{
+  "scope": "User-authorized signed-in browser check; no cookies, account identifiers or credentials retained",
+  "observed_date_india": "2026-12-10",
+  "browser_login_verified": true,
+  "connector_document_search_status": "Unavailable: rate limiting channel or user not subscribed, code 1009; no retries",
+  "source_url": "https://trendlyne.com/equity/630/INFY/infosys-ltd/",
+  "symbol": "INFY",
+  "displayed_financial_basis": "standalone",
+  "quarter": "2026-09-30",
+  "visible_total_revenue_inr_crore": "42421",
+  "visible_net_profit_inr_crore": "7893",
+  "results_link": "https://trendlyne.com/get-document/post/pdf/5907789/",
+  "observed_link_destination": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/26c12463-d44e-4050-bd47-b53cc294b4e0.pdf",
+  "external_pdf_viewer_status": "Blank; document content not verified in that viewer",
+  "use": "Discovery and current display observation only; not a historical financial source or consolidated result"
+}

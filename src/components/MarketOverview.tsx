@@ -16,8 +16,8 @@ export const MarketOverview: React.FC<{ onOpenIndiaRrg?: () => void }> = ({ onOp
     setChartWindow((previous) => previous?.startDate === window?.startDate && previous?.endDate === window?.endDate ? previous : window);
   }, []);
   const [analysisDate, setAnalysisDate] = useState<string | null>(null);
-  const latestDate = intel.nifty500Phase?.latestDate ?? regime.weekly.timeline.filter((p) => !p.isPartial).at(-1)!.isoDate;
-  const firstDate = regime.monthly.timeline[0].isoDate;
+  const latestDate = intel.nifty500Phase?.latestDate ?? regime.weekly.timeline.filter((p) => !p.isPartial).at(-1)?.isoDate ?? '';
+  const firstDate = regime.monthly.timeline[0]?.isoDate ?? '';
   const dates = useMemo(() => Array.from(new Set([
     ...regime.monthly.timeline.map((p) => p.isoDate),
     ...regime.weekly.timeline.map((p) => p.isoDate),
@@ -34,6 +34,8 @@ export const MarketOverview: React.FC<{ onOpenIndiaRrg?: () => void }> = ({ onOp
     const date = event.currentTarget.value;
     if (date >= firstDate && date <= latestDate) setSharedDate(date);
   };
+
+  if(!firstDate||!latestDate||!dates.length)return <section className="terminal-page" role="status"><h1>Market Overview</h1><p>Market overview history is unavailable. Use Refresh Market Data to fetch available observations. Missing data is not estimated.</p></section>;
 
   return (
     <div className="market-overview terminal-page">

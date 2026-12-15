@@ -1,0 +1,404 @@
+{
+  "scope": "Small-sample financial evidence checks only; no scoring/backtest certification",
+  "original_fact_count": 37,
+  "additional_fact_count": 72,
+  "total_fact_count": 109,
+  "issuer_fact_counts": {
+    "APARINDS": 11,
+    "BAJFINANCE": 16,
+    "DHFL": 18,
+    "HDFCBANK": 2,
+    "KEI": 11,
+    "POLYCAB": 8,
+    "SUZLON": 5,
+    "TATASTEEL": 12,
+    "TCS": 16,
+    "YESBANK": 10
+  },
+  "issuers_with_curated_financial_facts": 10,
+  "original_vintage_pit_ready_facts": 0,
+  "identity_residuals_inr_crore": {
+    "TCS-annual-PAT-attribution": "0",
+    "BAJFINANCE-annual-PAT-attribution": "0.00",
+    "YESBANK-quarter-PAT-attribution": "0.00",
+    "YESBANK-half_year-PAT-attribution": "0.00",
+    "TATASTEEL-annual-PAT-attribution": "0.00",
+    "TATASTEEL-quarter-PAT-attribution": "0.00",
+    "TCS-balance-sheet": "0",
+    "BAJFINANCE-balance-sheet": "0.00",
+    "TATASTEEL-balance-sheet": "0.00",
+    "TCS-tax-identity": "0",
+    "BAJFINANCE-tax-identity": "0.00",
+    "TCS-exceptional-items": "0",
+    "BAJFINANCE-exceptional-items": "0.00",
+    "DHFL:FY2020:balance_sheet": "0.00",
+    "DHFL:FY2020:total_income": "0.00",
+    "DHFL:FY2020:pretax": "0.00",
+    "DHFL:FY2020:tax_credit": "0.00",
+    "DHFL:FY2020:associates": "0.00",
+    "DHFL:FY2020:comprehensive_income": "0.00",
+    "DHFL:FY2020:operating_cash_flow": "0.00"
+  },
+  "new_fact_observations": [
+    {
+      "fact_id": "TCS:annual:2026-03-31:revenue_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:total_income",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:profit_after_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:profit_attributable_to_parent",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:profit_attributable_to_non_controlling_interests",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:restructuring_expense",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:labour_code_expense",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:legal_claim_expense",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:profit_before_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:tax_expense",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:profit_before_exceptional_items_and_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:instant:2026-03-31:total_assets",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:instant:2026-03-31:total_equity",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:instant:2026-03-31:non_current_liabilities",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:instant:2026-03-31:current_liabilities",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TCS:annual:2026-03-31:cash_flow_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:revenue_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:total_income",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:interest_income",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_after_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_before_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:tax_expense",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:exceptional_items_signed",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:other_income",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_before_exceptional_items_and_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_attributable_to_parent",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:profit_attributable_to_non_controlling_interests",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:instant:2026-03-31:total_assets",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:instant:2026-03-31:financial_liabilities",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:instant:2026-03-31:total_equity",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:instant:2026-03-31:non_financial_liabilities",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "BAJFINANCE:annual:2026-03-31:cash_flow_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:quarter:2026-09-30:interest_earned",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:quarter:2026-09-30:total_income",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:quarter:2026-09-30:profit_after_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:quarter:2026-09-30:profit_attributable_to_parent",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:quarter:2026-09-30:profit_attributable_to_non_controlling_interests",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:half_year:2026-09-30:interest_earned",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:half_year:2026-09-30:total_income",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:half_year:2026-09-30:profit_after_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:half_year:2026-09-30:profit_attributable_to_parent",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "YESBANK:half_year:2026-09-30:profit_attributable_to_non_controlling_interests",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:annual:2026-03-31:revenue_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:annual:2026-03-31:profit_after_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:annual:2026-03-31:profit_attributable_to_parent",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:annual:2026-03-31:profit_attributable_to_non_controlling_interests",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:instant:2026-03-31:total_assets",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:instant:2026-03-31:total_equity",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:instant:2026-03-31:total_liabilities",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:annual:2026-03-31:cash_flow_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:quarter:2026-03-31:revenue_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:quarter:2026-03-31:profit_after_tax",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:quarter:2026-03-31:profit_attributable_to_parent",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "TATASTEEL:quarter:2026-03-31:profit_attributable_to_non_controlling_interests",
+      "safe_observed_available_at": "2026-12-10T17:33:44.440907+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:instant:2020-03-31:total_assets",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:instant:2020-03-31:total_liabilities",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:instant:2020-03-31:total_equity",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:interest_income",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:revenue_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:other_income",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:total_income",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:total_expenses",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:profit_before_tax",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:tax_expense",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:profit_after_tax_before_associates",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:share_of_profit_of_associates_and_joint_ventures",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:profit_after_tax",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:other_comprehensive_income",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:total_comprehensive_income",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:cash_flow_from_operations",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:cash_flow_from_operations_before_loan_movements",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    },
+    {
+      "fact_id": "DHFL:annual:2020-03-31:net_housing_and_other_property_loan_movements",
+      "safe_observed_available_at": "2026-12-10T17:55:51.677169+00:00",
+      "historical_publication_certified": false
+    }
+  ]
+}

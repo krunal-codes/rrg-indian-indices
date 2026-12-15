@@ -1,0 +1,3383 @@
+{
+  "generated_at": "2026-12-11T04:32:58.278651Z",
+  "scope": "Two adjacent vendor-claimed dates only; 105-identity feasibility cohort, not a historical scoring universe",
+  "capture_manifest": {
+    "captured_no_later_than": "2026-12-11T04:32:27.715164+00:00",
+    "clock_basis": "Conservative local manifest creation after both tool responses; not historical first publication",
+    "tool": "DalalOS list_index_constituents",
+    "arguments_shared": {
+      "index": "NIFTY 100",
+      "limit": 500,
+      "fields": [
+        "isin",
+        "nse_symbol"
+      ]
+    },
+    "provider_calls": 2,
+    "provider_payments_inr": 0,
+    "measured_credit_consumption": null,
+    "artifacts": [
+      {
+        "local_path": "research/dvmg/reports/phase-3/nifty100/pre-20260929-response.json",
+        "sha256": "6e5e71083348f5933c96938ba94baa8902b6f985936e6e1d7b48cdf72565ccfb",
+        "bytes": 6436,
+        "claimed_date": "2026-09-29"
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/nifty100/post-20260930-response.json",
+        "sha256": "07f281e1ff16546e9377b6970c4de8e4e805b5ae46c964e8ad9580d6eea6be57",
+        "bytes": 6429,
+        "claimed_date": "2026-09-30"
+      }
+    ]
+  },
+  "notice": {
+    "id": "nifty-rebalance-20260810",
+    "url": "https://niftyindices.com/Press_Release/ind_prs10082026.pdf",
+    "retrieved_at": "2026-12-11T02:45:43.666055+00:00",
+    "retrieval_method": "document export from exact official URL in browser; prior urllib timeout retained",
+    "status": "original_pdf_preserved",
+    "sha256": "56a3d162e4aabd8767686010afb01eb8dd21dc089d5cf8995a8a34091eef9bff",
+    "bytes": 983307,
+    "local_path": "data/dvmg/raw/56a3d162e4aabd8767686010afb01eb8dd21dc089d5cf8995a8a34091eef9bff.pdf"
+  },
+  "transition": {
+    "before_count": 100,
+    "after_count": 100,
+    "added": [
+      {
+        "isin": "INE07Y701011",
+        "nse_symbol": "POWERINDIA"
+      },
+      {
+        "isin": "INE118H01025",
+        "nse_symbol": "BSE"
+      },
+      {
+        "isin": "INE1CDF01017",
+        "nse_symbol": "VAML"
+      },
+      {
+        "isin": "INE455K01017",
+        "nse_symbol": "POLYCAB"
+      },
+      {
+        "isin": "INE669E01016",
+        "nse_symbol": "IDEA"
+      }
+    ],
+    "removed": [
+      {
+        "isin": "INE020B01018",
+        "nse_symbol": "RECLTD"
+      },
+      {
+        "isin": "INE053A01029",
+        "nse_symbol": "INDHOTEL"
+      },
+      {
+        "isin": "INE070A01015",
+        "nse_symbol": "SHREECEM"
+      },
+      {
+        "isin": "INE670K01029",
+        "nse_symbol": "LODHA"
+      },
+      {
+        "isin": "INE854D01024",
+        "nse_symbol": "UNITDSPR"
+      }
+    ],
+    "expected_additions_not_observed": [],
+    "unexpected_additions": [],
+    "expected_removals_not_observed": [],
+    "unexpected_removals": [],
+    "symbol_changes_same_isin": [],
+    "membership_transition_matches": true
+  },
+  "nifty500_subset_check": {
+    "pre": {
+      "missing_from_nifty500": []
+    },
+    "post": {
+      "missing_from_nifty500": []
+    }
+  },
+  "database_logical_sha256": "a0f0418553ec178759d99593a9e6523ac9ab9495565dc157325452a63334d062",
+  "database_unchanged": true,
+  "input_hashes": {
+    "data/nifty500_constituents.csv": "1cb6c0606c1e94e19b074369e5f702e1ea4cd6b9af864e94ba25b4d9af4a391b",
+    "rrg-indian-indices/data/processed/nse_expanded_adj_daily.csv.gz": "9ba3d4b2835e7bd89013e03ae8ecc4e1cddf53c073b3a5f06c4ade3b801930fb"
+  },
+  "summary": {
+    "union_identities": 105,
+    "members_before": 100,
+    "members_after": 100,
+    "current_isin_matches": 105,
+    "current_symbol_agreements": 105,
+    "issuers_with_symbol_matched_financial_candidates": 5,
+    "symbol_matched_financial_candidates": 54,
+    "identities_with_any_symbol_price_candidates": 104,
+    "certified_historical_identities": 0,
+    "certified_original_vintage_facts": 0
+  },
+  "limitations": [
+    "Vendor history_start is a coverage claim, not an independently tested history.",
+    "Official notice verifies changes only; full independent primary snapshots are unavailable.",
+    "Symbol-matched financial/price candidates are not certified historical ISIN joins.",
+    "Price bounds/counts do not certify sessions, liquidity, tradability, or corporate-action accuracy.",
+    "Cohort is not representative of delisted failures; retain separate DHFL terminal stress tests."
+  ],
+  "rows": [
+    {
+      "isin": "INE002A01018",
+      "observed_symbols": {
+        "2026-09-29": "RELIANCE",
+        "2026-09-30": "RELIANCE"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "RELIANCE",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "RELIANCE": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE003A01024",
+      "observed_symbols": {
+        "2026-09-29": "SIEMENS",
+        "2026-09-30": "SIEMENS"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "SIEMENS",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "SIEMENS": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2719,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE009A01021",
+      "observed_symbols": {
+        "2026-09-29": "INFY",
+        "2026-09-30": "INFY"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "INFY",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "INFY": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE010B01027",
+      "observed_symbols": {
+        "2026-09-29": "ZYDUSLIFE",
+        "2026-09-30": "ZYDUSLIFE"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ZYDUSLIFE",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ZYDUSLIFE": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE018A01030",
+      "observed_symbols": {
+        "2026-09-29": "LT",
+        "2026-09-30": "LT"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "LT",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "LT": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE019A01038",
+      "observed_symbols": {
+        "2026-09-29": "JSWSTEEL",
+        "2026-09-30": "JSWSTEEL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "JSWSTEEL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "JSWSTEEL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE020B01018",
+      "observed_symbols": {
+        "2026-09-29": "RECLTD"
+      },
+      "member_before": true,
+      "member_after": false,
+      "current_local_symbol": "RECLTD",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "RECLTD": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE021A01026",
+      "observed_symbols": {
+        "2026-09-29": "ASIANPAINT",
+        "2026-09-30": "ASIANPAINT"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ASIANPAINT",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ASIANPAINT": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE027H01010",
+      "observed_symbols": {
+        "2026-09-29": "MAXHEALTH",
+        "2026-09-30": "MAXHEALTH"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "MAXHEALTH",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "MAXHEALTH": {
+          "column_present": true,
+          "first": "2020-08-21",
+          "last": "2026-12-04",
+          "observations": 1556,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE028A01039",
+      "observed_symbols": {
+        "2026-09-29": "BANKBARODA",
+        "2026-09-30": "BANKBARODA"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BANKBARODA",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BANKBARODA": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE029A01011",
+      "observed_symbols": {
+        "2026-09-29": "BPCL",
+        "2026-09-30": "BPCL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BPCL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BPCL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE030A01027",
+      "observed_symbols": {
+        "2026-09-29": "HINDUNILVR",
+        "2026-09-30": "HINDUNILVR"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HINDUNILVR",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HINDUNILVR": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE038A01020",
+      "observed_symbols": {
+        "2026-09-29": "HINDALCO",
+        "2026-09-30": "HINDALCO"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HINDALCO",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HINDALCO": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE040A01034",
+      "observed_symbols": {
+        "2026-09-29": "HDFCBANK",
+        "2026-09-30": "HDFCBANK"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HDFCBANK",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 2,
+      "financial_observation_keys": [
+        "cf894b517d6649f83bcbfe347b2b43b32cde7df795876d74e9871d9b8b8cbf6b",
+        "f7060631d7db5eafb59267489e9f9b7407d2b607cc563d6195a4615ec6fa81bf"
+      ],
+      "financial_period_ends": [
+        "2026-09-30"
+      ],
+      "financial_statement_bases": [
+        "consolidated"
+      ],
+      "financial_accounting_models": [
+        "unknown"
+      ],
+      "financial_quality_flags": [
+        "accounting_model_unavailable",
+        "accounting_regime_unavailable",
+        "period_kind_unavailable",
+        "selected_periods_only",
+        "uncertified_publication"
+      ],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HDFCBANK": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE044A01036",
+      "observed_symbols": {
+        "2026-09-29": "SUNPHARMA",
+        "2026-09-30": "SUNPHARMA"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "SUNPHARMA",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "SUNPHARMA": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE047A01021",
+      "observed_symbols": {
+        "2026-09-29": "GRASIM",
+        "2026-09-30": "GRASIM"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "GRASIM",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "GRASIM": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE053A01029",
+      "observed_symbols": {
+        "2026-09-29": "INDHOTEL"
+      },
+      "member_before": true,
+      "member_after": false,
+      "current_local_symbol": "INDHOTEL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "INDHOTEL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE053F01010",
+      "observed_symbols": {
+        "2026-09-29": "IRFC",
+        "2026-09-30": "IRFC"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "IRFC",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "IRFC": {
+          "column_present": true,
+          "first": "2021-01-29",
+          "last": "2026-12-04",
+          "observations": 1445,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE059A01026",
+      "observed_symbols": {
+        "2026-09-29": "CIPLA",
+        "2026-09-30": "CIPLA"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "CIPLA",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "CIPLA": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE062A01020",
+      "observed_symbols": {
+        "2026-09-29": "SBIN",
+        "2026-09-30": "SBIN"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "SBIN",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "SBIN": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE066A01021",
+      "observed_symbols": {
+        "2026-09-29": "EICHERMOT",
+        "2026-09-30": "EICHERMOT"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "EICHERMOT",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "EICHERMOT": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE066F01020",
+      "observed_symbols": {
+        "2026-09-29": "HAL",
+        "2026-09-30": "HAL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HAL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HAL": {
+          "column_present": true,
+          "first": "2018-04-02",
+          "last": "2026-12-04",
+          "observations": 2144,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE067A01029",
+      "observed_symbols": {
+        "2026-09-29": "CGPOWER",
+        "2026-09-30": "CGPOWER"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "CGPOWER",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "CGPOWER": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE070A01015",
+      "observed_symbols": {
+        "2026-09-29": "SHREECEM"
+      },
+      "member_before": true,
+      "member_after": false,
+      "current_local_symbol": "SHREECEM",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "SHREECEM": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE075A01022",
+      "observed_symbols": {
+        "2026-09-29": "WIPRO",
+        "2026-09-30": "WIPRO"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "WIPRO",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "WIPRO": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE079A01024",
+      "observed_symbols": {
+        "2026-09-29": "AMBUJACEM",
+        "2026-09-30": "AMBUJACEM"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "AMBUJACEM",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "AMBUJACEM": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE07Y701011",
+      "observed_symbols": {
+        "2026-09-30": "POWERINDIA"
+      },
+      "member_before": false,
+      "member_after": true,
+      "current_local_symbol": "POWERINDIA",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "POWERINDIA": {
+          "column_present": true,
+          "first": "2020-03-30",
+          "last": "2026-12-04",
+          "observations": 1654,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE081A01020",
+      "observed_symbols": {
+        "2026-09-29": "TATASTEEL",
+        "2026-09-30": "TATASTEEL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TATASTEEL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 12,
+      "financial_observation_keys": [
+        "fc0839135ddcdb4847e747f105d45e0b10f43da804d42ec05f459afbe945b76d",
+        "8ded8902a11a7a18b715c88426a116c21298f5248fa2e276392aaca3d7a8f17a",
+        "0daaf2ebf28e6bce67c7c48b9e3e3844229b0aef10c1fc2e2eb46eab743b6b63",
+        "649a2b26b56b0f22b571e833c41a47c8e18fc83e65ec3df7c9db71ce8aab4c6d",
+        "2747583f01cf8a44d7b9dcf2f640b8788eb9caff1639ee496cc81a00b4243b9d",
+        "8c846a9169b98031ed14fe49c7a1b768a53da597c986e73d45839194dec2b2c4",
+        "22ecfa26a9ea5d82256de3dea4b0fbacc7df8363682354f6dd535582a757c977",
+        "9994b1cb8ff6aa9fc16a66202c59cdbcaff90b0b87fd9efdf44a43481e454f33",
+        "76ee783f50abba16ea846eb810b61375c9e784b38d92e5a5acf699a9f1252be7",
+        "8c3ade73f34f1adf679db38ad9f707766ec4d285bc1e6ac11242dc35a2be5a19",
+        "86810e5bfb8a671acb89444ba4a863257eae50661f4aa15db74ce9e197f14a26",
+        "2587d748051373fac8e0349f4814da1810715bd626f56e583b1b17dc153036f6"
+      ],
+      "financial_period_ends": [
+        "2026-03-31"
+      ],
+      "financial_statement_bases": [
+        "consolidated"
+      ],
+      "financial_accounting_models": [
+        "non_financial"
+      ],
+      "financial_quality_flags": [
+        "selected_periods_only",
+        "uncertified_publication"
+      ],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TATASTEEL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE089A01031",
+      "observed_symbols": {
+        "2026-09-29": "DRREDDY",
+        "2026-09-30": "DRREDDY"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "DRREDDY",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "DRREDDY": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE090A01021",
+      "observed_symbols": {
+        "2026-09-29": "ICICIBANK",
+        "2026-09-30": "ICICIBANK"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ICICIBANK",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ICICIBANK": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE0V6F01027",
+      "observed_symbols": {
+        "2026-09-29": "HYUNDAI",
+        "2026-09-30": "HYUNDAI"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HYUNDAI",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HYUNDAI": {
+          "column_present": true,
+          "first": "2024-10-22",
+          "last": "2026-12-04",
+          "observations": 525,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE101A01026",
+      "observed_symbols": {
+        "2026-09-29": "M&M",
+        "2026-09-30": "M&M"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "M&M",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "M&M": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE102D01028",
+      "observed_symbols": {
+        "2026-09-29": "GODREJCP",
+        "2026-09-30": "GODREJCP"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "GODREJCP",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "GODREJCP": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE117A01022",
+      "observed_symbols": {
+        "2026-09-29": "ABB",
+        "2026-09-30": "ABB"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ABB",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ABB": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE118A01012",
+      "observed_symbols": {
+        "2026-09-29": "BAJAJHLDNG",
+        "2026-09-30": "BAJAJHLDNG"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BAJAJHLDNG",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BAJAJHLDNG": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE118H01025",
+      "observed_symbols": {
+        "2026-09-30": "BSE"
+      },
+      "member_before": false,
+      "member_after": true,
+      "current_local_symbol": "BSE",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BSE": {
+          "column_present": true,
+          "first": "2017-02-03",
+          "last": "2026-12-04",
+          "observations": 2429,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE121A01024",
+      "observed_symbols": {
+        "2026-09-29": "CHOLAFIN",
+        "2026-09-30": "CHOLAFIN"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "CHOLAFIN",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "CHOLAFIN": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE123W01016",
+      "observed_symbols": {
+        "2026-09-29": "SBILIFE",
+        "2026-09-30": "SBILIFE"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "SBILIFE",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "SBILIFE": {
+          "column_present": true,
+          "first": "2017-10-03",
+          "last": "2026-12-04",
+          "observations": 2266,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE127D01025",
+      "observed_symbols": {
+        "2026-09-29": "HDFCAMC",
+        "2026-09-30": "HDFCAMC"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HDFCAMC",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HDFCAMC": {
+          "column_present": true,
+          "first": "2018-08-06",
+          "last": "2026-12-04",
+          "observations": 2055,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE129A01019",
+      "observed_symbols": {
+        "2026-09-29": "GAIL",
+        "2026-09-30": "GAIL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "GAIL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "GAIL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE134E01011",
+      "observed_symbols": {
+        "2026-09-29": "PFC",
+        "2026-09-30": "PFC"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "PFC",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "PFC": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE154A01025",
+      "observed_symbols": {
+        "2026-09-29": "ITC",
+        "2026-09-30": "ITC"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ITC",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ITC": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE155A01022",
+      "observed_symbols": {
+        "2026-09-29": "TMPV",
+        "2026-09-30": "TMPV"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TMPV",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TMPV": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE160A01022",
+      "observed_symbols": {
+        "2026-09-29": "PNB",
+        "2026-09-30": "PNB"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "PNB",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "PNB": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE192A01025",
+      "observed_symbols": {
+        "2026-09-29": "TATACONSUM",
+        "2026-09-30": "TATACONSUM"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TATACONSUM",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TATACONSUM": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE192R01011",
+      "observed_symbols": {
+        "2026-09-29": "DMART",
+        "2026-09-30": "DMART"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "DMART",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "DMART": {
+          "column_present": true,
+          "first": "2017-03-21",
+          "last": "2026-12-04",
+          "observations": 2399,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE1CDF01017",
+      "observed_symbols": {
+        "2026-09-30": "VAML"
+      },
+      "member_before": false,
+      "member_after": true,
+      "current_local_symbol": "VAML",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "VAML": {
+          "column_present": false,
+          "first": null,
+          "last": null,
+          "observations": 0,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE1NPP01017",
+      "observed_symbols": {
+        "2026-09-29": "ENRIN",
+        "2026-09-30": "ENRIN"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ENRIN",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ENRIN": {
+          "column_present": true,
+          "first": "2025-06-19",
+          "last": "2026-12-04",
+          "observations": 362,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE1TAE01010",
+      "observed_symbols": {
+        "2026-09-29": "TMCV",
+        "2026-09-30": "TMCV"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TMCV",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TMCV": {
+          "column_present": true,
+          "first": "2025-11-12",
+          "last": "2026-12-04",
+          "observations": 263,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE200M01039",
+      "observed_symbols": {
+        "2026-09-29": "VBL",
+        "2026-09-30": "VBL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "VBL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "VBL": {
+          "column_present": true,
+          "first": "2016-11-08",
+          "last": "2026-12-04",
+          "observations": 2490,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE205A01025",
+      "observed_symbols": {
+        "2026-09-29": "VEDL",
+        "2026-09-30": "VEDL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "VEDL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "VEDL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE213A01029",
+      "observed_symbols": {
+        "2026-09-29": "ONGC",
+        "2026-09-30": "ONGC"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ONGC",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ONGC": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE214T01019",
+      "observed_symbols": {
+        "2026-09-29": "LTM",
+        "2026-09-30": "LTM"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "LTM",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "LTM": {
+          "column_present": true,
+          "first": "2016-07-21",
+          "last": "2026-12-04",
+          "observations": 2562,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE216A01030",
+      "observed_symbols": {
+        "2026-09-29": "BRITANNIA",
+        "2026-09-30": "BRITANNIA"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BRITANNIA",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BRITANNIA": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE237A01036",
+      "observed_symbols": {
+        "2026-09-29": "KOTAKBANK",
+        "2026-09-30": "KOTAKBANK"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "KOTAKBANK",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "KOTAKBANK": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE238A01034",
+      "observed_symbols": {
+        "2026-09-29": "AXISBANK",
+        "2026-09-30": "AXISBANK"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "AXISBANK",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "AXISBANK": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE239A01024",
+      "observed_symbols": {
+        "2026-09-29": "NESTLEIND",
+        "2026-09-30": "NESTLEIND"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "NESTLEIND",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "NESTLEIND": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE242A01010",
+      "observed_symbols": {
+        "2026-09-29": "IOC",
+        "2026-09-30": "IOC"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "IOC",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "IOC": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE245A01021",
+      "observed_symbols": {
+        "2026-09-29": "TATAPOWER",
+        "2026-09-30": "TATAPOWER"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TATAPOWER",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TATAPOWER": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE249Z01020",
+      "observed_symbols": {
+        "2026-09-29": "MAZDOCK",
+        "2026-09-30": "MAZDOCK"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "MAZDOCK",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "MAZDOCK": {
+          "column_present": true,
+          "first": "2020-10-12",
+          "last": "2026-12-04",
+          "observations": 1521,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE263A01024",
+      "observed_symbols": {
+        "2026-09-29": "BEL",
+        "2026-09-30": "BEL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BEL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BEL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE267A01025",
+      "observed_symbols": {
+        "2026-09-29": "HINDZINC",
+        "2026-09-30": "HINDZINC"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HINDZINC",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HINDZINC": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE271C01023",
+      "observed_symbols": {
+        "2026-09-29": "DLF",
+        "2026-09-30": "DLF"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "DLF",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "DLF": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE280A01028",
+      "observed_symbols": {
+        "2026-09-29": "TITAN",
+        "2026-09-30": "TITAN"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TITAN",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TITAN": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE296A01032",
+      "observed_symbols": {
+        "2026-09-29": "BAJFINANCE",
+        "2026-09-30": "BAJFINANCE"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BAJFINANCE",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 16,
+      "financial_observation_keys": [
+        "7ff558b3b61a285ee36cd8c14c7c372ce208aeae541b16294c2a9f70be27afa9",
+        "894c77cf0441408e5b8c2f706e35147af02b3f4a59a6061c5f0233e4a209da5e",
+        "2735b81288ce425b0dd9653f86fb5feeecf054c4aa56c9b7fcb0701417ca264e",
+        "f2904d231aff5192d478c1e9c792bcd8e877286468538036059da67880c92ca6",
+        "3f9b2c2d2a2b04c41aded14ce8fbe5c1a90388bd679557e1056b4bb3d5d920be",
+        "56b24254cdf579a8da4ff6d377bdf19e5c9f7df556733aae0593628a19913d19",
+        "9334a40bfcbad8f8a11771741f81b12d84c487be60eefbd2f43b0a8a0a12067a",
+        "2594183959082357648806546cbe8db9d73fb131f0c53442be9f5c3ecf30e9de",
+        "c61e501c4868150ddd8d9251829da5866646d9dfae45bfaa6dd02d50bd21eaee",
+        "68b3a37360ff3c23f4e2ff6b64aba5095eae670e802384b120b82f997ac273c6",
+        "79f1538d40f069ce0b877d61233513dddf31acdcd9f4b693f660094cf171612b",
+        "a3a12de9015f57290788520d205d5e2e4ac36e461975a6f8dee215ae5720975c",
+        "aea58c9db3c04e089aacaa35280212dfc16ec236e6f2c1664d89549e8fb7f804",
+        "d3812235496062fd0566cae82c8b9fe20753104fe387301eb8fe395a32a604d9",
+        "80521fb7201b33c9331f77b428b098491ca4ed03892806c5f8764aed596111fd",
+        "849038dc31fb9ac4482dd65d5b3edf81f166d8a9209feeb6f79402d055e9cba9"
+      ],
+      "financial_period_ends": [
+        "2026-03-31"
+      ],
+      "financial_statement_bases": [
+        "consolidated"
+      ],
+      "financial_accounting_models": [
+        "nbfc"
+      ],
+      "financial_quality_flags": [
+        "selected_periods_only",
+        "uncertified_publication"
+      ],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BAJFINANCE": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE298A01020",
+      "observed_symbols": {
+        "2026-09-29": "CUMMINSIND",
+        "2026-09-30": "CUMMINSIND"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "CUMMINSIND",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "CUMMINSIND": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE318A01026",
+      "observed_symbols": {
+        "2026-09-29": "PIDILITIND",
+        "2026-09-30": "PIDILITIND"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "PIDILITIND",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "PIDILITIND": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE323A01026",
+      "observed_symbols": {
+        "2026-09-29": "BOSCHLTD",
+        "2026-09-30": "BOSCHLTD"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BOSCHLTD",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BOSCHLTD": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE343H01029",
+      "observed_symbols": {
+        "2026-09-29": "SOLARINDS",
+        "2026-09-30": "SOLARINDS"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "SOLARINDS",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "SOLARINDS": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2719,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE361B01024",
+      "observed_symbols": {
+        "2026-09-29": "DIVISLAB",
+        "2026-09-30": "DIVISLAB"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "DIVISLAB",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "DIVISLAB": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE364U01010",
+      "observed_symbols": {
+        "2026-09-29": "ADANIGREEN",
+        "2026-09-30": "ADANIGREEN"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ADANIGREEN",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ADANIGREEN": {
+          "column_present": true,
+          "first": "2018-06-18",
+          "last": "2026-12-04",
+          "observations": 2090,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE397D01024",
+      "observed_symbols": {
+        "2026-09-29": "BHARTIARTL",
+        "2026-09-30": "BHARTIARTL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BHARTIARTL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BHARTIARTL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE414G01012",
+      "observed_symbols": {
+        "2026-09-29": "MUTHOOTFIN",
+        "2026-09-30": "MUTHOOTFIN"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "MUTHOOTFIN",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "MUTHOOTFIN": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE423A01024",
+      "observed_symbols": {
+        "2026-09-29": "ADANIENT",
+        "2026-09-30": "ADANIENT"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ADANIENT",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ADANIENT": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE437A01024",
+      "observed_symbols": {
+        "2026-09-29": "APOLLOHOSP",
+        "2026-09-30": "APOLLOHOSP"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "APOLLOHOSP",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "APOLLOHOSP": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE455K01017",
+      "observed_symbols": {
+        "2026-09-30": "POLYCAB"
+      },
+      "member_before": false,
+      "member_after": true,
+      "current_local_symbol": "POLYCAB",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 8,
+      "financial_observation_keys": [
+        "3512ede6bf796ba86a305965271baf1470acc4730046fc9648bd361bdc2090a3",
+        "8d6ecb47ed3e88afde3b3133a0e8753b925288c2b01dfc513409871f93b7c4b4",
+        "486a30629cdb322e529755f7d603a71a8b8b6c2021d63a6a88a1ac4472f6432c",
+        "bccdfebbf5043c4650091953dc20e94bfb568bf652a83da2ca3734d6c900dd93",
+        "af11ee0e1c3fc1424f3117a181eec112da3c9edbbeeba819b15e3d34dc78a0e7",
+        "3bc71d854c3bb1dacbacd23e2df0208cb19400c43d5e6a540ac9a08e2eac34e9",
+        "e446266cd20d0b08744bc9607c7339eb1e167ea27437432aa0534543a5d1650f",
+        "8d9054eefadb356529b627d81fd76bc598bc5cde306719fece6ba52b42fdca2a"
+      ],
+      "financial_period_ends": [
+        "2026-03-31"
+      ],
+      "financial_statement_bases": [
+        "consolidated"
+      ],
+      "financial_accounting_models": [
+        "unknown"
+      ],
+      "financial_quality_flags": [
+        "accounting_model_unavailable",
+        "accounting_regime_unavailable",
+        "period_kind_unavailable",
+        "selected_periods_only",
+        "uncertified_publication"
+      ],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "POLYCAB": {
+          "column_present": true,
+          "first": "2019-04-16",
+          "last": "2026-12-04",
+          "observations": 1887,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE467B01029",
+      "observed_symbols": {
+        "2026-09-29": "TCS",
+        "2026-09-30": "TCS"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TCS",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 16,
+      "financial_observation_keys": [
+        "26c521f10b5041f98a32108749afc7333d3c16bae0f6e44c8380eda746113b9e",
+        "90c70c7580343a4a4fb52ef6a3cd783f79e43575441f9c57d32ce341930c08a0",
+        "33f5d35cd523c04d468932d1c3d339eaed6fd79fc7f558bb4dbfdb7416b9e755",
+        "f8569cb72cf6d1d32d4ca11da498053efcb9ff89ae2b79458db162518a98f3af",
+        "3bb1616eba03b59d476c210c1a2acb511e3e3aa588e5ba8c61187bc6ee2c4384",
+        "e899a873c0228d16758670117580911ebe135f8bcab7c5d09ed87c53c33413a0",
+        "43cda6702177c6c93286c4313d3722d46f77d0952008545fd9669fbe816c058e",
+        "643805a8c8b8b02f5445ac1e20694e64d9a24d7547526499ff2684dfe9eeebfe",
+        "4daacbb5fac4ee38e2a7427884ff85acb3c988aecf35c4c935320691581bbe88",
+        "121310060d2106ae2b38c3de1eae0be0a35c1a5c21348de21ce0217410449b98",
+        "360b4a7802a16945626473c376b220867b3f5332a7790260e48e19913880c1d0",
+        "c3b71857151f65fd745d94180b0c10a471b2a723b22024a8d3c43c50bf974e4a",
+        "d013d2beed785fb60762a649bc70c7052b73a8b90f73bb3355d08643b219c942",
+        "cef557a2c5c2670d580a8fcaa4839a9b4029d53091a4f5c32393b8b81e2502c8",
+        "8555326f055b7a7741077b438676ecc0114afdb12c30bc0136a2d20bb3b56bdc",
+        "eb596ad98489247734c11fa2782c417a1ca89878b82dc1efe957ea6641625e53"
+      ],
+      "financial_period_ends": [
+        "2026-03-31"
+      ],
+      "financial_statement_bases": [
+        "consolidated"
+      ],
+      "financial_accounting_models": [
+        "non_financial"
+      ],
+      "financial_quality_flags": [
+        "selected_periods_only",
+        "uncertified_publication"
+      ],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TCS": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE476A01022",
+      "observed_symbols": {
+        "2026-09-29": "CANBK",
+        "2026-09-30": "CANBK"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "CANBK",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "CANBK": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE481G01011",
+      "observed_symbols": {
+        "2026-09-29": "ULTRACEMCO",
+        "2026-09-30": "ULTRACEMCO"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ULTRACEMCO",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ULTRACEMCO": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE494B01023",
+      "observed_symbols": {
+        "2026-09-29": "TVSMOTOR",
+        "2026-09-30": "TVSMOTOR"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TVSMOTOR",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TVSMOTOR": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE522F01014",
+      "observed_symbols": {
+        "2026-09-29": "COALINDIA",
+        "2026-09-30": "COALINDIA"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "COALINDIA",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "COALINDIA": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE585B01010",
+      "observed_symbols": {
+        "2026-09-29": "MARUTI",
+        "2026-09-30": "MARUTI"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "MARUTI",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "MARUTI": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE646L01027",
+      "observed_symbols": {
+        "2026-09-29": "INDIGO",
+        "2026-09-30": "INDIGO"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "INDIGO",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "INDIGO": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE669C01036",
+      "observed_symbols": {
+        "2026-09-29": "TECHM",
+        "2026-09-30": "TECHM"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TECHM",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TECHM": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE669E01016",
+      "observed_symbols": {
+        "2026-09-30": "IDEA"
+      },
+      "member_before": false,
+      "member_after": true,
+      "current_local_symbol": "IDEA",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "IDEA": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE670K01029",
+      "observed_symbols": {
+        "2026-09-29": "LODHA"
+      },
+      "member_before": true,
+      "member_after": false,
+      "current_local_symbol": "LODHA",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "LODHA": {
+          "column_present": true,
+          "first": "2021-04-19",
+          "last": "2026-12-04",
+          "observations": 1393,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE685A01028",
+      "observed_symbols": {
+        "2026-09-29": "TORNTPHARM",
+        "2026-09-30": "TORNTPHARM"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TORNTPHARM",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TORNTPHARM": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE692A01016",
+      "observed_symbols": {
+        "2026-09-29": "UNIONBANK",
+        "2026-09-30": "UNIONBANK"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "UNIONBANK",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "UNIONBANK": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE721A01047",
+      "observed_symbols": {
+        "2026-09-29": "SHRIRAMFIN",
+        "2026-09-30": "SHRIRAMFIN"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "SHRIRAMFIN",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "SHRIRAMFIN": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE733E01010",
+      "observed_symbols": {
+        "2026-09-29": "NTPC",
+        "2026-09-30": "NTPC"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "NTPC",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "NTPC": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE742F01042",
+      "observed_symbols": {
+        "2026-09-29": "ADANIPORTS",
+        "2026-09-30": "ADANIPORTS"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ADANIPORTS",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ADANIPORTS": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE749A01030",
+      "observed_symbols": {
+        "2026-09-29": "JINDALSTEL",
+        "2026-09-30": "JINDALSTEL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "JINDALSTEL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "JINDALSTEL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE752E01010",
+      "observed_symbols": {
+        "2026-09-29": "POWERGRID",
+        "2026-09-30": "POWERGRID"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "POWERGRID",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "POWERGRID": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE758E01017",
+      "observed_symbols": {
+        "2026-09-29": "JIOFIN",
+        "2026-09-30": "JIOFIN"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "JIOFIN",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "JIOFIN": {
+          "column_present": true,
+          "first": "2023-08-21",
+          "last": "2026-12-04",
+          "observations": 812,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE758T01015",
+      "observed_symbols": {
+        "2026-09-29": "ETERNAL",
+        "2026-09-30": "ETERNAL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ETERNAL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ETERNAL": {
+          "column_present": true,
+          "first": "2021-07-23",
+          "last": "2026-12-04",
+          "observations": 1327,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE775A01035",
+      "observed_symbols": {
+        "2026-09-29": "MOTHERSON",
+        "2026-09-30": "MOTHERSON"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "MOTHERSON",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "MOTHERSON": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE795G01014",
+      "observed_symbols": {
+        "2026-09-29": "HDFCLIFE",
+        "2026-09-30": "HDFCLIFE"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HDFCLIFE",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HDFCLIFE": {
+          "column_present": true,
+          "first": "2017-11-17",
+          "last": "2026-12-04",
+          "observations": 2234,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE814H01029",
+      "observed_symbols": {
+        "2026-09-29": "ADANIPOWER",
+        "2026-09-30": "ADANIPOWER"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ADANIPOWER",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ADANIPOWER": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE849A01020",
+      "observed_symbols": {
+        "2026-09-29": "TRENT",
+        "2026-09-30": "TRENT"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TRENT",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TRENT": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE854D01024",
+      "observed_symbols": {
+        "2026-09-29": "UNITDSPR"
+      },
+      "member_before": true,
+      "member_after": false,
+      "current_local_symbol": "UNITDSPR",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "UNITDSPR": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE860A01027",
+      "observed_symbols": {
+        "2026-09-29": "HCLTECH",
+        "2026-09-30": "HCLTECH"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "HCLTECH",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "HCLTECH": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE917I01010",
+      "observed_symbols": {
+        "2026-09-29": "BAJAJ-AUTO",
+        "2026-09-30": "BAJAJ-AUTO"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BAJAJ-AUTO",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BAJAJ-AUTO": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE918I01026",
+      "observed_symbols": {
+        "2026-09-29": "BAJAJFINSV",
+        "2026-09-30": "BAJAJFINSV"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "BAJAJFINSV",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "BAJAJFINSV": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE931S01010",
+      "observed_symbols": {
+        "2026-09-29": "ADANIENSOL",
+        "2026-09-30": "ADANIENSOL"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "ADANIENSOL",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "ADANIENSOL": {
+          "column_present": true,
+          "first": "2015-12-01",
+          "last": "2026-12-04",
+          "observations": 2720,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    },
+    {
+      "isin": "INE976I01016",
+      "observed_symbols": {
+        "2026-09-29": "TATACAP",
+        "2026-09-30": "TATACAP"
+      },
+      "member_before": true,
+      "member_after": true,
+      "current_local_symbol": "TATACAP",
+      "current_symbol_agrees": true,
+      "financial_candidate_match_basis": "exact returned symbol only; historical identity unverified",
+      "financial_candidate_count": 0,
+      "financial_observation_keys": [],
+      "financial_period_ends": [],
+      "financial_statement_bases": [],
+      "financial_accounting_models": [],
+      "financial_quality_flags": [],
+      "certified_original_vintage_facts": 0,
+      "historical_identity_certified": false,
+      "adjusted_price_candidates_by_symbol": {
+        "TATACAP": {
+          "column_present": true,
+          "first": "2025-10-13",
+          "last": "2026-12-04",
+          "observations": 283,
+          "invalid_cells": 0
+        }
+      },
+      "price_basis": "current-universe adjusted cache; historical identity and adjustments unverified"
+    }
+  ]
+}

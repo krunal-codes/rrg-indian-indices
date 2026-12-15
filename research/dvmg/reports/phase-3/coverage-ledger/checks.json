@@ -1,0 +1,666 @@
+{
+  "checked_at": "2026-12-11T19:41:05.534402Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 139,
+      "evidence_issue": 5,
+      "financial": 202,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 265,
+    "artifacts": 204,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "38c37bb3339e7984465fd7c1759ec87921983b00bb7bbadd223423ed768b71d4"
+  },
+  "batches": [
+    {
+      "batch": "reviewed_financials",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T04:58:01.095518Z",
+      "admitted_observations": 63,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "identity_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T05:05:02.481279Z",
+      "admitted_observations": 4,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "sampled_sessions",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T05:10:43.510331Z",
+      "admitted_observations": 6,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "bounded_window",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T05:19:47.682139Z",
+      "admitted_observations": 9,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "renamed_issuer",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T07:31:35.595840Z",
+      "admitted_observations": 7,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "publication_lineage",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T07:49:29.792373Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "tcs_financial_window",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T08:10:51.132032Z",
+      "admitted_observations": 17,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "tcs_definition_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T08:53:05.828745Z",
+      "admitted_observations": 5,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "polycab_financial_window",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T10:22:18.361312Z",
+      "admitted_observations": 18,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "bse_scope_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T10:37:21.317869Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "idea_scope_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T12:36:55.843066Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "indhotel_scope_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T12:43:06.398022Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "lodha_scope_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T12:49:18.168987Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "powerindia_scope_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T12:49:19.919314Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "recltd_scope_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T12:49:22.534129Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "shreecem_scope_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T12:49:23.980628Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "unitdspr_scope_claims",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T12:49:25.553238Z",
+      "admitted_observations": 3,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "apar_annual_metadata",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T13:23:32.378318Z",
+      "admitted_observations": 6,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "apar_annual_definitions",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T19:06:21.260150Z",
+      "admitted_observations": 6,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "apar_quarterly_definitions",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T19:11:56.965668Z",
+      "admitted_observations": 5,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "bajfinance_definitions",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T19:40:02.826357Z",
+      "admitted_observations": 16,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "apar_quarterly_metadata",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T13:29:37.073668Z",
+      "admitted_observations": 5,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "hdfc_metadata",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T13:35:58.860853Z",
+      "admitted_observations": 2,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "kei_metadata",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T13:45:38.447493Z",
+      "admitted_observations": 11,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "polycab_metadata",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T13:54:49.278156Z",
+      "admitted_observations": 8,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "rec_metadata",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T14:05:50.277874Z",
+      "admitted_observations": 7,
+      "knowledge_clocks_passed": true
+    },
+    {
+      "batch": "suzlon_metadata",
+      "source_reconstruction": "passed",
+      "prior_rows_retained": true,
+      "first_admission_clock": "2026-12-11T14:09:47.763126Z",
+      "admitted_observations": 5,
+      "knowledge_clocks_passed": true
+    }
+  ],
+  "source_audited_financial_windows": {
+    "TCS_FY2024_FY2026": {
+      "annual_periods": 3,
+      "selected_fields_per_period": 7,
+      "comparison_status_counts": {
+        "exact_match": 21
+      },
+      "later_comparative_status_counts": {
+        "unavailable": 14
+      },
+      "original_vintage_certified": false,
+      "admitted_financial_observations": 0
+    },
+    "POLYCAB_FY2024_FY2026": {
+      "annual_periods": 3,
+      "selected_fields_per_period": 7,
+      "comparison_status_counts": {
+        "exact_match": 21
+      },
+      "later_comparative_status_counts": {
+        "unavailable": 14
+      },
+      "original_vintage_certified": false,
+      "admitted_financial_observations": 0
+    }
+  },
+  "polycab_candidate_overlap": {
+    "existing_values_matched": 7,
+    "existing_source_bytes_matched": 7,
+    "stored_balance_sheet_scope_reviews_required": 3,
+    "earlier_period_candidate_values": 14,
+    "automatic_rewrite_or_duplicate_admission": false
+  },
+  "polycab_financial_admission": {
+    "previous_rows_retained": true,
+    "old_fy2026_rows_and_clocks_unchanged": true,
+    "new_financial_observations": 14,
+    "new_scope_claims": 3,
+    "new_window_reviews": 1,
+    "existing_observations_supported": 7,
+    "late_support_hidden_before_admission": true,
+    "all_new_records_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T10:22:18.361311+00:00",
+    "current_view_cells": 21,
+    "source_instant_overlays": 3,
+    "stored_scopes_rewritten": false,
+    "original_vintage_view_empty": true,
+    "historical_uniformity_certified": false
+  },
+  "bse_scope_admission": {
+    "previous_rows_retained": true,
+    "financial_rows_unchanged_at_admission": true,
+    "old_target_rows_and_clocks_unchanged": true,
+    "new_scope_events": 3,
+    "current_supported_scopes": 3,
+    "pre_admission_cutoff": "2026-12-11T10:37:21.317868+00:00",
+    "scope_claims_hidden_before_admission": true,
+    "readiness_pending_decrease_at_admission": 3,
+    "original_vintage_view_empty": true,
+    "stored_scopes_rewritten": false,
+    "historical_uniformity_certified": false
+  },
+  "idea_scope_admission": {
+    "previous_rows_retained": true,
+    "financial_rows_unchanged_at_admission": true,
+    "old_target_rows_and_clocks_unchanged": true,
+    "new_scope_events": 3,
+    "current_supported_scopes": 3,
+    "pre_admission_cutoff": "2026-12-11T12:36:55.843065+00:00",
+    "scope_claims_hidden_before_admission": true,
+    "readiness_pending_decrease_at_admission": 3,
+    "original_vintage_view_empty": true,
+    "stored_scopes_rewritten": false,
+    "historical_uniformity_certified": false
+  },
+  "indhotel_scope_admission": {
+    "previous_rows_retained": true,
+    "financial_rows_unchanged_at_admission": true,
+    "old_target_rows_and_clocks_unchanged": true,
+    "new_scope_events": 3,
+    "current_supported_scopes": 3,
+    "pre_admission_cutoff": "2026-12-11T12:43:06.398021+00:00",
+    "scope_claims_hidden_before_admission": true,
+    "readiness_pending_decrease_at_admission": 3,
+    "original_vintage_view_empty": true,
+    "stored_scopes_rewritten": false,
+    "historical_uniformity_certified": false
+  },
+  "profiled_scope_admissions": {
+    "LODHA": {
+      "previous_rows_retained": true,
+      "financial_rows_unchanged_at_admission": true,
+      "old_target_rows_and_clocks_unchanged": true,
+      "new_scope_events": 3,
+      "current_supported_scopes": 3,
+      "pre_admission_cutoff": "2026-12-11T12:49:18.168986+00:00",
+      "scope_claims_hidden_before_admission": true,
+      "readiness_pending_decrease_at_admission": 3,
+      "original_vintage_view_empty": true,
+      "stored_scopes_rewritten": false,
+      "historical_uniformity_certified": false
+    },
+    "POWERINDIA": {
+      "previous_rows_retained": true,
+      "financial_rows_unchanged_at_admission": true,
+      "old_target_rows_and_clocks_unchanged": true,
+      "new_scope_events": 3,
+      "current_supported_scopes": 3,
+      "pre_admission_cutoff": "2026-12-11T12:49:19.919313+00:00",
+      "scope_claims_hidden_before_admission": true,
+      "readiness_pending_decrease_at_admission": 3,
+      "original_vintage_view_empty": true,
+      "stored_scopes_rewritten": false,
+      "historical_uniformity_certified": false
+    },
+    "RECLTD": {
+      "previous_rows_retained": true,
+      "financial_rows_unchanged_at_admission": true,
+      "old_target_rows_and_clocks_unchanged": true,
+      "new_scope_events": 3,
+      "current_supported_scopes": 3,
+      "pre_admission_cutoff": "2026-12-11T12:49:22.534128+00:00",
+      "scope_claims_hidden_before_admission": true,
+      "readiness_pending_decrease_at_admission": 3,
+      "original_vintage_view_empty": true,
+      "stored_scopes_rewritten": false,
+      "historical_uniformity_certified": false
+    },
+    "SHREECEM": {
+      "previous_rows_retained": true,
+      "financial_rows_unchanged_at_admission": true,
+      "old_target_rows_and_clocks_unchanged": true,
+      "new_scope_events": 3,
+      "current_supported_scopes": 3,
+      "pre_admission_cutoff": "2026-12-11T12:49:23.980627+00:00",
+      "scope_claims_hidden_before_admission": true,
+      "readiness_pending_decrease_at_admission": 3,
+      "original_vintage_view_empty": true,
+      "stored_scopes_rewritten": false,
+      "historical_uniformity_certified": false
+    },
+    "UNITDSPR": {
+      "previous_rows_retained": true,
+      "financial_rows_unchanged_at_admission": true,
+      "old_target_rows_and_clocks_unchanged": true,
+      "new_scope_events": 3,
+      "current_supported_scopes": 3,
+      "pre_admission_cutoff": "2026-12-11T12:49:25.553237+00:00",
+      "scope_claims_hidden_before_admission": true,
+      "readiness_pending_decrease_at_admission": 3,
+      "original_vintage_view_empty": true,
+      "stored_scopes_rewritten": false,
+      "historical_uniformity_certified": false
+    }
+  },
+  "financial_window_admission": {
+    "prior_rows_retained": true,
+    "new_financial_observations": 16,
+    "new_review_events": 1,
+    "new_financial_counts_by_period": {
+      "2025-03-31": 7,
+      "2024-03-31": 7,
+      "2026-03-31": 2
+    },
+    "legacy_supports": 5,
+    "legacy_rows_and_clocks_unchanged": true,
+    "new_rows_hidden_before_admission": true,
+    "late_support_hidden_before_admission": true,
+    "tcs_financial_groups": 32,
+    "original_vintage_query_empty": true,
+    "historical_query_empty": true,
+    "instant_and_flow_scopes_valid": true
+  },
+  "financial_window_reconciliation": {
+    "displayed_cells": 21,
+    "available_cells": 21,
+    "cell_status_counts": {
+      "reviewed_observation": 21
+    },
+    "stored_metric_aliases": 2,
+    "legacy_definitions_unrecorded": 5
+  },
+  "source_definition_review": {
+    "claims": 5,
+    "source_reconstruction": "passed"
+  },
+  "definition_claim_admission": {
+    "prior_rows_retained": true,
+    "all_financial_observations_unchanged": true,
+    "new_definition_events": 5,
+    "financial_comparison_cutoff": "2026-12-11T08:53:05.828745Z",
+    "definition_claims_hidden_before_admission": true,
+    "pre_definition_cutoff": "2026-12-11T08:53:05.828744+00:00",
+    "financial_cells_before_and_after": 21,
+    "supported_current_period_definitions": 5,
+    "legacy_stored_definitions_unrecorded": 5,
+    "original_vintage_view_empty": true,
+    "historical_uniformity_certified": false
+  },
+  "fresh_rebuild_and_all_batch_replays": "passed",
+  "current_query_checks": "passed",
+  "read_only_database_digest_unchanged": true,
+  "coverage_summary": {
+    "observation_counts": {
+      "event": 139,
+      "evidence_issue": 5,
+      "financial": 202,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "definition_claims_by_entity": {
+      "pilot:APARINDS": 11,
+      "pilot:BAJFINANCE": 16,
+      "pilot:TCS": 5
+    },
+    "metadata_claims_by_entity": {
+      "pilot:APARINDS": 11,
+      "pilot:HDFCBANK": 2,
+      "pilot:KEI": 11,
+      "pilot:POLYCAB": 8,
+      "pilot:RECLTD": 7,
+      "pilot:SUZLON": 5
+    },
+    "scope_claims_by_entity": {
+      "pilot:BSE": 3,
+      "pilot:IDEA": 3,
+      "pilot:INDHOTEL": 3,
+      "pilot:LODHA": 3,
+      "pilot:POLYCAB": 3,
+      "pilot:POWERINDIA": 3,
+      "pilot:RECLTD": 3,
+      "pilot:SHREECEM": 3,
+      "pilot:UNITDSPR": 3
+    },
+    "reviewed_financial_windows": [
+      {
+        "entity": "pilot:POLYCAB",
+        "period_ends": [
+          "2024-03-31",
+          "2025-03-31",
+          "2026-03-31"
+        ],
+        "new_financial_observations": 14,
+        "existing_observations_supported": 7,
+        "complete_statement_verified": false,
+        "original_publication_certified": false
+      },
+      {
+        "entity": "pilot:TCS",
+        "period_ends": [
+          "2024-03-31",
+          "2025-03-31",
+          "2026-03-31"
+        ],
+        "new_financial_observations": 16,
+        "existing_observations_supported": 5,
+        "complete_statement_verified": false,
+        "original_publication_certified": false
+      }
+    ],
+    "numeric_financial_observations": 199,
+    "unavailable_financial_observations": 3,
+    "financial_issuers": 18,
+    "publication_lineage_observations_by_entity": {
+      "pilot:KEI": 2
+    },
+    "cohort_identities": 105,
+    "cohort_identities_with_symbol_matched_financials": 13,
+    "cohort_identities_without_symbol_matched_financials": 92,
+    "cohort_symbol_matched_financial_observations": 147,
+    "supplementary_financial_observations": 55,
+    "supplementary_issuer_rows": 5,
+    "certified_original_vintage_financial_observations": 0,
+    "complete_statements_verified": 0,
+    "historical_security_mappings_certified": 0,
+    "evidence_issues_unresolved": 4,
+    "evidence_issues_with_recovery_evidence": 1
+  },
+  "readiness_summary": {
+    "pilot_entities_visible": 19,
+    "financial_issuers": 18,
+    "financial_observations": 202,
+    "observations_with_incomplete_scope": 44,
+    "validated_separate_metadata_supports": 44,
+    "metadata_reviews_pending": 0,
+    "stored_definition_missing": 109,
+    "validated_separate_definition_supports": 32,
+    "definition_reviews_pending": 77,
+    "balance_scope_candidates": 27,
+    "validated_separate_instant_supports": 27,
+    "balance_scope_reviews_pending": 0,
+    "issuers_with_pending_balance_scope_reviews": 0,
+    "validated_three_period_windows": 2,
+    "specialized_accounting_model_entities": 5,
+    "phase4_ready_issuers": 0
+  },
+  "metadata_source_inventory": {
+    "incomplete_observations": 44,
+    "issuers": 6,
+    "missing_field_counts": {
+      "accounting_model": 37,
+      "accounting_regime": 44,
+      "period_kind": 37
+    },
+    "review_route_counts": {
+      "review_preserved_pdf_page": 37,
+      "review_preserved_machine_context": 7
+    },
+    "unique_visible_original_artifacts_checked": 11,
+    "validated_separate_metadata_supports": 44,
+    "metadata_reviews_pending": 0,
+    "new_claims": 0
+  },
+  "definition_source_inventory": {
+    "stored_definition_missing": 109,
+    "validated_separate_definition_supports": 32,
+    "definition_reviews_pending": 77,
+    "issuers_with_pending_reviews": 8,
+    "review_route_counts": {
+      "review_preserved_pdf_page": 77
+    },
+    "unique_visible_original_artifacts_checked": 15,
+    "new_claims": 0
+  },
+  "apar_annual_definition_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_definition_claims": 6,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T19:06:21.260149+00:00",
+    "readiness_pending_decrease": 6,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "apar_quarterly_definition_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_definition_claims": 5,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T19:11:56.965667+00:00",
+    "readiness_pending_decrease": 5,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "bajfinance_definition_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_definition_claims": 16,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T19:40:02.826356+00:00",
+    "readiness_pending_decrease": 16,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "apar_annual_metadata_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_metadata_claims": 6,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T13:23:32.378317+00:00",
+    "readiness_pending_decrease": 6,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "apar_quarterly_metadata_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_metadata_claims": 5,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T13:29:37.073667+00:00",
+    "readiness_pending_decrease": 5,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "hdfc_metadata_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_metadata_claims": 2,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T13:35:58.860852+00:00",
+    "readiness_pending_decrease": 2,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "kei_metadata_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_metadata_claims": 11,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T13:45:38.447492+00:00",
+    "readiness_pending_decrease": 11,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "polycab_metadata_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_metadata_claims": 8,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T13:54:49.278155+00:00",
+    "readiness_pending_decrease": 8,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "rec_metadata_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_metadata_claims": 7,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T14:05:50.277873+00:00",
+    "readiness_pending_decrease": 7,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "suzlon_metadata_admission": {
+    "prior_rows_retained": true,
+    "financial_rows_unchanged": true,
+    "separate_metadata_claims": 5,
+    "claims_hidden_before_admission": true,
+    "pre_admission_cutoff": "2026-12-11T14:09:47.763125+00:00",
+    "readiness_pending_decrease": 5,
+    "stored_gap_counts_unchanged": true,
+    "original_vintage_empty": true
+  },
+  "phase4_ready": false,
+  "provider_calls": 0,
+  "provider_payments_inr": 0
+}

@@ -4,6 +4,8 @@ export type TerminalModule =
   | 'market-overview'
   | 'india'
   | 'world'
+  | 'dvmg'
+  | 'top-down'
   | 'stage2'
   | 'saved-stocks'
   | 'ath-breakout'
@@ -48,12 +50,18 @@ export interface AthBreakoutsPayload {
 export type WeinsteinStage = 'Stage 1' | 'Stage 2' | 'Stage 3' | 'Stage 4';
 
 export interface StockTrend1y {
+  years?: number;
   priceBasis: 'adjusted' | 'unadjusted';
   source: string;
   points: Array<{ date: string; close: number; sma200: number | null }>;
 }
 
 export interface Stage2StockRow {
+  stage2EntrySessionsAgo?: number | null;
+  stage2EntryDate?: string | null;
+  stage2EntryFrom?: WeinsteinStage | null;
+  stage2EntryKnown?: boolean;
+  stage2EntryAsOf?: string | null;
   savedDataAsOf?: string;
   savedAt?: string;
   volumeSignal?: VolumeSignal | null;

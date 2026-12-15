@@ -1,0 +1,1021 @@
+{
+  "schema_version": 1,
+  "scope": "POLYCAB-consolidated-FY2024-FY2026-reviewed-window",
+  "reviewed_at": "2026-12-11T10:19:15.952597Z",
+  "inputs": [
+    {
+      "local_path": "research/dvmg/reports/phase-3/polycab-admission/legacy-review.json",
+      "sha256": "6a78486ad230439caf8e4440d369d0edf75cda71950b0271a49eeceae02ec1f8",
+      "bytes": 12896
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/polycab-window/retrieval.json",
+      "sha256": "245111c6c209bd1fb48f10a9cd915affac630e6699aa2e11530f220054597491",
+      "bytes": 2656
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/reviewed-admission/batch.json",
+      "sha256": "d538b41fea7a2b4816bf512d18589245d9c73114051c8219d2e29f5c47339b66",
+      "bytes": 106998
+    },
+    {
+      "sha256": "91f0084fdfd5c7fc720fde81d4668cabd7c355b9265812a9fddf3afff73a026d",
+      "bytes": 31369,
+      "local_path": "data/dvmg/raw/91f0084fdfd5c7fc720fde81d4668cabd7c355b9265812a9fddf3afff73a026d.json"
+    },
+    {
+      "period_end": "2024-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+      "retrieval_started_at": "2026-12-11T08:56:11.373147Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+      "content_type": "text/xml",
+      "sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+      "bytes": 88817,
+      "local_path": "data/dvmg/raw/7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7.xml",
+      "retrieved_at": "2026-12-11T08:56:11.545274Z"
+    },
+    {
+      "period_end": "2025-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:56:10.510538Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+      "bytes": 300124,
+      "local_path": "data/dvmg/raw/3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429.html",
+      "retrieved_at": "2026-12-11T08:56:11.372641Z"
+    },
+    {
+      "period_end": "2026-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:56:10.121701Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+      "bytes": 307288,
+      "local_path": "data/dvmg/raw/b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789.html",
+      "retrieved_at": "2026-12-11T08:56:10.509822Z"
+    }
+  ],
+  "sources": [
+    {
+      "period_end": "2024-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+      "retrieval_started_at": "2026-12-11T08:56:11.373147Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+      "content_type": "text/xml",
+      "sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+      "bytes": 88817,
+      "local_path": "data/dvmg/raw/7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7.xml",
+      "retrieved_at": "2026-12-11T08:56:11.545274Z"
+    },
+    {
+      "period_end": "2025-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:56:10.510538Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+      "bytes": 300124,
+      "local_path": "data/dvmg/raw/3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429.html",
+      "retrieved_at": "2026-12-11T08:56:11.372641Z"
+    },
+    {
+      "period_end": "2026-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:56:10.121701Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+      "bytes": 307288,
+      "local_path": "data/dvmg/raw/b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789.html",
+      "retrieved_at": "2026-12-11T08:56:10.509822Z"
+    }
+  ],
+  "provider": {
+    "sha256": "91f0084fdfd5c7fc720fde81d4668cabd7c355b9265812a9fddf3afff73a026d",
+    "bytes": 31369,
+    "local_path": "data/dvmg/raw/91f0084fdfd5c7fc720fde81d4668cabd7c355b9265812a9fddf3afff73a026d.json",
+    "retrieved_at": "2026-12-11T08:56:10.120826Z"
+  },
+  "records": [
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2024-03-31:RevenueFromOperations",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "revenue_from_operations",
+        "metric_definition": "reported_revenue_scope_unverified",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": "2023-04-01",
+        "period_end": "2024-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "180394440000",
+        "value_inr_crore": "18039.444",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "RevenueFromOperations",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+        "source_sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+        "filed_at_vendor_claim": "2024-05-10T18:02:07+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "revenue_comparability_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2024-03-31:ProfitLossForPeriod",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "profit_after_tax_including_nci",
+        "metric_definition": "profit_after_tax_including_nci",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": "2023-04-01",
+        "period_end": "2024-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "18029172000",
+        "value_inr_crore": "1802.9172",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "ProfitLossForPeriod",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+        "source_sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+        "filed_at_vendor_claim": "2024-05-10T18:02:07+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2024-03-31:ProfitOrLossAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "profit_attributable_to_parent",
+        "metric_definition": "profit_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": "2023-04-01",
+        "period_end": "2024-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "17840452000",
+        "value_inr_crore": "1784.0452",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "ProfitOrLossAttributableToOwnersOfParent",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+        "source_sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+        "filed_at_vendor_claim": "2024-05-10T18:02:07+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2024-03-31:Assets",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "total_assets",
+        "metric_definition": "total_assets",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": null,
+        "period_end": "2024-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "120788842000",
+        "value_inr_crore": "12078.8842",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Assets",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+        "source_sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+        "filed_at_vendor_claim": "2024-05-10T18:02:07+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2024-03-31:Liabilities",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "total_liabilities",
+        "metric_definition": "total_liabilities",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": null,
+        "period_end": "2024-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "38355430000",
+        "value_inr_crore": "3835.543",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Liabilities",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+        "source_sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+        "filed_at_vendor_claim": "2024-05-10T18:02:07+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2024-03-31:EquityAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "equity_attributable_to_parent",
+        "metric_definition": "equity_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": null,
+        "period_end": "2024-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "81871342000",
+        "value_inr_crore": "8187.1342",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "EquityAttributableToOwnersOfParent",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+        "source_sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+        "filed_at_vendor_claim": "2024-05-10T18:02:07+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2024-03-31:CashFlowsFromUsedInOperatingActivities",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "net_operating_cash_flow",
+        "metric_definition": "net_operating_cash_flow",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": "2023-04-01",
+        "period_end": "2024-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "12962404000",
+        "value_inr_crore": "1296.2404",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "CashFlowsFromUsedInOperatingActivities",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_542652_1052024161745.xml",
+        "source_sha256": "7eee33d90dcdde230edc582d3ad854e0b840ae294142dde4d479026842353fd7",
+        "filed_at_vendor_claim": "2024-05-10T18:02:07+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2025-03-31:RevenueFromOperations",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "revenue_from_operations",
+        "metric_definition": "reported_revenue_scope_unverified",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "224083130000.00",
+        "value_inr_crore": "22408.313",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "RevenueFromOperations",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+        "source_sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+        "filed_at_vendor_claim": "2025-06-10T21:08:40+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "revenue_comparability_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2025-03-31:ProfitLossForPeriod",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "profit_after_tax_including_nci",
+        "metric_definition": "profit_after_tax_including_nci",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "20455370000.00",
+        "value_inr_crore": "2045.537",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "ProfitLossForPeriod",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+        "source_sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+        "filed_at_vendor_claim": "2025-06-10T21:08:40+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2025-03-31:ProfitOrLossAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "profit_attributable_to_parent",
+        "metric_definition": "profit_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "20199900000.00",
+        "value_inr_crore": "2019.99",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "ProfitOrLossAttributableToOwnersOfParent",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+        "source_sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+        "filed_at_vendor_claim": "2025-06-10T21:08:40+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2025-03-31:Assets",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "total_assets",
+        "metric_definition": "total_assets",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": null,
+        "period_end": "2025-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "137727360000.00",
+        "value_inr_crore": "13772.736",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Assets",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+        "source_sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+        "filed_at_vendor_claim": "2025-06-10T21:08:40+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2025-03-31:Liabilities",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "total_liabilities",
+        "metric_definition": "total_liabilities",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": null,
+        "period_end": "2025-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "38659420000.00",
+        "value_inr_crore": "3865.942",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Liabilities",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+        "source_sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+        "filed_at_vendor_claim": "2025-06-10T21:08:40+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2025-03-31:EquityAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "equity_attributable_to_parent",
+        "metric_definition": "equity_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": null,
+        "period_end": "2025-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "98250250000.00",
+        "value_inr_crore": "9825.025",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "EquityAttributableToOwnersOfParent",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+        "source_sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+        "filed_at_vendor_claim": "2025-06-10T21:08:40+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "reviewed-window:2025-03-31:CashFlowsFromUsedInOperatingActivities",
+      "payload": {
+        "symbol": "POLYCAB",
+        "filing_isin": "INE455K01017",
+        "metric": "net_operating_cash_flow",
+        "metric_definition": "net_operating_cash_flow",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "18085340000.00",
+        "value_inr_crore": "1808.534",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "CashFlowsFromUsedInOperatingActivities",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_106202521834_IFIndAs.html",
+        "source_sha256": "3222f6f197f0e79cc431b213522fa670d4bc8c2a6d8cfcd19c71e93385555429",
+        "filed_at_vendor_claim": "2025-06-10T21:08:40+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected source-checked field, not a complete statement or certified original vintage."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "concept": "RevenueFromOperations",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "28883.792",
+      "legacy": {
+        "observation": {
+          "observation_key": "e40e545d817527149caf67d761137065caabd151d9f88d1796aa1f167db1f23a",
+          "kind": "financial",
+          "entity_ref": "pilot:POLYCAB",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:RevenueFromOperations",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"historical_security_mapping_unverified\",\"revenue_comparability_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"revenue_from_operations\",\"metric_definition\":\"reported_revenue_scope_unverified\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"288837920000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"RevenueFromOperations\",\"source_context_id\":\"FourD\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"28883.792\"}"
+        },
+        "original_sources": [
+          "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+        ]
+      }
+    },
+    {
+      "concept": "ProfitLossForPeriod",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "2708.427",
+      "legacy": {
+        "observation": {
+          "observation_key": "c1c7a1818d52c30c4b32d82def9dfc5c2eda88a71b94de3381e114acdadad87d",
+          "kind": "financial",
+          "entity_ref": "pilot:POLYCAB",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:ProfitLossForPeriod",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"profit_after_tax_including_nci\",\"metric_definition\":\"profit_after_tax_including_nci\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"27084270000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"ProfitLossForPeriod\",\"source_context_id\":\"FourD\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"2708.427\"}"
+        },
+        "original_sources": [
+          "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+        ]
+      }
+    },
+    {
+      "concept": "ProfitOrLossAttributableToOwnersOfParent",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "2672.033",
+      "legacy": {
+        "observation": {
+          "observation_key": "bf7fe094a144dcadd5b93469c7364d5f036828a361497241e40df512c3ab2256",
+          "kind": "financial",
+          "entity_ref": "pilot:POLYCAB",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:ProfitOrLossAttributableToOwnersOfParent",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"profit_attributable_to_parent\",\"metric_definition\":\"profit_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"26720330000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"ProfitOrLossAttributableToOwnersOfParent\",\"source_context_id\":\"FourD\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"2672.033\"}"
+        },
+        "original_sources": [
+          "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+        ]
+      }
+    },
+    {
+      "concept": "Assets",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "20476.19",
+      "legacy": {
+        "observation": {
+          "observation_key": "7d632e5e0369bcee32e6c33e5c63eacd61e5069b7e3e53084af85a056df20180",
+          "kind": "financial",
+          "entity_ref": "pilot:POLYCAB",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:Assets",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"204761900000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"20476.19\"}"
+        },
+        "original_sources": [
+          "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+        ]
+      }
+    },
+    {
+      "concept": "Liabilities",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "8349.422",
+      "legacy": {
+        "observation": {
+          "observation_key": "69464f86b912a7de7ff816674e04358eeb7df70005b4c3aac2d4272f383c557e",
+          "kind": "financial",
+          "entity_ref": "pilot:POLYCAB",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:Liabilities",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"83494220000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"8349.422\"}"
+        },
+        "original_sources": [
+          "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+        ]
+      }
+    },
+    {
+      "concept": "EquityAttributableToOwnersOfParent",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "12008.575",
+      "legacy": {
+        "observation": {
+          "observation_key": "1a52e5db87a2bf4a01f727612d63a83c3159b70ef93708677390c7503ca5cc5c",
+          "kind": "financial",
+          "entity_ref": "pilot:POLYCAB",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"120085750000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"12008.575\"}"
+        },
+        "original_sources": [
+          "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+        ]
+      }
+    },
+    {
+      "concept": "CashFlowsFromUsedInOperatingActivities",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "3810.667",
+      "legacy": {
+        "observation": {
+          "observation_key": "80815885193c80934bb7d34b6e41c675bd2ea86b98c76619d2f4e3db66a20a29",
+          "kind": "financial",
+          "entity_ref": "pilot:POLYCAB",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:CashFlowsFromUsedInOperatingActivities",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"net_operating_cash_flow\",\"metric_definition\":\"net_operating_cash_flow\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"38106670000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"CashFlowsFromUsedInOperatingActivities\",\"source_context_id\":\"FourD\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"3810.667\"}"
+        },
+        "original_sources": [
+          "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+        ]
+      }
+    }
+  ],
+  "scope_claims": [
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "scope-review:7d632e5e0369bcee32e6c33e5c63eacd61e5069b7e3e53084af85a056df20180",
+      "payload": {
+        "record_type": "financial_scope_claim",
+        "symbol": "POLYCAB",
+        "observation_key": "7d632e5e0369bcee32e6c33e5c63eacd61e5069b7e3e53084af85a056df20180",
+        "source_concept": "Assets",
+        "metric": "total_assets",
+        "metric_definition": "total_assets",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "stored_period_kind": "annual",
+        "stored_period_start": "2025-04-01",
+        "reviewed_source_period_kind": "instant",
+        "reviewed_source_period_start": null,
+        "source_context_id": "OneI",
+        "source_sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+        "value_inr_crore": "20476.19",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "original_record_rewrite_allowed": false,
+        "historical_uniformity_certified": false,
+        "historical_backtest_allowed": false
+      },
+      "quality": [
+        "stored_scope_unchanged",
+        "source_instant_scope_supported",
+        "uncertified_publication",
+        "historical_comparability_unverified"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "scope-review:69464f86b912a7de7ff816674e04358eeb7df70005b4c3aac2d4272f383c557e",
+      "payload": {
+        "record_type": "financial_scope_claim",
+        "symbol": "POLYCAB",
+        "observation_key": "69464f86b912a7de7ff816674e04358eeb7df70005b4c3aac2d4272f383c557e",
+        "source_concept": "Liabilities",
+        "metric": "total_liabilities",
+        "metric_definition": "total_liabilities",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "stored_period_kind": "annual",
+        "stored_period_start": "2025-04-01",
+        "reviewed_source_period_kind": "instant",
+        "reviewed_source_period_start": null,
+        "source_context_id": "OneI",
+        "source_sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+        "value_inr_crore": "8349.422",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "original_record_rewrite_allowed": false,
+        "historical_uniformity_certified": false,
+        "historical_backtest_allowed": false
+      },
+      "quality": [
+        "stored_scope_unchanged",
+        "source_instant_scope_supported",
+        "uncertified_publication",
+        "historical_comparability_unverified"
+      ]
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "natural_key": "scope-review:1a52e5db87a2bf4a01f727612d63a83c3159b70ef93708677390c7503ca5cc5c",
+      "payload": {
+        "record_type": "financial_scope_claim",
+        "symbol": "POLYCAB",
+        "observation_key": "1a52e5db87a2bf4a01f727612d63a83c3159b70ef93708677390c7503ca5cc5c",
+        "source_concept": "EquityAttributableToOwnersOfParent",
+        "metric": "equity_attributable_to_parent",
+        "metric_definition": "equity_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "stored_period_kind": "annual",
+        "stored_period_start": "2025-04-01",
+        "reviewed_source_period_kind": "instant",
+        "reviewed_source_period_start": null,
+        "source_context_id": "OneI",
+        "source_sha256": "b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789",
+        "value_inr_crore": "12008.575",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "original_record_rewrite_allowed": false,
+        "historical_uniformity_certified": false,
+        "historical_backtest_allowed": false
+      },
+      "quality": [
+        "stored_scope_unchanged",
+        "source_instant_scope_supported",
+        "uncertified_publication",
+        "historical_comparability_unverified"
+      ]
+    }
+  ],
+  "review_event": {
+    "record_type": "financial_window_reconciliation",
+    "symbol": "POLYCAB",
+    "statement_basis": "consolidated",
+    "financial_period_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+    ],
+    "new_financial_observations": 14,
+    "existing_observations_supported": 7,
+    "new_scope_claims": 3,
+    "existing_observation_keys": [
+      "e40e545d817527149caf67d761137065caabd151d9f88d1796aa1f167db1f23a",
+      "c1c7a1818d52c30c4b32d82def9dfc5c2eda88a71b94de3381e114acdadad87d",
+      "bf7fe094a144dcadd5b93469c7364d5f036828a361497241e40df512c3ab2256",
+      "7d632e5e0369bcee32e6c33e5c63eacd61e5069b7e3e53084af85a056df20180",
+      "69464f86b912a7de7ff816674e04358eeb7df70005b4c3aac2d4272f383c557e",
+      "1a52e5db87a2bf4a01f727612d63a83c3159b70ef93708677390c7503ca5cc5c",
+      "80815885193c80934bb7d34b6e41c675bd2ea86b98c76619d2f4e3db66a20a29"
+    ],
+    "comparative_presentations": [
+      {
+        "period_end": "2024-03-31",
+        "presented_in_filing_year": "2025-03-31",
+        "comparisons_against_prior_source_checked_vendor": [
+          {
+            "concept": "RevenueFromOperations",
+            "provider_field": "income.revenue_from_operations",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "ProfitLossForPeriod",
+            "provider_field": "income.net_income",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "ProfitOrLossAttributableToOwnersOfParent",
+            "provider_field": "income.net_income_owners",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "Assets",
+            "provider_field": "balance_sheet.total_assets",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "Liabilities",
+            "provider_field": "balance_sheet.total_liabilities",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "EquityAttributableToOwnersOfParent",
+            "provider_field": "balance_sheet.stockholders_equity",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "CashFlowsFromUsedInOperatingActivities",
+            "provider_field": "cash_flow.operating_cash_flow",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          }
+        ],
+        "vintage_selection_allowed": false,
+        "note": "Later comparative presentation is separate evidence; never backfill the earlier vintage."
+      },
+      {
+        "period_end": "2025-03-31",
+        "presented_in_filing_year": "2026-03-31",
+        "comparisons_against_prior_source_checked_vendor": [
+          {
+            "concept": "RevenueFromOperations",
+            "provider_field": "income.revenue_from_operations",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "ProfitLossForPeriod",
+            "provider_field": "income.net_income",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "ProfitOrLossAttributableToOwnersOfParent",
+            "provider_field": "income.net_income_owners",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "Assets",
+            "provider_field": "balance_sheet.total_assets",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "Liabilities",
+            "provider_field": "balance_sheet.total_liabilities",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "EquityAttributableToOwnersOfParent",
+            "provider_field": "balance_sheet.stockholders_equity",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "CashFlowsFromUsedInOperatingActivities",
+            "provider_field": "cash_flow.operating_cash_flow",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          }
+        ],
+        "vintage_selection_allowed": false,
+        "note": "Later comparative presentation is separate evidence; never backfill the earlier vintage."
+      }
+    ],
+    "provider_history_limits": {
+      "requested_from": "2023-04-01",
+      "requested_to": "2026-03-31",
+      "effective_from": "2023-12-11",
+      "effective_to": "2026-03-31",
+      "earliest_available": "2019-03-31",
+      "latest_available": "2026-03-31",
+      "plan_max_history_years": 3,
+      "clipped_by_plan": true,
+      "note": "Your plan includes 3 years of history; Plus includes 5 and Pro 10."
+    },
+    "public_available_at": null,
+    "point_in_time_ready": false,
+    "complete_statement_verified": false,
+    "global_alias_merge_allowed": false,
+    "historical_backtest_allowed": false
+  }
+}

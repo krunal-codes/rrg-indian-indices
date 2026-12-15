@@ -1,0 +1,108 @@
+[
+  {
+    "route": "/api/health",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.007,
+    "wireBytes": 11,
+    "encoding": null
+  },
+  {
+    "route": "/api/data",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.279,
+    "wireBytes": 1628900,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/world/data",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.161,
+    "wireBytes": 899247,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/risk-regime/data",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.094,
+    "wireBytes": 693358,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/india/top-down",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.099,
+    "wireBytes": 1201996,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/india/dvmg",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.638,
+    "wireBytes": 5145046,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/india/dvm",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.062,
+    "wireBytes": 72627,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/india/business-fundamentals",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.172,
+    "wireBytes": 56930,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/saved-stocks",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.78,
+    "wireBytes": 16593,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/data-freshness",
+    "status": 200,
+    "ok": true,
+    "seconds": 1.147,
+    "wireBytes": 981,
+    "encoding": "gzip",
+    "dataGaps": 12,
+    "confirmedTargetSession": "2026-12-11"
+  },
+  {
+    "route": "/api/india/nse-classification-rrg?level=sector",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.003,
+    "wireBytes": 14643,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/india/nse-classification-rrg?level=industry",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.01,
+    "wireBytes": 55649,
+    "encoding": "gzip"
+  },
+  {
+    "route": "/api/india/nse-classification-rrg?level=basic",
+    "status": 200,
+    "ok": true,
+    "seconds": 0.026,
+    "wireBytes": 168346,
+    "encoding": "gzip"
+  }
+]

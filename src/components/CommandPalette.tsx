@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import type { RrgInstrument } from '../types/rrg';
 import type { TerminalModule } from '../types/terminal';
-import nifty500SubIndustries from '../data/nifty500SubIndustries.json';
+import nseCatalog from '../data/nseClassificationCatalog.json';
+const nifty500SubIndustries=[...nseCatalog.sector,...nseCatalog.industry,...nseCatalog.basic].filter(group=>group.count>0);
 
 interface CommandItem {
   id: string;
@@ -43,6 +44,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       { id: 'mod-overview', label: 'Market Overview (Phase, Breadth, Regime & Stress)', kind: 'Module', onSelect: () => onOpenModule('market-overview') },
       { id: 'mod-india', label: 'India RRG Terminal', kind: 'Module', onSelect: () => onOpenModule('india') },
       { id: 'mod-stage2', label: 'Stage 2 Stocks (Nifty 500)', kind: 'Module', onSelect: () => onOpenModule('stage2') },
+      { id: 'mod-top-down', label: 'Top-Down Opportunities', kind: 'Module', onSelect: () => onOpenModule('top-down') },
+      { id: 'mod-dvmg', label: 'DVMG Research (independent financial scores)', kind: 'Module', onSelect: () => onOpenModule('dvmg') },
       { id: 'mod-saved', label: 'Saved Stocks', kind: 'Module', onSelect: () => onOpenModule('saved-stocks') },
       { id: 'mod-ath', label: 'Monthly ATH Breakout (Nifty 500)', kind: 'Module', onSelect: () => onOpenModule('ath-breakout') },
       { id: 'mod-flows', label: 'Macro & FPI Flows', kind: 'Module', onSelect: () => onOpenModule('macro-flows') },
@@ -60,7 +63,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     const subs: CommandItem[] = nifty500SubIndustries.map((sub) => ({
       id: `sub-${sub.id}`,
       label: `Drill Stocks: ${sub.label}`,
-      kind: 'Sub-Industry (94)',
+      kind: sub.id.startsWith('nse-basic:')?'NSE Basic Industry':sub.id.startsWith('nse-sector:')?'NSE Sector':'NSE Industry',
       onSelect: () => onDrillSubIndustry(sub.id),
     }));
     return [...mods, ...insts, ...subs];
@@ -83,7 +86,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             ref={inputRef}
             type="text"
             className="cmd-input"
-            placeholder="Jump to module, sector, 94 sub-industries, or stock..."
+            placeholder="Find a workspace, NSE group or stock…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {

@@ -1,0 +1,160 @@
+{
+  "scope": "Current consolidated Screener snapshot only; not original financial publication history",
+  "tool": "mcp__screener__get_financials",
+  "result": {
+    "status": "ok",
+    "partial": false,
+    "warnings": [],
+    "data": {
+      "symbol": "BAJFINANCE",
+      "statement": "profit_loss",
+      "title": "Profit & Loss (\u20b9 Crore)",
+      "financial_type": "consolidated",
+      "units": "\u20b9 Cr unless the label says % or days",
+      "years": [
+        "Mar 2025",
+        "Mar 2026"
+      ],
+      "rows": [
+        {
+          "label": "Revenue",
+          "values": [
+            68832,
+            81985
+          ]
+        },
+        {
+          "label": "Revenue growth",
+          "values": [
+            25,
+            19
+          ]
+        },
+        {
+          "label": "Interest",
+          "values": [
+            24991,
+            28899
+          ]
+        },
+        {
+          "label": "Expenses",
+          "values": [
+            20878,
+            25998
+          ]
+        },
+        {
+          "label": "Financing Profit",
+          "values": [
+            22963,
+            27088
+          ]
+        },
+        {
+          "label": "Financing Margin %",
+          "values": [
+            33,
+            33
+          ]
+        },
+        {
+          "label": "Other Income",
+          "values": [
+            -2,
+            -263
+          ]
+        },
+        {
+          "label": "Depreciation",
+          "values": [
+            881,
+            1009
+          ]
+        },
+        {
+          "label": "Profit before tax",
+          "values": [
+            22080,
+            25817
+          ]
+        },
+        {
+          "label": "Tax %",
+          "values": [
+            24,
+            25
+          ]
+        },
+        {
+          "label": "Net Profit",
+          "values": [
+            16779,
+            19332
+          ]
+        },
+        {
+          "label": "EPS in Rs",
+          "values": [
+            26.77,
+            30.56
+          ]
+        },
+        {
+          "label": "Dividend Payout %",
+          "values": [
+            21,
+            20
+          ]
+        }
+      ],
+      "ttm": {
+        "Revenue": 90331,
+        "Revenue growth": 19,
+        "Interest": 31281,
+        "Expenses": 28203,
+        "Financing Profit": 30847,
+        "Financing Margin %": 34,
+        "Other Income": -212,
+        "Depreciation": 1108,
+        "Profit before tax": 29527,
+        "Tax %": null,
+        "Net Profit": 22066,
+        "EPS in Rs": 34.84,
+        "Dividend Payout %": null
+      }
+    },
+    "meta": {
+      "symbol": "BAJFINANCE",
+      "financial_type": "consolidated"
+    }
+  },
+  "captured_at": "2026-12-10T17:34:23.299663+00:00",
+  "comparisons": [
+    {
+      "metric": "profit_after_tax_including_NCI",
+      "vendor_label": "Net Profit",
+      "vendor_value_inr_crore": "19332",
+      "issuer_value_inr_crore": "19332.36",
+      "status": "agrees_at_vendor_display_precision",
+      "parent_profit_inr_crore": "19017.39",
+      "limit": "Vendor Net Profit must not be substituted for parent earnings"
+    },
+    {
+      "metric": "revenue_from_operations",
+      "vendor_label": "Revenue",
+      "vendor_value_inr_crore": "81985",
+      "issuer_value_inr_crore": "81982.38",
+      "status": "unreconciled_definition_or_source_difference",
+      "limit": "Difference exceeds integer rounding; no automatic substitution"
+    },
+    {
+      "metric": "EPS",
+      "vendor_value_inr": "30.56",
+      "issuer_basic_inr": "30.60",
+      "issuer_diluted_inr": "30.51",
+      "status": "unreconciled_definition_or_source_difference",
+      "limit": "No unit conversion or invented average"
+    }
+  ]
+}

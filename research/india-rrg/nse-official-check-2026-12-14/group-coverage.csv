@@ -1,0 +1,279 @@
+level,code,name,members,pricedMembers,weeklyReady,monthlyReady,reason
+sector,IN0101,Chemicals,218,201,True,True,Ready
+sector,IN0102,Construction Materials,42,40,True,True,Ready
+sector,IN0103,Metals & Mining,69,65,True,True,Ready
+sector,IN0104,Forest Materials,29,25,True,True,Ready
+sector,IN0201,Automobile and Auto Components,154,139,True,True,Ready
+sector,IN0202,Consumer Durables,193,175,True,True,Ready
+sector,IN0203,Textiles,179,158,True,True,Ready
+sector,IN0204,Media Entertainment & Publication,84,72,True,False,Insufficient full monthly 10/30/9 history
+sector,IN0205,Realty,109,105,True,True,Ready
+sector,IN0206,Consumer Services,169,157,True,True,Ready
+sector,IN0301,Oil Gas & Consumable Fuels,54,50,True,True,Ready
+sector,IN0401,Fast Moving Consumer Goods,220,202,True,True,Ready
+sector,IN0501,Financial Services,311,305,True,True,Ready
+sector,IN0601,Healthcare,222,205,True,True,Ready
+sector,IN0701,Construction,128,108,True,True,Ready
+sector,IN0702,Capital Goods,568,492,True,True,Ready
+sector,IN0801,Information Technology,180,167,True,True,Ready
+sector,IN0901,Services,238,194,True,False,Insufficient full monthly 10/30/9 history
+sector,IN1001,Telecommunication,35,34,True,True,Ready
+sector,IN1101,Power,40,38,True,True,Ready
+sector,IN1102,Utilities,22,18,True,False,Insufficient full monthly 10/30/9 history
+sector,IN1201,Diversified,9,9,False,False,Insufficient observed basket history / return coverage
+industry,IN010101,Chemicals & Petrochemicals,169,155,True,True,Ready
+industry,IN010102,Fertilizers & Agrochemicals,49,46,True,True,Ready
+industry,IN010203,Cement & Cement Products,34,33,True,True,Ready
+industry,IN010204,Other Construction Materials,8,7,True,True,Ready
+industry,IN010301,Ferrous Metals,29,27,True,True,Ready
+industry,IN010302,Non - Ferrous Metals,15,14,False,False,Insufficient observed basket history / return coverage
+industry,IN010303,Diversified Metals,5,4,False,False,Insufficient observed basket history / return coverage
+industry,IN010304,Minerals & Mining,11,11,True,True,Ready
+industry,IN010305,Metals & Minerals Trading,9,9,True,True,Ready
+industry,IN010401,Paper Forest & Jute Products,29,25,True,True,Ready
+industry,IN020101,Automobiles,22,18,True,True,Ready
+industry,IN020102,Auto Components,132,121,True,True,Ready
+industry,IN020201,Consumer Durables,193,175,True,True,Ready
+industry,IN020301,Textiles & Apparels,179,158,True,True,Ready
+industry,IN020401,Media,26,20,True,False,Insufficient full monthly 10/30/9 history
+industry,IN020402,Entertainment,53,48,True,True,Ready
+industry,IN020403,Printing & Publication,5,4,True,True,Ready
+industry,IN020501,Realty,109,105,True,True,Ready
+industry,IN020601,Leisure Services,75,70,True,True,Ready
+industry,IN020602,Other Consumer Services,34,30,True,False,Insufficient full monthly 10/30/9 history
+industry,IN020603,Retailing,60,57,True,True,Ready
+industry,IN030101,Gas,12,11,True,True,Ready
+industry,IN030102,Oil,19,18,True,True,Ready
+industry,IN030103,Petroleum Products,17,15,True,True,Ready
+industry,IN030104,Consumable Fuels,6,6,True,False,Insufficient full monthly 10/30/9 history
+industry,IN040101,Agricultural Food & other Products,99,94,True,True,Ready
+industry,IN040102,Beverages,20,19,True,True,Ready
+industry,IN040103,Cigarettes & Tobacco Products,4,4,False,False,Insufficient observed basket history / return coverage
+industry,IN040104,Food Products,65,58,True,False,Insufficient full monthly 10/30/9 history
+industry,IN040105,Personal Products,15,10,True,True,Ready
+industry,IN040106,Household Products,12,12,True,True,Ready
+industry,IN040107,Diversified FMCG,5,5,True,True,Ready
+industry,IN050101,Finance,187,182,True,True,Ready
+industry,IN050102,Banks,41,41,True,True,Ready
+industry,IN050103,Capital Markets,55,55,True,True,Ready
+industry,IN050104,Insurance,14,14,True,True,Ready
+industry,IN050105,Financial Technology (Fintech),14,13,True,False,Insufficient full monthly 10/30/9 history
+industry,IN060101,Pharmaceuticals & Biotechnology,151,144,True,True,Ready
+industry,IN060102,Healthcare Equipment & Supplies,19,14,True,False,Insufficient full monthly 10/30/9 history
+industry,IN060103,Healthcare Services,52,47,True,True,Ready
+industry,IN070101,Construction,128,108,True,True,Ready
+industry,IN070201,Aerospace & Defense,30,27,True,True,Ready
+industry,IN070202,Agricultural Commercial & Construction Vehicles,14,13,True,True,Ready
+industry,IN070203,Electrical Equipment,97,84,True,True,Ready
+industry,IN070204,Industrial Manufacturing,105,93,True,True,Ready
+industry,IN070205,Industrial Products,322,275,True,True,Ready
+industry,IN080101,IT - Software,83,79,True,True,Ready
+industry,IN080102,IT - Services,79,74,True,True,Ready
+industry,IN080103,IT - Hardware,18,14,True,True,Ready
+industry,IN090101,Engineering Services,2,2,True,False,Insufficient full monthly 10/30/9 history
+industry,IN090102,Transport Services,78,63,True,False,Insufficient full monthly 10/30/9 history
+industry,IN090103,Transport Infrastructure,25,17,True,True,Ready
+industry,IN090104,Commercial Services & Supplies,133,112,True,False,Insufficient full monthly 10/30/9 history
+industry,IN090105,Public Services,0,0,False,False,No verified members
+industry,IN100101,Telecom - Services,25,24,True,False,Insufficient full monthly 10/30/9 history
+industry,IN100102,Telecom - Equipment & Accessories,10,10,True,True,Ready
+industry,IN110101,Power,40,38,True,True,Ready
+industry,IN110201,Other Utilities,22,18,True,False,Insufficient full monthly 10/30/9 history
+industry,IN120101,Diversified,9,9,False,False,Insufficient observed basket history / return coverage
+basic,IN010101001,Commodity Chemicals,30,28,False,False,Insufficient observed basket history / return coverage
+basic,IN010101002,Specialty Chemicals,94,86,True,True,Ready
+basic,IN010101003,Carbon Black,2,2,True,True,Ready
+basic,IN010101004,Dyes And Pigments,18,16,True,False,Insufficient full monthly 10/30/9 history
+basic,IN010101005,Explosives,3,3,True,True,Ready
+basic,IN010101006,Petrochemicals,11,10,True,True,Ready
+basic,IN010101007,Printing Inks,1,1,False,False,Single member; diversified basket unavailable
+basic,IN010101008,Trading - Chemicals,6,5,True,False,Insufficient full monthly 10/30/9 history
+basic,IN010101009,Industrial Gases,4,4,False,False,Insufficient observed basket history / return coverage
+basic,IN010102001,Fertilizers,22,20,True,True,Ready
+basic,IN010102002,Pesticides & Agrochemicals,27,26,True,True,Ready
+basic,IN010203001,Cement & Cement Products,34,33,True,True,Ready
+basic,IN010204001,Other Construction Materials,8,7,True,True,Ready
+basic,IN010301001,Ferro & Silica Manganese,8,7,True,False,Insufficient full monthly 10/30/9 history
+basic,IN010301002,Pig Iron,1,1,False,False,Single member; diversified basket unavailable
+basic,IN010301003,Sponge Iron,6,5,True,False,Insufficient full monthly 10/30/9 history
+basic,IN010301004,Iron & Steel,14,14,True,True,Ready
+basic,IN010302001,Aluminium,9,8,True,True,Ready
+basic,IN010302002,Copper,3,3,False,False,Insufficient observed basket history / return coverage
+basic,IN010302003,Zinc,1,1,False,False,Single member; diversified basket unavailable
+basic,IN010302004,Precious Metals,2,2,False,False,Insufficient observed basket history / return coverage
+basic,IN010303001,Diversified Metals,5,4,False,False,Insufficient observed basket history / return coverage
+basic,IN010304001,Industrial Minerals,11,11,True,True,Ready
+basic,IN010305001,Trading - Metals,7,7,True,False,Insufficient full monthly 10/30/9 history
+basic,IN010305002,Trading - Minerals,2,2,True,True,Ready
+basic,IN010401001,Paper & Paper Products,26,22,True,True,Ready
+basic,IN010401002,Forest Products,1,1,False,False,Single member; diversified basket unavailable
+basic,IN010401003,Jute & Jute Products,2,2,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020101001,Passenger Cars & Utility Vehicles,6,6,True,True,Ready
+basic,IN020101002,2/3 Wheelers,11,9,True,True,Ready
+basic,IN020101004,Auto Dealer,5,3,False,False,Insufficient observed basket history / return coverage
+basic,IN020102001,Auto Components & Equipments,117,108,True,True,Ready
+basic,IN020102006,Tyres & Rubber Products,13,11,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020102007,Trading - Auto Components,2,2,True,True,Ready
+basic,IN020201002,Cycles,1,1,False,False,Single member; diversified basket unavailable
+basic,IN020201003,Consumer Electronics,16,14,True,True,Ready
+basic,IN020201018,Furniture Home Furnishing,16,14,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020201019,Ceramics,10,10,True,True,Ready
+basic,IN020201020,Granites & Marbles,8,7,True,True,Ready
+basic,IN020201005,Gems Jewellery And Watches,54,47,True,True,Ready
+basic,IN020201006,Glass - Consumer,1,1,False,False,Single member; diversified basket unavailable
+basic,IN020201007,Household Appliances,23,23,True,True,Ready
+basic,IN020201008,Houseware,5,4,False,False,Insufficient observed basket history / return coverage
+basic,IN020201009,Leather And Leather Products,8,8,False,False,Insufficient observed basket history / return coverage
+basic,IN020201010,Leisure Products,2,1,False,False,Insufficient observed basket history / return coverage
+basic,IN020201011,Plastic Products - Consumer,10,10,True,True,Ready
+basic,IN020201012,Plywood Boards/ Laminates,15,13,True,True,Ready
+basic,IN020201013,Sanitary Ware,2,1,False,False,Insufficient observed basket history / return coverage
+basic,IN020201015,Paints,9,9,True,True,Ready
+basic,IN020201016,Diversified consumer products,3,3,False,False,Insufficient observed basket history / return coverage
+basic,IN020201017,Footwear,10,9,True,True,Ready
+basic,IN020301001,Garments & Apparels,47,39,True,True,Ready
+basic,IN020301002,Other Textile Products,126,113,True,True,Ready
+basic,IN020301003,Trading - Textile Products,6,6,True,True,Ready
+basic,IN020401001,Advertising & Media Agencies,14,9,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020401002,Electronic Media,4,4,False,False,Insufficient observed basket history / return coverage
+basic,IN020401003,Web based media and service,2,1,False,False,Insufficient observed basket history / return coverage
+basic,IN020401004,Print Media,6,6,True,True,Ready
+basic,IN020402001,Film Production Distribution & Exhibition,12,11,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020402002,Digital Entertainment,3,2,True,True,Ready
+basic,IN020402003,Media & Entertainment,23,20,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020402004,TV Broadcasting & Software Production,15,15,True,True,Ready
+basic,IN020403001,Printing & Publication,5,4,True,True,Ready
+basic,IN020501001,Residential Commercial Projects,98,96,True,True,Ready
+basic,IN020501002,Real Estate related services,5,5,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020501003,Real Estate Investment Trusts (REITs),6,4,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020601001,Hotels & Resorts,45,42,True,True,Ready
+basic,IN020601002,Restaurants,11,11,True,True,Ready
+basic,IN020601003,Amusement Parks/ Other Recreation,4,4,False,False,Insufficient observed basket history / return coverage
+basic,IN020601004,Wellness,3,3,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020601005,Tour Travel Related Services,12,10,True,True,Ready
+basic,IN020602001,Education,21,20,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020602002,E-Learning,7,6,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020602003,Food Storage Facilities,0,0,False,False,No verified members
+basic,IN020602004,Other Consumer Services,6,4,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020603001,Speciality Retail,20,19,True,True,Ready
+basic,IN020603002,Pharmacy Retail,3,2,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020603003,Diversified Retail,15,15,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020603004,E-Retail/ E-Commerce,15,14,True,False,Insufficient full monthly 10/30/9 history
+basic,IN020603005,Internet & Catalogue Retail,6,6,True,True,Ready
+basic,IN020603006,Distributors,1,1,False,False,Single member; diversified basket unavailable
+basic,IN030101001,Gas Transmission/Marketing,3,3,False,False,Insufficient observed basket history / return coverage
+basic,IN030101003,LPG/CNG/PNG/LNG Supplier,8,7,True,True,Ready
+basic,IN030101004,Trading - Gas,1,1,False,False,Single member; diversified basket unavailable
+basic,IN030102001,Oil Exploration & Production,7,7,True,True,Ready
+basic,IN030102002,Offshore Support Solution Drilling,5,5,True,True,Ready
+basic,IN030102003,Oil Storage & Transportation,2,2,True,False,Insufficient full monthly 10/30/9 history
+basic,IN030102004,Oil Equipment & Services,5,4,True,False,Insufficient full monthly 10/30/9 history
+basic,IN030103001,Refineries & Marketing,8,7,True,True,Ready
+basic,IN030103002,Lubricants,9,8,True,True,Ready
+basic,IN030104001,Coal,5,5,False,False,Insufficient observed basket history / return coverage
+basic,IN030104002,Trading - Coal,1,1,False,False,Single member; diversified basket unavailable
+basic,IN040101001,Edible Oil,15,15,True,True,Ready
+basic,IN040101002,Sugar,28,26,True,True,Ready
+basic,IN040101003,Tea & Coffee,18,18,False,False,Insufficient observed basket history / return coverage
+basic,IN040101004,Other Agricultural Products,38,35,True,False,Insufficient full monthly 10/30/9 history
+basic,IN040102001,Breweries & Distilleries,18,17,True,True,Ready
+basic,IN040102002,Other Beverages,2,2,True,True,Ready
+basic,IN040103001,Cigarettes & Tobacco Products,4,4,False,False,Insufficient observed basket history / return coverage
+basic,IN040104001,Animal Feed,7,7,False,False,Insufficient observed basket history / return coverage
+basic,IN040104002,Dairy Products,10,10,False,False,Insufficient observed basket history / return coverage
+basic,IN040104003,Other Food Products,20,15,True,False,Insufficient full monthly 10/30/9 history
+basic,IN040104004,Packaged Foods,21,20,True,True,Ready
+basic,IN040104005,Seafood,4,3,False,False,Insufficient observed basket history / return coverage
+basic,IN040104006,Meat Products including Poultry,3,3,True,True,Ready
+basic,IN040105001,Personal Care,15,10,True,True,Ready
+basic,IN040106001,Household Products,4,4,True,True,Ready
+basic,IN040106004,Stationary,8,8,True,True,Ready
+basic,IN040107001,Diversified FMCG,5,5,True,True,Ready
+basic,IN050101001,Financial Institution,7,7,True,True,Ready
+basic,IN050101002,Housing Finance Company,14,14,True,True,Ready
+basic,IN050101003,Investment Company,45,45,True,True,Ready
+basic,IN050101004,Non Banking Financial Company (NBFC),76,73,False,False,Insufficient observed basket history / return coverage
+basic,IN050101005,Other Financial Services,27,25,False,False,Insufficient observed basket history / return coverage
+basic,IN050101006,Holding Company,13,13,True,True,Ready
+basic,IN050101007,Microfinance Institutions,5,5,True,True,Ready
+basic,IN050101008,Securitisation,0,0,False,False,No verified members
+basic,IN050102001,Public Sector Bank,12,12,True,True,Ready
+basic,IN050102002,Private Sector Bank,20,20,True,True,Ready
+basic,IN050102003,Other Bank,9,9,True,False,Insufficient full monthly 10/30/9 history
+basic,IN050103001,Asset Management Company,10,10,True,True,Ready
+basic,IN050103002,Depositories Clearing Houses and Other Intermediaries,3,3,True,True,Ready
+basic,IN050103003,Financial Products Distributor,2,2,True,True,Ready
+basic,IN050103004,Ratings,2,2,True,True,Ready
+basic,IN050103005,Exchange and Data Platform,3,3,True,True,Ready
+basic,IN050103006,Stockbroking & Allied,33,33,True,True,Ready
+basic,IN050103007,Other Capital Market related Services,2,2,True,False,Insufficient full monthly 10/30/9 history
+basic,IN050104001,General Insurance,6,6,True,True,Ready
+basic,IN050104002,Life Insurance,6,6,True,True,Ready
+basic,IN050104003,Other Insurance Companies,0,0,False,False,No verified members
+basic,IN050104004,Insurance Distributors,2,2,False,False,Insufficient observed basket history / return coverage
+basic,IN050105001,Financial Technology (Fintech),14,13,True,False,Insufficient full monthly 10/30/9 history
+basic,IN060101001,Pharmaceuticals,147,140,True,True,Ready
+basic,IN060101002,Biotechnology,4,4,False,False,Insufficient observed basket history / return coverage
+basic,IN060102001,Medical Equipment & Supplies,19,14,True,False,Insufficient full monthly 10/30/9 history
+basic,IN060103001,Hospital,30,29,True,False,Insufficient full monthly 10/30/9 history
+basic,IN060103002,Healthcare Service Provider,16,12,True,True,Ready
+basic,IN060103003,Healthcare Research Analytics & Technology,6,6,True,True,Ready
+basic,IN070101001,Civil Construction,128,108,True,True,Ready
+basic,IN070201001,Aerospace & Defense,30,27,True,True,Ready
+basic,IN070202001,Tractors,3,2,True,True,Ready
+basic,IN070202002,Commercial Vehicles,4,4,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070202003,Construction Vehicles,5,5,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070202004,"Dealers–Commercial Vehicles, Tractors, Construction Vehicles",2,2,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070203001,Heavy Electrical Equipment,42,37,True,True,Ready
+basic,IN070203002,Other Electrical Equipment,55,47,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070204005,Railway Wagons,4,4,False,False,Insufficient observed basket history / return coverage
+basic,IN070204006,Ship Building & Allied Services,4,4,False,False,Insufficient observed basket history / return coverage
+basic,IN070204008,Industrial Products,97,85,True,True,Ready
+basic,IN070205003,Cables - Electricals,19,17,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070205004,Castings & Forgings,16,13,True,True,Ready
+basic,IN070205008,Packaging,56,45,True,True,Ready
+basic,IN070205009,Plastic Products - Industrial,35,32,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070205011,Rubber,11,11,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070205012,Other Industrial Products,35,24,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070205013,Glass - Industrial,5,4,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070205014,Aluminium Copper & Zinc Products,21,16,True,False,Insufficient full monthly 10/30/9 history
+basic,IN070205015,Iron & Steel Products,88,79,True,True,Ready
+basic,IN070205016,Abrasives & Bearings,7,7,True,True,Ready
+basic,IN070205017,Compressors Pumps & Diesel Engines,16,16,True,True,Ready
+basic,IN070205018,Electrodes & Refractories,13,11,True,True,Ready
+basic,IN080101001,Computers - Software & Consulting,63,61,True,False,Insufficient full monthly 10/30/9 history
+basic,IN080101002,Software Products,20,18,False,False,Insufficient observed basket history / return coverage
+basic,IN080102001,IT Enabled Services,79,74,True,True,Ready
+basic,IN080103001,Computers Hardware & Equipments,18,14,True,True,Ready
+basic,IN090101001,Dredging,2,2,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090102001,Airline,3,2,True,True,Ready
+basic,IN090102002,Logistics Solution Provider,59,48,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090102003,Railways,0,0,False,False,No verified members
+basic,IN090102004,Road Transport,5,3,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090102005,Shipping,9,8,True,True,Ready
+basic,IN090102006,Transport Related Services,2,2,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090103001,Airport & Airport services,2,2,True,True,Ready
+basic,IN090103002,Port & Port services,4,4,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090103004,Road Assets - Toll Annuity Hybrid-Annuity,19,11,True,True,Ready
+basic,IN090104001,Trading & Distributors,41,38,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090104002,Consulting Services,7,6,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090104003,Data Processing Services,1,1,False,False,Single member; diversified basket unavailable
+basic,IN090104004,Diversified Commercial Services,72,55,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090104005,Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO),12,12,True,False,Insufficient full monthly 10/30/9 history
+basic,IN090105001,Urban Local Bodies,0,0,False,False,No verified members
+basic,IN090105002,Development Authority,0,0,False,False,No verified members
+basic,IN100101001,Telecom - Cellular & Fixed line services,8,8,True,True,Ready
+basic,IN100101002,Telecom - Infrastructure,9,8,True,False,Insufficient full monthly 10/30/9 history
+basic,IN100101003,Other Telecom Services,8,8,True,False,Insufficient full monthly 10/30/9 history
+basic,IN100102001,Telecom - Equipment & Accessories,10,10,True,True,Ready
+basic,IN110101004,Power Generation,29,28,True,True,Ready
+basic,IN110101005,Integrated Power Utilities,5,5,True,True,Ready
+basic,IN110101002,Power Trading,1,1,False,False,Single member; diversified basket unavailable
+basic,IN110101003,Power - Transmission,4,3,True,True,Ready
+basic,IN110101006,Power Distribution,1,1,False,False,Single member; diversified basket unavailable
+basic,IN110201001,Water Supply & Management,9,7,True,False,Insufficient full monthly 10/30/9 history
+basic,IN110201002,Waste Management,13,11,True,False,Insufficient full monthly 10/30/9 history
+basic,IN110201003,Emergency Services,0,0,False,False,No verified members
+basic,IN110201004,Multi Utilities,0,0,False,False,No verified members
+basic,IN110201005,Other Utilities,0,0,False,False,No verified members
+basic,IN120101001,Diversified,9,9,False,False,Insufficient observed basket history / return coverage

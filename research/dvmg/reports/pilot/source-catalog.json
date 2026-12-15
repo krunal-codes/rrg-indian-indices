@@ -1,0 +1,131 @@
+{
+  "purpose": "Explicit issuer/exchange URLs discovered during Phase 2; document period is not publication date",
+  "artifacts": [
+    {
+      "id": "apar-q1",
+      "symbol": "APARINDS",
+      "document_kind": "quarterly",
+      "period_end": "2026-06-30",
+      "url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf"
+    },
+    {
+      "id": "apar-q2",
+      "symbol": "APARINDS",
+      "document_kind": "quarterly",
+      "period_end": "2026-09-30",
+      "url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf"
+    },
+    {
+      "id": "apar-annual",
+      "symbol": "APARINDS",
+      "document_kind": "annual-report",
+      "period_end": "2026-03-31",
+      "url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf"
+    },
+    {
+      "id": "kei-q1-revised",
+      "symbol": "KEI",
+      "document_kind": "quarterly-revised",
+      "period_end": "2026-06-30",
+      "url": "https://www.kei-ind.com/wp-content/uploads/2026/08/financial-results-26-27-1qtr-rev.pdf"
+    },
+    {
+      "id": "kei-q2",
+      "symbol": "KEI",
+      "document_kind": "quarterly",
+      "period_end": "2026-09-30",
+      "url": "https://www.kei-ind.com/wp-content/uploads/2026/10/Quarterly-results_2nd-quarter.pdf"
+    },
+    {
+      "id": "kei-annual",
+      "symbol": "KEI",
+      "document_kind": "annual-results",
+      "period_end": "2026-03-31",
+      "url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf"
+    },
+    {
+      "id": "suzlon-q2",
+      "symbol": "SUZLON",
+      "document_kind": "quarterly",
+      "period_end": "2026-09-30",
+      "url": "https://www.suzlon.com/uploads/Results_3bfbe8a4ce.pdf?v=2026-10-29T11%3A52%3A01.144Z"
+    },
+    {
+      "id": "suzlon-annual",
+      "symbol": "SUZLON",
+      "document_kind": "annual-results",
+      "period_end": "2026-03-31",
+      "url": "https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf"
+    },
+    {
+      "id": "hdfc-q2",
+      "symbol": "HDFCBANK",
+      "document_kind": "quarterly",
+      "period_end": "2026-09-30",
+      "url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf"
+    },
+    {
+      "id": "bajaj-q2-press",
+      "symbol": "BAJFINANCE",
+      "document_kind": "press-release",
+      "period_end": "2026-09-30",
+      "url": "https://www.aboutbajajfinserv.com/bfl/press-release/fy-2026-27/Q2_Press_Release"
+    },
+    {
+      "id": "tcs-annual",
+      "symbol": "TCS",
+      "document_kind": "annual-report",
+      "period_end": "2026-03-31",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2025-26/ar/annual-report-2025-2026.pdf"
+    },
+    {
+      "id": "polycab-annual",
+      "symbol": "POLYCAB",
+      "document_kind": "annual-results",
+      "period_end": "2026-03-31",
+      "url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf"
+    },
+    {
+      "id": "tatasteel-q2",
+      "symbol": "TATASTEEL",
+      "document_kind": "quarterly",
+      "period_end": "2026-09-30",
+      "url": "https://www.tatasteel.com/media/26622/sebi-release.pdf"
+    },
+    {
+      "id": "tatasteel-q1",
+      "symbol": "TATASTEEL",
+      "document_kind": "quarterly",
+      "period_end": "2026-06-30",
+      "url": "https://www.tatasteel.com/media/26230/sebi-results.pdf"
+    },
+    {
+      "id": "tatasteel-annual",
+      "symbol": "TATASTEEL",
+      "document_kind": "annual-results",
+      "period_end": "2026-03-31",
+      "url": "https://www.tatasteel.com/media/25701/sebi-release.pdf"
+    },
+    {
+      "id": "yesbank-update",
+      "symbol": "YESBANK",
+      "document_kind": "results-update",
+      "period_end": "2026-09-30",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f5260252-fa88-4407-a384-032428a81fe2.pdf"
+    },
+    {
+      "id": "dhfl-annual",
+      "symbol": "DHFL",
+      "document_kind": "annual-report",
+      "period_end": "2021-03-31",
+      "url": "https://www.piramalfinance.com/content/dam/piramalfinance/pdf/stakeholder/announcements/2021/november/37th-agm-notice-and-annual-report-fy-2020-21.pdf"
+    },
+    {
+      "id": "membership-change-2016",
+      "symbol": null,
+      "document_kind": "membership-notice",
+      "period_end": null,
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs11012016.pdf"
+    }
+  ]
+}

@@ -31,7 +31,7 @@ OUT_JSON = ROOT / "src" / "data" / "athBreakouts.json"
 def _ensure_unadjusted_and_volume_caches(symbols: list[str], start: str = "2015-12-01") -> tuple[pd.DataFrame, pd.DataFrame]:
     """Download and cache unadjusted Close and daily Volume (auto_adjust=False) for all Nifty 500 stocks."""
     if STOCKS_500_UNADJ_CACHE.exists() and STOCKS_500_VOL_CACHE.exists():
-        df_c = pd.read_csv(STOCKS_500_UNADJ_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+        df_c = pd.read_csv(STOCKS_500_UNADJ_CACHE, parse_dates=["Date"], index_col="Date").sort_index()
         df_v = pd.read_csv(STOCKS_500_VOL_CACHE, parse_dates=["Date"], index_col="Date").sort_index().fillna(0.0)
         return df_c, df_v
     close_chunks: list[pd.DataFrame] = []
@@ -57,7 +57,7 @@ def _ensure_unadjusted_and_volume_caches(symbols: list[str], start: str = "2015-
     STOCKS_500_UNADJ_CACHE.parent.mkdir(parents=True, exist_ok=True)
     df_unadj.to_csv(STOCKS_500_UNADJ_CACHE, compression="gzip")
     df_vol.to_csv(STOCKS_500_VOL_CACHE, compression="gzip")
-    return df_unadj.ffill(limit=3), df_vol.fillna(0.0)
+    return df_unadj, df_vol.fillna(0.0)
 
 
 def build_ath_breakouts_payload() -> dict:
@@ -71,9 +71,9 @@ def build_ath_breakouts_payload() -> dict:
     if not meta_csv.exists():
         raise FileNotFoundError(f"Missing {meta_csv}")
 
-    df_stocks_adj = pd.read_csv(adj_path, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+    df_stocks_adj = pd.read_csv(adj_path, parse_dates=["Date"], index_col="Date").sort_index()
     if use_expanded:
-        df_stocks = pd.read_csv(EXPANDED_UNADJ_CACHE, parse_dates=["Date"], index_col="Date").sort_index().ffill(limit=3)
+        df_stocks = pd.read_csv(EXPANDED_UNADJ_CACHE, parse_dates=["Date"], index_col="Date").sort_index()
         df_vol = pd.read_csv(EXPANDED_VOL_CACHE, parse_dates=["Date"], index_col="Date").sort_index().fillna(0.0)
     else:
         df_stocks, df_vol = _ensure_unadjusted_and_volume_caches(list(df_stocks_adj.columns))

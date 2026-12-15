@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 8,
+    "evidence_issue": 2,
+    "financial": 109,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 81,
+  "artifacts": 64,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "74e9a4cf613ddc2ed9349daffedc79f5a1b959620bd3e5fa60bf374b92453c3c",
+  "checks": {
+    "historical_2021_observations": 0,
+    "pre_import_observations": 0,
+    "current_observed_financial_facts": 109,
+    "future_original_vintage_financial_facts": 0,
+    "first_local_observation_at": "2026-12-11T03:59:17.649306Z",
+    "repeat_import_identical_logical_digest": true,
+    "rebuild_identical_logical_digest": true
+  },
+  "production_scoring_changed": false,
+  "provider_calls": 0
+}

@@ -1,5 +1,5 @@
 {
-  "name": "rrg-sharpely-clone",
+  "name": "relative-strength-terminal",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -10,7 +10,10 @@
     "dvm:collect": "node scripts/collect_dvm.mjs",
     "dvm:login": "node scripts/collect_dvm.mjs --login",
     "mcp:stdio": "uv run --with-requirements requirements-mcp.txt python scripts/mcp_rrg_server.py --transport stdio",
-    "mcp:http": "uv run --with-requirements requirements-mcp.txt python scripts/mcp_rrg_server.py --transport streamable-http --host 127.0.0.1 --port 8000"
+    "mcp:http": "uv run --with-requirements requirements-mcp.txt python scripts/mcp_rrg_server.py --transport streamable-http --host 127.0.0.1 --port 8000",
+    "dvmg:refresh": "uv run --with-requirements requirements-mcp.txt --with yfinance python scripts/refresh_dvmg_allowed.py --activate",
+    "test": "node --experimental-strip-types --test tests/*.test.ts tests/*.test.mjs",
+    "serve": "uv run --with-requirements requirements-mcp.txt --with yfinance --with scipy --with beautifulsoup4 python scripts/serve_dashboard.py"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

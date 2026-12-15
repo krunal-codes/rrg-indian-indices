@@ -1,0 +1,53 @@
+{
+  "provider": "NSE official MCP",
+  "serverUrl": "https://mcp.nseindia.in/bhavcopy/cm/mcp",
+  "tool": "get_bulk_quote",
+  "arguments": {
+    "symbols": [
+      "DKEGL",
+      "NIRMAN",
+      "TIMESCAN"
+    ]
+  },
+  "retrievedAt": "2026-12-14T19:40:06.874538+05:30",
+  "retrievedEpoch": 1797257406.874557,
+  "priceBasis": "Raw / unadjusted NSE data; separate from adjusted RRG prices",
+  "data": {
+    "count": 3,
+    "quotes": [
+      {
+        "symbol": "DKEGL",
+        "close": 71.0,
+        "open": 63.8,
+        "high": 71.0,
+        "low": 63.8,
+        "prev_close": 74.5,
+        "pct_change": -4.7,
+        "volume": 4500,
+        "date": "2026-12-07"
+      },
+      {
+        "symbol": "NIRMAN",
+        "close": 23.2,
+        "open": 23.8,
+        "high": 23.8,
+        "low": 23.2,
+        "prev_close": 23.65,
+        "pct_change": -1.9,
+        "volume": 5400,
+        "date": "2026-12-14"
+      },
+      {
+        "symbol": "TIMESCAN",
+        "close": 41.0,
+        "open": 41.0,
+        "high": 41.0,
+        "low": 41.0,
+        "prev_close": 42.5,
+        "pct_change": -3.53,
+        "volume": 6000,
+        "date": "2026-12-11"
+      }
+    ]
+  }
+}

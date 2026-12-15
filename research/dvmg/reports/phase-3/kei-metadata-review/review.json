@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-11T13:42:36.846889Z",
+  "status": "source_reviewed_candidate_only",
+  "sources": [
+    {
+      "bytes": 3058663,
+      "document_kind": "annual-results",
+      "final_url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf",
+      "http_status": 200,
+      "id": "kei-annual",
+      "local_path": "data/dvmg/raw/f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483.pdf",
+      "period_end": "2026-03-31",
+      "retrieved_at": "2026-12-10T16:59:44.492687+00:00",
+      "sha256": "f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483",
+      "status": "original_pdf_preserved",
+      "symbol": "KEI",
+      "url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf"
+    },
+    {
+      "bytes": 1634835,
+      "document_kind": "quarterly",
+      "final_url": "https://www.kei-ind.com/wp-content/uploads/2026/10/Quarterly-results_2nd-quarter.pdf",
+      "http_status": 200,
+      "id": "kei-q2",
+      "local_path": "data/dvmg/raw/c07e68062d411f009fbe233c7aac87f5acd2bd69796f5dad1593d81cc206b603.pdf",
+      "period_end": "2026-09-30",
+      "retrieved_at": "2026-12-10T16:59:41.951954+00:00",
+      "sha256": "c07e68062d411f009fbe233c7aac87f5acd2bd69796f5dad1593d81cc206b603",
+      "status": "original_pdf_preserved",
+      "symbol": "KEI",
+      "url": "https://www.kei-ind.com/wp-content/uploads/2026/10/Quarterly-results_2nd-quarter.pdf"
+    },
+    {
+      "bytes": 5821823,
+      "document_kind": "quarterly-revised",
+      "final_url": "https://www.kei-ind.com/wp-content/uploads/2026/08/financial-results-26-27-1qtr-rev.pdf",
+      "http_status": 200,
+      "id": "kei-q1-revised",
+      "local_path": "data/dvmg/raw/c9f538fbd51779772ebca5797e9bb588eba15e32f65698c250b6cfd916e93350.pdf",
+      "period_end": "2026-06-30",
+      "retrieved_at": "2026-12-10T16:59:37.941465+00:00",
+      "sha256": "c9f538fbd51779772ebca5797e9bb588eba15e32f65698c250b6cfd916e93350",
+      "status": "original_pdf_preserved",
+      "symbol": "KEI",
+      "url": "https://www.kei-ind.com/wp-content/uploads/2026/08/financial-results-26-27-1qtr-rev.pdf"
+    }
+  ],
+  "targets": [
+    {
+      "observation": {
+        "observation_key": "2666ac5cf58debb105338d71b4e7bc8828f3898b8947f223e6269e47fad03691",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "043156b04d23bc132726866d631206a7d451b89c8248978fe62bf9b5cd75dc04",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"total_assets\",\"pdf_page_1_based\":6,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"89,559.78\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-annual\",\"source_sha256\":\"f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"8955.978\"}"
+      },
+      "original_sources": [
+        "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "71f94b3117981327143c5309e29a96bc58ef765dfe6805d0f9982f0aa422651c",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "143d1baa5d26ebb0c0af58ba0e443f325e4e233789160bc8519160733c0cfd52",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"total_equity\",\"pdf_page_1_based\":6,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"66,649.48\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-annual\",\"source_sha256\":\"f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"6664.948\"}"
+      },
+      "original_sources": [
+        "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "f01ba6c1e16afb8b595c8e1dbc20ef5c739da70c9bac26216f7dabc1f96aaf7c",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "488b22890e36e003e118bfecd97675ad8d6ae12bb28e04c935514014945c3944",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"noncurrent_liabilities\",\"pdf_page_1_based\":6,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"2,133.32\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-annual\",\"source_sha256\":\"f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"213.332\"}"
+      },
+      "original_sources": [
+        "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "2f6b14afa38e934bd4cd5a4bed0e7055553e0c2006a74326c1208ab7a0056c4e",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "5fd4880119d0a685fed0af70bdc57ec6296ba0d8811c0dcde78980ea03097b04",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":5,\"period_end\":\"2026-09-30\",\"period_start\":\"2026-07-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"2,624.50\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-q2\",\"source_sha256\":\"c07e68062d411f009fbe233c7aac87f5acd2bd69796f5dad1593d81cc206b603\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/10/Quarterly-results_2nd-quarter.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"262.450\"}"
+      },
+      "original_sources": [
+        "997ba6bb3797dfd03ba77fbaed67c6c03b80c79a0620bc34ea3e135934eed47d"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "055da8dac3c9ad5d627811c77dad3acb640f67140896674d1ff69eaf24b7a591",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "79d2f0d0c06d460cee04688959219033a12eab36c156ccb3a576ec4294b8fd61",
+        "period_start": "2026-04-01",
+        "period_end": "2026-06-30",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":4,\"period_end\":\"2026-06-30\",\"period_start\":\"2026-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"2,741.40\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-q1-revised\",\"source_sha256\":\"c9f538fbd51779772ebca5797e9bb588eba15e32f65698c250b6cfd916e93350\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/08/financial-results-26-27-1qtr-rev.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"274.140\"}"
+      },
+      "original_sources": [
+        "ed05a3011866b76abf183a839bb42a0c8d347f2585fb453a46a43a96cb972539"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "af753a404efdd7048eb870487d8fd453021fd3a4c5e1414dc581be2cebadcac1",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "bafb5a943f9fd3cff99f6d31a2dbbd114257a00e7b121c4cd0611cbc21f3e0d3",
+        "period_start": "2026-07-01",
+        "period_end": "2026-09-30",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":5,\"period_end\":\"2026-09-30\",\"period_start\":\"2026-07-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"37,764.18\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-q2\",\"source_sha256\":\"c07e68062d411f009fbe233c7aac87f5acd2bd69796f5dad1593d81cc206b603\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/10/Quarterly-results_2nd-quarter.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"3776.418\"}"
+      },
+      "original_sources": [
+        "997ba6bb3797dfd03ba77fbaed67c6c03b80c79a0620bc34ea3e135934eed47d"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "09f469f88242d190c0dc09a5177c48728f30bac1db5970f084f59a88628e8264",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "c491a1aadf7515808f40664ba1e1475066fe34a82f979399deb259eae0b557c3",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"current_liabilities\",\"pdf_page_1_based\":6,\"period_end\":\"2026-03-31\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"20,776.98\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-annual\",\"source_sha256\":\"f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"2077.698\"}"
+      },
+      "original_sources": [
+        "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "4b23b77e6974dccef5a40ca69a6d5e240dda399f060db766ac282664602720a4",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "df6ba06e674dc510bd7de3f2f850c455024cdd329616e81a3eca56b41fa76856",
+        "period_start": "2026-04-01",
+        "period_end": "2026-06-30",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":4,\"period_end\":\"2026-06-30\",\"period_start\":\"2026-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"31,853.42\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-q1-revised\",\"source_sha256\":\"c9f538fbd51779772ebca5797e9bb588eba15e32f65698c250b6cfd916e93350\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/08/financial-results-26-27-1qtr-rev.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"3185.342\"}"
+      },
+      "original_sources": [
+        "ed05a3011866b76abf183a839bb42a0c8d347f2585fb453a46a43a96cb972539"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "754e951e240d34a6fd16ec4d429658ba3bb6607f088bc85023fd3d3d2044b22b",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "ebb62d8106552acab2e5771138de7e311706e3933bac45228f8796a33b4c0c34",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":5,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"1,17,477.65\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-annual\",\"source_sha256\":\"f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"11747.765\"}"
+      },
+      "original_sources": [
+        "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "4795e1a3123a91b253232638dd4ccc033cdb16322d36c2553612bd8e0b2edf1f",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "f11d7feedeebff08b29f09a9232792f3b5136246f2590af7ddd0bf3a7d5bc0ef",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"net_operating_cash_flow\",\"pdf_page_1_based\":7,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"8,399.54\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-annual\",\"source_sha256\":\"f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"839.954\"}"
+      },
+      "original_sources": [
+        "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "f7a7b0931209abcbfbeadf93117cf02aa0ba31874fdfa6240faa5010f336b461",
+        "kind": "financial",
+        "entity_ref": "pilot:KEI",
+        "security_key": null,
+        "natural_key": "fceeeab0d4a217600ecb6a245fd6e076535653cbb8e171c8bbac7fbc22d60977",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":5,\"period_end\":\"2026-03-31\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR million\",\"reported_value\":\"9,184.33\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"kei-annual\",\"source_sha256\":\"f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483\",\"source_url\":\"https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"KEI\",\"value_inr_crore\":\"918.433\"}"
+      },
+      "original_sources": [
+        "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f"
+      ]
+    }
+  ],
+  "visual_renders": [
+    {
+      "source_id": "kei-annual",
+      "pdf_page_1_based": 5,
+      "sha256": "3ef657912096675df28488fd86dd39b31989fc6b3785bc6da69e4f95daa096cc",
+      "bytes": 2385671,
+      "local_path": "data/dvmg/raw/3ef657912096675df28488fd86dd39b31989fc6b3785bc6da69e4f95daa096cc.png"
+    },
+    {
+      "source_id": "kei-annual",
+      "pdf_page_1_based": 6,
+      "sha256": "f8760a1a597e444849a833e05c19df34547a7da5b5f7d368ce39e272fd3f9a3f",
+      "bytes": 1715667,
+      "local_path": "data/dvmg/raw/f8760a1a597e444849a833e05c19df34547a7da5b5f7d368ce39e272fd3f9a3f.png"
+    },
+    {
+      "source_id": "kei-annual",
+      "pdf_page_1_based": 7,
+      "sha256": "5f0a9752e11dd8fc9173234e9b0c79621b0b3ac13de93331423dbbcb99029e44",
+      "bytes": 2346995,
+      "local_path": "data/dvmg/raw/5f0a9752e11dd8fc9173234e9b0c79621b0b3ac13de93331423dbbcb99029e44.png"
+    },
+    {
+      "source_id": "kei-annual",
+      "pdf_page_1_based": 8,
+      "sha256": "7333a0f33cf62e4528544a9dc81aaff91ae3b791cb89302225b0558647cce808",
+      "bytes": 1483453,
+      "local_path": "data/dvmg/raw/7333a0f33cf62e4528544a9dc81aaff91ae3b791cb89302225b0558647cce808.png"
+    },
+    {
+      "source_id": "kei-q1-revised",
+      "pdf_page_1_based": 4,
+      "sha256": "1ecb6096a51899ad1a5ebf59fc492a082d39055fbb5438ea61fbfba498b41ed9",
+      "bytes": 1795532,
+      "local_path": "data/dvmg/raw/1ecb6096a51899ad1a5ebf59fc492a082d39055fbb5438ea61fbfba498b41ed9.png"
+    },
+    {
+      "source_id": "kei-q1-revised",
+      "pdf_page_1_based": 5,
+      "sha256": "13b082ec9b371a13b5d26b553feaaf312fc4324d533804c1b8fa4085179fd7a4",
+      "bytes": 1053092,
+      "local_path": "data/dvmg/raw/13b082ec9b371a13b5d26b553feaaf312fc4324d533804c1b8fa4085179fd7a4.png"
+    },
+    {
+      "source_id": "kei-q2",
+      "pdf_page_1_based": 5,
+      "sha256": "d28ad1e4e8296f1c947c4eed8ef7d5f0668a0299681be29a10ab0c6ebe132fb5",
+      "bytes": 2434624,
+      "local_path": "data/dvmg/raw/d28ad1e4e8296f1c947c4eed8ef7d5f0668a0299681be29a10ab0c6ebe132fb5.png"
+    },
+    {
+      "source_id": "kei-q2",
+      "pdf_page_1_based": 8,
+      "sha256": "4f05281f31ab0f7ce2384d5fb77710844f5eb1dd741594c2a0570441b8542092",
+      "bytes": 1207771,
+      "local_path": "data/dvmg/raw/4f05281f31ab0f7ce2384d5fb77710844f5eb1dd741594c2a0570441b8542092.png"
+    }
+  ],
+  "ocr_recipes": [
+    {
+      "source_id": "kei-q1-revised",
+      "page": 4,
+      "scale_to": 5000,
+      "psm": 4,
+      "engine": "tesseract 5.5.1",
+      "render": {
+        "sha256": "2015db6f49a3a71cf52f92bff89e0d3a45f5bf4b395ebc4aaa76a0f953a2c938",
+        "bytes": 4162636,
+        "local_path": "data/dvmg/raw/2015db6f49a3a71cf52f92bff89e0d3a45f5bf4b395ebc4aaa76a0f953a2c938.png"
+      },
+      "text": {
+        "sha256": "8f92ad0bd1e6250db6826a03a299845105d99831309513d44a123e4f7b7c17d9",
+        "bytes": 4552,
+        "local_path": "data/dvmg/raw/8f92ad0bd1e6250db6826a03a299845105d99831309513d44a123e4f7b7c17d9.txt"
+      }
+    },
+    {
+      "source_id": "kei-q1-revised",
+      "page": 5,
+      "scale_to": 2600,
+      "psm": 6,
+      "engine": "tesseract 5.5.1",
+      "render": {
+        "source_id": "kei-q1-revised",
+        "pdf_page_1_based": 5,
+        "sha256": "13b082ec9b371a13b5d26b553feaaf312fc4324d533804c1b8fa4085179fd7a4",
+        "bytes": 1053092,
+        "local_path": "data/dvmg/raw/13b082ec9b371a13b5d26b553feaaf312fc4324d533804c1b8fa4085179fd7a4.png"
+      },
+      "text": {
+        "sha256": "83b73f60bc25494541457210abfdd0c380f2f87e93ead0ced71a613cf4713106",
+        "bytes": 3379,
+        "local_path": "data/dvmg/raw/83b73f60bc25494541457210abfdd0c380f2f87e93ead0ced71a613cf4713106.txt"
+      }
+    }
+  ],
+  "original_publication_certified": false
+}

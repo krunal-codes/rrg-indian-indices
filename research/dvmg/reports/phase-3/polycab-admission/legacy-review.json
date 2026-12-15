@@ -1,0 +1,139 @@
+{
+  "reviewed_at": "2026-12-11T10:18:08.843802Z",
+  "database_logical_sha256": "98674c11352c38679a2518393b7ccec976b3882ef4e08e82ae33dafc7164598d",
+  "rows": [
+    {
+      "observation": {
+        "observation_key": "e40e545d817527149caf67d761137065caabd151d9f88d1796aa1f167db1f23a",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:RevenueFromOperations",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"revenue_comparability_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"revenue_from_operations\",\"metric_definition\":\"reported_revenue_scope_unverified\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"288837920000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"RevenueFromOperations\",\"source_context_id\":\"FourD\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"28883.792\"}"
+      },
+      "original_sources": [
+        "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "c1c7a1818d52c30c4b32d82def9dfc5c2eda88a71b94de3381e114acdadad87d",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:ProfitLossForPeriod",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"profit_after_tax_including_nci\",\"metric_definition\":\"profit_after_tax_including_nci\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"27084270000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"ProfitLossForPeriod\",\"source_context_id\":\"FourD\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"2708.427\"}"
+      },
+      "original_sources": [
+        "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "bf7fe094a144dcadd5b93469c7364d5f036828a361497241e40df512c3ab2256",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:ProfitOrLossAttributableToOwnersOfParent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"profit_attributable_to_parent\",\"metric_definition\":\"profit_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"26720330000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"ProfitOrLossAttributableToOwnersOfParent\",\"source_context_id\":\"FourD\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"2672.033\"}"
+      },
+      "original_sources": [
+        "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "7d632e5e0369bcee32e6c33e5c63eacd61e5069b7e3e53084af85a056df20180",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Assets",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"204761900000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"20476.19\"}"
+      },
+      "original_sources": [
+        "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "69464f86b912a7de7ff816674e04358eeb7df70005b4c3aac2d4272f383c557e",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Liabilities",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"83494220000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"8349.422\"}"
+      },
+      "original_sources": [
+        "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "1a52e5db87a2bf4a01f727612d63a83c3159b70ef93708677390c7503ca5cc5c",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"120085750000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"12008.575\"}"
+      },
+      "original_sources": [
+        "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "80815885193c80934bb7d34b6e41c675bd2ea86b98c76619d2f4e3db66a20a29",
+        "kind": "financial",
+        "entity_ref": "pilot:POLYCAB",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:CashFlowsFromUsedInOperatingActivities",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE455K01017\",\"metric\":\"net_operating_cash_flow\",\"metric_definition\":\"net_operating_cash_flow\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"38106670000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"CashFlowsFromUsedInOperatingActivities\",\"source_context_id\":\"FourD\",\"source_sha256\":\"b47246bbcb404bad3dc35901a235f6743fded6af74e7644679a7e151533b5789\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"POLYCAB\",\"value_inr_crore\":\"3810.667\"}"
+      },
+      "original_sources": [
+        "b15921629e4f4535947a171a927be8ddef58f543045d80025c518e8b513f534f"
+      ]
+    }
+  ]
+}

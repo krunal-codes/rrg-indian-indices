@@ -1,0 +1,29 @@
+{
+  "scope": "Bounded original metadata URLs; current bytes cannot certify first-publication content",
+  "attempts": [
+    {
+      "sequence_id": "181927",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+      "retrieved_at": "2026-12-11T02:28:26.500621+00:00",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+      "content_type": "application/xml",
+      "sha256": "976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d",
+      "bytes": 40759,
+      "local_path": "data/dvmg/raw/976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d.xml",
+      "status": "bytes_preserved_not_yet_parsed"
+    },
+    {
+      "sequence_id": "181957",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+      "retrieved_at": "2026-12-11T02:28:28.611539+00:00",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+      "content_type": "application/xml",
+      "sha256": "d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4",
+      "bytes": 40777,
+      "local_path": "data/dvmg/raw/d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4.xml",
+      "status": "bytes_preserved_not_yet_parsed"
+    }
+  ]
+}

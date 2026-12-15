@@ -1,0 +1,62 @@
+{
+  "completed": 6,
+  "total": 6,
+  "state": "complete",
+  "phase": "paced",
+  "phaseLabel": "Starting paced source updates",
+  "pacedSources": {
+    "source": "Screener.in",
+    "state": "running",
+    "pid": 67372,
+    "completed": 0,
+    "total": 0,
+    "message": "Collecting Screener fundamentals in background"
+  },
+  "stepId": "athBreakouts",
+  "label": "Screener.in fundamentals",
+  "refreshedCount": 6,
+  "warningCount": 8,
+  "steps": [
+    {
+      "id": "india",
+      "label": "India RRG",
+      "ok": true,
+      "asOfDate": "14th Dec 2026"
+    },
+    {
+      "id": "world",
+      "label": "World RRG",
+      "ok": true,
+      "asOfDate": "14th Dec 2026"
+    },
+    {
+      "id": "riskRegime",
+      "label": "Risk Regime",
+      "ok": true,
+      "asOfDate": "14th Dec 2026"
+    },
+    {
+      "id": "stage2",
+      "label": "Stage 2 & Saved Stocks",
+      "ok": true,
+      "asOfDate": "2026-12-14"
+    },
+    {
+      "id": "terminal",
+      "label": "Macro, Breadth & Phase",
+      "ok": true,
+      "asOfDate": "14th Dec 2026"
+    },
+    {
+      "id": "athBreakouts",
+      "label": "ATH Breakout",
+      "ok": true,
+      "asOfDate": "2026-12-14"
+    }
+  ],
+  "refreshOrder": [
+    "market",
+    "paced"
+  ],
+  "elapsedSeconds": 378
+}

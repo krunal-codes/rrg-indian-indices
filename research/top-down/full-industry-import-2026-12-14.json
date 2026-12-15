@@ -1,0 +1,197 @@
+{
+  "source": "data/top-down/classification/full-industry-constituents-2026-12-14.json",
+  "previousSnapshot": "be0bdf6d3a775fce5c951e53bd157cc66ddee9fa9291e50eff6beefe0684d32e",
+  "providerRows": 5565,
+  "catalogCompanies": 5561,
+  "industries": 127,
+  "existingStocks": 1374,
+  "matchedExistingStocks": 1374,
+  "identityBridges": [
+    {
+      "savedSymbol": "GRAUWEIL",
+      "providerCode": "GRAUWEIL",
+      "bse": "505710",
+      "isin": "INE266D01021",
+      "method": "Exact provider stock code with BSE identity"
+    },
+    {
+      "savedSymbol": "KENNAMET",
+      "providerCode": "KENNAMET",
+      "bse": "505890",
+      "isin": "INE717A01029",
+      "method": "Exact provider stock code with BSE identity"
+    },
+    {
+      "savedSymbol": "KOVAI",
+      "providerCode": "KOVAI",
+      "bse": "523323",
+      "isin": "INE177F01017",
+      "method": "Exact provider stock code with BSE identity"
+    },
+    {
+      "savedSymbol": "KIRLFER",
+      "providerCode": "KIRLFER",
+      "bse": "500245",
+      "isin": "INE884B01025",
+      "method": "Exact provider stock code with BSE identity"
+    },
+    {
+      "savedSymbol": "MAHSCOOTER",
+      "nseSymbol": "BAJAJNIV",
+      "bse": "500266",
+      "isin": "INE288A01013",
+      "method": "Verified old/new symbol, same BSE code and ISIN",
+      "sourceUrl": "https://trendlyne.com/equity/819/MAHSCOOTER/bajaj-nivesh-ltd/"
+    },
+    {
+      "savedSymbol": "EVONILE",
+      "providerCode": "EVONILE",
+      "bse": "500672",
+      "isin": "INE234A01025",
+      "method": "Exact provider stock code with BSE identity"
+    }
+  ],
+  "rawFiles": [
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-01.xlsx",
+      "sha256": "58575d90679f547c3b43b38a270287483ddbebfece4ae9cf19f5f4f9039d8a8f",
+      "exportedRows": 844,
+      "sectors": {
+        "Banking and Finance": 626,
+        "Automobiles & Auto Components": 218
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-02.xlsx",
+      "sha256": "b583adba42f343bc88afd38ff00c90e0ad5f8177a8601375c1926eb9a5aa10f2",
+      "exportedRows": 527,
+      "sectors": {
+        "Chemicals & Petrochemicals": 263,
+        "Cement and Construction": 264
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-03.xlsx",
+      "sha256": "c27ba2ba581bcc85db8de84282fa43cb4a35bd1fbf3a4cd39e679d44e681a29f",
+      "exportedRows": 600,
+      "sectors": {
+        "Commercial Services & Supplies": 600
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-04.xlsx",
+      "sha256": "a990ddc8b37ae346b12b4d55f36e53a3a00e261f3444160269b7b9af03759323",
+      "exportedRows": 214,
+      "sectors": {
+        "Consumer Durables": 188,
+        "Diversified": 26
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-05.xlsx",
+      "sha256": "82f5a975c6ad8f080711080222b8dd1f9b86502bf8af3a618846664900b45153",
+      "exportedRows": 163,
+      "sectors": {
+        "Diversified Consumer Services": 132,
+        "Fertilizers": 31
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-06.xlsx",
+      "sha256": "1da4d826367fec08e2bf0ab88c580c80ad0bcb808a891512742a52023f958445",
+      "exportedRows": 379,
+      "sectors": {
+        "FMCG": 142,
+        "Food, Beverages & Tobacco": 237
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-07.xlsx",
+      "sha256": "eef1f71fcd126c16e90ee93486580979c5e762c9e8aadbd7aaf93d7326d39d73",
+      "exportedRows": 526,
+      "sectors": {
+        "General Industrials": 505,
+        "Forest Materials": 21
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-08.xlsx",
+      "sha256": "7fe3cd005b3a1eb06206f8c29fa5f159e669246a019f68baf68e924d03a5630e",
+      "exportedRows": 133,
+      "sectors": {
+        "Healthcare": 104,
+        "Hardware Technology & Equipment": 29
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-09.xlsx",
+      "sha256": "1dc4d64cabb29f3bd52decd047462fb639984fb845fea1f869a6dba0d0945c28",
+      "exportedRows": 200,
+      "sectors": {
+        "Media": 113,
+        "Hotels Restaurants & Tourism": 87
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-10.xlsx",
+      "sha256": "6999a6b339d1c9ec4d358654fc07aeaba54d25486e1582a69a191011b9348aa4",
+      "exportedRows": 311,
+      "sectors": {
+        "Metals & Mining": 266,
+        "Oil & Gas": 45
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-11.xlsx",
+      "sha256": "3089938929dbbac64241592f4a2dcc1f574e92e3980c3ffa15c38dbbc204c05f",
+      "exportedRows": 259,
+      "sectors": {
+        "Pharmaceuticals & Biotechnology": 232,
+        "Others": 27
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-12.xlsx",
+      "sha256": "96e33d41c0d384488e9d94513421a98bb786315b4846defdb17a755405524bab",
+      "exportedRows": 309,
+      "sectors": {
+        "Realty": 214,
+        "Retailing": 95
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-13.xlsx",
+      "sha256": "f02b5096dcb709714490777e795f39dae79ffd14def7c55b33508687751d4f60",
+      "exportedRows": 337,
+      "sectors": {
+        "Software & Services": 316,
+        "Telecom Services": 21
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-14.xlsx",
+      "sha256": "c5e3ae7a95a227c3dd31f3f35a7e1d37f75eb092bb90384986208699564a6c4e",
+      "exportedRows": 492,
+      "sectors": {
+        "Textiles Apparels & Accessories": 471,
+        "Telecommunications Equipment": 21
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-15.xlsx",
+      "sha256": "a5ec16d854f3586f9e67a4d3907c0bef1a4771f215032ccd4ee01111058b4521",
+      "exportedRows": 140,
+      "sectors": {
+        "Transportation": 140
+      }
+    },
+    {
+      "path": "data/top-down/classification/sources/full-industries-2026-12-14/sectors-16.xlsx",
+      "sha256": "08f0978654f9b1250926e54a0c458c5aee1707bdea08244fcdc384bab485aa5c",
+      "exportedRows": 131,
+      "sectors": {
+        "Utilities": 131
+      }
+    }
+  ]
+}

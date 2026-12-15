@@ -1,0 +1,38 @@
+{
+  "before_logical_sha256": "e4c0226efbd198545e70e2f764667d01870a447b340f15314339ace5ed78ff32",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 139,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 265,
+  "artifacts": 204,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "38c37bb3339e7984465fd7c1759ec87921983b00bb7bbadd223423ed768b71d4",
+  "batch_observation_keys": [
+    "36499b14ed231febb7a98344f6a988bfa77ae3b7107e65544ab567076935e45d",
+    "fac0e2c1e11f7dcba6d8980b3eb591bea05278e42bd75e8dad14b607ebd6c0a7",
+    "c650d3724016f6d940d1f238a8a43d72c5e5852ea605e50f8a8333bf3bfaf925",
+    "b73b2e721d2578c107f958d35a99109a76cf60edf0e47efd7a29425ef81b4276",
+    "f6ea43b981ac8fe3c83d4ff47d894b6482aee210cfd3da8415efd38445e1c9a2",
+    "75b6d1a7b56f4de89f7e98c1b2a525ee517f865e2ac4e0d71e79d472fc8b8a4a",
+    "1da30795075a603af440e6c075cfa433e1494341127e36220aa55a6b253239c0",
+    "6d4a8b0397fc522d6c5fa39a4fa89b006ea0f82571cc2d33f0d06f1966e309d9",
+    "eea4e7e421507856caa2a4578e5ed0be670efb81daf6b277a625519774312e8d",
+    "76ec626717832d9f6dd3f35910a8077eb5aa3def8b5be2a780d541377f41dc42",
+    "b545e7999c3c349a91d67de80f97ba5c1eccf46c86ee89cd320854646599cbc5",
+    "a249a4800ef439a16ce2d3c8b8d9def69767eb960f780af030d3a49e96fcd75b",
+    "c14f5c30be3e240077cb03fd8cd664c2423807dd585073e9fa9d9fde826c47d9",
+    "0b3b1ef901a5fb30e54d16cdb8869c338913f146be449c6cdd629a56def0ec37",
+    "f68b6da384cd90f065577b0b896a5bb6e0064223a3c7258eeb02c6157cc722f3",
+    "68cb8c923de1ffe6f7e90f07debba3e2d48d99e9aab163bae69ee9f4f266ccc4"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-bajfinance-definitions-scope-2026-12-11T194002792528Z.sqlite",
+  "import_observed_at": "2026-12-11T19:40:02.826357Z"
+}

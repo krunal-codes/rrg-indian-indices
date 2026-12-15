@@ -1,0 +1,62 @@
+{
+  "reviewed_at": "2026-12-11T12:48:08.634400Z",
+  "rows": [
+    {
+      "observation": {
+        "observation_key": "796247e5d39a246ca6db5add3b34583f4c9cca6b3cd6246a3f6d3fecee77537a",
+        "kind": "financial",
+        "entity_ref": "pilot:SHREECEM",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE070A01015\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"232675300000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"63af96779d905e4e8840b1755e1b811e5bc94c66835c563d0786c18403ab8845\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_500387_652026195614_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"SHREECEM\",\"value_inr_crore\":\"23267.53\"}"
+      },
+      "original_sources": [
+        "b2aecd8c53d2dfcd12e2fe0dced1c0bfdc163a774a6c9d0bf4875e30a947c221"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "f73020198e5bc2cc2b85a2e7ad61382bbbfbd0493984d7c130b12ebb1b3d30a7",
+        "kind": "financial",
+        "entity_ref": "pilot:SHREECEM",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Liabilities",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE070A01015\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"81615800000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"63af96779d905e4e8840b1755e1b811e5bc94c66835c563d0786c18403ab8845\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_500387_652026195614_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"SHREECEM\",\"value_inr_crore\":\"8161.58\"}"
+      },
+      "original_sources": [
+        "b2aecd8c53d2dfcd12e2fe0dced1c0bfdc163a774a6c9d0bf4875e30a947c221"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "f796452951542c5b707fc18fa52e8b2a24c6d8e468f02545cc9520411714d3ef",
+        "kind": "financial",
+        "entity_ref": "pilot:SHREECEM",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Assets",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE070A01015\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"314756900000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"63af96779d905e4e8840b1755e1b811e5bc94c66835c563d0786c18403ab8845\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_500387_652026195614_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"SHREECEM\",\"value_inr_crore\":\"31475.69\"}"
+      },
+      "original_sources": [
+        "b2aecd8c53d2dfcd12e2fe0dced1c0bfdc163a774a6c9d0bf4875e30a947c221"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "reviewed_at": "2026-12-11T10:34:38.778935Z",
+  "rows": [
+    {
+      "observation": {
+        "observation_key": "5b28a868e20f47e01e56d1f73be24786df0af2d11980c9f6f9d0d6c1bc7dd3d9",
+        "kind": "financial",
+        "entity_ref": "pilot:BSE",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Assets",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE118H01025\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"134461400000\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2\",\"source_url\":\"https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1664534_07052026062426_WEB.xml\",\"statement_basis\":\"consolidated\",\"symbol\":\"BSE\",\"value_inr_crore\":\"13446.14\"}"
+      },
+      "original_sources": [
+        "1c865f2dd21dcf674ab2413a11a1919fffea28fb20c2d8240acd0362a78c1120"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "01eb761157dd93bbb5852802205e6d0dff2703e6d2bbcf90ca8038adf8399eb4",
+        "kind": "financial",
+        "entity_ref": "pilot:BSE",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE118H01025\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"66730100000\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2\",\"source_url\":\"https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1664534_07052026062426_WEB.xml\",\"statement_basis\":\"consolidated\",\"symbol\":\"BSE\",\"value_inr_crore\":\"6673.01\"}"
+      },
+      "original_sources": [
+        "1c865f2dd21dcf674ab2413a11a1919fffea28fb20c2d8240acd0362a78c1120"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "69a3713afd529468744cf39287837abcd584d16f03688e8ebe99bedb0a271e58",
+        "kind": "financial",
+        "entity_ref": "pilot:BSE",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Liabilities",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE118H01025\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"66506400000\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2\",\"source_url\":\"https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1664534_07052026062426_WEB.xml\",\"statement_basis\":\"consolidated\",\"symbol\":\"BSE\",\"value_inr_crore\":\"6650.64\"}"
+      },
+      "original_sources": [
+        "1c865f2dd21dcf674ab2413a11a1919fffea28fb20c2d8240acd0362a78c1120"
+      ]
+    }
+  ]
+}

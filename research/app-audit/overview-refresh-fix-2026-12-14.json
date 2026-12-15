@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-14",
+  "developmentOverview": "verified after full frontend suite with isolated Vite cache",
+  "compiledOverview": "verified",
+  "overviewInteractions": [
+    "1Y range",
+    "historical 2020-03-31 date",
+    "weekly view",
+    "latest reset",
+    "resources open/close"
+  ],
+  "refreshOrder": [
+    "market",
+    "paced"
+  ],
+  "deferredScreenerDuringMarketPhase": true,
+  "providerCooldownPreserved": true,
+  "pythonTests": 668,
+  "frontendTests": 65,
+  "productionBuild": "passed",
+  "note": "No additional full market refresh started for verification; the already-running user refresh finished6/6 before service restart. Its separate paced Screener worker was preserved."
+}

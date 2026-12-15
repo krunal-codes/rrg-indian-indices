@@ -1,0 +1,68 @@
+{
+  "view": "separate_financial_metadata",
+  "entity_ref": "pilot:HDFCBANK",
+  "as_of": "2026-12-11T13:36:00.100361Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "cf894b517d6649f83bcbfe347b2b43b32cde7df795876d74e9871d9b8b8cbf6b",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "bank",
+        "accounting_regime": "AS / Banking Regulation Act / RBI / applicable IRDAI",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:HDFCBANK",
+      "metric": "interest_earned",
+      "value_inr_crore": "95131.63",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-09-30",
+        "period_kind": null,
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+      "pdf_page_1_based": 8,
+      "classification_basis": "Bank model research classification from the issuer identity and disclosed Banking Regulation Act/RBI framework; consolidated insurance subsidiaries retain applicable IRDAI caveat.",
+      "claim_available_observed_at": "2026-12-11T13:35:58.860853Z",
+      "claim_observation_key": "fbabe212b92fc637b6d5cc2043c8cca890da996a7092ab93c6fcf80b78ba5855"
+    },
+    {
+      "observation_key": "f7060631d7db5eafb59267489e9f9b7407d2b607cc563d6195a4615ec6fa81bf",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "bank",
+        "accounting_regime": "AS / Banking Regulation Act / RBI / applicable IRDAI",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:HDFCBANK",
+      "metric": "profit_after_minority_interest",
+      "value_inr_crore": "20700.03",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-09-30",
+        "period_kind": null,
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+      "pdf_page_1_based": 8,
+      "classification_basis": "Bank model research classification from the issuer identity and disclosed Banking Regulation Act/RBI framework; consolidated insurance subsidiaries retain applicable IRDAI caveat.",
+      "claim_available_observed_at": "2026-12-11T13:35:58.860853Z",
+      "claim_observation_key": "97cc67716294eb95a1ed4f64e4d4d2dc2e985a3fe750e6114af36a3facbcd910"
+    }
+  ],
+  "supported_metadata_count": 2,
+  "stored_metadata_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

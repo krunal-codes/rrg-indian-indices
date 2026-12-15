@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-11T08:53:27.298854Z",
+  "database_logical_sha256": "98674c11352c38679a2518393b7ccec976b3882ef4e08e82ae33dafc7164598d",
+  "database_unchanged": true,
+  "pre_admission_cutoff": "2026-12-11T08:10:51.132031+00:00",
+  "current_summary": {
+    "displayed_cells": 21,
+    "available_cells": 21,
+    "cell_status_counts": {
+      "reviewed_observation": 21
+    },
+    "stored_metric_aliases": 2,
+    "legacy_definitions_unrecorded": 5
+  },
+  "pre_admission_review_hidden": true,
+  "original_vintage_view_empty": true,
+  "unavailable_comparative_checks": 14,
+  "provider_calls": 0,
+  "provider_payments_inr": 0
+}

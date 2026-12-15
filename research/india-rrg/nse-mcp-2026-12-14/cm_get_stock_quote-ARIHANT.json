@@ -1,0 +1,14 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"updatedAt\":\"2026-12-14T13:56:27.312322416Z\",\"stock\":{\"type\":\"CM\",\"symbol\":\"ARIHANT\",\"series\":\"EQ\",\"openPrice\":846.35,\"highPrice\":846.35,\"lowPrice\":811.0,\"preClosePrice\":846.35,\"lastTradedPrice\":833.4,\"indicativeClosePrice\":0.0,\"change\":-12.95,\"perChange\":-1.53,\"volume\":1184,\"value\":0.097965344,\"fiftyTwoWeekHigh\":1225.0,\"fiftyTwoWeekLow\":715.1,\"perChange30d\":-7.4,\"latestTimestamp\":\"2026-12-14 16:00:27\"}}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structured_content": null,
+  "is_error": false,
+  "result_type": "complete"
+}

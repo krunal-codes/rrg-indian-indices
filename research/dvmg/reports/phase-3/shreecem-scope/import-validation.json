@@ -1,0 +1,25 @@
+{
+  "before_logical_sha256": "2af1a79672a916488dd0b6b23cc2559f342671a25777dc78f5ad412163a0d545",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 65,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 167,
+  "artifacts": 134,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "f277788e7c00bb7d6ceee70299da5bcfa004d5b93fdc8cde1718eb108be696b0",
+  "batch_observation_keys": [
+    "a79c3071b3564314fc157328f05c199c64cf1b7a97325311e6b8d86b9b4953a2",
+    "ad09e90910b1161c2eaeca8a0d151734f4756bcdd339cdbf3b856e83de176a91",
+    "81514f032aa24029875ab661b8193276bb66dc9ad93dff7929833b3a274d7421"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-shreecem-scope-2026-12-11T124923960285Z.sqlite",
+  "import_observed_at": "2026-12-11T12:49:23.980628Z"
+}

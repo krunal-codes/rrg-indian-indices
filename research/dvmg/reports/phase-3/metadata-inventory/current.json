@@ -1,0 +1,1869 @@
+{
+  "as_of": "2026-12-11T19:41:05.272895Z",
+  "scope": "Incomplete stored financial metadata; preserved bytes are not reviewed metadata claims",
+  "summary": {
+    "incomplete_observations": 44,
+    "issuers": 6,
+    "missing_field_counts": {
+      "accounting_model": 37,
+      "accounting_regime": 44,
+      "period_kind": 37
+    },
+    "review_route_counts": {
+      "review_preserved_pdf_page": 37,
+      "review_preserved_machine_context": 7
+    },
+    "unique_visible_original_artifacts_checked": 11,
+    "validated_separate_metadata_supports": 44,
+    "metadata_reviews_pending": 0,
+    "new_claims": 0
+  },
+  "rows": [
+    {
+      "observation_key": "206bd02fc6aacf14433b0d2204841311c139497a67d50b532b555c1cf02facfa",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 185,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f",
+          "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+          "artifact_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+          "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+          "bytes": 16682535,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "44af853300c84edf95e41bafae0521be075439c06424dae5c18d9f08326fa940",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_equity",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 185,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f",
+          "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+          "artifact_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+          "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+          "bytes": 16682535,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "52de5c69915becc055fb43c3fc3390319038a4fb4570a2481077c63094ddd9b8",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "pdf_page_1_based": 3,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "6a0cc3111a04f26a547815b20df5266c51e8d9d13de50470c99cc3ec672affa3",
+          "source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+          "artifact_sha256": "dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e",
+          "local_path": "data/dvmg/raw/dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e.pdf",
+          "bytes": 6050840,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "6998efd068c70f9df616b8d25b393bb1b4f4c35a078e596fa6111a37267060cd",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "net_operating_cash_flow",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 186,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f",
+          "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+          "artifact_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+          "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+          "bytes": 16682535,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "6ce133bc4af1aad981a5900a672d710506108df16e616ad0491005966ca7ab1c",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_liabilities",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 185,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f",
+          "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+          "artifact_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+          "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+          "bytes": 16682535,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "6f48e465d0692225626d0948cb5a996a42736f9570e8686c8d5b5bd427fe37e4",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_attributable_to_parent",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-04-01",
+      "period_end": "2026-06-30",
+      "pdf_page_1_based": 3,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "17fbe5e464a8ddf31b3839671986113d524a50497e6ff283b148446929731dff",
+          "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+          "artifact_sha256": "c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612",
+          "local_path": "data/dvmg/raw/c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612.pdf",
+          "bytes": 2476687,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "83278104803d4febfbe3a0dbe321a031f536bef79cbd4469eed0c1d002393b9f",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_assets",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 185,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f",
+          "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+          "artifact_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+          "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+          "bytes": 16682535,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "8ed4cc7868113a797567a437f63e8f038408bd00358121b045e88f0020dee3f2",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-04-01",
+      "period_end": "2026-06-30",
+      "pdf_page_1_based": 3,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "17fbe5e464a8ddf31b3839671986113d524a50497e6ff283b148446929731dff",
+          "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+          "artifact_sha256": "c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612",
+          "local_path": "data/dvmg/raw/c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612.pdf",
+          "bytes": 2476687,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "945ef64edf9bc0846769bd49057d239f38195615f660d2c236a16991da36326f",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "pdf_page_1_based": 3,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "6a0cc3111a04f26a547815b20df5266c51e8d9d13de50470c99cc3ec672affa3",
+          "source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+          "artifact_sha256": "dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e",
+          "local_path": "data/dvmg/raw/dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e.pdf",
+          "bytes": 6050840,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "a82b014da487c3c3c99f3ccbc2964f5f0fed6a989a985d934d4f4a93f75534c5",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 185,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "8e2858df685671792757de558ba840077acb779153769a8a38621b140913cb0f",
+          "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+          "artifact_sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+          "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+          "bytes": 16682535,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "ae7a4cd53c3688913aa898f584c78bd1d00d1b6a2c17451a22e27a337617362e",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-04-01",
+      "period_end": "2026-06-30",
+      "pdf_page_1_based": 3,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "17fbe5e464a8ddf31b3839671986113d524a50497e6ff283b148446929731dff",
+          "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+          "artifact_sha256": "c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612",
+          "local_path": "data/dvmg/raw/c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612.pdf",
+          "bytes": 2476687,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "cf894b517d6649f83bcbfe347b2b43b32cde7df795876d74e9871d9b8b8cbf6b",
+      "entity_ref": "pilot:HDFCBANK",
+      "metric": "interest_earned",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "pdf_page_1_based": 8,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "975bea605b7a1be61fc9de222069af6dd3b3a8c1f16cb1bf7910073a18e3509b",
+          "source_url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+          "artifact_sha256": "7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531",
+          "local_path": "data/dvmg/raw/7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531.pdf",
+          "bytes": 721013,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "bank",
+        "accounting_regime": "AS / Banking Regulation Act / RBI / applicable IRDAI",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "f7060631d7db5eafb59267489e9f9b7407d2b607cc563d6195a4615ec6fa81bf",
+      "entity_ref": "pilot:HDFCBANK",
+      "metric": "profit_after_minority_interest",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "pdf_page_1_based": 8,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "975bea605b7a1be61fc9de222069af6dd3b3a8c1f16cb1bf7910073a18e3509b",
+          "source_url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+          "artifact_sha256": "7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531",
+          "local_path": "data/dvmg/raw/7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531.pdf",
+          "bytes": 721013,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "bank",
+        "accounting_regime": "AS / Banking Regulation Act / RBI / applicable IRDAI",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "055da8dac3c9ad5d627811c77dad3acb640f67140896674d1ff69eaf24b7a591",
+      "entity_ref": "pilot:KEI",
+      "metric": "profit_after_tax",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-04-01",
+      "period_end": "2026-06-30",
+      "pdf_page_1_based": 4,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "ed05a3011866b76abf183a839bb42a0c8d347f2585fb453a46a43a96cb972539",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/08/financial-results-26-27-1qtr-rev.pdf",
+          "artifact_sha256": "c9f538fbd51779772ebca5797e9bb588eba15e32f65698c250b6cfd916e93350",
+          "local_path": "data/dvmg/raw/c9f538fbd51779772ebca5797e9bb588eba15e32f65698c250b6cfd916e93350.pdf",
+          "bytes": 5821823,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "09f469f88242d190c0dc09a5177c48728f30bac1db5970f084f59a88628e8264",
+      "entity_ref": "pilot:KEI",
+      "metric": "current_liabilities",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 6,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf",
+          "artifact_sha256": "f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483",
+          "local_path": "data/dvmg/raw/f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483.pdf",
+          "bytes": 3058663,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "2666ac5cf58debb105338d71b4e7bc8828f3898b8947f223e6269e47fad03691",
+      "entity_ref": "pilot:KEI",
+      "metric": "total_assets",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 6,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf",
+          "artifact_sha256": "f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483",
+          "local_path": "data/dvmg/raw/f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483.pdf",
+          "bytes": 3058663,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "2f6b14afa38e934bd4cd5a4bed0e7055553e0c2006a74326c1208ab7a0056c4e",
+      "entity_ref": "pilot:KEI",
+      "metric": "profit_after_tax",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "pdf_page_1_based": 5,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "997ba6bb3797dfd03ba77fbaed67c6c03b80c79a0620bc34ea3e135934eed47d",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/10/Quarterly-results_2nd-quarter.pdf",
+          "artifact_sha256": "c07e68062d411f009fbe233c7aac87f5acd2bd69796f5dad1593d81cc206b603",
+          "local_path": "data/dvmg/raw/c07e68062d411f009fbe233c7aac87f5acd2bd69796f5dad1593d81cc206b603.pdf",
+          "bytes": 1634835,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "4795e1a3123a91b253232638dd4ccc033cdb16322d36c2553612bd8e0b2edf1f",
+      "entity_ref": "pilot:KEI",
+      "metric": "net_operating_cash_flow",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 7,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf",
+          "artifact_sha256": "f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483",
+          "local_path": "data/dvmg/raw/f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483.pdf",
+          "bytes": 3058663,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "4b23b77e6974dccef5a40ca69a6d5e240dda399f060db766ac282664602720a4",
+      "entity_ref": "pilot:KEI",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-04-01",
+      "period_end": "2026-06-30",
+      "pdf_page_1_based": 4,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "ed05a3011866b76abf183a839bb42a0c8d347f2585fb453a46a43a96cb972539",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/08/financial-results-26-27-1qtr-rev.pdf",
+          "artifact_sha256": "c9f538fbd51779772ebca5797e9bb588eba15e32f65698c250b6cfd916e93350",
+          "local_path": "data/dvmg/raw/c9f538fbd51779772ebca5797e9bb588eba15e32f65698c250b6cfd916e93350.pdf",
+          "bytes": 5821823,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "71f94b3117981327143c5309e29a96bc58ef765dfe6805d0f9982f0aa422651c",
+      "entity_ref": "pilot:KEI",
+      "metric": "total_equity",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 6,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf",
+          "artifact_sha256": "f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483",
+          "local_path": "data/dvmg/raw/f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483.pdf",
+          "bytes": 3058663,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "754e951e240d34a6fd16ec4d429658ba3bb6607f088bc85023fd3d3d2044b22b",
+      "entity_ref": "pilot:KEI",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 5,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf",
+          "artifact_sha256": "f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483",
+          "local_path": "data/dvmg/raw/f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483.pdf",
+          "bytes": 3058663,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "af753a404efdd7048eb870487d8fd453021fd3a4c5e1414dc581be2cebadcac1",
+      "entity_ref": "pilot:KEI",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "pdf_page_1_based": 5,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "997ba6bb3797dfd03ba77fbaed67c6c03b80c79a0620bc34ea3e135934eed47d",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/10/Quarterly-results_2nd-quarter.pdf",
+          "artifact_sha256": "c07e68062d411f009fbe233c7aac87f5acd2bd69796f5dad1593d81cc206b603",
+          "local_path": "data/dvmg/raw/c07e68062d411f009fbe233c7aac87f5acd2bd69796f5dad1593d81cc206b603.pdf",
+          "bytes": 1634835,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "f01ba6c1e16afb8b595c8e1dbc20ef5c739da70c9bac26216f7dabc1f96aaf7c",
+      "entity_ref": "pilot:KEI",
+      "metric": "noncurrent_liabilities",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 6,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf",
+          "artifact_sha256": "f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483",
+          "local_path": "data/dvmg/raw/f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483.pdf",
+          "bytes": 3058663,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "f7a7b0931209abcbfbeadf93117cf02aa0ba31874fdfa6240faa5010f336b461",
+      "entity_ref": "pilot:KEI",
+      "metric": "profit_after_tax",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 5,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "096747555e464a9db3487aff4b7500ef723358275200e394bdad74f3e7514f6f",
+          "source_url": "https://www.kei-ind.com/wp-content/uploads/2026/05/financial-25-26-4qtr.pdf",
+          "artifact_sha256": "f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483",
+          "local_path": "data/dvmg/raw/f7d967e4339b4f78243663d73dc083659995b05b8ae2a5870d71927d2fa60483.pdf",
+          "bytes": 3058663,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "3512ede6bf796ba86a305965271baf1470acc4730046fc9648bd361bdc2090a3",
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "current_liabilities",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 10,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549",
+          "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+          "artifact_sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+          "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+          "bytes": 5664368,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "3bc71d854c3bb1dacbacd23e2df0208cb19400c43d5e6a540ac9a08e2eac34e9",
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "net_operating_cash_flow",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 11,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549",
+          "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+          "artifact_sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+          "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+          "bytes": 5664368,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "486a30629cdb322e529755f7d603a71a8b8b6c2021d63a6a88a1ac4472f6432c",
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "noncurrent_liabilities",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 10,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549",
+          "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+          "artifact_sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+          "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+          "bytes": 5664368,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "8d6ecb47ed3e88afde3b3133a0e8753b925288c2b01dfc513409871f93b7c4b4",
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "profit_attributable_to_parent",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 8,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549",
+          "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+          "artifact_sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+          "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+          "bytes": 5664368,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "8d9054eefadb356529b627d81fd76bc598bc5cde306719fece6ba52b42fdca2a",
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "total_assets",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 10,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549",
+          "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+          "artifact_sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+          "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+          "bytes": 5664368,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "af11ee0e1c3fc1424f3117a181eec112da3c9edbbeeba819b15e3d34dc78a0e7",
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "profit_after_tax_including_nci",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 8,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549",
+          "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+          "artifact_sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+          "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+          "bytes": 5664368,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "bccdfebbf5043c4650091953dc20e94bfb568bf652a83da2ca3734d6c900dd93",
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "total_equity_including_nci",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 10,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549",
+          "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+          "artifact_sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+          "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+          "bytes": 5664368,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "e446266cd20d0b08744bc9607c7339eb1e167ea27437432aa0534543a5d1650f",
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 8,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "311da0830f00f64f6c93566629e8d0c7169d49beefb38ad278d863b2ae1b2549",
+          "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+          "artifact_sha256": "20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167",
+          "local_path": "data/dvmg/raw/20d0e7c8d76806fe584036df2720f2c9f787a82eb0d96c8b46989cd31492a167.pdf",
+          "bytes": 5664368,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "30ac1a2792d19090499839c29d5a1dd8cfdc54ee88e09c36b2b3fea541b83037",
+      "entity_ref": "pilot:RECLTD",
+      "metric": "total_liabilities",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": "nbfc",
+      "accounting_regime_stored": null,
+      "period_kind_stored": "annual",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": null,
+      "missing_fields": [
+        "accounting_regime"
+      ],
+      "original_sources": [
+        {
+          "source_key": "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+          "artifact_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+          "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml",
+          "bytes": 69378,
+          "format": "xml",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "link_observed_at": "2026-12-11T04:58:01.095518Z"
+        }
+      ],
+      "review_route": "review_preserved_machine_context",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "48243187e636e9277a34a210b99b192438ac81919fa9fd46d8ce814fdac2aab1",
+      "entity_ref": "pilot:RECLTD",
+      "metric": "profit_attributable_to_parent",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": "nbfc",
+      "accounting_regime_stored": null,
+      "period_kind_stored": "annual",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": null,
+      "missing_fields": [
+        "accounting_regime"
+      ],
+      "original_sources": [
+        {
+          "source_key": "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+          "artifact_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+          "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml",
+          "bytes": 69378,
+          "format": "xml",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "link_observed_at": "2026-12-11T04:58:01.095518Z"
+        }
+      ],
+      "review_route": "review_preserved_machine_context",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "5c8d07e822908a4284c3977ab1616861dfdf7554a4679428b46620c125f097e2",
+      "entity_ref": "pilot:RECLTD",
+      "metric": "total_assets",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": "nbfc",
+      "accounting_regime_stored": null,
+      "period_kind_stored": "annual",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": null,
+      "missing_fields": [
+        "accounting_regime"
+      ],
+      "original_sources": [
+        {
+          "source_key": "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+          "artifact_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+          "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml",
+          "bytes": 69378,
+          "format": "xml",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "link_observed_at": "2026-12-11T04:58:01.095518Z"
+        }
+      ],
+      "review_route": "review_preserved_machine_context",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "61eaf3f59e220261c12db1249c479a272a4df077c400ce1bcf63dfdbd86d7728",
+      "entity_ref": "pilot:RECLTD",
+      "metric": "profit_after_tax_including_nci",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": "nbfc",
+      "accounting_regime_stored": null,
+      "period_kind_stored": "annual",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": null,
+      "missing_fields": [
+        "accounting_regime"
+      ],
+      "original_sources": [
+        {
+          "source_key": "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+          "artifact_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+          "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml",
+          "bytes": 69378,
+          "format": "xml",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "link_observed_at": "2026-12-11T04:58:01.095518Z"
+        }
+      ],
+      "review_route": "review_preserved_machine_context",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "6c7b8f9dd29ea77ca4430f125c4f524da47bec5b6984580ed6092de3026406e3",
+      "entity_ref": "pilot:RECLTD",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": "nbfc",
+      "accounting_regime_stored": null,
+      "period_kind_stored": "annual",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": null,
+      "missing_fields": [
+        "accounting_regime"
+      ],
+      "original_sources": [
+        {
+          "source_key": "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+          "artifact_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+          "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml",
+          "bytes": 69378,
+          "format": "xml",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "link_observed_at": "2026-12-11T04:58:01.095518Z"
+        }
+      ],
+      "review_route": "review_preserved_machine_context",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "a4d58493af0ef0da4c1c1350561824cf2b5d9bedcc3f4d03d5331ada21fa19a2",
+      "entity_ref": "pilot:RECLTD",
+      "metric": "net_operating_cash_flow",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": "nbfc",
+      "accounting_regime_stored": null,
+      "period_kind_stored": "annual",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": null,
+      "missing_fields": [
+        "accounting_regime"
+      ],
+      "original_sources": [
+        {
+          "source_key": "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+          "artifact_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+          "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml",
+          "bytes": 69378,
+          "format": "xml",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "link_observed_at": "2026-12-11T04:58:01.095518Z"
+        }
+      ],
+      "review_route": "review_preserved_machine_context",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "c9b262386c28e8ebf7c8bdf9b336d525d22c0752b776c8692e1fa5a678a89032",
+      "entity_ref": "pilot:RECLTD",
+      "metric": "equity_attributable_to_parent",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": "nbfc",
+      "accounting_regime_stored": null,
+      "period_kind_stored": "annual",
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": null,
+      "missing_fields": [
+        "accounting_regime"
+      ],
+      "original_sources": [
+        {
+          "source_key": "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1",
+          "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+          "artifact_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+          "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml",
+          "bytes": 69378,
+          "format": "xml",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "link_observed_at": "2026-12-11T04:58:01.095518Z"
+        }
+      ],
+      "review_route": "review_preserved_machine_context",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "1a14d0fff4e9d43910b4ce4c13e8615ae0e5983489f05f7e23e684f1e28ec179",
+      "entity_ref": "pilot:SUZLON",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 1,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "7e13ab4fe4641734918e1b4d4b84ae7ebf054e8338cc97d2f35f7e395362fc7f",
+          "source_url": "https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf",
+          "artifact_sha256": "c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918",
+          "local_path": "data/dvmg/raw/c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918.pdf",
+          "bytes": 1729716,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "4edc56a3556962fa64aaa62473b6b5ff2c71ccbe05d22a7513fd3b426960eab0",
+      "entity_ref": "pilot:SUZLON",
+      "metric": "profit_after_tax",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 1,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "7e13ab4fe4641734918e1b4d4b84ae7ebf054e8338cc97d2f35f7e395362fc7f",
+          "source_url": "https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf",
+          "artifact_sha256": "c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918",
+          "local_path": "data/dvmg/raw/c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918.pdf",
+          "bytes": 1729716,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "563a6d4fc97206c8e95d7d434a78bc28813e2a856cb7b9bb51b4e3d99275d72e",
+      "entity_ref": "pilot:SUZLON",
+      "metric": "net_operating_cash_flow",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "pdf_page_1_based": 6,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "7e13ab4fe4641734918e1b4d4b84ae7ebf054e8338cc97d2f35f7e395362fc7f",
+          "source_url": "https://www.suzlon.com/pdf/investor/financial-reports-presentations/2025-26/fourth-quarter/Results31march26.pdf",
+          "artifact_sha256": "c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918",
+          "local_path": "data/dvmg/raw/c807764cf7fe69e9115fbf6c083071cf9510b07c9e8c25aacbd9eb024540b918.pdf",
+          "bytes": 1729716,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "6551ccd793db9fdf3d46a0b82b72ed1388f59b46657b344ae1b8ef3f17ebd462",
+      "entity_ref": "pilot:SUZLON",
+      "metric": "revenue_from_operations",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "pdf_page_1_based": 1,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "4153deee9822360dd96639dedb2c0fa956d582f8d9d4a8500f8c0be79e836c4d",
+          "source_url": "https://www.suzlon.com/uploads/Results_3bfbe8a4ce.pdf?v=2026-10-29T11%3A52%3A01.144Z",
+          "artifact_sha256": "41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c",
+          "local_path": "data/dvmg/raw/41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c.pdf",
+          "bytes": 1571114,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS 34",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    },
+    {
+      "observation_key": "dd70e6ea6d290716a86da82a7e2b750d2ff3950f5f03ac014dd816efcc4f161d",
+      "entity_ref": "pilot:SUZLON",
+      "metric": "profit_after_tax",
+      "statement_basis_stored": "consolidated",
+      "accounting_model_stored": null,
+      "accounting_regime_stored": null,
+      "period_kind_stored": null,
+      "period_start": "2026-07-01",
+      "period_end": "2026-09-30",
+      "pdf_page_1_based": 1,
+      "missing_fields": [
+        "accounting_model",
+        "accounting_regime",
+        "period_kind"
+      ],
+      "original_sources": [
+        {
+          "source_key": "4153deee9822360dd96639dedb2c0fa956d582f8d9d4a8500f8c0be79e836c4d",
+          "source_url": "https://www.suzlon.com/uploads/Results_3bfbe8a4ce.pdf?v=2026-10-29T11%3A52%3A01.144Z",
+          "artifact_sha256": "41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c",
+          "local_path": "data/dvmg/raw/41ed25f39ae79c39f7a4125cc963e569f54c3e69b9e0ed5dd8827e2e0983c26c.pdf",
+          "bytes": 1571114,
+          "format": "pdf",
+          "source_status": "verified",
+          "byte_status": "preserved_bytes_only",
+          "matches_observation_source_sha": true,
+          "source_first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "link_observed_at": "2026-12-11T03:59:17.649306Z"
+        }
+      ],
+      "review_route": "review_preserved_pdf_page",
+      "metadata_claim_supported": true,
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS 34",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "automatic_rewrite_allowed": false
+    }
+  ],
+  "financial_rows_rewritten": false,
+  "publication_certified": false,
+  "phase4_ready": false
+}

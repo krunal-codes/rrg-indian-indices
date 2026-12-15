@@ -312,6 +312,8 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                         title={
                           instrument.returnBasis === 'TR'
                             ? 'Total Return (dividend/split adjusted)'
+                            : instrument.returnBasis === 'ADJ'
+                              ? 'Derived basket of provider-adjusted stock prices; not a certified total-return index'
                             : instrument.returnBasis === 'PR'
                               ? 'Price Return (excludes dividends)'
                               : 'Adjusted ETF close'
@@ -320,6 +322,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                         {instrument.returnBasis}
                       </span>
                     )}
+                    {(instrument.dataStatus === 'stale'||instrument.coverageNote) && instrument.observationAsOf && <span className="basis-badge warn" title={instrument.coverageNote || 'Latest session coverage incomplete; retained observed history'}>Observed {instrument.observationAsOf}</span>}
                     {instrument.dataStatus === 'short_window' && (
                       <span
                         className="basis-badge warn"

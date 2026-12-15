@@ -1,0 +1,64 @@
+{
+  "status": "static_review_only_no_model_execution",
+  "csv_sha256": "dbbe93a97c253bf9e2190ae2a6b73082b75954b1cbf8d016474b6b503f8e1685",
+  "zip_sha256": "6bc488ad0e8621a9cab0b71f504d17056d11ddfad9f935c105b9dc215a719393",
+  "standalone_csv_matches_archive": true,
+  "rows": 1586,
+  "groups": [
+    {
+      "score": "D",
+      "model": "lowest_mae",
+      "rows": 725,
+      "importance_sum": 100.0000000000001,
+      "metrics": {
+        "n": 290,
+        "MAE": 4.120689655172414,
+        "max_absolute_error": 20.0,
+        "input_feature_count": 725,
+        "nonzero": 485
+      }
+    },
+    {
+      "score": "D",
+      "model": "retained",
+      "rows": 725,
+      "importance_sum": 99.99999999999996,
+      "metrics": {
+        "n": 290,
+        "MAE": 4.275862068965517,
+        "max_absolute_error": 20.0,
+        "input_feature_count": 725,
+        "nonzero": 437
+      }
+    },
+    {
+      "score": "V",
+      "model": "lowest_mae",
+      "rows": 74,
+      "importance_sum": 99.99999999999993,
+      "metrics": {
+        "n": 641,
+        "MAE": 0.6241497659906395,
+        "max_absolute_error": 24.33,
+        "input_feature_count": 74,
+        "nonzero": 74
+      }
+    },
+    {
+      "score": "M",
+      "model": "lowest_mae",
+      "rows": 62,
+      "importance_sum": 99.99999999999991,
+      "metrics": {
+        "n": 628,
+        "MAE": 2.5534739638138193,
+        "max_absolute_error": 12.672042084519191,
+        "input_feature_count": 62,
+        "nonzero": 62
+      }
+    }
+  ],
+  "growth_model_present": false,
+  "reproduction_dependencies_bundled": false,
+  "production_weights_imported": false
+}

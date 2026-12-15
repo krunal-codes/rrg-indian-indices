@@ -1,0 +1,27 @@
+{
+  "before_logical_sha256": "175f3f0a2a5477e127b13ef664d67c97be0532bfee6de13ade7592302411e62e",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 112,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 237,
+  "artifacts": 192,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "85b14bc2d1656ef9bb71fc6d3d6d6e479bfe9c155c4d301860cc5e69d267a8a9",
+  "batch_observation_keys": [
+    "8da01ebd9ae8f62ee6fc0f4537b43dc22df55d01675b3bd65d58c5a2710a77fa",
+    "3dda0a23fa96a4ef531c890bd84693b808a5488bc07b3028520edf45d6199db5",
+    "4930bfae79cea511e517566324cd95d24c6543cf21e5feb4aacb8b1d38c22506",
+    "4a0e7dd386c057a973c7149a01e22d2a7ab8d6046a065a56da58f3ac70015ec4",
+    "b3d36668f68df0f1894cf3e807acf037a2a523e7371b74187d286125bd5d9f3b"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-suzlon-metadata-scope-2026-12-11T140947728921Z.sqlite",
+  "import_observed_at": "2026-12-11T14:09:47.763126Z"
+}

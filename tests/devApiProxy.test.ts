@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer as createHttpServer} from 'node:http';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import type {AddressInfo} from 'node:net';
 import {createServer} from 'vite';
 import {dynamicApiProxy} from '../scripts/dev_api_proxy.ts';
@@ -11,7 +14,8 @@ test('live Vite proxy follows backend changes and returns JSON when the backend 
   await new Promise<void>(resolve=>a.listen(0,'127.0.0.1',resolve));
   await new Promise<void>(resolve=>b.listen(0,'127.0.0.1',resolve));
   let target=`http://127.0.0.1:${(a.address() as AddressInfo).port}`;
-  const vite=await createServer({configFile:false,logLevel:'silent',server:{host:'127.0.0.1',port:0,proxy:{'/api':dynamicApiProxy(()=>target)}}});
+  const cacheDir=await mkdtemp(join(tmpdir(),'rrg-proxy-vite-'));
+  const vite=await createServer({cacheDir,configFile:false,logLevel:'silent',server:{host:'127.0.0.1',port:0,proxy:{'/api':dynamicApiProxy(()=>target)}}});
   try {
     await vite.listen();
     const url=`http://127.0.0.1:${(vite.httpServer!.address() as AddressInfo).port}/api/health`;
@@ -26,6 +30,7 @@ test('live Vite proxy follows backend changes and returns JSON when the backend 
     assert.equal((await (await fetch(url)).json()).backend,'a');
   } finally {
     await vite.close();
+    await rm(cacheDir,{recursive:true,force:true});
     await new Promise<void>(resolve=>a.close(()=>resolve()));
     if(b.listening)await new Promise<void>(resolve=>b.close(()=>resolve()));
   }

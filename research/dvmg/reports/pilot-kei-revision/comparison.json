@@ -1,0 +1,474 @@
+{
+  "before_facts": 150,
+  "after_facts": 150,
+  "unchanged_facts": 148,
+  "changes": [
+    {
+      "kind": "changed",
+      "before": {
+        "aspects": {
+          "concept": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}FundsUtilised",
+          "context": [
+            "{http://www.xbrl.org/2003/instance}context",
+            {},
+            null,
+            [
+              [
+                "{http://www.xbrl.org/2003/instance}entity",
+                {},
+                null,
+                [
+                  [
+                    "{http://www.xbrl.org/2003/instance}identifier",
+                    {
+                      "scheme": "http://www.sebi.gov.in/in-capmkt/ScripCode"
+                    },
+                    "517569",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "{http://www.xbrl.org/2003/instance}period",
+                {},
+                null,
+                [
+                  [
+                    "{http://www.xbrl.org/2003/instance}instant",
+                    {},
+                    "2026-06-30",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "{http://www.xbrl.org/2003/instance}scenario",
+                {},
+                null,
+                [
+                  [
+                    "{http://xbrl.org/2006/xbrldi}typedMember",
+                    {
+                      "dimension": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}ObjectAxis"
+                    },
+                    null,
+                    [
+                      [
+                        "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}ObjectDomain",
+                        {},
+                        "StatementDynamic1I2",
+                        []
+                      ]
+                    ]
+                  ],
+                  [
+                    "{http://xbrl.org/2006/xbrldi}typedMember",
+                    {
+                      "dimension": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}StatementOfDeviationAxis"
+                    },
+                    null,
+                    [
+                      [
+                        "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}StatementOfDeviationDomain",
+                        {},
+                        "Statement1",
+                        []
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "unit": [
+            "{http://www.xbrl.org/2003/instance}unit",
+            {},
+            null,
+            [
+              [
+                "{http://www.xbrl.org/2003/instance}measure",
+                {},
+                "{http://www.xbrl.org/2003/iso4217}INR",
+                []
+              ]
+            ]
+          ],
+          "language": null
+        },
+        "context_id": "StatementDynamic1I2",
+        "unit_id": "INR",
+        "state": "numeric",
+        "value": "0",
+        "decimals": "-6",
+        "precision": null
+      },
+      "after": {
+        "aspects": {
+          "concept": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}FundsUtilised",
+          "context": [
+            "{http://www.xbrl.org/2003/instance}context",
+            {},
+            null,
+            [
+              [
+                "{http://www.xbrl.org/2003/instance}entity",
+                {},
+                null,
+                [
+                  [
+                    "{http://www.xbrl.org/2003/instance}identifier",
+                    {
+                      "scheme": "http://www.sebi.gov.in/in-capmkt/ScripCode"
+                    },
+                    "517569",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "{http://www.xbrl.org/2003/instance}period",
+                {},
+                null,
+                [
+                  [
+                    "{http://www.xbrl.org/2003/instance}instant",
+                    {},
+                    "2026-06-30",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "{http://www.xbrl.org/2003/instance}scenario",
+                {},
+                null,
+                [
+                  [
+                    "{http://xbrl.org/2006/xbrldi}typedMember",
+                    {
+                      "dimension": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}ObjectAxis"
+                    },
+                    null,
+                    [
+                      [
+                        "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}ObjectDomain",
+                        {},
+                        "StatementDynamic1I2",
+                        []
+                      ]
+                    ]
+                  ],
+                  [
+                    "{http://xbrl.org/2006/xbrldi}typedMember",
+                    {
+                      "dimension": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}StatementOfDeviationAxis"
+                    },
+                    null,
+                    [
+                      [
+                        "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}StatementOfDeviationDomain",
+                        {},
+                        "Statement1",
+                        []
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "unit": [
+            "{http://www.xbrl.org/2003/instance}unit",
+            {},
+            null,
+            [
+              [
+                "{http://www.xbrl.org/2003/instance}measure",
+                {},
+                "{http://www.xbrl.org/2003/iso4217}INR",
+                []
+              ]
+            ]
+          ],
+          "language": null
+        },
+        "context_id": "StatementDynamic1I2",
+        "unit_id": "INR",
+        "state": "numeric",
+        "value": "2759890000",
+        "decimals": "-4",
+        "precision": null
+      }
+    },
+    {
+      "kind": "changed",
+      "before": {
+        "aspects": {
+          "concept": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}FundsUtilised",
+          "context": [
+            "{http://www.xbrl.org/2003/instance}context",
+            {},
+            null,
+            [
+              [
+                "{http://www.xbrl.org/2003/instance}entity",
+                {},
+                null,
+                [
+                  [
+                    "{http://www.xbrl.org/2003/instance}identifier",
+                    {
+                      "scheme": "http://www.sebi.gov.in/in-capmkt/ScripCode"
+                    },
+                    "517569",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "{http://www.xbrl.org/2003/instance}period",
+                {},
+                null,
+                [
+                  [
+                    "{http://www.xbrl.org/2003/instance}instant",
+                    {},
+                    "2026-06-30",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "{http://www.xbrl.org/2003/instance}scenario",
+                {},
+                null,
+                [
+                  [
+                    "{http://xbrl.org/2006/xbrldi}typedMember",
+                    {
+                      "dimension": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}ObjectAxis"
+                    },
+                    null,
+                    [
+                      [
+                        "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}ObjectDomain",
+                        {},
+                        "StatementDynamic1I3",
+                        []
+                      ]
+                    ]
+                  ],
+                  [
+                    "{http://xbrl.org/2006/xbrldi}typedMember",
+                    {
+                      "dimension": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}StatementOfDeviationAxis"
+                    },
+                    null,
+                    [
+                      [
+                        "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}StatementOfDeviationDomain",
+                        {},
+                        "Statement1",
+                        []
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "unit": [
+            "{http://www.xbrl.org/2003/instance}unit",
+            {},
+            null,
+            [
+              [
+                "{http://www.xbrl.org/2003/instance}measure",
+                {},
+                "{http://www.xbrl.org/2003/iso4217}INR",
+                []
+              ]
+            ]
+          ],
+          "language": null
+        },
+        "context_id": "StatementDynamic1I3",
+        "unit_id": "INR",
+        "state": "numeric",
+        "value": "0",
+        "decimals": "-6",
+        "precision": null
+      },
+      "after": {
+        "aspects": {
+          "concept": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}FundsUtilised",
+          "context": [
+            "{http://www.xbrl.org/2003/instance}context",
+            {},
+            null,
+            [
+              [
+                "{http://www.xbrl.org/2003/instance}entity",
+                {},
+                null,
+                [
+                  [
+                    "{http://www.xbrl.org/2003/instance}identifier",
+                    {
+                      "scheme": "http://www.sebi.gov.in/in-capmkt/ScripCode"
+                    },
+                    "517569",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "{http://www.xbrl.org/2003/instance}period",
+                {},
+                null,
+                [
+                  [
+                    "{http://www.xbrl.org/2003/instance}instant",
+                    {},
+                    "2026-06-30",
+                    []
+                  ]
+                ]
+              ],
+              [
+                "{http://www.xbrl.org/2003/instance}scenario",
+                {},
+                null,
+                [
+                  [
+                    "{http://xbrl.org/2006/xbrldi}typedMember",
+                    {
+                      "dimension": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}ObjectAxis"
+                    },
+                    null,
+                    [
+                      [
+                        "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}ObjectDomain",
+                        {},
+                        "StatementDynamic1I3",
+                        []
+                      ]
+                    ]
+                  ],
+                  [
+                    "{http://xbrl.org/2006/xbrldi}typedMember",
+                    {
+                      "dimension": "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}StatementOfDeviationAxis"
+                    },
+                    null,
+                    [
+                      [
+                        "{http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt}StatementOfDeviationDomain",
+                        {},
+                        "Statement1",
+                        []
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "unit": [
+            "{http://www.xbrl.org/2003/instance}unit",
+            {},
+            null,
+            [
+              [
+                "{http://www.xbrl.org/2003/instance}measure",
+                {},
+                "{http://www.xbrl.org/2003/iso4217}INR",
+                []
+              ]
+            ]
+          ],
+          "language": null
+        },
+        "context_id": "StatementDynamic1I3",
+        "unit_id": "INR",
+        "state": "numeric",
+        "value": "2396440000",
+        "decimals": "-4",
+        "precision": null
+      }
+    }
+  ],
+  "scope": "All supported flat facts in the two currently retrievable XML instances; not taxonomy validation",
+  "sources": [
+    {
+      "sequence_id": "181927",
+      "source": {
+        "sequence_id": "181927",
+        "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+        "retrieved_at": "2026-12-11T02:28:26.500621+00:00",
+        "http_status": 200,
+        "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+        "content_type": "application/xml",
+        "sha256": "976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d",
+        "bytes": 40759,
+        "local_path": "data/dvmg/raw/976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d.xml",
+        "status": "bytes_preserved_not_yet_parsed"
+      },
+      "metadata": {
+        "symbol": "KEI",
+        "period_end_raw": "30-JUN-2026",
+        "statement_basis": "Standalone",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": "2026-08-03T20:48:35+05:30",
+        "disseminated_at": "2026-08-03T20:48:35+05:30",
+        "conservative_metadata_available_at": "2026-08-03T20:48:35+05:30",
+        "clock_gap_seconds": 0.0,
+        "revision_label_raw": "Original",
+        "revision_date_raw": null,
+        "revision_remark_raw": null,
+        "sequence_id": "181927",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181927_03082026204835_iXBRL_WEB.html",
+        "pdf_url": "https://nsearchives.nseindia.in/corporate/KEI_03082026204448_SignedOutcome.pdf",
+        "financial_values_validated": false
+      }
+    },
+    {
+      "sequence_id": "181957",
+      "source": {
+        "sequence_id": "181957",
+        "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+        "retrieved_at": "2026-12-11T02:28:28.611539+00:00",
+        "http_status": 200,
+        "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+        "content_type": "application/xml",
+        "sha256": "d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4",
+        "bytes": 40777,
+        "local_path": "data/dvmg/raw/d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4.xml",
+        "status": "bytes_preserved_not_yet_parsed"
+      },
+      "metadata": {
+        "symbol": "KEI",
+        "period_end_raw": "30-JUN-2026",
+        "statement_basis": "Standalone",
+        "audit_status_raw": "Un-Audited",
+        "broadcast_at": null,
+        "disseminated_at": "2026-08-03T22:20:25+05:30",
+        "conservative_metadata_available_at": "2026-08-03T22:20:25+05:30",
+        "clock_gap_seconds": null,
+        "revision_label_raw": "Revision",
+        "revision_date_raw": "03-AUG-2026 22:20:25",
+        "revision_remark_raw": "The figures are left blank inadvertently and revised file is being uploaded_",
+        "sequence_id": "181957",
+        "xbrl_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+        "html_url": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181957_03082026222025_iXBRL_WEB.html",
+        "pdf_url": null,
+        "financial_values_validated": false
+      }
+    }
+  ],
+  "original_vintage_certified": false,
+  "point_in_time_ready": false,
+  "parsed_fact_reverse_reconstruction_matches": true,
+  "publication_limit": "Retrieved after filing; exchange metadata labels versions but does not certify these exact bytes at original publication"
+}

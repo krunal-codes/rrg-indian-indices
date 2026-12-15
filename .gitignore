@@ -22,3 +22,36 @@ data/trendlyne_dvm.lock
 data/.dvm-*.tmp
 data/trendlyne_dvm_urls.json
 data/trendlyne_dvm_urls.json.*.tmp
+# Original DVMG research artifacts stay local; publish manifests/reconciliation only.
+data/dvmg/
+# Screener-only fundamental snapshots and raw provider pages (served by local API).
+data/business-fundamentals/
+
+# Local incremental provider caches and admission locks.
+data/provider-http/
+data/terminal-provider/
+*.refresh.lock
+*.fetch-status.json
+**/stock-fetch-status.json
+data/custom-prices/
+
+# Rebuildable Top-Down history caches; current app snapshot is src/data/topDown.json.
+data/top-down/snapshots/
+data/top-down/archives/
+
+# Portable current observed price inputs for offline continuation.
+!rrg-indian-indices/data/
+rrg-indian-indices/data/*
+!rrg-indian-indices/data/processed/
+rrg-indian-indices/data/processed/*
+!rrg-indian-indices/data/processed/*.csv.gz
+!world-rrg/
+world-rrg/*
+!world-rrg/config/
+world-rrg/config/*
+!world-rrg/config/markets.yaml
+!world-rrg/data/
+world-rrg/data/*
+!world-rrg/data/processed/
+world-rrg/data/processed/*
+!world-rrg/data/processed/world_daily_prices.csv.gz

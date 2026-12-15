@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-14",
+  "fingerprint": "b591915d073645e4e431ec10d3bda38dea5c1a6b7dc75452475c9145a932a302",
+  "currentInputManifestMatches": true,
+  "modes": {
+    "sector": {
+      "priorityGroups": 0,
+      "stocks": 0
+    },
+    "industry": {
+      "priorityGroups": 0,
+      "stocks": 0
+    },
+    "basic": {
+      "priorityGroups": 2,
+      "stocks": 1,
+      "symbols": [
+        "BANKBARODA"
+      ]
+    }
+  },
+  "verified": [
+    "all three mode switches and four priority cards",
+    "P4 deselection removes stock; Select all restores",
+    "Pre-Stage2 zero and Early Stage2 one",
+    "unmatched search zero",
+    "minimum cap200000 excludes; reset restores cap off/min500/no maximum",
+    "table collapse/expand and one unique row",
+    "BANKBARODA drawer and3evidence charts/adjusted candles",
+    "no alert or console error",
+    "completed calculation status clears and unchanged inputs do not restart worker"
+  ],
+  "confirmedIndiaParityChecks": 273,
+  "pythonTests": 670,
+  "frontendTests": 65,
+  "productionBuild": "passed"
+}

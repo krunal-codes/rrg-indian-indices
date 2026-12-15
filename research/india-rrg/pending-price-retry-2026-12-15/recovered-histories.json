@@ -1,0 +1,44 @@
+[
+  {
+    "symbol": "GUJVICTORY",
+    "firstObserved": "2026-12-14",
+    "lastObserved": "2026-12-14",
+    "observations": 1,
+    "providerTicker": "GUJVICTORY.NS"
+  },
+  {
+    "symbol": "SKCIL",
+    "firstObserved": "2026-12-14",
+    "lastObserved": "2026-12-14",
+    "observations": 1,
+    "providerTicker": "SKCIL.NS"
+  },
+  {
+    "symbol": "SWARA",
+    "firstObserved": "2026-12-09",
+    "lastObserved": "2026-12-11",
+    "observations": 3,
+    "providerTicker": "SWARA.NS"
+  },
+  {
+    "symbol": "TIERAMET",
+    "firstObserved": "2026-12-14",
+    "lastObserved": "2026-12-14",
+    "observations": 1,
+    "providerTicker": "TIERAMET.NS"
+  },
+  {
+    "symbol": "TMCINDIA",
+    "firstObserved": "2026-12-14",
+    "lastObserved": "2026-12-14",
+    "observations": 1,
+    "providerTicker": "TMCINDIA.NS"
+  },
+  {
+    "symbol": "TRAVELPLUS",
+    "firstObserved": "2026-12-11",
+    "lastObserved": "2026-12-11",
+    "observations": 1,
+    "providerTicker": "TRAVELPLUS.NS"
+  }
+]

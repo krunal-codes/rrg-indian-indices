@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-12-10T16:21:18.692956+00:00",
+  "scope": "Local files only; date bounds do not imply complete company coverage or point-in-time validity",
+  "files": [
+    {
+      "path": "data/ind_nifty50list.csv",
+      "bytes": 3344,
+      "rows": 50,
+      "columns": 5,
+      "first_column": "Company Name",
+      "first_row_key": "Adani Enterprises Ltd.",
+      "last_row_key": "UltraTech Cement Ltd."
+    },
+    {
+      "path": "data/ind_niftymidcap150list.csv",
+      "bytes": 9759,
+      "rows": 150,
+      "columns": 5,
+      "first_column": "Company Name",
+      "first_row_key": "360 ONE WAM Ltd.",
+      "last_row_key": "Yes Bank Ltd."
+    },
+    {
+      "path": "data/ind_niftysmallcap250list.csv",
+      "bytes": 16493,
+      "rows": 251,
+      "columns": 5,
+      "first_column": "Company Name",
+      "first_row_key": "ACC Ltd.",
+      "last_row_key": "eClerx Services Ltd."
+    },
+    {
+      "path": "data/monthly_cash_fii_dii_history.csv",
+      "bytes": 32520,
+      "rows": 237,
+      "columns": 9,
+      "first_column": "monthIso",
+      "first_row_key": "2007-04",
+      "last_row_key": "2026-12"
+    },
+    {
+      "path": "data/nifty500_constituents.csv",
+      "bytes": 51211,
+      "rows": 501,
+      "columns": 7,
+      "first_column": "Company Name",
+      "first_row_key": "360 ONE WAM Ltd.",
+      "last_row_key": "eClerx Services Ltd."
+    },
+    {
+      "path": "data/nsdl_daily_fpi_history.csv",
+      "bytes": 934,
+      "rows": 24,
+      "columns": 4,
+      "first_column": "date",
+      "first_row_key": "02-Nov-2026",
+      "last_row_key": "08-Dec-2026"
+    },
+    {
+      "path": "data/nsdl_sector_fpi_history.csv",
+      "bytes": 37420,
+      "rows": 576,
+      "columns": 6,
+      "first_column": "fortnightEnd",
+      "first_row_key": "2026-10-15",
+      "last_row_key": "2026-11-15"
+    },
+    {
+      "path": "data/nse_expanded_constituents.csv",
+      "bytes": 103289,
+      "rows": 1362,
+      "columns": 5,
+      "first_column": "Symbol",
+      "first_row_key": "360ONE",
+      "last_row_key": "ZYDUSWELL"
+    },
+    {
+      "path": "data/nse_fii_dii_history.csv",
+      "bytes": 2933,
+      "rows": 66,
+      "columns": 5,
+      "first_column": "date",
+      "first_row_key": "22-Oct-2026",
+      "last_row_key": "08-Dec-2026"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/india_stocks_daily.csv.gz",
+      "bytes": 395348,
+      "rows": 1961,
+      "columns": 34,
+      "first_column": "date",
+      "first_row_key": "2019-01-01",
+      "last_row_key": "2026-12-09"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/nifty500_stocks_daily.csv.gz",
+      "bytes": 7026044,
+      "rows": 2714,
+      "columns": 502,
+      "first_column": "Date",
+      "first_row_key": "2015-12-01",
+      "last_row_key": "2026-12-01"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/nifty500_stocks_unadj_daily.csv.gz",
+      "bytes": 4504386,
+      "rows": 2722,
+      "columns": 502,
+      "first_column": "Date",
+      "first_row_key": "2015-12-01",
+      "last_row_key": "2026-12-08"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/nifty500_stocks_volume_daily.csv.gz",
+      "bytes": 4250950,
+      "rows": 2722,
+      "columns": 502,
+      "first_column": "Date",
+      "first_row_key": "2015-12-01",
+      "last_row_key": "2026-12-08"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/nse_expanded_adj_daily.csv.gz",
+      "bytes": 17917410,
+      "rows": 2720,
+      "columns": 1363,
+      "first_column": "Date",
+      "first_row_key": "2015-12-01",
+      "last_row_key": "2026-12-04"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/nse_expanded_vol_daily.csv.gz",
+      "bytes": 9973419,
+      "rows": 2720,
+      "columns": 1363,
+      "first_column": "Date",
+      "first_row_key": "2015-12-01",
+      "last_row_key": "2026-12-04"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/official_daily_prices.csv.gz",
+      "bytes": 739284,
+      "rows": 1970,
+      "columns": 107,
+      "first_column": "date",
+      "first_row_key": "2019-01-01",
+      "last_row_key": "2026-12-09"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/risk_regime_tri_daily.csv.gz",
+      "bytes": 300149,
+      "rows": 5443,
+      "columns": 15,
+      "first_column": "date",
+      "first_row_key": "2005-01-03",
+      "last_row_key": "2026-12-09"
+    }
+  ],
+  "stage2Stocks.json": {
+    "asOfDate": "2026-12-04",
+    "universe": "Nifty 500",
+    "benchmark": "NIFTY_50",
+    "totalStocks": 1362
+  },
+  "athBreakouts.json": {
+    "asOfDate": "2026-12-08",
+    "latestCompletedMonth": "2026-11",
+    "historyStartMonth": "2015-12",
+    "universe": "Nifty 500",
+    "minConsolidationMonths": 6
+  },
+  "trendlyne_dvm.json": {
+    "available": true,
+    "rows": 1335,
+    "status_counts": {
+      "available": 1308,
+      "partial": 27
+    },
+    "provider_dated_rows": 0
+  },
+  "stock_market_caps.json": {
+    "available": true,
+    "rows": 2580,
+    "earliest_snapshot": "2026-12-04",
+    "latest_snapshot": "2026-12-09"
+  },
+  "expanded_unadjusted_cache_present": false
+}

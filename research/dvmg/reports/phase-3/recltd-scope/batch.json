@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "scope": "RECLTD-FY2026-three-exact-source-instant-claims",
+  "reviewed_at": "2026-12-11T12:48:24.503022Z",
+  "source": {
+    "symbol": "RECLTD",
+    "isin": "INE020B01018",
+    "basis": "consolidated",
+    "provider_response": "research/dvmg/reports/phase-3/filing-sample/RECLTD-financial-response.json",
+    "url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+    "retrieved_at": "2026-12-11T04:48:57.245266+00:00",
+    "status": "bytes_preserved_unreviewed",
+    "http_status": 200,
+    "final_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+    "content_type": "text/xml",
+    "sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+    "bytes": 69378,
+    "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml"
+  },
+  "records": [
+    {
+      "entity_ref": "pilot:RECLTD",
+      "natural_key": "scope-review:30ac1a2792d19090499839c29d5a1dd8cfdc54ee88e09c36b2b3fea541b83037",
+      "payload": {
+        "record_type": "financial_scope_claim",
+        "symbol": "RECLTD",
+        "observation_key": "30ac1a2792d19090499839c29d5a1dd8cfdc54ee88e09c36b2b3fea541b83037",
+        "source_concept": "Liabilities",
+        "metric": "total_liabilities",
+        "metric_definition": "total_liabilities",
+        "statement_basis": "consolidated",
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "stored_period_kind": "annual",
+        "stored_period_start": "2025-04-01",
+        "source_context_id": "OneI",
+        "source_entity_identifier": "532955",
+        "reviewed_source_period_kind": "instant",
+        "reviewed_source_period_start": null,
+        "period_end": "2026-03-31",
+        "value_inr_crore": "555103.59",
+        "source_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+        "original_record_rewrite_allowed": false,
+        "historical_uniformity_certified": false,
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "historical_backtest_allowed": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "30ac1a2792d19090499839c29d5a1dd8cfdc54ee88e09c36b2b3fea541b83037",
+          "kind": "financial",
+          "entity_ref": "pilot:RECLTD",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:Liabilities",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_regime_unverified\",\"historical_security_mapping_unverified\",\"nbfc_accounting_model\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":null,\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE020B01018\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"5551035900000\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml\",\"statement_basis\":\"consolidated\",\"symbol\":\"RECLTD\",\"value_inr_crore\":\"555103.59\"}"
+        },
+        "original_sources": [
+          "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1"
+        ]
+      },
+      "quality": [
+        "stored_scope_unchanged",
+        "exact_source_instant_scope_supported",
+        "uncertified_publication",
+        "historical_comparability_unverified"
+      ]
+    },
+    {
+      "entity_ref": "pilot:RECLTD",
+      "natural_key": "scope-review:5c8d07e822908a4284c3977ab1616861dfdf7554a4679428b46620c125f097e2",
+      "payload": {
+        "record_type": "financial_scope_claim",
+        "symbol": "RECLTD",
+        "observation_key": "5c8d07e822908a4284c3977ab1616861dfdf7554a4679428b46620c125f097e2",
+        "source_concept": "Assets",
+        "metric": "total_assets",
+        "metric_definition": "total_assets",
+        "statement_basis": "consolidated",
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "stored_period_kind": "annual",
+        "stored_period_start": "2025-04-01",
+        "source_context_id": "OneI",
+        "source_entity_identifier": "532955",
+        "reviewed_source_period_kind": "instant",
+        "reviewed_source_period_start": null,
+        "period_end": "2026-03-31",
+        "value_inr_crore": "640158",
+        "source_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+        "original_record_rewrite_allowed": false,
+        "historical_uniformity_certified": false,
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "historical_backtest_allowed": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "5c8d07e822908a4284c3977ab1616861dfdf7554a4679428b46620c125f097e2",
+          "kind": "financial",
+          "entity_ref": "pilot:RECLTD",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:Assets",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_regime_unverified\",\"historical_security_mapping_unverified\",\"nbfc_accounting_model\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":null,\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE020B01018\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"6401580000000\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml\",\"statement_basis\":\"consolidated\",\"symbol\":\"RECLTD\",\"value_inr_crore\":\"640158\"}"
+        },
+        "original_sources": [
+          "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1"
+        ]
+      },
+      "quality": [
+        "stored_scope_unchanged",
+        "exact_source_instant_scope_supported",
+        "uncertified_publication",
+        "historical_comparability_unverified"
+      ]
+    },
+    {
+      "entity_ref": "pilot:RECLTD",
+      "natural_key": "scope-review:c9b262386c28e8ebf7c8bdf9b336d525d22c0752b776c8692e1fa5a678a89032",
+      "payload": {
+        "record_type": "financial_scope_claim",
+        "symbol": "RECLTD",
+        "observation_key": "c9b262386c28e8ebf7c8bdf9b336d525d22c0752b776c8692e1fa5a678a89032",
+        "source_concept": "EquityAttributableToOwnersOfParent",
+        "metric": "equity_attributable_to_parent",
+        "metric_definition": "equity_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "stored_period_kind": "annual",
+        "stored_period_start": "2025-04-01",
+        "source_context_id": "OneI",
+        "source_entity_identifier": "532955",
+        "reviewed_source_period_kind": "instant",
+        "reviewed_source_period_start": null,
+        "period_end": "2026-03-31",
+        "value_inr_crore": "85054.41",
+        "source_sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+        "original_record_rewrite_allowed": false,
+        "historical_uniformity_certified": false,
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "historical_backtest_allowed": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "c9b262386c28e8ebf7c8bdf9b336d525d22c0752b776c8692e1fa5a678a89032",
+          "kind": "financial",
+          "entity_ref": "pilot:RECLTD",
+          "security_key": null,
+          "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T04:58:01.095518Z",
+          "available_observed_at": "2026-12-11T04:58:01.095518Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_regime_unverified\",\"historical_security_mapping_unverified\",\"nbfc_accounting_model\",\"selected_fields_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":null,\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE020B01018\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"850544100000\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml\",\"statement_basis\":\"consolidated\",\"symbol\":\"RECLTD\",\"value_inr_crore\":\"85054.41\"}"
+        },
+        "original_sources": [
+          "efbaf5d2f5566c5cf8eb0175d2b685c0359d993b3a1a0081f43a98372f340fb1"
+        ]
+      },
+      "quality": [
+        "stored_scope_unchanged",
+        "exact_source_instant_scope_supported",
+        "uncertified_publication",
+        "historical_comparability_unverified"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "symbol": "RECLTD",
+      "isin": "INE020B01018",
+      "basis": "consolidated",
+      "provider_response": "research/dvmg/reports/phase-3/filing-sample/RECLTD-financial-response.json",
+      "url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "retrieved_at": "2026-12-11T04:48:57.245266+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "content_type": "text/xml",
+      "sha256": "044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b",
+      "bytes": 69378,
+      "local_path": "data/dvmg/raw/044c097a9cfaf97fc540e99ab8193bf4601abef644db28788a5c96c9a990bd6b.xml"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/recltd-scope/legacy-review.json",
+      "sha256": "82856691afd6ce33d5d9871874f6b62339ca3f0739eab4b216a7a943d131d066",
+      "bytes": 5542
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/reviewed-admission/batch.json",
+      "sha256": "d538b41fea7a2b4816bf512d18589245d9c73114051c8219d2e29f5c47339b66",
+      "bytes": 106998
+    }
+  ]
+}

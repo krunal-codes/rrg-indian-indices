@@ -1,0 +1,28 @@
+{
+  "attempts": [
+    {
+      "symbol": "BSE",
+      "url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1664534_07052026062426_WEB.xml",
+      "retrieved_at": "2026-12-11T04:43:01.725286+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1664534_07052026062426_WEB.xml",
+      "content_type": "application/xml",
+      "sha256": "4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2",
+      "bytes": 68471,
+      "local_path": "data/dvmg/raw/4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2.xml"
+    },
+    {
+      "symbol": "VAML",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_544780_1662026154041_IFIndAs.html",
+      "retrieved_at": "2026-12-11T04:43:16.611001+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_544780_1662026154041_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "1c685be59a631b4dc9368f133a4a8ce6908aa59552f12425b8f0158278aeb8d5",
+      "bytes": 249911,
+      "local_path": "data/dvmg/raw/1c685be59a631b4dc9368f133a4a8ce6908aa59552f12425b8f0158278aeb8d5.html"
+    }
+  ]
+}

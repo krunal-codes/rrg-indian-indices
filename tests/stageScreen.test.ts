@@ -26,3 +26,12 @@ test('volume filter requires an observed spike within the last five sessions and
   assert.equal(matchesVolumeFilter({} as Stage2StockRow, 'recent'), false);
   assert.equal(matchesVolumeFilter({} as Stage2StockRow, 'all'), true);
 });
+
+test('recent transition screen requires observed Stage 1 origin and at most five current trading sessions',()=>{
+  const row={stage:'Stage 2',daysInStage2:5,stage2EntrySessionsAgo:4,stage2EntryDate:'2026-12-07',stage2EntryAsOf:'2026-12-11',stage2EntryKnown:true,stage2EntryFrom:'Stage 1'} as Stage2StockRow;
+  assert.equal(matchesStockScreen(row,'Recent Stage 1 → 2','2026-12-11'),true);
+  for(const change of [{stage2EntrySessionsAgo:5},{stage2EntrySessionsAgo:null},{stage2EntryFrom:'Stage 3'},{stage2EntryFrom:'Stage 4'},{stage2EntryKnown:false},{daysInStage2:6},{daysInStage2:0},{stage:'Stage 3'},{stage2EntryAsOf:'2026-12-10'},{stage2EntryDate:null}]){
+    assert.equal(matchesStockScreen({...row,...change} as Stage2StockRow,'Recent Stage 1 → 2','2026-12-11'),false);
+  }
+  assert.equal(stockScreenDays(row,'Recent Stage 1 → 2'),5);
+});

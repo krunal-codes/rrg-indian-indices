@@ -1,0 +1,24 @@
+{
+  "before_logical_sha256": "f076cf0cdfc5fd5cb3bad0e38fb8312cac65b29970524d98dcee92ca4c1ad4e4",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 81,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 191,
+  "artifacts": 153,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "cd25a4cef7ad497a924612f52aa0845c0166c525002a4be517392c95a27f8bc3",
+  "batch_observation_keys": [
+    "fbabe212b92fc637b6d5cc2043c8cca890da996a7092ab93c6fcf80b78ba5855",
+    "97cc67716294eb95a1ed4f64e4d4d2dc2e985a3fe750e6114af36a3facbcd910"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-hdfcbank-metadata-scope-2026-12-11T133558846133Z.sqlite",
+  "import_observed_at": "2026-12-11T13:35:58.860853Z"
+}

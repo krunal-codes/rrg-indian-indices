@@ -1,0 +1,11 @@
+symbol,isin_current_or_legacy,metadata_2026,metadata_2021,preserved_pdf_count,reviewed_fact_count,complete_pit_history,limitation
+APARINDS,INE372A01015,8,8,3,11,unverified,Selected source sample; historical completeness and original versions unverified
+KEI,INE878B01027,9,0,3,11,unverified,Selected source sample; historical completeness and original versions unverified
+POLYCAB,INE455K01017,8,0,1,8,unverified,Selected source sample; historical completeness and original versions unverified
+TCS,INE467B01029,8,0,0,0,unverified,HTTPError: HTTP Error 403: Forbidden
+HDFCBANK,INE040A01034,8,7,1,2,unverified,Selected source sample; historical completeness and original versions unverified
+BAJFINANCE,INE296A01032,8,8,1,0,unverified,Press release only; full NBFC statements unvalidated
+TATASTEEL,INE081A01020,8,0,0,0,unverified,HTTPError: HTTP Error 403: Forbidden; HTTPError: HTTP Error 403: Forbidden; HTTPError: HTTP Error 403: Forbidden
+SUZLON,INE040H01021,8,0,2,5,unverified,Selected source sample; historical completeness and original versions unverified
+YESBANK,INE528G01035,9,0,0,0,unverified,HTTPError: HTTP Error 403: Forbidden
+DHFL,INE202B01012,0,4,0,0,unverified,HTTPError: HTTP Error 406: Not Acceptable

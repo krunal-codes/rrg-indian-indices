@@ -1,3 +1,5 @@
+import { StockAnalysisButton } from './StockAnalysisButton';
+import { BusinessImprovements, useBusinessFundamentals } from './BusinessImprovements';
 import { readApiJson } from '../data/apiResponse';
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown, Download, ExternalLink, Sparkles, Upload, X } from 'lucide-react';
@@ -51,9 +53,8 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   const [marketCapFilter, setMarketCapFilter] = useState<MarketCapFilter>('all');
   const [volumeFilter, setVolumeFilter] = useState<VolumeFilter>('all');
   const resourcesRef = useRef<HTMLDialogElement>(null);
-  const tableRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(5);
+  const pageSize = 1;
   const [search, setSearch] = useState<string>('');
   const deferredSearch = useDeferredValue(search);
   const [sortKey, setSortKey] = useState<SortKey>('daysInStage2');
@@ -136,7 +137,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   const filtered = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
     return payload.stocks
-      .filter((s) => savedOnly || matchesStockScreen(s, stageTab))
+      .filter((s) => savedOnly || matchesStockScreen(s, stageTab, payload.asOfDate))
       .filter((s) => matchesVolumeFilter(s, volumeFilter))
       .filter((s) => matchesMarketCap(s.marketCapCr, marketCapFilter))
       .filter((s) => (sectorFilter === 'ALL' ? true : s.sector === sectorFilter))
@@ -167,21 +168,8 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pageCount - 1);
   const visibleRows = filtered.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
+  const fundamentals=useBusinessFundamentals(visibleRows.map(stock=>stock.symbol));
   useEffect(() => setPage(0), [stageTab, sectorFilter, marketCapFilter, volumeFilter, rrgFilter, deferredSearch, sortKey, sortAsc, payload, stockTimeframe]);
-  useEffect(() => {
-    const table = tableRef.current;
-    if (!table) return;
-    const update = () => {
-      const head = table.querySelector('thead')?.getBoundingClientRect().height ?? 44;
-      const row = Math.max(74, ...Array.from(table.querySelectorAll('tbody tr')).map(e => e.getBoundingClientRect().height));
-      setPageSize(Math.max(1, Math.floor((table.clientHeight - head - 2) / row)));
-    };
-    const observer = new ResizeObserver(update);
-    observer.observe(table);
-    table.querySelectorAll('thead, tbody').forEach(e => observer.observe(e));
-    update();
-    return () => observer.disconnect();
-  }, [filtered, currentPage, pageSize]);
 
   useEffect(()=>{setSectorFilter('ALL');setRrgFilter('All');setMarketCapFilter('all');setVolumeFilter('all');setSearch('');setPage(0);},[savedOnly]);
 
@@ -200,11 +188,11 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   };
 
   const handleExportCsv = () => {
-    const header = `Symbol,Name,Sector,SubIndustry,Stage,${aboveSmaMode ? 'DaysAbove200SMA,Above200SMASince,Above200SMAStartKnown,Above200SMAAsOf' : 'DaysInStage2'},Price,MarketCapINRCr,MarketCapAsOf,SectorTimeframe,SectorBenchmark,SectorRRG,StockTimeframe,StockBenchmark,StockRRG,VolumeAsOf,VolumeWindowComplete,RecentSpikeDate,RecentSpikeRatio,RecentSpikeDirection,RecentSpikePriceChangePct,SavedAt,DataAsOf,Durability,Valuation,Momentum,DVMStatus,DVMRetrievedAt,DVMSourceURL\n`;
+    const header = `Symbol,Name,Sector,SubIndustry,Stage,Stage2EntryDate,Stage2EntryFrom,Stage2EntryKnown,${aboveSmaMode ? 'DaysAbove200SMA,Above200SMASince,Above200SMAStartKnown,Above200SMAAsOf' : 'DaysInStage2'},Price,MarketCapINRCr,MarketCapAsOf,SectorTimeframe,SectorBenchmark,SectorRRG,StockTimeframe,StockBenchmark,StockRRG,VolumeAsOf,VolumeWindowComplete,RecentSpikeDate,RecentSpikeRatio,RecentSpikeDirection,RecentSpikePriceChangePct,SavedAt,DataAsOf,Durability,Valuation,Momentum,DVMStatus,DVMRetrievedAt,DVMSourceURL\n`;
     const body = filtered
       .map(
         (s: Stage2StockRow) =>
-          `${s.symbol},"${s.name.replace(/"/g, '""')}","${s.sector}","${s.subIndustry}",${s.stage},${aboveSmaMode ? `${s.daysAbove200Sma ?? ''},${s.above200SmaSince ?? ''},${s.above200SmaStartKnown ?? ''},${s.above200SmaAsOf ?? ''}` : s.daysInStage2},${s.price},${s.marketCapCr ?? ''},${s.marketCapAsOf ?? ''},${sectorTimeframe},NIFTY_500,${rotation.data?.sectors.find(sector=>sector.id===rotation.data?.stocks[s.symbol]?.sector)?.series[sectorTimeframe]?.quadrant ?? ''},${stockTimeframe},${rotation.data?.stocks[s.symbol]?.benchmark ?? ''},${rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant ?? ''},${s.volumeSignal?.asOfDate ?? ''},${s.volumeSignal?.windowComplete ?? ''},${s.volumeSignal?.recentSpike?.date ?? ''},${s.volumeSignal?.recentSpike?.ratio ?? ''},${s.volumeSignal?.recentSpike?.direction ?? ''},${s.volumeSignal?.recentSpike?.priceChangePct ?? ''},${s.savedAt ?? ''},${s.savedDataAsOf ?? s.above200SmaAsOf ?? payload.asOfDate}`,
+          `${s.symbol},"${s.name.replace(/"/g, '""')}","${s.sector}","${s.subIndustry}",${s.stage},${s.stage2EntryDate ?? ''},${s.stage2EntryFrom ?? ''},${s.stage2EntryKnown ?? ''},${aboveSmaMode ? `${s.daysAbove200Sma ?? ''},${s.above200SmaSince ?? ''},${s.above200SmaStartKnown ?? ''},${s.above200SmaAsOf ?? ''}` : s.daysInStage2},${s.price},${s.marketCapCr ?? ''},${s.marketCapAsOf ?? ''},${sectorTimeframe},NIFTY_500,${rotation.data?.sectors.find(sector=>sector.id===rotation.data?.stocks[s.symbol]?.sector)?.series[sectorTimeframe]?.quadrant ?? ''},${stockTimeframe},${rotation.data?.stocks[s.symbol]?.benchmark ?? ''},${rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant ?? ''},${s.volumeSignal?.asOfDate ?? ''},${s.volumeSignal?.windowComplete ?? ''},${s.volumeSignal?.recentSpike?.date ?? ''},${s.volumeSignal?.recentSpike?.ratio ?? ''},${s.volumeSignal?.recentSpike?.direction ?? ''},${s.volumeSignal?.recentSpike?.priceChangePct ?? ''},${s.savedAt ?? ''},${s.savedDataAsOf ?? s.above200SmaAsOf ?? payload.asOfDate}`,
       )
       .map((line, i) => {
         const row = dvm.stocks[filtered[i].symbol];
@@ -222,17 +210,16 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
 
   return (
     <div className="terminal-page stage-page">
-      <div className="terminal-card stage-card">
+      <div className="terminal-card stage-card stage-single-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">{savedOnly ? 'Saved stocks' : aboveSmaMode ? 'Stocks above 200-day SMA' : 'Stage 2 stocks'}</h1>
+            <h1 className="rrg-title">{savedOnly ? 'Saved stocks' : 'Stock screener'}</h1>
             <p className="terminal-subtitle">
               {savedOnly ? <>Saved locally · {payload.totalStocks} {payload.totalStocks === 1 ? 'stock' : 'stocks'} · Data dates shown per stock</> : <>Data through <strong>{payload.asOfDate}</strong> · {payload.totalStocks} stocks{customPayload?.listSource && <> · {customPayload.listSource}</>}{customPayload?.missingSymbols?.length ? <span title={customPayload.missingSymbols.join(', ')}> · {customPayload.missingSymbols.length} unavailable</span> : null}</>}
             </p>
           </div>
           <div className="stage-header-actions">
           <button type="button" className="watchlist-chip" onClick={() => resourcesRef.current?.showModal()}>Lists &amp; resources</button>
-          <button type="button" className="watchlist-chip" disabled={dvm.starting || ['starting','running','needs_login'].includes(dvm.collector?.state ?? '')} onClick={()=>void dvm.startCollector('collect')}>Fetch DVM</button>
           <button type="button" className="watchlist-chip" onClick={handleExportCsv}>
             <Download size={13} />
             <span>Export CSV ({filtered.length})</span>
@@ -241,15 +228,16 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
         </div>
 
         {saved.error && <span className="neg-text" role="alert">{saved.error}</span>}
-        <div className="dvm-collector-status" role="status"><span>DVM · {Object.keys(dvm.stocks).length} stocks cached · {dvm.collector?.message || 'Checking collector…'}{dvm.collector?.total ? ` · ${dvm.collector.completed ?? 0}/${dvm.collector.total}${dvm.collector.currentSymbol ? ` · ${dvm.collector.currentSymbol}` : ''}` : ''}</span>{['blocked','needs_login','needs_attention','failed','interrupted','idle'].includes(dvm.collector?.state ?? '') && <button type="button" className="watchlist-chip" disabled={dvm.starting || dvm.collector?.state==='needs_login'} onClick={()=>void dvm.startCollector('login')}>Collector login</button>}</div>
+
 
         <dialog className="overview-resources" ref={resourcesRef} aria-labelledby="stage-resources-title">
           <div className="overview-resources-heading"><h2 id="stage-resources-title">Lists &amp; resources</h2><button type="button" className="watchlist-chip" onClick={() => resourcesRef.current?.close()}>Close</button></div>
-          <p className="terminal-subtitle">Price: violet · 200-day SMA: teal. Small charts cover one calendar year, using weekly endpoints from daily closes. The SMA uses 200 daily observations, with no estimated values. Chart and quoted price use the same price basis; unavailable history is labeled.</p>
+          <p className="terminal-subtitle">Price: violet · 200-day SMA: teal. Charts cover up to five calendar years where available, using observed daily-close history. The SMA uses 200 daily observations, with no estimated values. Chart and quoted price use the same price basis; unavailable history is labeled.</p>
           <p className="terminal-subtitle">Above 200-day SMA uses only the latest adjusted daily close &gt; its 200-day simple moving average; no slope, other averages or Stage 2 requirement. Days count consecutive trading observations above it, resetting at or below the SMA. ≥ means the run began before the available SMA history, so the actual crossing date is unknown. Hover days for dates. Pasted screen links supply current list membership, not historical membership. Trendlyne links open a separate normal reader browser; all pages and the visible total are checked. Login/access failures stop import without loading a partial list. Unsaved filters not encoded in the link cannot be transferred. Stage classification uses adjusted closes. Connected rotation is RRG-style (10/30 SMA RS-Ratio and 9 SMA RS-Momentum): official sector indices versus Nifty 500, and stocks versus their mapped sector index. Sector and stock rotation have independent Weekly/Monthly selectors. The sector filter selects table rows; the Stock rotation filter uses the selected stock timeframe. Generic/unmapped industries and missing histories stay unavailable. * denotes short-history calculations; ◦ denotes a partial period. Hover labels for benchmark and source date. No synthetic sector baskets or Nifty 50 fallback are used.</p>
-          <p className="terminal-subtitle">Only volume-spike bars appear beneath mini charts, on the same timeline. A spike is completed daily volume ≥2× the simple average of the preceding 20 trading sessions, excluding the current day. Calculations use the stock provider’s observed daily-bar calendar; special sessions omitted by that provider are not reconstructed. Bar heights show shares traded, scaled within each stock. Brighter bars with a small tip mark spikes in the latest five sessions. Hover a spike for its ratio, date and close-to-close price direction. The optional Volume filter keeps stocks with a spike in the last five sessions. Missing volume stays unavailable; only completed sessions are used (current-day data waits until 16:00 IST). This differs from the Pine smoothed baseline and does not identify institutional buyers.</p>
-          <p className="terminal-subtitle">Market cap is the latest available Yahoo Finance snapshot in ₹ crore, independent of the price-history cutoff. Hover a market-cap value for its source date. Filter ranges are numeric sizes, not official large/mid/small-cap classifications. Unavailable values are excluded from size ranges.</p>
-          <p className="terminal-subtitle">D/V/M shows observed Trendlyne Durability, Valuation and Momentum scores, each out of 100. Colors follow Trendlyne: Durability &lt;35 low / &gt;55 high; Valuation &lt;30 low / &gt;50 high; Momentum &lt;30 low / &gt;59 high. Other values are medium. Missing values are neutral gray. <a href="https://trendlyne.com/score-details/" target="_blank" rel="noopener noreferrer">Score definitions</a>. Click the scores to open the verified source page. Dates are retrieval dates in IST, independent of the stock-price date; provider score update dates are unavailable. Values are labeled Stale after 36 hours or a failed refresh. Fetch DVM fills missing scores and refreshes retrievals older than 24 hours, prioritizing Saved Stocks and Stage 2, then the remaining stock universe. Lookups and page visits share a ceiling of 20 browser actions/minute. Scores are saved as each stock finishes; the dashboard checks local progress every five seconds. Collector login opens a separate browser for your sign-in; close it before fetching. Access blocks stop the job with no automatic retry. Missing scores stay unavailable. Importing a Trendlyne screen also reads the DVM columns visible in its results. Refresh All does not run the separate full-universe DVM collector.</p>
+          <p className="terminal-subtitle">Five years of price and daily 200-SMA are shown where available; volume-spike bars cover only the most recent year on the same timeline. A spike is completed daily volume ≥2× the simple average of the preceding 20 trading sessions, excluding the current day. Calculations use the stock provider’s observed daily-bar calendar; special sessions omitted by that provider are not reconstructed. Bar heights show shares traded, scaled within each stock. Brighter bars with a small tip mark spikes in the latest five sessions. Hover a spike for its ratio, date and close-to-close price direction. The optional Volume filter keeps stocks with a spike in the last five sessions. Missing volume stays unavailable; only completed sessions are used (current-day data waits until 16:00 IST). This differs from the Pine smoothed baseline and does not identify institutional buyers.</p>
+          <p className="terminal-subtitle">Market cap uses verified consolidated Screener.in snapshots in ₹ crore, independent of the price-history cutoff. No other-provider fallback; absent values stay unavailable. Hover a market-cap value for its source date. Filter ranges are numeric sizes, not official large/mid/small-cap classifications. Unavailable values are excluded from size ranges.</p>
+          <button type="button" className="watchlist-chip" disabled={dvm.starting || ['starting','running','needs_login'].includes(dvm.collector?.state ?? '')} onClick={()=>void dvm.startCollector('collect')}>Fetch DVM</button>
+          <p className="terminal-subtitle">D/V/M shows observed Trendlyne Durability, Valuation and Momentum scores, each out of 100. Colors follow Trendlyne: Durability &lt;35 low / &gt;55 high; Valuation &lt;30 low / &gt;50 high; Momentum &lt;30 low / &gt;59 high. Other values are medium. Missing values are neutral gray. <a href="https://trendlyne.com/score-details/" target="_blank" rel="noopener noreferrer">Score definitions</a>. Click the scores to open the verified source page. Dates are retrieval dates in IST, independent of the stock-price date; provider score update dates are unavailable. Values are labeled Stale after 36 hours or a failed refresh. Fetch DVM fills missing scores and refreshes retrievals older than 24 hours, prioritizing Saved Stocks and Stage 2, then the remaining stock universe. Lookups and page visits share a ceiling of 20 browser actions/minute. Scores are saved as each stock finishes; the dashboard checks local progress every five seconds. Collector login opens a separate browser for your sign-in; close it before fetching. Access blocks stop the job with no automatic retry. Missing scores stay unavailable. Importing a Trendlyne screen also reads the DVM columns visible in its results. Refresh Fundamentals &amp; Scores runs these paced source collectors. Refresh Everything runs market data first, then fundamentals and DVM.</p>
           <p className="terminal-subtitle">Star a stock in Stage 2, India RRG or ATH Breakout to keep it in the main Saved Stocks feature. The shortlist is stored in this app’s local data folder, independently of the browser and imported list. Saved membership persists when a stock leaves Stage 2 or falls below its SMA. Refresh All updates saved data; older data is retained with its observation date when refresh is unavailable. Click the filled star to remove a stock.</p>
           {STAGE_TABS.map(tab => <p className="terminal-subtitle" key={tab.id}><strong>{tab.label}:</strong> {tab.desc}</p>)}
         {/* Screener.in Fundamental -> Stage 2 Checker */}
@@ -334,8 +322,9 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
         </div>
 
         </dialog>
+        <div className="stage-controls">
         <div className="stage-filters" aria-label="Stock filters">
-          <label>Screen<select disabled={savedOnly} aria-label="Stock screen" value={stageTab} onChange={e => { setStageTab(e.target.value as StockScreen); setSortKey('daysInStage2'); setSortAsc(true); }}>{savedOnly ? <option value={stageTab}>All saved stocks</option> : <><option value="Above 200-day SMA">Above 200-day SMA</option>{STAGE_TABS.map(tab => <option key={tab.id} value={tab.id}>{tab.id}</option>)}</>}</select></label>
+          <label title="Stage 1 → 2: observed entry from Stage 1 within the last five trading sessions; current quotes only.">Screen<select disabled={savedOnly} aria-label="Stock screen" value={stageTab} onChange={e => { setStageTab(e.target.value as StockScreen); setSortKey('daysInStage2'); setSortAsc(true); }}>{savedOnly ? <option value={stageTab}>All saved stocks</option> : <><option value="Above 200-day SMA">Above 200-day SMA</option><option value="Recent Stage 1 → 2">Stage 1 → 2 · last 5 sessions</option>{STAGE_TABS.map(tab => <option key={tab.id} value={tab.id}>{tab.id}</option>)}</>}</select></label>
           <label>Sector<select aria-label="Filter by sector" value={sectorFilter} onChange={e => setSectorFilter(e.target.value)}><option value="ALL">All sectors</option>{sectors.map(sector => <option key={sector} value={sector}>{sector}</option>)}</select></label>
           <label>Stock rotation<select aria-label="Stock rotation" value={rrgFilter} onChange={e => setRrgFilter(e.target.value as RrgFilter)}>{['All','Leading','Improving','Weakening','Lagging'].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
           <label>Market cap<select aria-label="Market cap" value={marketCapFilter} onChange={e => setMarketCapFilter(e.target.value as MarketCapFilter)}>{marketCapOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
@@ -348,25 +337,30 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
           {rotation.error && <span role="status">Rotation unavailable — check local data service</span>}
           {dvm.error && <span role="status">DVM cache unavailable — retained scores are stale</span>}
         </div>
-        <div ref={tableRef} className="stage-table-area">
-          <table className="rrg-table stage-table">
-            <colgroup>{(aboveSmaMode ? [16,14,12,14,11,9,24] : [17,14,12,11,11,9,26]).map((width,i) => <col key={i} style={{width:`${width}%`}} />)}</colgroup>
+        </div>
+        <details className="stage-source-status"><summary>Data coverage &amp; source updates</summary>
+        <div className="dvm-collector-status" role="status"><span title={dvm.collector?.message}>DVM · {Object.keys(dvm.stocks).length} cached · {dvm.collector?.state==='needs_login'?'sign-in pending':dvm.collector?.state || 'checking'}{dvm.collector?.total ? ` · ${dvm.collector.completed ?? 0}/${dvm.collector.total}${dvm.collector.currentSymbol ? ` · ${dvm.collector.currentSymbol}` : ''}` : ''}</span>{['blocked','needs_login','needs_attention','failed','interrupted','idle'].includes(dvm.collector?.state ?? '') && <button type="button" className="watchlist-chip" disabled={dvm.starting || dvm.collector?.state==='needs_login'} onClick={()=>void dvm.startCollector('login')}>Collector login</button>}</div>
+          <div className="business-collection-status" role="status" title={fundamentals.error || fundamentals.collector?.message}>Fundamentals · {fundamentals.collector?.available ?? 0}/{fundamentals.collector?.coverageTotal ?? '—'} · {fundamentals.error || (fundamentals.collector?.state==='running' ? `updating ${fundamentals.collector.completed ?? 0}/${fundamentals.collector.total ?? 0}` : fundamentals.collector?.state==='blocked' ? 'paused by provider' : 'source dates per stock')}{fundamentals.collector?.state==='blocked'&&fundamentals.collector.nextAllowedAt&&` · resume after ${new Date(fundamentals.collector.nextAllowedAt).toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})} IST`}</div>
+        </details>
+        <div className="stage-table-area">
+        <table className="rrg-table stage-table">
+            <colgroup>{[13,12,9,9,9,8,40].map((width,i) => <col key={i} style={{width:`${width}%`}} />)}</colgroup>
             <thead><tr>
               <th>Stock</th><th>Sector / Sub-industry</th>
               <th><button type="button" className="sort-btn" onClick={() => toggleSort('marketCapCr')}><span>Market cap (₹ Cr)</span> {renderSortIcon('marketCapCr')}</button></th>
               <th>{savedOnly ? daysLabel : <button type="button" className="sort-btn" onClick={() => toggleSort('daysInStage2')}><span>{daysLabel}</span> {renderSortIcon('daysInStage2')}</button>}</th>
               <th>Rotation <span className="terminal-subtitle">Sector / Stock</span></th>
               <th><button type="button" className="sort-btn" onClick={() => toggleSort('price')}><span>Price</span> {renderSortIcon('price')}</button></th>
-              <th>1Y trend · D/V/M <span className="stage-chart-key"><span>Price</span><span>200 SMA</span></span></th>
+              <th>5Y trend · D/V/M · Fundamentals <span className="stage-chart-key"><span>Price</span><span>200 SMA</span></span></th>
             </tr></thead>
             <tbody>{filtered.length === 0 ? <tr><td colSpan={7}>{savedOnly && saved.payload.totalStocks === 0 ? saved.loading ? 'Loading saved stocks…' : 'No saved stocks yet. Star a stock in Stage 2, India RRG or ATH Breakout to keep it here.' : 'No stocks match these filters.'}</td></tr> : visibleRows.map(stock => <tr key={stock.symbol}>
-              <td data-label="Stock"><div className="stage-stock-save"><SaveStockButton symbol={stock.symbol} /><strong><a className="stage-stock-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} on Screener`} aria-label={`Open ${stock.name} chart on Screener`}>{stock.symbol}</a></strong></div><div className="terminal-subtitle">{stock.name}</div>{savedOnly && <div className="terminal-subtitle">Data: {stock.savedDataAsOf || 'Unavailable'}</div>}</td>
+              <td data-label="Stock"><div className="stage-stock-save"><SaveStockButton symbol={stock.symbol} /><strong><a className="stage-stock-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} on Screener`} aria-label={`Open ${stock.name} chart on Screener`}>{stock.symbol}</a></strong></div><div className="terminal-subtitle">{stock.name}</div>{savedOnly && <div className="terminal-subtitle">Data: {stock.savedDataAsOf || 'Unavailable'}</div>}{savedOnly && <StockAnalysisButton context={{stock,asOf:payload.asOfDate,rotation:rotation.data,rotationError:rotation.error,sectorTimeframe,stockTimeframe,fundamentals:fundamentals.stocks[stock.symbol],fundamentalsError:fundamentals.error,dvm:dvm.stocks[stock.symbol],dvmState:dvm.error?'Stale — local cache unavailable':dvmStatus(dvm.stocks[stock.symbol])}}/>}</td>
               <td data-label="Sector"><div>{stock.sector}</div><div className="terminal-subtitle">{stock.subIndustry}</div></td>
               <td data-label="Market cap (₹ Cr)" title={stock.marketCapAsOf ? `${stock.marketCapSource} · as of ${stock.marketCapAsOf}` : 'No verified market cap available'}>{stock.marketCapCr != null ? <>{stock.marketCapCr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}{stock.marketCapAsOf && Date.now() - Date.parse(stock.marketCapAsOf) > 7 * 86400000 && <div className="terminal-subtitle">Delayed</div>}</> : <span className="terminal-subtitle">Unavailable</span>}</td>
-              <td data-label={daysLabel} title={aboveSmaMode && stock.above200SmaSince ? `${stock.above200SmaStartKnown ? 'Above since' : 'At least since'} ${stock.above200SmaSince} · as of ${stock.above200SmaAsOf}` : undefined}>{savedOnly ? <><span>{stock.stage ?? 'Unavailable'}</span><div className="terminal-subtitle">{stock.above200Sma == null ? '200 SMA unavailable' : stock.above200Sma ? 'Above 200 SMA' : 'Below / at 200 SMA'}</div></> : aboveSmaMode ? `${stock.above200SmaStartKnown === false ? '≥' : ''}${stock.daysAbove200Sma ?? '—'}` : stock.stage === 'Stage 2' ? stock.daysInStage2 : '—'}</td>
+              <td data-label={daysLabel} title={aboveSmaMode && stock.above200SmaSince ? `${stock.above200SmaStartKnown ? 'Above since' : 'At least since'} ${stock.above200SmaSince} · as of ${stock.above200SmaAsOf}` : stock.stage2EntryKnown ? `Entered ${stock.stage2EntryDate} from ${stock.stage2EntryFrom} · as of ${stock.stage2EntryAsOf}` : undefined}>{savedOnly ? <><span>{stock.stage ?? 'Unavailable'}</span><div className="terminal-subtitle">{stock.above200Sma == null ? '200 SMA unavailable' : stock.above200Sma ? 'Above 200 SMA' : 'Below / at 200 SMA'}</div></> : aboveSmaMode ? `${stock.above200SmaStartKnown === false ? '≥' : ''}${stock.daysAbove200Sma ?? '—'}` : stock.stage === 'Stage 2' ? stock.daysInStage2 : '—'}</td>
               <td data-label="Sector / Stock rotation"><div className="stage-rotation-badges"><span>Sector <RotationBadge item={rotation.data?.sectors.find(s=>s.id===rotation.data?.stocks[stock.symbol]?.sector)} timeframe={sectorTimeframe} /></span><span>Stock <RotationBadge item={rotation.data?.stocks[stock.symbol]} timeframe={stockTimeframe} /></span></div></td>
-              <td data-label="Price">₹{stock.price.toLocaleString('en-IN')}</td>
-              <td data-label="1Y price / 200-day SMA"><div className="stage-chart-with-dvm"><div className="stage-chart-cell"><a className="stage-chart-link" href={stockLinks(stock.symbol).tradingView} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} chart on TradingView`} aria-label={`Open ${stock.name} chart on TradingView`}><StockMiniTrend trend={stock.trend1y} symbol={stock.symbol} volumeSignal={stock.volumeSignal} /></a><a className="stage-screener-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`View ${stock.name} on Screener.in`} aria-label={`View ${stock.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a></div><DvmScores symbol={stock.symbol} row={dvm.stocks[stock.symbol]} loading={dvm.loading} serviceError={dvm.error} /></div></td>
+              <td data-label="Price">₹{stock.price.toLocaleString('en-IN')}{stock.above200SmaAsOf && stock.above200SmaAsOf < payload.asOfDate && <div className="neg-text" style={{fontSize:10}}>Older quote · {stock.above200SmaAsOf}</div>}</td>
+              <td data-label="5Y price / 200-day SMA · volume spikes 1Y"><div className={'stage-chart-with-dvm stage-business-sample'}><div className="stage-chart-cell"><a className="stage-chart-link" href={stockLinks(stock.symbol).tradingView} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} chart on TradingView`} aria-label={`Open ${stock.name} chart on TradingView`}><StockMiniTrend trend={stock.trend1y} symbol={stock.symbol} volumeSignal={stock.volumeSignal} expanded /></a><a className="stage-screener-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`View ${stock.name} on Screener.in`} aria-label={`View ${stock.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a></div><DvmScores symbol={stock.symbol} row={dvm.stocks[stock.symbol]} loading={dvm.loading} serviceError={dvm.error} /><BusinessImprovements symbol={stock.symbol} snapshot={fundamentals.stocks[stock.symbol]} serviceError={fundamentals.error}/></div></td>
             </tr>)}</tbody>
           </table>
         </div>

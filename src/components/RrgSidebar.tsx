@@ -1,7 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
-import { STOCK_QUICK_GROUPS, TOP_DOWN_PRESETS } from '../data/rrgData';
-import nifty500SubIndustries from '../data/nifty500SubIndustries.json';
+import { STOCK_QUICK_GROUPS } from '../data/rrgData';
+import nseCatalog from '../data/nseClassificationCatalog.json';
+import {nseGroupDrillId} from '../data/nseClassification';
+const nifty500SubIndustries=nseCatalog.basic;
+const nseIndustries=nseCatalog.industry;
+const nseSectors=nseCatalog.sector;
 import type {
   AssetType,
   Quadrant,
@@ -29,35 +33,9 @@ interface RrgSidebarProps {
   onSaveCustomWatchlist?: (name: string) => void;
   onDeleteCustomWatchlist?: (name: string) => void;
   onDrillSectorStocks?: (sectorId: string) => void;
-  onLoadSubIndustriesIndex?: () => void;
+  onLoadSubIndustriesIndex?: (level?:'sector'|'industry'|'basic') => void;
 }
 
-const NIFTY500_SECTOR_DRILL_OPTIONS = [
-  { id: 'NIFTY_IT', label: 'Nifty IT (25)' },
-  { id: 'NIFTY_FMCG', label: 'Nifty FMCG (28)' },
-  { id: 'NIFTY_PHARMA', label: 'Nifty Pharma / Healthcare (44)' },
-  { id: 'NIFTY_AUTO', label: 'Nifty Auto (40)' },
-  { id: 'NIFTY_BANK', label: 'Nifty Bank / FinServ (98)' },
-  { id: 'NIFTY_CAPITAL_GOODS', label: 'Nifty Capital Goods (70)' },
-  { id: 'NIFTY_CHEMICALS', label: 'Nifty Chemicals (26)' },
-  { id: 'NIFTY_METAL', label: 'Nifty Metal (20)' },
-  { id: 'NIFTY_POWER', label: 'Nifty Power (19)' },
-  { id: 'NIFTY_OIL_GAS', label: 'Nifty Oil & Gas (19)' },
-  { id: 'NIFTY_CONSUMER_DURABLES', label: 'Nifty Consumer Durables (16)' },
-  { id: 'NIFTY_CONSUMER_SERVICES', label: 'Nifty Consumer Services (23)' },
-  { id: 'NIFTY_REALTY', label: 'Nifty Realty (14)' },
-  { id: 'NIFTY_CONSTRUCTION', label: 'Nifty Construction (13)' },
-  { id: 'NIFTY_CEMENT', label: 'Nifty Cement (11)' },
-  { id: 'NIFTY_TELECOMMUNICATIONS', label: 'Nifty Telecom (11)' },
-  { id: 'NIFTY_MEDIA', label: 'Nifty Media (4)' },
-  { id: 'NIFTY_50', label: 'Nifty 50 (50)' },
-  { id: 'NIFTY_MIDCAP_150', label: 'Nifty Midcap 150 (150)' },
-  { id: 'NIFTY_SMALLCAP_250', label: 'Nifty Smallcap 250 (250)' },
-  { id: 'ind:Services', label: 'Industry: Services (14)' },
-  { id: 'ind:Textiles', label: 'Industry: Textiles (5)' },
-  { id: 'ind:Chemicals', label: 'Industry: Chemicals (26)' },
-  { id: 'ind:Diversified', label: 'Industry: Diversified (1)' },
-];
 
 const INDIA_ASSET_TABS: AssetType[] = ['Index', 'Stock', 'ETF'];
 const WORLD_ASSET_TABS: AssetType[] = ['Index', 'ETF'];
@@ -171,10 +149,10 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
           <div className="watchlist-section">
             {universe === 'india' && onDrillSectorStocks && (
               <div style={{ marginBottom: 10 }}>
-                <div className="watchlist-title">All Nifty 500 Sector Stocks (Weekly / Monthly):</div>
+                <div className="watchlist-title">Sector / industry stocks (Weekly / Monthly)</div>
                 <div className="select-wrap full-w">
                   <select
-                    aria-label="Drill into any Nifty 500 sector's stocks"
+                    aria-label="NSE classification stocks"
                     className="sharp-select full-w"
                     defaultValue=""
                     onChange={(e) => {
@@ -186,24 +164,25 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                     }}
                   >
                     <option value="" disabled>
-                      Select sector or sub-industry (94)...
+                      Select sector, industry or basic industry...
                     </option>
-                    <optgroup label="NSE Sectors & Broad Industries">
-                      {NIFTY500_SECTOR_DRILL_OPTIONS.map((opt) => (
-                        <option key={opt.id} value={opt.id}>
-                          {opt.label}
-                        </option>
-                      ))}
+                    <optgroup label="NSE Sectors">
+                      {nseSectors.map(group=><option key={group.id} value={group.id} disabled={group.count===0}>{group.label}{group.count===0?' · no verified members':''}</option>)}
                     </optgroup>
-                    <optgroup label={`Granular Sub-Industries (${nifty500SubIndustries.length})`}>
+                    <optgroup label="NSE Industries">
+                      {nseIndustries.map(group=><option key={group.id} value={group.id} disabled={group.count===0}>{group.label}{group.count===0?' · no verified members':''}</option>)}
+                    </optgroup>
+                    <optgroup label="NSE Basic Industries">
                       {nifty500SubIndustries.map((sub) => (
-                        <option key={sub.id} value={sub.id}>
-                          {sub.label}
+                        <option key={sub.id} value={sub.id} disabled={sub.count===0}>
+                          {sub.label}{sub.count===0?' · no verified members':''}
                         </option>
                       ))}
                     </optgroup>
+                    {nseCatalog.unmapped.length>0&&<option value="nse-unclassified">Classification pending ({nseCatalog.unmapped.length})</option>}
                   </select>
                 </div>
+                <details className="nse-coverage-note"><summary>Coverage</summary><p>Official NSE catalog: {nseSectors.length} sectors, {nseIndustries.length} industries and {nifty500SubIndustries.length} basic industries. Stocks mapped: {nseSectors.reduce((sum,g)=>sum+g.count,0).toLocaleString('en-IN')} securities; {nseCatalog.unmapped.length} await classification. Sources: {Object.entries(nseCatalog.mappingSources).map(([name,count])=>`${name} ${count.toLocaleString('en-IN')}`).join(' · ')}.</p><p>Chart counts are smaller when baskets lack observed prices, contain one member or lack full 10/30/9 history. Monthly charts need more history than weekly. Initially, up to 20 Leading/Improving groups are plotted. The Stock tab lists the full catalog and verified member counts.</p><a href="https://www.niftyindices.com/resources/industry-classification" target="_blank" rel="noreferrer">NSE classification ↗</a></details>
               </div>
             )}
             <div className="watchlist-title">Starter Leader Presets (replaces chart):</div>
@@ -249,37 +228,11 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
           <div className="watchlist-section">
             {universe === 'india' && activeTab === 'Index' && onReplaceSelection && (
               <div style={{ marginBottom: 12 }}>
-                <div className="watchlist-title">Top-Down Funnel</div>
+                <div className="watchlist-title">NSE classification</div>
                 <div className="funnel-steps">
-                  {TOP_DOWN_PRESETS.map((p, idx) => {
-                    const cleanLabel = p.label.replace(/^\d+\.\s*/, '');
-                    return (
-                      <button
-                        key={p.label}
-                        type="button"
-                        className="funnel-step-btn"
-                        title={p.note}
-                        onClick={() => onReplaceSelection(p.ids)}
-                      >
-                        <span className="funnel-step-num">{idx + 1}</span>
-                        <span className="funnel-step-label">{cleanLabel}</span>
-                        <span className="funnel-step-arrow" aria-hidden="true">→</span>
-                      </button>
-                    );
-                  })}
-                  {onLoadSubIndustriesIndex && (
-                    <button
-                      type="button"
-                      className="funnel-step-btn"
-                      title="Load all 94 granular Nifty 500 Sub-Industries onto Index RRG (Weekly & Monthly)"
-                      onClick={onLoadSubIndustriesIndex}
-                    >
-                      <span className="funnel-step-num">3</span>
-                      <span className="funnel-step-label">Sub-Industries (All 94)</span>
-                      <span className="funnel-step-arrow" aria-hidden="true">→</span>
-                    </button>
-                  )}
+                  {onLoadSubIndustriesIndex&&([['sector','NSE Sectors'],['industry','NSE Industries'],['basic','NSE Basic Industries']] as const).map(([level,label],index)=><button key={level} type="button" className="funnel-step-btn" title={`Load ${label} observed stock baskets against Nifty 50 TRI`} onClick={()=>onLoadSubIndustriesIndex(level)}><span className="funnel-step-num">{index+1}</span><span className="funnel-step-label">{label} ({nseCatalog[level].length})</span><span className="funnel-step-arrow" aria-hidden="true">→</span></button>)}
                 </div>
+                <details className="nse-coverage-note"><summary>Coverage</summary><p>Official NSE catalog: {nseSectors.length} sectors, {nseIndustries.length} industries and {nifty500SubIndustries.length} basic industries. Stocks mapped: {nseSectors.reduce((sum,g)=>sum+g.count,0).toLocaleString('en-IN')} securities; {nseCatalog.unmapped.length} await classification. Sources: {Object.entries(nseCatalog.mappingSources).map(([name,count])=>`${name} ${count.toLocaleString('en-IN')}`).join(' · ')}.</p><p>Chart counts are smaller when baskets lack observed prices, contain one member or lack full 10/30/9 history. Monthly charts need more history than weekly. Initially, up to 20 Leading/Improving groups are plotted. The Stock tab lists the full catalog and verified member counts.</p><a href="https://www.niftyindices.com/resources/industry-classification" target="_blank" rel="noreferrer">NSE classification ↗</a></details>
               </div>
             )}
             <div className="watchlist-title">
@@ -465,14 +418,14 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 )}
                 <span className="pill-name" title={inst.name}>
                   {inst.name}
-                  {!pt && firstDate ? ` (starts ${firstDate})` : ''}
+                  {!pt ? firstDate ? ` (starts ${firstDate})` : ` · No ${timeframe} signal` : ''}
                 </span>
-                {inst.id.startsWith('SUB_') && onDrillSectorStocks && (
+                {(inst.id.startsWith('SUB_')||inst.id.startsWith('IND_NSE_')||inst.id.startsWith('SEC_NSE_')) && onDrillSectorStocks && (
                   <button
                     type="button"
                     className="pill-drill-btn"
                     title={`Drill into ${inst.name} constituent stocks`}
-                    onClick={() => onDrillSectorStocks(`sub:${inst.name}`)}
+                    onClick={() => onDrillSectorStocks(nseGroupDrillId(inst.id)??`sub:${inst.name}`)}
                   >
                     Stocks →
                   </button>

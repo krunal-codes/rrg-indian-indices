@@ -1,0 +1,57 @@
+{
+  "source": "rrg-indian-indices/data/processed/nse_expanded_adj_daily.csv.gz",
+  "source_sha256": "9ba3d4b2835e7bd89013e03ae8ecc4e1cddf53c073b3a5f06c4ade3b801930fb",
+  "note": "Current-universe adjusted cache only; no return/corporate-action accuracy claim",
+  "stocks": {
+    "APARINDS": {
+      "first": "2015-12-01",
+      "last": "2026-12-04",
+      "observations": 2720
+    },
+    "KEI": {
+      "first": "2015-12-01",
+      "last": "2026-12-04",
+      "observations": 2720
+    },
+    "POLYCAB": {
+      "first": "2019-04-16",
+      "last": "2026-12-04",
+      "observations": 1887
+    },
+    "TCS": {
+      "first": "2015-12-01",
+      "last": "2026-12-04",
+      "observations": 2720
+    },
+    "HDFCBANK": {
+      "first": "2015-12-01",
+      "last": "2026-12-04",
+      "observations": 2720
+    },
+    "BAJFINANCE": {
+      "first": "2015-12-01",
+      "last": "2026-12-04",
+      "observations": 2720
+    },
+    "TATASTEEL": {
+      "first": "2015-12-01",
+      "last": "2026-12-04",
+      "observations": 2720
+    },
+    "SUZLON": {
+      "first": "2015-12-01",
+      "last": "2026-12-04",
+      "observations": 2720
+    },
+    "YESBANK": {
+      "first": "2015-12-01",
+      "last": "2026-12-04",
+      "observations": 2720
+    },
+    "DHFL": {
+      "first": null,
+      "last": null,
+      "observations": 0
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "reviewed_at": "2026-12-11T10:42:04.464398Z",
+  "rows": [
+    {
+      "observation": {
+        "observation_key": "6fa388562c8ee82ae55f70c03154c53c291778239abbc41be7792144c0b4eb8c",
+        "kind": "financial",
+        "entity_ref": "pilot:IDEA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Assets",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE669E01016\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"1916380000000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"765aa5741bb06340bed2035b677232135446cb49bd5f69eee615e72456bcb63c\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532822_1652026185745_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"IDEA\",\"value_inr_crore\":\"191638.00\"}"
+      },
+      "original_sources": [
+        "b5a729965ecc2dcfe67decb656b6a24b5f2aa02eab0689e36e501ec76f411b0d"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "7e5769c8a28a2ba7bd449f9305315f224f5a1fff3706b814f4436ea43b079072",
+        "kind": "financial",
+        "entity_ref": "pilot:IDEA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE669E01016\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"-357580000000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"765aa5741bb06340bed2035b677232135446cb49bd5f69eee615e72456bcb63c\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532822_1652026185745_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"IDEA\",\"value_inr_crore\":\"-35758.00\"}"
+      },
+      "original_sources": [
+        "b5a729965ecc2dcfe67decb656b6a24b5f2aa02eab0689e36e501ec76f411b0d"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "9a6dc0b9ddf06b29c3f60c8c04599984a43c2dc883f419cfb923429b4dae2bb2",
+        "kind": "financial",
+        "entity_ref": "pilot:IDEA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Liabilities",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE669E01016\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"2273960000000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"765aa5741bb06340bed2035b677232135446cb49bd5f69eee615e72456bcb63c\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532822_1652026185745_IFIndAs.html\",\"statement_basis\":\"consolidated\",\"symbol\":\"IDEA\",\"value_inr_crore\":\"227396.00\"}"
+      },
+      "original_sources": [
+        "b5a729965ecc2dcfe67decb656b6a24b5f2aa02eab0689e36e501ec76f411b0d"
+      ]
+    }
+  ]
+}

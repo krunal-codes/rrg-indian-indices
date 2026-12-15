@@ -91,78 +91,61 @@ FX_TICKERS: tuple[str, ...] = tuple(
 
 
 def fetch_yfinance_incremental(
-    tickers: list[str],
-    cache_path: Path,
-    start_date: str = "2020-01-01",
-    cache_dir: Path | None = None,
+    tickers: list[str], cache_path: Path, start_date: str = "2020-01-01",
+    cache_dir: Path | None = None, india: bool = False,
 ) -> tuple[pd.DataFrame, list[str]]:
-    """Incrementally update daily Yahoo Finance closes, fetching only recent overlap if cached."""
-    import yfinance as yf  # type: ignore
-
-    if cache_dir is not None:
-        yf.set_tz_cache_location(str(cache_dir))
-
-    existing = pd.DataFrame()
-    if cache_path.exists():
-        try:
-            existing = pd.read_csv(cache_path, parse_dates=["date"], index_col="date").sort_index()
-        except Exception:
-            existing = pd.DataFrame()
-
-    start_ts = pd.Timestamp(start_date)
-    have_all_cols = not existing.empty and set(tickers).issubset(set(existing.columns))
-    if have_all_cols and existing.index.min() <= start_ts + pd.Timedelta(days=10):
-        # Incremental window: last 14 days overlap to capture settlements/revisions
-        fetch_start = (existing.index.max() - pd.Timedelta(days=14)).strftime("%Y-%m-%d")
-        use_period = None
-    else:
-        fetch_start = None
-        use_period = "10y"
-
-    series: dict[str, pd.Series] = {}
-    warnings: list[str] = []
-
-    for t in tickers:
-        # If a single new ticker isn't in existing cache, fetch full history for it
-        t_needs_full = existing.empty or t not in existing.columns or existing[t].dropna().empty
-        kwargs = (
-            {"period": "10y"}
-            if (use_period == "10y" or t_needs_full)
-            else {"start": fetch_start}
-        )
-        try:
-            raw = yf.download(
-                t,
-                interval="1d",
-                auto_adjust=True,
-                progress=False,
-                threads=False,
-                timeout=25,
-                **kwargs,
-            )
-            if raw.empty:
-                warnings.append(f"{t}: empty yfinance response")
+    """Per-symbol deltas; new symbols and detected price revisions alone need history."""
+    import yfinance as yf
+    import json
+    from incremental_cache import cache_lock, read_frame, save_frame, settled_session, update_start, merge_observed
+    if cache_dir is not None:yf.set_tz_cache_location(str(cache_dir))
+    warnings=[]
+    requests_log=[]
+    target=settled_session(india=india)
+    state_path=cache_path.with_suffix('.fetch-status.json')
+    with cache_lock(cache_path):
+        existing=read_frame(cache_path)
+        try:attempts=json.loads(state_path.read_text())
+        except (OSError,ValueError):attempts={}
+        combined=existing.copy()
+        for ticker in dict.fromkeys(tickers):
+            old=existing[ticker].dropna() if ticker in existing else pd.Series(dtype=float)
+            start=update_start(old,start_date,target)
+            if start is None:continue
+            if attempts.get(ticker,{}).get('target')==str(target.date()):
+                if attempts[ticker].get('error'):warnings.append(f"{ticker}: retained cache; {attempts[ticker]['error']}")
                 continue
-            close = raw["Close"]
-            if isinstance(close, pd.DataFrame):
-                close = close[t] if t in close else close.iloc[:, 0]
-            close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
-            close = close[~close.index.duplicated(keep="last")].dropna().sort_index().astype(float)
-            close = close.loc[close.index >= start_ts]
-            series[t] = close.rename(t)
-        except Exception as exc:
-            warnings.append(f"{t}: {exc}")
-
-    fresh = pd.DataFrame(series).sort_index()
-    if not existing.empty:
-        combined = fresh.combine_first(existing.reindex(columns=tickers))
-    else:
-        combined = fresh
-
-    combined = combined.sort_index().ffill(limit=5)
-    combined.index.name = "date"
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = cache_path.with_suffix(".tmp.gz")
-    combined.to_csv(tmp, compression="gzip")
-    tmp.replace(cache_path)
-    return combined, warnings
+            try:
+                requests_log.append({'ticker':ticker,'start':str(start.date()),'mode':'initial' if old.empty else 'delta'})
+                raw=yf.download(ticker,start=str(start.date()),end=str((target+pd.Timedelta(days=1)).date()),interval='1d',auto_adjust=True,progress=False,threads=False,timeout=25)
+                if raw.empty:raise ValueError('No new observed closes returned')
+                close=raw['Close']
+                if isinstance(close,pd.DataFrame):close=close[ticker] if ticker in close else close.iloc[:,0]
+                close.index=pd.to_datetime(close.index).tz_localize(None).normalize()
+                close=close.loc[~close.index.duplicated(keep='last')].sort_index().loc[:target]
+                close=pd.to_numeric(close,errors='coerce').where(lambda x:(x>0)&(x<float('inf'))).dropna()
+                if close.empty:raise ValueError('No settled observed closes returned')
+                common=old.index.intersection(close.index)
+                revised=not common.empty and ((old.loc[common]-close.loc[common]).abs()>old.loc[common].abs().clip(lower=1)*.00001).any()
+                if revised:
+                    # Never join newly adjusted prices to a different historical adjustment basis.
+                    requests_log.append({'ticker':ticker,'start':str(min(pd.Timestamp(start_date),old.index.min()).date()),'mode':'revision'})
+                    raw=yf.download(ticker,start=str(min(pd.Timestamp(start_date),old.index.min()).date()),end=str((target+pd.Timedelta(days=1)).date()),interval='1d',auto_adjust=True,progress=False,threads=False,timeout=25)
+                    full=raw['Close']
+                    if isinstance(full,pd.DataFrame):full=full[ticker] if ticker in full else full.iloc[:,0]
+                    full.index=pd.to_datetime(full.index).tz_localize(None).normalize()
+                    full=pd.to_numeric(full,errors='coerce').where(lambda x:(x>0)&(x<float('inf'))).dropna().loc[:target]
+                    if not old.index.isin(full.index).all():raise ValueError('Historical revision could not be verified; original prices retained')
+                    close=full
+                combined=merge_observed(combined,close.rename(ticker).to_frame())
+                attempts[ticker]={'target':str(target.date())}
+                combined.index.name='date';save_frame(cache_path,combined)
+            except Exception as exc:
+                warnings.append(f'{ticker}: {exc}')
+                attempts[ticker]={'target':str(target.date()),'error':str(exc)}
+            state_path.write_text(json.dumps(attempts))
+        combined.index.name='date'
+        if not combined.empty:save_frame(cache_path,combined)
+        state_path.write_text(json.dumps(attempts))
+    cache_path.with_suffix('.refresh-report.json').write_text(json.dumps({'targetSession':str(target.date()),'universeSymbols':len(set(tickers)),'requests':requests_log}))
+    return combined,warnings

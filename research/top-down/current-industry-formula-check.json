@@ -1,0 +1,1026 @@
+{
+  "asOf": "2026-12-14",
+  "snapshot": "3b5a9748041fe4ff0c69e2f9e67c3e2762f60d37f41964e239194883f032830e",
+  "checks": [
+    {
+      "industry": "2/3 Wheelers",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "2/3 Wheelers",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Abrasives & Bearings",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Aerospace & Defense",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Aerospace & Defense",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Aluminium",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Aluminium, Copper & Zinc Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Amusement Parks/ Other Recreation",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Animal Feed",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Asset Management Company",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Asset Management Company",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Auto Components & Equipments",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Biotechnology",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Breweries & Distilleries",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Breweries & Distilleries",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Cables - Electricals",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Cables - Electricals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Carbon Black",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Carbon Black",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Castings & Forgings",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Cement & Cement Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Ceramics",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Cigarettes & Tobacco Products",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Cigarettes & Tobacco Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Civil Construction",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Commercial Vehicles",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Commodity Chemicals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Compressors, Pumps & Diesel Engines",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Compressors, Pumps & Diesel Engines",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Computers - Software & Consulting",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Computers - Software & Consulting",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Computers Hardware & Equipments",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Construction Vehicles",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Consumer Electronics",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Consumer Electronics",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Dairy Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Depositories, Clearing Houses and Other Intermediaries",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Depositories, Clearing Houses and Other Intermediaries",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Diversified",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Diversified Commercial Services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Diversified FMCG",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Diversified Metals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Diversified Retail",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Diversified Retail",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Dredging",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Dyes And Pigments",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Dyes And Pigments",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "E-Learning",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "E-Retail/ E- Commerce",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "E-Retail/ E- Commerce",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Edible Oil",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Edible Oil",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Education",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Electrodes & Refractories",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Electrodes & Refractories",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Exchange and Data Platform",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Exchange and Data Platform",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Explosives",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Ferro & Silica Manganese",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Ferro & Silica Manganese",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Fertilizers",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Fertilizers",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Film Production, Distribution & Exhibition",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Financial Institution",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Financial Institution",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Financial Products Distributor",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Financial Products Distributor",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Financial Technology (Fintech)",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Footwear",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Furniture, Home Furnishing",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Garments & Apparels",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Gems, Jewellery And Watches",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Gems, Jewellery And Watches",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "General Insurance",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "General Insurance",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Glass - Industrial",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Glass - Industrial",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Healthcare Research, Analytics & Technology",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Healthcare Service Provider",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Healthcare Service Provider",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Heavy Electrical Equipment",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Heavy Electrical Equipment",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Holding Company",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Holding Company",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Hospital",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Hotels & Resorts",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Hotels & Resorts",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Household Appliances",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Household Appliances",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Household Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Houseware",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Housing Finance Company",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Housing Finance Company",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "IT Enabled Services",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "IT Enabled Services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Industrial Gases",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Industrial Minerals",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Industrial Minerals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Industrial Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Integrated Power Utilities",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Integrated Power Utilities",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Internet & Catalogue Retail",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Internet & Catalogue Retail",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Investment Company",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Iron & Steel",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Iron & Steel",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Iron & Steel Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "LPG/CNG/PNG/LN G Supplier",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "LPG/CNG/PNG/LN G Supplier",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Leather And Leather Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Life Insurance",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Life Insurance",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Logistics Solution Provider",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Lubricants",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Lubricants",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Meat Products including Poultry",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Media & Entertainment",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Medical Equipment & Supplies",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Microfinance Institutions",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Non Banking Financial Company (NBFC)",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Non Banking Financial Company (NBFC)",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Offshore Support Solution Drilling",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Offshore Support Solution Drilling",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Oil Equipment & Services",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Oil Equipment & Services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Oil Exploration & Production",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Oil Exploration & Production",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Agricultural Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Bank",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Other Bank",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Construction Materials",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Electrical Equipment",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Other Electrical Equipment",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Financial Services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Food Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Industrial Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Telecom Services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Other Textile Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Packaged Foods",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Packaging",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Paints",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Paints",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Paper & Paper Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Passenger Cars & Utility Vehicles",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Passenger Cars & Utility Vehicles",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Personal Care",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Pesticides & Agrochemicals",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Pesticides & Agrochemicals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Petrochemicals",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Petrochemicals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Pharmaceuticals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Pharmacy Retail",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Plastic Products - Consumer",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Plastic Products - Industrial",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Plastic Products - Industrial",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Plywood Boards/ Laminates",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Port & Port services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Power Generation",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Power Generation",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Private Sector Bank",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Private Sector Bank",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Public Sector Bank",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Public Sector Bank",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Railway Wagons",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Railway Wagons",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Ratings",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Refineries & Marketing",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Refineries & Marketing",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Residential, Commercial Projects",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Restaurants",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Restaurants",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Rubber",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Sanitary Ware",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Ship Building & Allied Services",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Ship Building & Allied Services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Shipping",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Software Products",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Software Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Speciality Retail",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Speciality Retail",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Specialty Chemicals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Sponge Iron",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Stationary",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Stockbroking & Allied",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Sugar",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Sugar",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "TV Broadcasting & Software Production",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "TV Broadcasting & Software Production",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Tea & Coffee",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Telecom - Cellular & Fixed line services",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Telecom - Cellular & Fixed line services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Telecom - Equipment & Accessories",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Telecom - Equipment & Accessories",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Telecom - Infrastructure",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Tour, Travel Related Services",
+      "timeframe": "monthly",
+      "match": true
+    },
+    {
+      "industry": "Tour, Travel Related Services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Tractors",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Trading & Distributors",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Trading - Metals",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Transport Related Services",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Tyres & Rubber Products",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Waste Management",
+      "timeframe": "weekly",
+      "match": true
+    },
+    {
+      "industry": "Water Supply & Management",
+      "timeframe": "weekly",
+      "match": true
+    }
+  ]
+}

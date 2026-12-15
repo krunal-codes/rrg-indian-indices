@@ -1,0 +1,38 @@
+{
+  "source": "NSE official company quote classifications",
+  "observedOn": "2026-12-14",
+  "taxonomyPublishedPeriod": "2023-07",
+  "taxonomyCounts": {
+    "macro": 12,
+    "sector": 22,
+    "industry": 59,
+    "basicIndustry": 197
+  },
+  "mapped": 1370,
+  "totalSavedStocks": 1374,
+  "pending": [
+    {
+      "symbol": "BAGMANE",
+      "reason": "No equity classification response"
+    },
+    {
+      "symbol": "BIRET",
+      "reason": "No equity classification response"
+    },
+    {
+      "symbol": "EMBASSY",
+      "reason": "No equity classification response"
+    },
+    {
+      "symbol": "KOVAI",
+      "reason": "Exchange hierarchy differs from the published taxonomy; review required"
+    }
+  ],
+  "qualifyingSetups": 34,
+  "qualifyingGroups": 19,
+  "unmappedQualifyingSetups": [],
+  "technicalOrFundamentalChanges": [],
+  "topDownFingerprint": "3b5a9748041fe4ff0c69e2f9e67c3e2762f60d37f41964e239194883f032830e",
+  "formulaComparisons": 204,
+  "sectorFormulaComparisons": 68
+}

@@ -1,0 +1,21 @@
+{
+  "provider": "NSE official MCP",
+  "serverUrl": "https://mcp.nseindia.in/cmmkt/mcp",
+  "tool": "cm_get_allstocks_status",
+  "arguments": {},
+  "retrievedAt": "2026-12-14T19:38:27.448180+05:30",
+  "retrievedEpoch": 1797257307.4482,
+  "priceBasis": "Raw / unadjusted NSE data; separate from adjusted RRG prices",
+  "data": {
+    "available": true,
+    "lastCrawled": "2026-12-14T14:07:27.516661913Z",
+    "crawlIntervalMinutes": 1,
+    "segmentCounts": {
+      "EQUITY": 3176,
+      "SME": 591,
+      "CALL_AUCTION": 757,
+      "BONDS": 6590,
+      "TOTAL": 10357
+    }
+  }
+}

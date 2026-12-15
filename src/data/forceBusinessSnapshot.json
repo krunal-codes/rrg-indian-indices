@@ -1,0 +1,177 @@
+{
+  "symbol": "FORCEMOT",
+  "financial_type": "consolidated",
+  "units": "₹ Cr (OPM % and EPS as labelled)",
+  "quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+  ],
+  "rows": [
+    {
+      "label": "Sales",
+      "values": [
+        1889,
+        2356,
+        2297,
+        2081,
+        2129,
+        2550,
+        2440,
+        2925
+      ]
+    },
+    {
+      "label": "YoY Sales growth",
+      "values": [
+        12,
+        17,
+        22,
+        7,
+        13,
+        8,
+        6,
+        41
+      ]
+    },
+    {
+      "label": "Expenses",
+      "values": [
+        1658,
+        2027,
+        1974,
+        1719,
+        1755,
+        2136,
+        2112,
+        2491
+      ]
+    },
+    {
+      "label": "Operating Profit",
+      "values": [
+        232,
+        329,
+        323,
+        363,
+        374,
+        414,
+        328,
+        434
+      ]
+    },
+    {
+      "label": "OPM %",
+      "values": [
+        12,
+        14,
+        14,
+        17,
+        18,
+        16,
+        13,
+        15
+      ]
+    },
+    {
+      "label": "Other Income",
+      "values": [
+        20,
+        418,
+        25,
+        26,
+        241,
+        39,
+        43,
+        46
+      ]
+    },
+    {
+      "label": "Interest",
+      "values": [
+        4,
+        7,
+        0,
+        0,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "label": "Depreciation",
+      "values": [
+        71,
+        72,
+        70,
+        71,
+        73,
+        72,
+        77,
+        82
+      ]
+    },
+    {
+      "label": "Profit before tax",
+      "values": [
+        177,
+        668,
+        278,
+        317,
+        543,
+        378,
+        293,
+        396
+      ]
+    },
+    {
+      "label": "Tax %",
+      "values": [
+        35,
+        35,
+        36,
+        -11,
+        25,
+        26,
+        26,
+        26
+      ]
+    },
+    {
+      "label": "Net Profit",
+      "values": [
+        115,
+        435,
+        176,
+        351,
+        406,
+        279,
+        217,
+        294
+      ]
+    },
+    {
+      "label": "EPS in Rs",
+      "values": [
+        87.51,
+        329.92,
+        133.82,
+        266.14,
+        308.21,
+        211.38,
+        164.36,
+        223.04
+      ]
+    }
+  ],
+  "source": "Screener.in via connected stock-data tool",
+  "sourceUrl": "https://www.screener.in/company/FORCEMOT/consolidated/#quarters",
+  "retrievedOn": "2026-12-13",
+  "collectionMode": "Dated one-stock manufacturing sample; not automatically recollected by market Refresh All"
+}

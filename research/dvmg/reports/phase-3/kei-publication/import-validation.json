@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 34,
+    "evidence_issue": 5,
+    "financial": 172,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 139,
+  "artifacts": 116,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "36da2dd4c6bfcd05e3236440420048dbf957c39c12981240ba9960d4f10f8c36",
+  "backup": "data/dvmg/backups/evidence-before-publication-2026-12-11T074929722528Z.sqlite",
+  "before_logical_sha256": "45bd91e6423619eb638ccef220ffe36b8f7e93a442a30580fbb162344c7211df",
+  "import_observed_at": "2026-12-11T07:49:29.792373Z",
+  "observation_keys": [
+    "261547bc2446cda02d0f633f553a84985dffe89b55f040bd77924886558c3a89",
+    "998c886c372d9827574af62a8dad3e899455a69e8e248755c43025c95493d09a",
+    "2227f79084971462b2f1130d704161479547977cb88b9a1237d2cccdb9d43445"
+  ]
+}

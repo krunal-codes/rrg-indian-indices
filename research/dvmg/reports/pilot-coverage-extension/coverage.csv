@@ -1,0 +1,12 @@
+symbol,curated_financial_facts,coverage_state,historical_original_vintage_status,limitation
+APARINDS,11,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+KEI,11,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+POLYCAB,8,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+TCS,16,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+HDFCBANK,2,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+BAJFINANCE,16,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+TATASTEEL,12,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+SUZLON,5,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+YESBANK,10,selected_reported_facts,unverified,Missing period/version coverage remains unavailable; source access and accounting scope vary
+DHFL,18,selected_reported_facts_with_audit_disclaimer,unverified,FY2020 only; disclaimer of opinion; P&L period subtitle conflict; no certified publication/version or FY2021 figures
+INFY,0,signed_in_browser_crosscheck_only,unverified,"Issuer PDF HTTP 403; observed table is standalone, excluded from consolidated fact count"

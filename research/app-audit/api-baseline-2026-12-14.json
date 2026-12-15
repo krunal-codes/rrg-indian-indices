@@ -1,0 +1,300 @@
+[
+  {
+    "route": "/api/health",
+    "status": 200,
+    "ok": true,
+    "bytes": 11,
+    "seconds": 0.008
+  },
+  {
+    "route": "/api/data-freshness",
+    "status": 200,
+    "ok": true,
+    "bytes": 3131,
+    "seconds": 0.884,
+    "data": {
+      "ok": true,
+      "targetSession": "2026-12-11",
+      "calendarNote": "Latest weekday close; exchange holidays are not inferred. Check source dates on holidays.",
+      "issues": 11,
+      "rows": [
+        {
+          "label": "India RRG",
+          "date": "2026-12-14",
+          "status": "Current"
+        },
+        {
+          "label": "World RRG",
+          "date": "2026-12-14",
+          "status": "Current"
+        },
+        {
+          "label": "Risk Regime",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "Stage 2 prices",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "ATH prices",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "Nifty 500 price / phase",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "Nifty 500 stock breadth",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "Cash FII/DII daily",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "US Net Liquidity (13W \u0394 Tide)",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "Federal Reserve Balance Sheet",
+          "date": "2026-12-09",
+          "status": "Release lag"
+        },
+        {
+          "label": "US Treasury General Account (TGA)",
+          "date": "2026-12-09",
+          "status": "Release lag"
+        },
+        {
+          "label": "Fed Overnight Reverse Repo (RRP)",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "US M2 Money Supply",
+          "date": "2026-10-01",
+          "status": "Release lag"
+        },
+        {
+          "label": "US 10-Year Treasury Yield",
+          "date": "2026-12-10",
+          "status": "Release lag"
+        },
+        {
+          "label": "US 10-Year TIPS Real Yield",
+          "date": "2026-12-10",
+          "status": "Release lag"
+        },
+        {
+          "label": "India Call Money / Policy Proxy Rate",
+          "date": "2026-10-01",
+          "status": "Release lag"
+        },
+        {
+          "label": "India Private Non-Financial Credit Growth",
+          "date": "2026-04-01",
+          "status": "Stale"
+        },
+        {
+          "label": "India CPI All Items (OECD/FRED)",
+          "date": "2025-03-01",
+          "status": "Stale"
+        },
+        {
+          "label": "US Headline CPI Inflation",
+          "date": "2026-11-01",
+          "status": "Release lag"
+        },
+        {
+          "label": "US 10Y - 2Y Yield Curve Spread",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "US High-Yield Credit Spread (OAS)",
+          "date": "2026-12-10",
+          "status": "Release lag"
+        },
+        {
+          "label": "Chicago Fed Financial Conditions (NFCI)",
+          "date": "2026-12-04",
+          "status": "Release lag"
+        },
+        {
+          "label": "India Real GDP Growth (Annual)",
+          "date": "2025-12-31",
+          "status": "Release lag"
+        },
+        {
+          "label": "India CPI Inflation (Annual)",
+          "date": "2025-12-31",
+          "status": "Release lag"
+        },
+        {
+          "label": "US Dollar Index (DXY)",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "USD / INR Exchange Rate",
+          "date": "2026-12-13",
+          "status": "Current"
+        },
+        {
+          "label": "Brent Crude Oil Futures",
+          "date": "2026-12-11",
+          "status": "Current"
+        },
+        {
+          "label": "NSDL sector flows (fortnightly)",
+          "date": "2026-11-30",
+          "status": "Release lag"
+        },
+        {
+          "label": "BAGMANE: latest quote unavailable",
+          "date": null,
+          "status": "Partial"
+        },
+        {
+          "label": "CLEANMAX: revised history not verified",
+          "date": null,
+          "status": "Partial"
+        },
+        {
+          "label": "CMPDI: revised history not verified",
+          "date": null,
+          "status": "Partial"
+        },
+        {
+          "label": "HEGRAPHITE: revised history not verified",
+          "date": null,
+          "status": "Partial"
+        },
+        {
+          "label": "VAML: revised history not verified",
+          "date": null,
+          "status": "Partial"
+        },
+        {
+          "label": "VEDPOWER: revised history not verified",
+          "date": null,
+          "status": "Partial"
+        },
+        {
+          "label": "VISL: revised history not verified",
+          "date": null,
+          "status": "Partial"
+        },
+        {
+          "label": "VOGL: revised history not verified",
+          "date": null,
+          "status": "Partial"
+        },
+        {
+          "label": "Screener fundamentals: 429/477 Stage 2 source snapshots; 0 older than 7 days",
+          "date": null,
+          "status": "Partial"
+        }
+      ]
+    }
+  },
+  {
+    "route": "/api/refresh-all/status",
+    "status": 200,
+    "ok": true,
+    "bytes": 142,
+    "seconds": 0.012,
+    "data": {
+      "ok": true,
+      "completed": 4,
+      "total": 6,
+      "state": "running",
+      "stepId": "terminal",
+      "label": "Macro, Breadth & Phase",
+      "running": true,
+      "elapsedSeconds": 201
+    }
+  },
+  {
+    "route": "/api/data",
+    "status": 200,
+    "ok": true,
+    "bytes": 10463378,
+    "seconds": 0.273
+  },
+  {
+    "route": "/api/world/data",
+    "status": 200,
+    "ok": true,
+    "bytes": 5765256,
+    "seconds": 0.196
+  },
+  {
+    "route": "/api/risk-regime/data",
+    "status": 200,
+    "ok": true,
+    "bytes": 3431343,
+    "seconds": 0.102
+  },
+  {
+    "route": "/api/india/top-down",
+    "error": "timed out"
+  },
+  {
+    "route": "/api/india/dvmg",
+    "status": 200,
+    "ok": true,
+    "bytes": 33906912,
+    "seconds": 0.57
+  },
+  {
+    "route": "/api/india/dvm",
+    "status": 200,
+    "ok": true,
+    "bytes": 436838,
+    "seconds": 0.092
+  },
+  {
+    "route": "/api/india/business-fundamentals",
+    "status": 200,
+    "ok": true,
+    "bytes": 667716,
+    "seconds": 0.22
+  },
+  {
+    "route": "/api/saved-stocks",
+    "status": 200,
+    "ok": true,
+    "bytes": 69090,
+    "seconds": 0.97
+  },
+  {
+    "route": "/api/india/nse-classification-rrg?level=sector",
+    "status": 200,
+    "ok": true,
+    "bytes": 101000,
+    "seconds": 0.022
+  },
+  {
+    "route": "/api/india/nse-classification-rrg?level=industry",
+    "status": 200,
+    "ok": true,
+    "bytes": 408000,
+    "seconds": 7.585
+  },
+  {
+    "route": "/api/india/nse-classification-rrg?level=basic",
+    "status": 200,
+    "ok": true,
+    "bytes": 1250433,
+    "seconds": 10.193
+  }
+]

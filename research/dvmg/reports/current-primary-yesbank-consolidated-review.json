@@ -1,0 +1,61 @@
+{
+  "as_of": "2026-12-12",
+  "model_version": "current-0.9",
+  "symbol": "YESBANK",
+  "isin": "INE528G01035",
+  "status": "Consolidated scope verified; current-only exclusion admitted after acceptance",
+  "source_claim": {
+    "symbol": "YESBANK",
+    "isin": "INE528G01035",
+    "review_status": "visual_page_reviewed",
+    "statement_basis": "consolidated",
+    "scope_anchor": "The above consolidated financial results of YES BANK Limited",
+    "effect": "withhold_cross_policy_growth",
+    "observed_date": "2026-12-12",
+    "effective_date": "2024-04-01",
+    "effective_date_anchor": "April 1, 2024",
+    "pdf_page": 20,
+    "page_guards": [
+      "The above consolidated financial results of YES BANK Limited",
+      "the Group has implemented changes relating to classification, measurement and valuation of investments with effect from April 1, 2024.",
+      "Accordingly, the amounts for periods pertaining to previous financial year are not comparable."
+    ],
+    "pdf": {
+      "path": "YESBANK-results-2025.pdf",
+      "sha256": "cd461082c8307b1add7ff10a1451ccf3346b6fea3fae261226893a22579db87f"
+    },
+    "text": {
+      "path": "YESBANK-results-2025.txt",
+      "sha256": "24e4aaaf5da6025b419ee56ce824b40b21e5d02d2f08e2120409229f5026fba1"
+    },
+    "render": {
+      "path": "review-renders/YESBANK-results-2025-p20.png",
+      "sha256": "5a9b2a9106a48437bbeaa6f0108c9a23b504108f128bebd7af5e2a42edb9de87"
+    },
+    "source_url": "https://nsearchives.nseindia.com/corporate/YESBANK_19042025131520_YBL_SE_Intimation_Outcome_BM_April_2025_signed.pdf",
+    "note": "YES BANK FY2025 consolidated results notes4-5 disclose the April1,2024 investment-accounting change and state that previous-financial-year amounts are not comparable. Cross-boundary growth inputs are conservatively withheld pending reconciled evidence; reported observations and latest FY2026/FY2025 YoY are preserved."
+  },
+  "previous_scope_review": "current-primary-yesbank-scope-review.json",
+  "resolution": "PDF page20 notes3-5 explicitly bind the group perimeter, policy effective date and prior-year non-comparability. This separately reviewed consolidated disclosure resolves the standalone-to-group applicability gap.",
+  "excluded_features": [
+    "lender_nii_acceleration",
+    "lender_pat_acceleration",
+    "lender_nii_consistency"
+  ],
+  "G_coverage": 0.3,
+  "standard_G": null,
+  "partial_G": 83.68,
+  "latest_NII_PAT_yoy_preserved": true,
+  "all_500_DVM_unchanged": true,
+  "all_nonbank_G_unchanged": true,
+  "acceptance": {
+    "python_tests": 555,
+    "JS_TS_tests": 41,
+    "build": "passed",
+    "browser": "current0.9; YESBANK30%, threewithheld, latestYoYavailable, exactsourceURLpage20; full500restored; noerrors"
+  },
+  "snapshot_sha256": "a645f4936657a128b321837e1607d68f2a4e3810ad0c22778026a154c6906073",
+  "config_sha256": "8304e62f71fe3b649148442c831d35226948d274304ac7ae98eaaa170731c4f3",
+  "claims_sha256": "63643d1b7ba83a92586df82cad3f490eb2529bbd5f48216fbd49dfc575f8397e",
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603"
+}

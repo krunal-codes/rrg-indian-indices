@@ -1,0 +1,73 @@
+{
+  "validated_at": "2026-12-11T07:33:31.471964Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 32,
+      "evidence_issue": 4,
+      "financial": 172,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 131,
+    "artifacts": 113,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "45bd91e6423619eb638ccef220ffe36b8f7e93a442a30580fbb162344c7211df"
+  },
+  "previous_rows_retained_unchanged": {
+    "store_meta": true,
+    "artifacts": true,
+    "sources": true,
+    "securities": true,
+    "observations": true,
+    "evidence_links": true,
+    "membership_members": true,
+    "version_links": true,
+    "version_link_observations": true
+  },
+  "before_import_cutoff": "2026-12-11T07:31:35.595839Z",
+  "exact_session_names": {
+    "2025-06-13": {
+      "source_name_exact": "MACROTECH DEVELOPERS LTD",
+      "symbol": "LODHA",
+      "isin": "INE670K01029",
+      "series": "EQ"
+    },
+    "2025-06-16": {
+      "source_name_exact": "MACROTECH DEVELOPERS LTD",
+      "symbol": "LODHA",
+      "isin": "INE670K01029",
+      "series": "EQ"
+    },
+    "2025-07-10": {
+      "source_name_exact": "MACROTECH DEVELOPERS LTD",
+      "symbol": "LODHA",
+      "isin": "INE670K01029",
+      "series": "EQ"
+    },
+    "2025-07-11": {
+      "source_name_exact": "LODHA DEVELOPERS LIMITED",
+      "symbol": "LODHA",
+      "isin": "INE670K01029",
+      "series": "EQ"
+    }
+  },
+  "claim_domain_dates": {
+    "exchange_display_name": "2025-07-11",
+    "legal_name_issuer_assertion": "2025-06-16"
+  },
+  "new_event_records": 6,
+  "new_ambiguity_issues": 1,
+  "old_names_not_rewritten": true,
+  "new_evidence_hidden_before_import": true,
+  "unsampled_name_unavailable": true,
+  "vendor_candidate_selected": false,
+  "name_only_joins_allowed": false,
+  "financial_price_security_counts_unchanged": true,
+  "vaml_window_coverage_unchanged": true,
+  "rebuild_repeat_import_same_digest": true,
+  "queries_preserve_digest": true
+}

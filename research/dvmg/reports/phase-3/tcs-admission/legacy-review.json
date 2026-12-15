@@ -1,0 +1,101 @@
+{
+  "reviewed_at": "2026-12-11T08:08:39.220106Z",
+  "database_logical_sha256": "36da2dd4c6bfcd05e3236440420048dbf957c39c12981240ba9960d4f10f8c36",
+  "rows": [
+    {
+      "observation": {
+        "observation_key": "26c521f10b5041f98a32108749afc7333d3c16bae0f6e44c8380eda746113b9e",
+        "kind": "financial",
+        "entity_ref": "pilot:TCS",
+        "security_key": null,
+        "natural_key": "TCS:annual:2026-03-31:cash_flow_from_operations",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:annual:2026-03-31:cash_flow_from_operations\",\"metric\":\"cash_flow_from_operations\",\"pdf_page_1_based\":173,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"52094\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"52094\"}"
+      },
+      "original_sources": [
+        "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "f8569cb72cf6d1d32d4ca11da498053efcb9ff89ae2b79458db162518a98f3af",
+        "kind": "financial",
+        "entity_ref": "pilot:TCS",
+        "security_key": null,
+        "natural_key": "TCS:annual:2026-03-31:profit_after_tax",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:annual:2026-03-31:profit_after_tax\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":168,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"49454\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"49454\"}"
+      },
+      "original_sources": [
+        "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "e899a873c0228d16758670117580911ebe135f8bcab7c5d09ed87c53c33413a0",
+        "kind": "financial",
+        "entity_ref": "pilot:TCS",
+        "security_key": null,
+        "natural_key": "TCS:annual:2026-03-31:profit_attributable_to_parent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:annual:2026-03-31:profit_attributable_to_parent\",\"metric\":\"profit_attributable_to_parent\",\"pdf_page_1_based\":168,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"49210\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"49210\"}"
+      },
+      "original_sources": [
+        "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "121310060d2106ae2b38c3de1eae0be0a35c1a5c21348de21ce0217410449b98",
+        "kind": "financial",
+        "entity_ref": "pilot:TCS",
+        "security_key": null,
+        "natural_key": "TCS:annual:2026-03-31:revenue_from_operations",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:annual:2026-03-31:revenue_from_operations\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":168,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"267021\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"267021\"}"
+      },
+      "original_sources": [
+        "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "8555326f055b7a7741077b438676ecc0114afdb12c30bc0136a2d20bb3b56bdc",
+        "kind": "financial",
+        "entity_ref": "pilot:TCS",
+        "security_key": null,
+        "natural_key": "TCS:instant:2026-03-31:total_assets",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:instant:2026-03-31:total_assets\",\"metric\":\"total_assets\",\"pdf_page_1_based\":167,\"period_end\":\"2026-03-31\",\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"182372\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"182372\"}"
+      },
+      "original_sources": [
+        "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+      ]
+    }
+  ]
+}

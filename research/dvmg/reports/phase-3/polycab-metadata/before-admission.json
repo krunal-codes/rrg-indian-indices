@@ -1,0 +1,11 @@
+{
+  "view": "separate_financial_metadata",
+  "entity_ref": "pilot:POLYCAB",
+  "as_of": "2026-12-11T13:54:49.278155Z",
+  "mode": "observed",
+  "rows": [],
+  "supported_metadata_count": 0,
+  "stored_metadata_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

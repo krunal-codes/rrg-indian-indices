@@ -81,6 +81,8 @@ def _payload(entries):
         if latest and latest['savedDataAsOf'] >= row.get('savedDataAsOf', ''):
             row = latest
         stocks.append({**deepcopy(row), 'savedAt': entry['savedAt']})
+    from market_cap import enrich_market_caps
+    enrich_market_caps(stocks)
     dates = [s.get('savedDataAsOf', '') for s in stocks if s.get('savedDataAsOf')]
     return {'asOfDate': min(dates) if dates else '', 'universe': 'Saved Stocks', 'benchmark': 'Per-sector',
             'totalStocks': len(stocks), 'stocks': stocks,

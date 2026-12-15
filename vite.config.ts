@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
-import { viteSingleFile } from 'vite-plugin-singlefile'
 import { runtimeApiTarget } from './scripts/dev_api_target'
 import { dynamicApiProxy } from './scripts/dev_api_proxy'
 import { runtimeWatchIgnored } from './scripts/dev_runtime_watch'
@@ -14,7 +13,10 @@ export default defineConfig(({ mode }) => {
     return runtimeApiTarget(state, fallback)
   }
   return {
-    plugins: [react(), viteSingleFile()],
+    plugins: [react()],
+    // Keep interactive dependency optimization separate from integration-test servers.
+    cacheDir: '.runtime/vite-cache',
+    optimizeDeps: { include: ['react', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'lucide-react'] },
     server: {
       // Backend caches change continuously; API polling updates only their UI fields.
       watch: { ignored: runtimeWatchIgnored(new URL('.', import.meta.url).pathname) },

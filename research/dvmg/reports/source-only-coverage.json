@@ -1,0 +1,39 @@
+{
+  "model_version": "current-1.0.2",
+  "as_of": "2026-12-12",
+  "counts": {
+    "total": 501,
+    "eligibility": {
+      "eligible": 475,
+      "pending": 22,
+      "not_eligible": 4
+    },
+    "queues": {
+      "insufficient_data": 211,
+      "not_shortlisted": 131,
+      "primary": 127,
+      "borderline": 28,
+      "not_eligible": 4
+    },
+    "standard_scores": {
+      "D": 353,
+      "V": 286,
+      "M": 471,
+      "G": 325
+    }
+  },
+  "selection_counts": {
+    "retain": 150,
+    "review": 339,
+    "exclude": 12,
+    "candidates": 69
+  },
+  "source_policy": {
+    "allowed": [
+      "Screener.in MCP",
+      "yfinance"
+    ],
+    "universe_metadata": "Saved local identity/classification list; membership not newly certified",
+    "acquisition_complete": true
+  }
+}

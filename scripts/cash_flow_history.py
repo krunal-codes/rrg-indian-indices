@@ -84,11 +84,11 @@ def load_cached_history(path: Path = CACHE_PATH) -> list[dict]:
     return rows
 
 
-def fetch_monthly_cash_history(path: Path = CACHE_PATH) -> list[dict]:
+def fetch_monthly_cash_history(path: Path = CACHE_PATH, get=None) -> list[dict]:
     cached = load_cached_history(path)
     by_month = {row['monthIso']: row for row in cached}
     try:
-        response = requests.get(SOURCE_URL, headers={'User-Agent': 'Mozilla/5.0'}, timeout=25)
+        response = (get or requests.get)(SOURCE_URL, headers={'User-Agent': 'Mozilla/5.0'}, timeout=25)
         response.raise_for_status()
         fresh = parse_monthly_cash_history(response.text)
         if not fresh:

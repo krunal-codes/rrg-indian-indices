@@ -1,0 +1,179 @@
+{
+  "view": "separate_financial_metadata",
+  "as_of": "2026-12-11T13:29:58.119916Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "206bd02fc6aacf14433b0d2204841311c139497a67d50b532b555c1cf02facfa",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "22902.12",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "classification_basis": "Research classification from the disclosed electrical/metallurgical engineering and manufacturing operations on PDF page 187; not a verbatim source model tag.",
+      "claim_available_observed_at": "2026-12-11T13:23:32.378318Z",
+      "claim_observation_key": "2366e409506c157aed32ed2891dda8f77bc73805e37beaa5b5a7f9abab2f3105"
+    },
+    {
+      "observation_key": "44af853300c84edf95e41bafae0521be075439c06424dae5c18d9f08326fa940",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_equity",
+      "value_inr_crore": "5393.38",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "classification_basis": "Research classification from the disclosed electrical/metallurgical engineering and manufacturing operations on PDF page 187; not a verbatim source model tag.",
+      "claim_available_observed_at": "2026-12-11T13:23:32.378318Z",
+      "claim_observation_key": "4ca9794f28a89f8f2884a19aaba92c1d31f4db12e6ced1f49d6bc3de084b58bb"
+    },
+    {
+      "observation_key": "6998efd068c70f9df616b8d25b393bb1b4f4c35a078e596fa6111a37267060cd",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "net_operating_cash_flow",
+      "value_inr_crore": "967.58",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 186,
+      "classification_basis": "Research classification from the disclosed electrical/metallurgical engineering and manufacturing operations on PDF page 187; not a verbatim source model tag.",
+      "claim_available_observed_at": "2026-12-11T13:23:32.378318Z",
+      "claim_observation_key": "ea6e90cc416bdfe25a39891b43d67ae1663bd4bf93bd64f30aa9356bff8d3407"
+    },
+    {
+      "observation_key": "6ce133bc4af1aad981a5900a672d710506108df16e616ad0491005966ca7ab1c",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_liabilities",
+      "value_inr_crore": "8317.91",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "classification_basis": "Research classification from the disclosed electrical/metallurgical engineering and manufacturing operations on PDF page 187; not a verbatim source model tag.",
+      "claim_available_observed_at": "2026-12-11T13:23:32.378318Z",
+      "claim_observation_key": "8bdabfe9024ff5de50b16f1a065427256f0657b9ab3b149ca8e4abfcef5843c9"
+    },
+    {
+      "observation_key": "83278104803d4febfbe3a0dbe321a031f536bef79cbd4469eed0c1d002393b9f",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_assets",
+      "value_inr_crore": "13711.29",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "classification_basis": "Research classification from the disclosed electrical/metallurgical engineering and manufacturing operations on PDF page 187; not a verbatim source model tag.",
+      "claim_available_observed_at": "2026-12-11T13:23:32.378318Z",
+      "claim_observation_key": "0b735ddf0eb9e350870442f6e5e782553218eac04ec631150921442662e362cd"
+    },
+    {
+      "observation_key": "a82b014da487c3c3c99f3ccbc2964f5f0fed6a989a985d934d4f4a93f75534c5",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "value_inr_crore": "976.93",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "classification_basis": "Research classification from the disclosed electrical/metallurgical engineering and manufacturing operations on PDF page 187; not a verbatim source model tag.",
+      "claim_available_observed_at": "2026-12-11T13:23:32.378318Z",
+      "claim_observation_key": "a3cb619b57f07adc5f1714dc6c623c131e447c71587bc0ac596fd3cb661f1d2c"
+    }
+  ],
+  "supported_metadata_count": 6,
+  "stored_metadata_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

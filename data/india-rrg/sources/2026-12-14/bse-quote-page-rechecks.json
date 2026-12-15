@@ -1,0 +1,81 @@
+{
+  "observedOn": "2026-12-14",
+  "source": "BSE official quote-page Basic Industry; exact displayed ISIN",
+  "records": [
+    {
+      "basicIndustry": "Residential, Commercial Projects",
+      "identity": "(ARIHANT | 531381 | INE413D01011 | SDD Non-Compliant | Details of Compliance Officer )",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/arihant-foundations-housing-ltd/arihant/531381",
+      "symbol": "ARIHANT"
+    },
+    {
+      "basicIndustry": "Auto Components & Equipments",
+      "identity": "(BIMETAL | 505681 | INE469A01019)",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/bimetal-bearings-ltd/bimetal/505681",
+      "symbol": "BIMETAL"
+    },
+    {
+      "basicIndustry": "Industrial Products",
+      "identity": "(BATLIBOI | 522004 | INE177C01022)",
+      "isin": "INE177C01022",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/batliboi-ltd/batliboi/522004",
+      "symbol": "BATLIBOI"
+    },
+    {
+      "basicIndustry": "Investment Company",
+      "identity": "(ELCIDIN | 503681 | INE927X01018)",
+      "isin": "INE927X01018",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/el-cid-investments-ltd/elcidin/503681",
+      "symbol": "ELCIDIN"
+    },
+    {
+      "basicIndustry": "Auto Components & Equipments",
+      "identity": "(IPRINGLTD | 523638 | INE558A01019)",
+      "isin": "INE558A01019",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/ip-rings-ltd/ipringltd/523638",
+      "symbol": "IPRINGLTD"
+    },
+    {
+      "basicIndustry": "Animal Feed",
+      "identity": "(KSE | 519421 | INE953E01022)",
+      "isin": "INE953E01022",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/kse-ltd/kse/519421",
+      "symbol": "KSE"
+    },
+    {
+      "basicIndustry": "Other Textile Products",
+      "identity": "(LAKSHMIMIL | 502958 | INE938C01019)",
+      "isin": "INE938C01019",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/lakshmi-mills-company-ltd/lakshmimil/502958",
+      "symbol": "LAKSHMIMIL"
+    },
+    {
+      "basicIndustry": "Other Textile Products",
+      "identity": "(SAMBANDAM | 521240 | INE304D01012)",
+      "isin": "INE304D01012",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/sambandam-spinning-mills-ltd/sambandam/521240",
+      "symbol": "SAMBANDAM"
+    },
+    {
+      "basicIndustry": "Trading & Distributors",
+      "identity": "(SICAGEN | 533014 | INE176J01011)",
+      "isin": "INE176J01011",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/sicagen-india-ltd/sicagen/533014",
+      "symbol": "SICAGEN"
+    },
+    {
+      "basicIndustry": "Commodity Chemicals",
+      "identity": "(TANFACIND | 506854 | INE639B01023)",
+      "isin": "INE639B01023",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/tanfac-industries-ltd/tanfacind/506854",
+      "symbol": "TANFACIND"
+    },
+    {
+      "basicIndustry": "Investment Company",
+      "identity": "(WILLAMAGOR | 519224 | INE210A01017)",
+      "isin": "INE210A01017",
+      "sourceUrl": "https://www.bseindia.com/stock-share-price/williamson-magor--company-ltd/willamagor/519224",
+      "symbol": "WILLAMAGOR"
+    }
+  ]
+}

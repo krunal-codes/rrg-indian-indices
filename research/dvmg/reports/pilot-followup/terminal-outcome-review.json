@@ -1,0 +1,29 @@
+{
+  "symbol": "DHFL",
+  "legacy_equity_isin": "INE202B01012",
+  "source": {
+    "id": "dhfl-sebi-order",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695275192533.pdf",
+    "retrieved_at": "2026-12-10T17:16:15.853570+00:00",
+    "status": "bytes_preserved",
+    "http_status": 200,
+    "final_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695275192533.pdf",
+    "sha256": "a4aac694b7660aa815566c6ee3599adf42b6f693458f42dab64eebf26a2dc6db",
+    "bytes": 1380166,
+    "local_path": "data/dvmg/raw/a4aac694b7660aa815566c6ee3599adf42b6f693458f42dab64eebf26a2dc6db.pdf"
+  },
+  "order_date": "2023-09-20",
+  "pdf_pages_1_based": [
+    75,
+    76,
+    82
+  ],
+  "completed_old_equity_extinguishment_supported": true,
+  "evidence_kind": "Regulator finding in a later order; not merely a party submission",
+  "terminal_cash_per_old_share": null,
+  "exact_implementation_date": null,
+  "public_available_at": null,
+  "point_in_time_ready": false,
+  "automatic_successor_price_link_allowed": false,
+  "limitation": "The later order supports extinguishment; exact dated implementation and terminal settlement require contemporary evidence. Do not backdate this later knowledge into a 2021 signal."
+}

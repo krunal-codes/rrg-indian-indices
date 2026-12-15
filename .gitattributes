@@ -1,0 +1,6 @@
+
+# Preserve source-evidence bytes: audit manifests hash original provider files.
+/data/** -text whitespace=-trailing-space,cr-at-eol
+/research/** -text whitespace=-trailing-space,cr-at-eol
+/rrg-indian-indices/data/processed/** -text
+/world-rrg/data/processed/** -text

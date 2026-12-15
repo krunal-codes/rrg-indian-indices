@@ -1,0 +1,172 @@
+{
+  "view": "separate_financial_definition",
+  "entity_ref": "pilot:APARINDS",
+  "as_of": "2026-12-11T19:11:59.321805Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "52de5c69915becc055fb43c3fc3390319038a4fb4570a2481077c63094ddd9b8",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated revenue for the selected quarter, comprising sales plus other operating income and excluding separately presented other income. Half-year, annual and standalone columns are excluded.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "6931.19",
+      "stored_definition": null,
+      "source_label": "Revenue from operations (1+2)",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-09-30",
+        "period_kind": null,
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+      "pdf_page_1_based": 3,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:11:56.965668Z",
+      "claim_observation_key": "903d280bd9f6bedcf30cef4d042c7fa4de84268128a4b37d1b3cddcb0c1e984f"
+    },
+    {
+      "observation_key": "6f48e465d0692225626d0948cb5a996a42736f9570e8686c8d5b5bd427fe37e4",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported quarter consolidated profit attributable to owners of the Company, excluding the separately presented non-controlling-interest attribution. Equal reported group profit does not authorize merging the two metrics.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_attributable_to_parent",
+      "value_inr_crore": "467.45",
+      "stored_definition": null,
+      "source_label": "Owners of the Company - profit attribution",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-06-30",
+        "period_kind": null,
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "pdf_page_1_based": 3,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:11:56.965668Z",
+      "claim_observation_key": "06c1f7ed236682667966d6bc2312e5539e104a2c1a0b03e664f8cdfe8e0b2a30"
+    },
+    {
+      "observation_key": "8ed4cc7868113a797567a437f63e8f038408bd00358121b045e88f0020dee3f2",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated revenue for the selected quarter, comprising sales plus other operating income and excluding separately presented other income. Half-year, annual and standalone columns are excluded.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "6591.06",
+      "stored_definition": null,
+      "source_label": "Revenue from operations (1+2)",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-06-30",
+        "period_kind": null,
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "pdf_page_1_based": 3,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:11:56.965668Z",
+      "claim_observation_key": "67d23ac75859119034fb5f27f319b5bd32258a55c0a657cb64fef0faa2fd755b"
+    },
+    {
+      "observation_key": "945ef64edf9bc0846769bd49057d239f38195615f660d2c236a16991da36326f",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated group profit after tax for the selected quarter, after the presented share of associates and before OCI. The separately presented owners attribution remains a distinct line and metric.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "value_inr_crore": "447.32",
+      "stored_definition": null,
+      "source_label": "Profit after tax (11-12)",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-09-30",
+        "period_kind": null,
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+      "pdf_page_1_based": 3,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:11:56.965668Z",
+      "claim_observation_key": "fedd58d35edd8169d19133900d9d8e064e35c287825e7a247007969f57e27d24"
+    },
+    {
+      "observation_key": "ae7a4cd53c3688913aa898f584c78bd1d00d1b6a2c17451a22e27a337617362e",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated group profit after tax for the selected quarter, after the presented share of associates and before OCI. The separately presented owners attribution remains a distinct line and metric.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "value_inr_crore": "467.45",
+      "stored_definition": null,
+      "source_label": "Profit after tax (11-12)",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-06-30",
+        "period_kind": null,
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "pdf_page_1_based": 3,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:11:56.965668Z",
+      "claim_observation_key": "207095471df60019de4106cbe5839fbb6c65982800720e0b337850acc9e9226d"
+    }
+  ],
+  "supported_definition_count": 5,
+  "stored_definitions_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

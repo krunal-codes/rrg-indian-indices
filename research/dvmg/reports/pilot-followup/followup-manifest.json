@@ -1,0 +1,38 @@
+{
+  "scope": "Explicit public-source follow-up; no scores or paid requests",
+  "retrieved_at": "2026-12-10T17:15:24.656476+00:00",
+  "sources": [
+    {
+      "id": "kei-original-html",
+      "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_181927_03082026204835_iXBRL_WEB.html",
+      "retrieved_at": "2026-12-10T17:15:24.656613+00:00",
+      "status": "unavailable",
+      "error": "The read operation timed out"
+    },
+    {
+      "id": "kei-revised-html",
+      "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_181957_03082026222025_iXBRL_WEB.html",
+      "retrieved_at": "2026-12-10T17:15:41.728696+00:00",
+      "status": "unavailable",
+      "error": "The read operation timed out"
+    },
+    {
+      "id": "nifty-sep2026-notice",
+      "url": "https://niftyindices.com/Press_Release/ind_prs10082026.pdf",
+      "retrieved_at": "2026-12-10T17:15:58.795680+00:00",
+      "status": "unavailable",
+      "error": "The read operation timed out"
+    },
+    {
+      "id": "dhfl-sebi-order",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695275192533.pdf",
+      "retrieved_at": "2026-12-10T17:16:15.853570+00:00",
+      "status": "bytes_preserved",
+      "http_status": 200,
+      "final_url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2023/1695275192533.pdf",
+      "sha256": "a4aac694b7660aa815566c6ee3599adf42b6f693458f42dab64eebf26a2dc6db",
+      "bytes": 1380166,
+      "local_path": "data/dvmg/raw/a4aac694b7660aa815566c6ee3599adf42b6f693458f42dab64eebf26a2dc6db.pdf"
+    }
+  ]
+}

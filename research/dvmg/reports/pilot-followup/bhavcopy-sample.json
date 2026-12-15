@@ -1,0 +1,57 @@
+{
+  "scope": "Two original bhavcopy files; exact ticker and series match, no fill",
+  "sources": [
+    {
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm27JUL2022bhav.csv.zip",
+      "retrieved_at": "2026-12-10T17:19:55.445450+00:00",
+      "status": "bytes_preserved",
+      "http_status": 200,
+      "final_url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm27JUL2022bhav.csv.zip",
+      "sha256": "728a2f0076c6332524ddaf25ebb966db505742b9f742d58e83d9748ff69ff52f",
+      "bytes": 82762,
+      "local_path": "data/dvmg/raw/728a2f0076c6332524ddaf25ebb966db505742b9f742d58e83d9748ff69ff52f.zip",
+      "selected_row": {
+        "SYMBOL": "TATASTEEL",
+        "SERIES": "EQ",
+        "OPEN": "951",
+        "HIGH": "961.55",
+        "LOW": "943.6",
+        "CLOSE": "959.4",
+        "LAST": "960.4",
+        "PREVCLOSE": "949.5",
+        "TOTTRDQTY": "5255902",
+        "TOTTRDVAL": "5011119637.7",
+        "TIMESTAMP": "27-JUL-2022",
+        "TOTALTRADES": "144783",
+        "ISIN": "INE081A01012",
+        "": ""
+      }
+    },
+    {
+      "url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm28JUL2022bhav.csv.zip",
+      "retrieved_at": "2026-12-10T17:19:57.624023+00:00",
+      "status": "bytes_preserved",
+      "http_status": 200,
+      "final_url": "https://archives.nseindia.com/content/historical/EQUITIES/2022/JUL/cm28JUL2022bhav.csv.zip",
+      "sha256": "6efdacccfe775d2b21201eeb0e4531c0355de4d81b7eccdc170415bfd0dc36fe",
+      "bytes": 83253,
+      "local_path": "data/dvmg/raw/6efdacccfe775d2b21201eeb0e4531c0355de4d81b7eccdc170415bfd0dc36fe.zip",
+      "selected_row": {
+        "SYMBOL": "TATASTEEL",
+        "SERIES": "EQ",
+        "OPEN": "98.1",
+        "HIGH": "102",
+        "LOW": "97.15",
+        "CLOSE": "100.35",
+        "LAST": "100.2",
+        "PREVCLOSE": "959.4",
+        "TOTTRDQTY": "137156107",
+        "TOTTRDVAL": "13644336927.1",
+        "TIMESTAMP": "28-JUL-2022",
+        "TOTALTRADES": "628262",
+        "ISIN": "INE081A01012",
+        "": ""
+      }
+    }
+  ]
+}

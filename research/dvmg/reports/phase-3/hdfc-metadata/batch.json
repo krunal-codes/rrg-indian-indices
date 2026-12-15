@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "scope": "HDFCBANK-FY2027-two-banking-metadata-claims",
+  "reviewed_at": "2026-12-11T13:34:50.369273Z",
+  "sources": [
+    {
+      "bytes": 721013,
+      "document_kind": "quarterly",
+      "final_url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+      "http_status": 200,
+      "id": "hdfc-q2",
+      "local_path": "data/dvmg/raw/7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531.pdf",
+      "period_end": "2026-09-30",
+      "retrieved_at": "2026-12-10T16:59:52.790693+00:00",
+      "sha256": "7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531",
+      "status": "original_pdf_preserved",
+      "symbol": "HDFCBANK",
+      "url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf"
+    }
+  ],
+  "candidate_reviewed_at": "2026-12-11T13:34:50.188297Z",
+  "inputs": [
+    {
+      "bytes": 721013,
+      "document_kind": "quarterly",
+      "final_url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+      "http_status": 200,
+      "id": "hdfc-q2",
+      "local_path": "data/dvmg/raw/7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531.pdf",
+      "period_end": "2026-09-30",
+      "retrieved_at": "2026-12-10T16:59:52.790693+00:00",
+      "sha256": "7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531",
+      "status": "original_pdf_preserved",
+      "symbol": "HDFCBANK",
+      "url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/hdfc-metadata-review/review.json",
+      "sha256": "5a5daf2b7a90152cc9b7d1b72bd08690194d10d474a2e3fbe1d9cb7804613c66",
+      "bytes": 4848
+    },
+    {
+      "pdf_page_1_based": 8,
+      "sha256": "6425633233c08a932dbdba99dd669e4f7fec033468209623fd6ad08e2225b99a",
+      "bytes": 952728,
+      "local_path": "data/dvmg/raw/6425633233c08a932dbdba99dd669e4f7fec033468209623fd6ad08e2225b99a.png"
+    },
+    {
+      "pdf_page_1_based": 11,
+      "sha256": "8face5eac41bce0d0b6c3455e7677ef2e0dc95f4e0d2422319c02eeab4814952",
+      "bytes": 1199365,
+      "local_path": "data/dvmg/raw/8face5eac41bce0d0b6c3455e7677ef2e0dc95f4e0d2422319c02eeab4814952.png"
+    }
+  ],
+  "records": [
+    {
+      "entity_ref": "pilot:HDFCBANK",
+      "natural_key": "metadata-review:cf894b517d6649f83bcbfe347b2b43b32cde7df795876d74e9871d9b8b8cbf6b",
+      "payload": {
+        "record_type": "financial_metadata_claim",
+        "observation_key": "cf894b517d6649f83bcbfe347b2b43b32cde7df795876d74e9871d9b8b8cbf6b",
+        "metric": "interest_earned",
+        "value_inr_crore": "95131.63",
+        "reviewed_metadata": {
+          "statement_basis": "consolidated",
+          "accounting_model": "bank",
+          "accounting_regime": "AS / Banking Regulation Act / RBI / applicable IRDAI",
+          "period_kind": "quarter",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30"
+        },
+        "source_sha256": "7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531",
+        "source_url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+        "pdf_page_1_based": 8,
+        "regime_note_page_1_based": 11,
+        "classification_basis": "Bank model research classification from the issuer identity and disclosed Banking Regulation Act/RBI framework; consolidated insurance subsidiaries retain applicable IRDAI caveat.",
+        "model_is_research_classification": true,
+        "regime_is_ind_as": false,
+        "definition_reviewed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "cf894b517d6649f83bcbfe347b2b43b32cde7df795876d74e9871d9b8b8cbf6b",
+          "kind": "financial",
+          "entity_ref": "pilot:HDFCBANK",
+          "security_key": null,
+          "natural_key": "3ccd9f8d13be9933e5f8771e99a127bf461aa74fc8c09ac6208e0ab4dbcd888a",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"interest_earned\",\"pdf_page_1_based\":8,\"period_end\":\"2026-09-30\",\"period_start\":\"2026-07-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"95,131.63\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"hdfc-q2\",\"source_sha256\":\"7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531\",\"source_url\":\"https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"HDFCBANK\",\"value_inr_crore\":\"95131.63\"}"
+        },
+        "original_sources": [
+          "975bea605b7a1be61fc9de222069af6dd3b3a8c1f16cb1bf7910073a18e3509b"
+        ]
+      },
+      "quality": [
+        "bank_model_separate",
+        "stored_metadata_unchanged",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:HDFCBANK",
+      "natural_key": "metadata-review:f7060631d7db5eafb59267489e9f9b7407d2b607cc563d6195a4615ec6fa81bf",
+      "payload": {
+        "record_type": "financial_metadata_claim",
+        "observation_key": "f7060631d7db5eafb59267489e9f9b7407d2b607cc563d6195a4615ec6fa81bf",
+        "metric": "profit_after_minority_interest",
+        "value_inr_crore": "20700.03",
+        "reviewed_metadata": {
+          "statement_basis": "consolidated",
+          "accounting_model": "bank",
+          "accounting_regime": "AS / Banking Regulation Act / RBI / applicable IRDAI",
+          "period_kind": "quarter",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30"
+        },
+        "source_sha256": "7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531",
+        "source_url": "https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf",
+        "pdf_page_1_based": 8,
+        "regime_note_page_1_based": 11,
+        "classification_basis": "Bank model research classification from the issuer identity and disclosed Banking Regulation Act/RBI framework; consolidated insurance subsidiaries retain applicable IRDAI caveat.",
+        "model_is_research_classification": true,
+        "regime_is_ind_as": false,
+        "definition_reviewed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "f7060631d7db5eafb59267489e9f9b7407d2b607cc563d6195a4615ec6fa81bf",
+          "kind": "financial",
+          "entity_ref": "pilot:HDFCBANK",
+          "security_key": null,
+          "natural_key": "ba3537cdc1e785969286cbc4358e3b0ea7a145aef6d98f6fbd0a77c06cc59d70",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_minority_interest\",\"pdf_page_1_based\":8,\"period_end\":\"2026-09-30\",\"period_start\":\"2026-07-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"20,700.03\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"hdfc-q2\",\"source_sha256\":\"7e9df95fb8f4bedaf9fe5873d20aa0f99aede0ae2cc212719737f85c18dec531\",\"source_url\":\"https://www.hdfc.bank.in/tamil/content/dam/hdfcbankpws/in/en/pdf/about-us/financial-results/2026-2027/quarter-2/financial-results-for-the-quarter-ended-sep-30-2026.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"HDFCBANK\",\"value_inr_crore\":\"20700.03\"}"
+        },
+        "original_sources": [
+          "975bea605b7a1be61fc9de222069af6dd3b3a8c1f16cb1bf7910073a18e3509b"
+        ]
+      },
+      "quality": [
+        "bank_model_separate",
+        "stored_metadata_unchanged",
+        "uncertified_publication"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,455 @@
+{
+  "reviewed_at": "2026-12-11T05:18:36.421696Z",
+  "calendar_source": {
+    "id": "nse-cm-holidays-2026",
+    "url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+    "retrieved_at": "2026-12-11T05:16:58.453429+00:00",
+    "status": "bytes_preserved_unreviewed",
+    "http_status": 200,
+    "final_url": "https://nsearchives.nseindia.com/content/circulars/CMTR71775.pdf",
+    "sha256": "aa97e0afc0ce394097f2fc62631c68e3c2e4c7c23541ed35f21d9fc06b0dcacb",
+    "bytes": 176256,
+    "local_path": "data/dvmg/raw/aa97e0afc0ce394097f2fc62631c68e3c2e4c7c23541ed35f21d9fc06b0dcacb.pdf"
+  },
+  "calendar_record": {
+    "record_type": "exchange_calendar_scope",
+    "start": "2026-06-15",
+    "end": "2026-06-30",
+    "grid": [
+      {
+        "date": "2026-06-15",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-16",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-17",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-18",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-19",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-20",
+        "calendar_status": "weekend"
+      },
+      {
+        "date": "2026-06-21",
+        "calendar_status": "weekend"
+      },
+      {
+        "date": "2026-06-22",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-23",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-24",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-25",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-26",
+        "calendar_status": "declared_holiday"
+      },
+      {
+        "date": "2026-06-27",
+        "calendar_status": "weekend"
+      },
+      {
+        "date": "2026-06-28",
+        "calendar_status": "weekend"
+      },
+      {
+        "date": "2026-06-29",
+        "calendar_status": "planned_open"
+      },
+      {
+        "date": "2026-06-30",
+        "calendar_status": "planned_open"
+      }
+    ],
+    "calendar_basis": "CMTR71775 holidays plus ordinary weekday policy; exceptional openings outside reviewed evidence not excluded",
+    "weekend_policy_source": "https://www.nseindia.in/resources/exchange-communication-holidays",
+    "point_in_time_ready": false,
+    "public_available_at": null,
+    "full_calendar_certified": false
+  },
+  "sources": [
+    {
+      "id": "20260616",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260616_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:35.667107Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260616_F_0000.csv.zip",
+      "sha256": "2200b17310b6ecdc43ddc7fc1bbb500248b86f214919a590d42e385ff6491f2c",
+      "bytes": 192013,
+      "local_path": "data/dvmg/raw/2200b17310b6ecdc43ddc7fc1bbb500248b86f214919a590d42e385ff6491f2c.zip"
+    },
+    {
+      "id": "20260617",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260617_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:35.772050Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260617_F_0000.csv.zip",
+      "sha256": "afd2e229186f6be1901e30f3f63a1154ad52903662990670d4c8a6f2dcccadd8",
+      "bytes": 192928,
+      "local_path": "data/dvmg/raw/afd2e229186f6be1901e30f3f63a1154ad52903662990670d4c8a6f2dcccadd8.zip"
+    },
+    {
+      "id": "20260618",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260618_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:35.849792Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260618_F_0000.csv.zip",
+      "sha256": "db4c2db8ac939b784ec7994048ef6c0b22ecf0bc50045cea2ad6571b8f941977",
+      "bytes": 190643,
+      "local_path": "data/dvmg/raw/db4c2db8ac939b784ec7994048ef6c0b22ecf0bc50045cea2ad6571b8f941977.zip"
+    },
+    {
+      "id": "20260619",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260619_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:35.964138Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260619_F_0000.csv.zip",
+      "sha256": "93b9f4158e0d8c9e313ed16825766cb0bf978af3744e505da1e3b5fdc0dcdfd0",
+      "bytes": 191944,
+      "local_path": "data/dvmg/raw/93b9f4158e0d8c9e313ed16825766cb0bf978af3744e505da1e3b5fdc0dcdfd0.zip"
+    },
+    {
+      "id": "20260622",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260622_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:36.043957Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260622_F_0000.csv.zip",
+      "sha256": "ea7428e0e2600e9106a6c3545698e0905c2fe164632eb017188ca4a417b905c7",
+      "bytes": 194179,
+      "local_path": "data/dvmg/raw/ea7428e0e2600e9106a6c3545698e0905c2fe164632eb017188ca4a417b905c7.zip"
+    },
+    {
+      "id": "20260623",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260623_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:36.122765Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260623_F_0000.csv.zip",
+      "sha256": "7c00d8e34f6a31528b0777c7a59d10b184424112b55418a15d068d1058627f2b",
+      "bytes": 191810,
+      "local_path": "data/dvmg/raw/7c00d8e34f6a31528b0777c7a59d10b184424112b55418a15d068d1058627f2b.zip"
+    },
+    {
+      "id": "20260624",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260624_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:36.206400Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260624_F_0000.csv.zip",
+      "sha256": "34ffaa7a4edb5e6081eca38d15004eac96e1eaf3547ccb45c4bc2713aeedc311",
+      "bytes": 192019,
+      "local_path": "data/dvmg/raw/34ffaa7a4edb5e6081eca38d15004eac96e1eaf3547ccb45c4bc2713aeedc311.zip"
+    },
+    {
+      "id": "20260625",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260625_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:36.285262Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260625_F_0000.csv.zip",
+      "sha256": "edc4cd4db5206ffe3e1969c8effd1bff9b25d5f4c6854143bc69c8fa0bcb758a",
+      "bytes": 192413,
+      "local_path": "data/dvmg/raw/edc4cd4db5206ffe3e1969c8effd1bff9b25d5f4c6854143bc69c8fa0bcb758a.zip"
+    }
+  ],
+  "records": [
+    {
+      "source_id": "20260616",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2026-06-16",
+        "symbol": "VAML",
+        "isin": "INE1CDF01017",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "VAML",
+            "isin": "INE1CDF01017",
+            "series": "BE",
+            "csv_line_1_based": 3269,
+            "row_sha256": "0c1c0b79321b5205b55413f2a109d26584ee26f0a0648c68bc8eb8192dbe2686",
+            "trades_reported": true
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20260616_F_0000.csv",
+        "received_file_rows": 3420,
+        "series": "BE",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20260617",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2026-06-17",
+        "symbol": "VAML",
+        "isin": "INE1CDF01017",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "VAML",
+            "isin": "INE1CDF01017",
+            "series": "BE",
+            "csv_line_1_based": 3284,
+            "row_sha256": "0dde6993f6dcd0a7a2686ea23512fc3c68192da2ae6f0450f14080d8889a6acc",
+            "trades_reported": true
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20260617_F_0000.csv",
+        "received_file_rows": 3434,
+        "series": "BE",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20260618",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2026-06-18",
+        "symbol": "VAML",
+        "isin": "INE1CDF01017",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "VAML",
+            "isin": "INE1CDF01017",
+            "series": "BE",
+            "csv_line_1_based": 3238,
+            "row_sha256": "28af996e2206d7dbd60af30ad5ed085c35f1493c97364c939059420e551484c0",
+            "trades_reported": true
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20260618_F_0000.csv",
+        "received_file_rows": 3388,
+        "series": "BE",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20260619",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2026-06-19",
+        "symbol": "VAML",
+        "isin": "INE1CDF01017",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "VAML",
+            "isin": "INE1CDF01017",
+            "series": "BE",
+            "csv_line_1_based": 3252,
+            "row_sha256": "cd0d8e6315f4e0332eb423b8b9c5963e2e9653d74fd0437b3ee6babaaa690095",
+            "trades_reported": true
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20260619_F_0000.csv",
+        "received_file_rows": 3403,
+        "series": "BE",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20260622",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2026-06-22",
+        "symbol": "VAML",
+        "isin": "INE1CDF01017",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "VAML",
+            "isin": "INE1CDF01017",
+            "series": "BE",
+            "csv_line_1_based": 3304,
+            "row_sha256": "30b1afb37f6c0821af735e02d629dd99fc4c346820339274afa16abfb8bc804d",
+            "trades_reported": true
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20260622_F_0000.csv",
+        "received_file_rows": 3457,
+        "series": "BE",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20260623",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2026-06-23",
+        "symbol": "VAML",
+        "isin": "INE1CDF01017",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "VAML",
+            "isin": "INE1CDF01017",
+            "series": "BE",
+            "csv_line_1_based": 3253,
+            "row_sha256": "f73687cbe943f475c2a38072a97089d2a0b72e7af8837e2ac57f914fde495847",
+            "trades_reported": true
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20260623_F_0000.csv",
+        "received_file_rows": 3404,
+        "series": "BE",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20260624",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2026-06-24",
+        "symbol": "VAML",
+        "isin": "INE1CDF01017",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "VAML",
+            "isin": "INE1CDF01017",
+            "series": "BE",
+            "csv_line_1_based": 3263,
+            "row_sha256": "856f9c3da6beb92042c2ea6341a88063f4c922f9b6b7f04dddf7dd95bf627839",
+            "trades_reported": true
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20260624_F_0000.csv",
+        "received_file_rows": 3417,
+        "series": "BE",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    },
+    {
+      "source_id": "20260625",
+      "payload": {
+        "record_type": "identity_session_observation",
+        "session_date": "2026-06-25",
+        "symbol": "VAML",
+        "isin": "INE1CDF01017",
+        "observation_status": "observed",
+        "observed_rows": [
+          {
+            "symbol": "VAML",
+            "isin": "INE1CDF01017",
+            "series": "BE",
+            "csv_line_1_based": 3278,
+            "row_sha256": "3781208cacddc1f035e2c252987ceef7b537bbcea0dd514ce25276ce7362623a",
+            "trades_reported": true
+          }
+        ],
+        "source_member": "BhavCopy_NSE_CM_0_0_0_20260625_F_0000.csv",
+        "received_file_rows": 3428,
+        "series": "BE",
+        "validity_interval_certified": false,
+        "executable_fill_allowed": false,
+        "point_in_time_ready": false,
+        "public_available_at": null
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "local_path": "data/dvmg/raw/2200b17310b6ecdc43ddc7fc1bbb500248b86f214919a590d42e385ff6491f2c.zip",
+      "sha256": "2200b17310b6ecdc43ddc7fc1bbb500248b86f214919a590d42e385ff6491f2c",
+      "bytes": 192013
+    },
+    {
+      "local_path": "data/dvmg/raw/34ffaa7a4edb5e6081eca38d15004eac96e1eaf3547ccb45c4bc2713aeedc311.zip",
+      "sha256": "34ffaa7a4edb5e6081eca38d15004eac96e1eaf3547ccb45c4bc2713aeedc311",
+      "bytes": 192019
+    },
+    {
+      "local_path": "data/dvmg/raw/7c00d8e34f6a31528b0777c7a59d10b184424112b55418a15d068d1058627f2b.zip",
+      "sha256": "7c00d8e34f6a31528b0777c7a59d10b184424112b55418a15d068d1058627f2b",
+      "bytes": 191810
+    },
+    {
+      "local_path": "data/dvmg/raw/93b9f4158e0d8c9e313ed16825766cb0bf978af3744e505da1e3b5fdc0dcdfd0.zip",
+      "sha256": "93b9f4158e0d8c9e313ed16825766cb0bf978af3744e505da1e3b5fdc0dcdfd0",
+      "bytes": 191944
+    },
+    {
+      "local_path": "data/dvmg/raw/aa97e0afc0ce394097f2fc62631c68e3c2e4c7c23541ed35f21d9fc06b0dcacb.pdf",
+      "sha256": "aa97e0afc0ce394097f2fc62631c68e3c2e4c7c23541ed35f21d9fc06b0dcacb",
+      "bytes": 176256
+    },
+    {
+      "local_path": "data/dvmg/raw/afd2e229186f6be1901e30f3f63a1154ad52903662990670d4c8a6f2dcccadd8.zip",
+      "sha256": "afd2e229186f6be1901e30f3f63a1154ad52903662990670d4c8a6f2dcccadd8",
+      "bytes": 192928
+    },
+    {
+      "local_path": "data/dvmg/raw/db4c2db8ac939b784ec7994048ef6c0b22ecf0bc50045cea2ad6571b8f941977.zip",
+      "sha256": "db4c2db8ac939b784ec7994048ef6c0b22ecf0bc50045cea2ad6571b8f941977",
+      "bytes": 190643
+    },
+    {
+      "local_path": "data/dvmg/raw/ea7428e0e2600e9106a6c3545698e0905c2fe164632eb017188ca4a417b905c7.zip",
+      "sha256": "ea7428e0e2600e9106a6c3545698e0905c2fe164632eb017188ca4a417b905c7",
+      "bytes": 194179
+    },
+    {
+      "local_path": "data/dvmg/raw/edc4cd4db5206ffe3e1969c8effd1bff9b25d5f4c6854143bc69c8fa0bcb758a.zip",
+      "sha256": "edc4cd4db5206ffe3e1969c8effd1bff9b25d5f4c6854143bc69c8fa0bcb758a",
+      "bytes": 192413
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/session-window/calendar-retrieval.json",
+      "sha256": "18b7e3da567f92553cb6e2bff9561e2ed494c7092e722f075fd28a22ee506dfa",
+      "bytes": 514
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/session-window/daily-retrieval.json",
+      "sha256": "2d783c9c3861bdebee95d44166d63a4ffafe4c7b4741dece85d53978dd4412f6",
+      "bytes": 4805
+    }
+  ]
+}

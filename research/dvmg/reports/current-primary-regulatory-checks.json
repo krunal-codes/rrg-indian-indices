@@ -1,0 +1,404 @@
+{
+  "as_of": "2026-12-12",
+  "model_version": "current-0.7",
+  "claims_sha256": "6f45a0c94782ae8fc777c9fd0b0a44117d91981f666ec62da1ab9f970d0eb5fc",
+  "reviewed_cell_count": 21,
+  "reference_coverage": {
+    "reviewed_banks": 11,
+    "eligible_banks": 26,
+    "capital_adequacy": 10,
+    "liquidity_coverage": 11
+  },
+  "cells": [
+    {
+      "symbol": "HDFCBANK",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.18510000000000001,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/about-us/regulatory-disclosures/2026/basel-iii-pillar-3-disclosures-as-at-september-30-2026.pdf",
+      "page": 6,
+      "pdf_sha256": "f5bd7f1de1f3dcbe802ecd5b18e0600432b6c57334abd9e20971660e3daae359",
+      "render_sha256": "a21b58e9b9a5e5168c6c9d6d3b6139fdf166cf7ab50d262311dab3f086078a9f",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "HDFCBANK",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.1281999999999999,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/about-us/regulatory-disclosures/2026/liquidity-coverage-ratio-disclosure-as-at-sep-30-2026.pdf",
+      "page": 1,
+      "pdf_sha256": "0b8621c030513db99eb34afccb5fa74339b7e8fedf3843e298fcedbfb637c843",
+      "render_sha256": "8c6063ba798dbc8145a70ee3db8fca5e304c8b2296882f0e318eb2344db0bb61",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "ICICIBANK",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.16620000000000001,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://www.icici.bank.in/content/dam/icicibank/missing-assets/basel-pillar-3-disclosure-september-30-2026.pdf",
+      "page": 10,
+      "pdf_sha256": "5015f5f38ed650872e34c7a6b6423396f10038e979b7b7c108243efe36cd001c",
+      "render_sha256": "234a3ed54622370ff20a9f596fc4706e798df0dd4370cb3694c98b1c16009b35",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "ICICIBANK",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.2375,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://www.icici.bank.in/content/dam/icicibank/missing-assets/consolidated-lcr-disclosures-sept-2026.pdf",
+      "page": 2,
+      "pdf_sha256": "84972a6ba3eff462be6bcf93216b6299c6719ad5bba49b887a8022a3a5daf4f6",
+      "render_sha256": "e13d9acadb4b8d2385bdb2a8e26939d3b7dbb9950235ee1b9079c9554c74cc18",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "AXISBANK",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.1629,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://www.axis.bank.in/docs/default-source/regulatory-disclosure-section/basel-iii-disclosures/basel-iii-pillar-3-disclosures-30-september-2026.pdf?sfvrsn=4ff18e01_4",
+      "page": 6,
+      "pdf_sha256": "25658fc0e79885c9acc5db9da2260819444b77355df6cfde81d49a7adfaa2d75",
+      "render_sha256": "d3d0c9ae3e1a02022a7d72f89d1bfe0eccf2d316d1d2bad7a65ca04e1723737c",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "AXISBANK",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.1919,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://www.axis.bank.in/docs/default-source/regulatory-disclosure-section/liquidity-coverage-ratio-disclosure/lcr-quantitative-disclosure-september-2026.pdf?sfvrsn=dacf0c58_3",
+      "page": 4,
+      "pdf_sha256": "fca53d7779f28ca5bc03fc4e24d9d68f01c8de68ed9f126cd38f530c4069674b",
+      "render_sha256": "d1cf33538fb48686c68671f0ec0f51f6ed0daebbdf245ddf8e8de37e997cfe9a",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.1467,
+      "period_end": "2026-09-30",
+      "reporting_basis": "standalone_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/financial-results/Basel-Pillar-3-Disclosures-as-on-September-30-2026.pdf",
+      "page": 7,
+      "pdf_sha256": "18847361acc61d4304906d9e1bdcf93fbe7ebf5571df098f3650f3acdbd52399",
+      "render_sha256": "4f6a878d6b88fd30f7c19e88e962e59e0ba4308f4342b14fcad9a0b626c5f479",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.2568000000000001,
+      "period_end": "2026-09-30",
+      "reporting_basis": "standalone_and_consolidated_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/financial-results/Disclosure-on-Liquidity-Coverage-Ratio-as-at-Sep2026.pdf",
+      "page": 1,
+      "pdf_sha256": "40814bcdaf02ab69cd3d4b7b69c88003be84390371b49fe39284abd566fd424a",
+      "render_sha256": "28a35b95796707fe28631fb64bd170b50de4337a58df657f0f10eeaef56a8f63",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.1659,
+      "period_end": "2026-09-30",
+      "reporting_basis": "standalone_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/regulatoryDisclosure/FY-2026-2027/DISCLOSURES-UNDER-BASEL-III-CAPITAL-REGULATIONS-Sep-2026.pdf",
+      "page": 12,
+      "pdf_sha256": "5d2914de1fed28c0fbc67888132e3d42e54d6b7e3e0c8bfd23b51f5ed18d5abc",
+      "render_sha256": "73b768ad6ce2a77af6af297f22eb82f1c14a1847039f52ef5a4e07dc8f1f3399",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.2702,
+      "period_end": "2026-09-30",
+      "reporting_basis": "standalone_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://bank.indusind.bank.in/content/dam/regulatoryDisclosure/regulatoryDisclosure/FY-2026-2027/Basel-Disclosure-Liquidity-Coverage-Ratio-LCR-Qtr-Sep-30-2026.pdf",
+      "page": 2,
+      "pdf_sha256": "47dd754ff7bc2c2005b2b3190236607dc906a1cae30f07ca04a8dd9299244459",
+      "render_sha256": "b547923c173b5ff0745ddc2f0e699a1e74c3f5b1f0f33625569430ae6a4602e6",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "RBLBANK",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.301,
+      "period_end": "2026-09-30",
+      "reporting_basis": "bank_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://webassets.rbl.bank.in/ir_admin/regulatory/basel-III-disclosures-for-quarter-ending-q2-fy27.pdf",
+      "page": 3,
+      "pdf_sha256": "47a1d65de07720f4e6e58a48419cd81a70228da0a0cd67a5de1248bbe03f5128",
+      "render_sha256": "95ae881467b6a19d0b5f14f55df9001ecbaa9dc796ce10425e1b788a2d143f77",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "RBLBANK",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.4755,
+      "period_end": "2026-09-30",
+      "reporting_basis": "bank_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://webassets.rbl.bank.in/ir_admin/regulatory/liquidity-coverage-ratio-lcr-q2-fy27.pdf",
+      "page": 2,
+      "pdf_sha256": "18852e69c9f28681ae7247513ede952ccc45bd6b5fb224f792d54df62e3c28a8",
+      "render_sha256": "08410c0136de04b3c82390542c06964786527c3e4af970880caf553acaa489fe",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "PNB",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.1796,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://pnb.bank.in/downloadprocess.aspx?fid=yp%2FzdB20jpIz+EAf6d8wSQ%3D%3D",
+      "page": 11,
+      "pdf_sha256": "f62321e8e3b9d25e423288f0554edb41a8142222c8e443d7e3c431de2a145589",
+      "render_sha256": "682615f2ff5d884d4a0c2c40fa627aa20b6b6d9c53e58b6b401cba085cf3fa24",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "PNB",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.4147,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://pnb.bank.in/downloadprocess.aspx?fid=k/5H0TSaqsC2SihoAmGvGA%3D%3D",
+      "page": 4,
+      "pdf_sha256": "8d5033ad0fb8bc3de29e6304e6a8aca116d95366ea53891e50d18f4de6948883",
+      "render_sha256": "0de9dd14ea23a5b7ef33053ea2a6fddcad77080d51a8591dd61f78f6d14ff713",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "INDIANB",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.1641,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://indianbank.bank.in/documents/d/guest/basel-iii-pillar-iii-disclosures-as-on-30-09-2026-1",
+      "page": 6,
+      "pdf_sha256": "4c1841f5a96f73cda4491c1187297384f7dd14249f0e9102ac22857ab3c312bc",
+      "render_sha256": "93d478968269d8c4fb299599e2bc654c6ddc904ea373e2b9b4f1aaa8c4c8b2ec",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "INDIANB",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.2176,
+      "period_end": "2026-09-30",
+      "reporting_basis": "bank_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "reviewed_page_ocr",
+      "source_url": "https://indianbank.bank.in/documents/d/guest/liquidity-coverage-ratio-lcr-for-fy-2026-27-q2-",
+      "page": 2,
+      "pdf_sha256": "7b5e865abcdfa9c733eb4855beceb21533c5098cdd99476f92a4ce49ec67b68c",
+      "render_sha256": "5ed3b84313a9a6df41f03f95448dbbebdea0a5dd3b9dea7213d434430f37124d",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "CANBK",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.17190000000000003,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://www.canarabank.bank.in/documents/d/guest/basel-iii-pilar-3-disclosure-30092026",
+      "page": 8,
+      "pdf_sha256": "c894d208c89efae870c35ca8c5db45d942bec87424da5d2f7410d7f2bdbe9a80",
+      "render_sha256": "0a428d81e477258a104fef625481a2425b12cc9e275a155aa59b2977a92eba3a",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "CANBK",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.1596,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://www.canarabank.bank.in/documents/d/guest/lcr-disclosure-as-on-30-09-2026",
+      "page": 3,
+      "pdf_sha256": "2876853d8f97d83502113cc6f027691a923bcdcb23d3be035dca60a188955046",
+      "render_sha256": "2eff770074ecfcfe06fcf419de33a45952dcdc410bdd10e7358f0be5cb8f9a47",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "UNIONBANK",
+      "metric": "capital_adequacy",
+      "reconstructed_fraction": 0.1861,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "period_end",
+      "extraction_method": "native_text",
+      "source_url": "https://www.unionbankofindia.bank.in/pdf/disclosure-sep-2026.pdf",
+      "page": 6,
+      "pdf_sha256": "a0393b8fc02d71966c1c6f3efeb5b84ac67e5917269b6c64b954a8eba3769e5e",
+      "render_sha256": "c89b681182dafd93539a1586ce9723adf6dc6881f9001ad458377680f71e1b53",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "UNIONBANK",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.2,
+      "period_end": "2026-09-30",
+      "reporting_basis": "consolidated_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://www.unionbankofindia.bank.in/pdf/disclosure-sep-2026.pdf",
+      "page": 74,
+      "pdf_sha256": "a0393b8fc02d71966c1c6f3efeb5b84ac67e5917269b6c64b954a8eba3769e5e",
+      "render_sha256": "6c92f628614bff528920b2a9a6bf471f8f2cdb4c2f7c8cc103675ff03e412076",
+      "reconstruction_passed": true
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "metric": "liquidity_coverage",
+      "reconstructed_fraction": 1.1978,
+      "period_end": "2026-09-30",
+      "reporting_basis": "bank_regulatory",
+      "measurement_basis": "quarter_daily_average",
+      "extraction_method": "native_text",
+      "source_url": "https://www.federal.bank.in/documents/10180/0/LCR_NSFR_Disclosure_Q2FY27.pdf",
+      "page": 2,
+      "pdf_sha256": "1fc7f16b4053c575f83fd9d4e3485e95c5c2423d14caecb9f4932e70dedc7a56",
+      "render_sha256": "b9f6e01f96b2923636c761045ea0cb924a6ebc3a75620c4b47f4b26fccdf4549",
+      "reconstruction_passed": true
+    }
+  ],
+  "snapshot_counts": {
+    "total": 500,
+    "eligibility": {
+      "eligible": 495,
+      "not_eligible": 4,
+      "pending": 1
+    },
+    "queues": {
+      "insufficient_data": 232,
+      "not_shortlisted": 190,
+      "primary": 59,
+      "borderline": 15,
+      "not_eligible": 4
+    },
+    "standard_scores": {
+      "D": 372,
+      "V": 290,
+      "M": 400,
+      "G": 328
+    }
+  },
+  "scope_policy": "Source-defined regulatory capital/liquidity measures independently; never alias to accounting scopes. Selected bank subset is provisional, with exact per-feature coverage warnings.",
+  "comparison": {
+    "previous_version": "current-0.6",
+    "all_VMG_unchanged": true,
+    "all_nonbank_D_unchanged": true,
+    "bank_D_changes": [
+      {
+        "symbol": "AXISBANK",
+        "previous_D": 55.95,
+        "current_D": 53.12
+      },
+      {
+        "symbol": "CANBK",
+        "previous_D": null,
+        "current_D": 39.88
+      },
+      {
+        "symbol": "HDFCBANK",
+        "previous_D": 67.2,
+        "current_D": 63.87
+      },
+      {
+        "symbol": "ICICIBANK",
+        "previous_D": 73.2,
+        "current_D": 70.12
+      },
+      {
+        "symbol": "IDFCFIRSTB",
+        "previous_D": 31.0,
+        "current_D": 30.25
+      },
+      {
+        "symbol": "INDIANB",
+        "previous_D": null,
+        "current_D": 54.38
+      },
+      {
+        "symbol": "INDUSINDBK",
+        "previous_D": 27.5,
+        "current_D": 22.0
+      },
+      {
+        "symbol": "PNB",
+        "previous_D": null,
+        "current_D": 48.65
+      },
+      {
+        "symbol": "RBLBANK",
+        "previous_D": null,
+        "current_D": 54.9
+      },
+      {
+        "symbol": "UNIONBANK",
+        "previous_D": null,
+        "current_D": 48.13
+      }
+    ],
+    "comparison_policy": "Scores, coverage, inputs, percentiles and contributions exact; family sums compared at 12 decimals for floating summation order; reference-universe display label excluded, membership and sizes unchanged"
+  },
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603",
+  "source_manifest_verified": true,
+  "access_issues": {
+    "KOTAKBANK": "Official LCR download HTTP403; no source bytes admitted",
+    "SBIN": "Indexed LCR and official index HTTP404; no source bytes admitted",
+    "BANKBARODA": "Saved index is CAPTCHA verification page; source stopped without solving or bypass",
+    "FEDERALBNK": "Official capital link returned HTTP200 non-PDF response; capital value withheld; independently retrieved LCR verified"
+  },
+  "limitations": [
+    "Selected source subset; no complete bank-risk ranking or recall certification",
+    "No owners-equity attribution inferred; bank D remains 85% coverage for published observations",
+    "Three annual endpoints cannot establish three-year lender growth CAGR",
+    "Regulatory scopes are separate from accounting scopes; no cross-scope arithmetic",
+    "RBL capital infusion in June2026 limits historical comparability; current observation only",
+    "OCR tool versions and language data are pinned; rebuild requires matching tools or a new review"
+  ]
+}

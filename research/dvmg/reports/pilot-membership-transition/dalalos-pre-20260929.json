@@ -1,0 +1,2048 @@
+{
+  "status": "success",
+  "data": {
+    "index": "NIFTY 500",
+    "index_id": "nse:nifty_500",
+    "as_of": "2026-09-29",
+    "history_start": "2021-07-01",
+    "count": 500,
+    "total_members": 501,
+    "offset": 0,
+    "has_more": true,
+    "next_offset": 500,
+    "constituents": [
+      {
+        "isin": "INE466L01038",
+        "nse_symbol": "360ONE"
+      },
+      {
+        "isin": "INE470A01017",
+        "nse_symbol": "3MINDIA"
+      },
+      {
+        "isin": "INE117A01022",
+        "nse_symbol": "ABB"
+      },
+      {
+        "isin": "INE012A01025",
+        "nse_symbol": "ACC"
+      },
+      {
+        "isin": "INE212H01026",
+        "nse_symbol": "AIAENG"
+      },
+      {
+        "isin": "INE702C01027",
+        "nse_symbol": "APLAPOLLO"
+      },
+      {
+        "isin": "INE949L01017",
+        "nse_symbol": "AUBANK"
+      },
+      {
+        "isin": "INE699H01024",
+        "nse_symbol": "AWL"
+      },
+      {
+        "isin": "INE883F01010",
+        "nse_symbol": "AADHARHFC"
+      },
+      {
+        "isin": "INE769A01020",
+        "nse_symbol": "AARTIIND"
+      },
+      {
+        "isin": "INE216P01012",
+        "nse_symbol": "AAVAS"
+      },
+      {
+        "isin": "INE358A01014",
+        "nse_symbol": "ABBOTINDIA"
+      },
+      {
+        "isin": "INE622W01025",
+        "nse_symbol": "ACMESOLAR"
+      },
+      {
+        "isin": "INE731H01025",
+        "nse_symbol": "ACE"
+      },
+      {
+        "isin": "INE00FF01025",
+        "nse_symbol": "ACUTAAS"
+      },
+      {
+        "isin": "INE931S01010",
+        "nse_symbol": "ADANIENSOL"
+      },
+      {
+        "isin": "INE423A01024",
+        "nse_symbol": "ADANIENT"
+      },
+      {
+        "isin": "INE364U01010",
+        "nse_symbol": "ADANIGREEN"
+      },
+      {
+        "isin": "INE742F01042",
+        "nse_symbol": "ADANIPORTS"
+      },
+      {
+        "isin": "INE814H01029",
+        "nse_symbol": "ADANIPOWER"
+      },
+      {
+        "isin": "INE399L01023",
+        "nse_symbol": "ATGL"
+      },
+      {
+        "isin": "INE674K01013",
+        "nse_symbol": "ABCAPITAL"
+      },
+      {
+        "isin": "INE647O01011",
+        "nse_symbol": "ABFRL"
+      },
+      {
+        "isin": "INE14LE01019",
+        "nse_symbol": "ABLBL"
+      },
+      {
+        "isin": "INE055A01016",
+        "nse_symbol": "ABREL"
+      },
+      {
+        "isin": "INE404A01024",
+        "nse_symbol": "ABSLAMC"
+      },
+      {
+        "isin": "INE819V01029",
+        "nse_symbol": "CPPLUS"
+      },
+      {
+        "isin": "INE208C01025",
+        "nse_symbol": "AEGISLOG"
+      },
+      {
+        "isin": "INE0INX01018",
+        "nse_symbol": "AEGISVOPAK"
+      },
+      {
+        "isin": "INE101I01011",
+        "nse_symbol": "AFCONS"
+      },
+      {
+        "isin": "INE00WC01027",
+        "nse_symbol": "AFFLE"
+      },
+      {
+        "isin": "INE031B01049",
+        "nse_symbol": "AJANTPHARM"
+      },
+      {
+        "isin": "INE540L01014",
+        "nse_symbol": "ALKEM"
+      },
+      {
+        "isin": "INE552Z01027",
+        "nse_symbol": "ABDL"
+      },
+      {
+        "isin": "INE885A01032",
+        "nse_symbol": "ARE&M"
+      },
+      {
+        "isin": "INE371P01015",
+        "nse_symbol": "AMBER"
+      },
+      {
+        "isin": "INE079A01024",
+        "nse_symbol": "AMBUJACEM"
+      },
+      {
+        "isin": "INE463V01026",
+        "nse_symbol": "ANANDRATHI"
+      },
+      {
+        "isin": "INE242C01024",
+        "nse_symbol": "ANANTRAJ"
+      },
+      {
+        "isin": "INE732I01021",
+        "nse_symbol": "ANGELONE"
+      },
+      {
+        "isin": "INE0CZ201020",
+        "nse_symbol": "ANTHEM"
+      },
+      {
+        "isin": "INE930P01018",
+        "nse_symbol": "ANURAS"
+      },
+      {
+        "isin": "INE372A01015",
+        "nse_symbol": "APARINDS"
+      },
+      {
+        "isin": "INE437A01024",
+        "nse_symbol": "APOLLOHOSP"
+      },
+      {
+        "isin": "INE438A01022",
+        "nse_symbol": "APOLLOTYRE"
+      },
+      {
+        "isin": "INE852O01025",
+        "nse_symbol": "APTUS"
+      },
+      {
+        "isin": "INE439A01020",
+        "nse_symbol": "ASAHIINDIA"
+      },
+      {
+        "isin": "INE208A01029",
+        "nse_symbol": "ASHOKLEY"
+      },
+      {
+        "isin": "INE021A01026",
+        "nse_symbol": "ASIANPAINT"
+      },
+      {
+        "isin": "INE914M01019",
+        "nse_symbol": "ASTERDM"
+      },
+      {
+        "isin": "INE006I01046",
+        "nse_symbol": "ASTRAL"
+      },
+      {
+        "isin": "INE0LEZ01016",
+        "nse_symbol": "ATHERENERG"
+      },
+      {
+        "isin": "INE100A01010",
+        "nse_symbol": "ATUL"
+      },
+      {
+        "isin": "INE406A01037",
+        "nse_symbol": "AUROPHARMA"
+      },
+      {
+        "isin": "INE206F01022",
+        "nse_symbol": "AIIL"
+      },
+      {
+        "isin": "INE192R01011",
+        "nse_symbol": "DMART"
+      },
+      {
+        "isin": "INE238A01034",
+        "nse_symbol": "AXISBANK"
+      },
+      {
+        "isin": "INE258A01024",
+        "nse_symbol": "BEML"
+      },
+      {
+        "isin": "INE836A01035",
+        "nse_symbol": "BSOFT"
+      },
+      {
+        "isin": "INE153T01027",
+        "nse_symbol": "BLS"
+      },
+      {
+        "isin": "INE118H01025",
+        "nse_symbol": "BSE"
+      },
+      {
+        "isin": "INE917I01010",
+        "nse_symbol": "BAJAJ-AUTO"
+      },
+      {
+        "isin": "INE296A01032",
+        "nse_symbol": "BAJFINANCE"
+      },
+      {
+        "isin": "INE918I01026",
+        "nse_symbol": "BAJAJFINSV"
+      },
+      {
+        "isin": "INE118A01012",
+        "nse_symbol": "BAJAJHLDNG"
+      },
+      {
+        "isin": "INE377Y01014",
+        "nse_symbol": "BAJAJHFL"
+      },
+      {
+        "isin": "INE787D01026",
+        "nse_symbol": "BALKRISIND"
+      },
+      {
+        "isin": "INE119A01028",
+        "nse_symbol": "BALRAMCHIN"
+      },
+      {
+        "isin": "INE545U01014",
+        "nse_symbol": "BANDHANBNK"
+      },
+      {
+        "isin": "INE028A01039",
+        "nse_symbol": "BANKBARODA"
+      },
+      {
+        "isin": "INE084A01016",
+        "nse_symbol": "BANKINDIA"
+      },
+      {
+        "isin": "INE457A01014",
+        "nse_symbol": "MAHABANK"
+      },
+      {
+        "isin": "INE176A01028",
+        "nse_symbol": "BATAINDIA"
+      },
+      {
+        "isin": "INE462A01022",
+        "nse_symbol": "BAYERCROP"
+      },
+      {
+        "isin": "INE894V01022",
+        "nse_symbol": "BELRISE"
+      },
+      {
+        "isin": "INE463A01038",
+        "nse_symbol": "BERGEPAINT"
+      },
+      {
+        "isin": "INE171Z01026",
+        "nse_symbol": "BDL"
+      },
+      {
+        "isin": "INE263A01024",
+        "nse_symbol": "BEL"
+      },
+      {
+        "isin": "INE465A01025",
+        "nse_symbol": "BHARATFORG"
+      },
+      {
+        "isin": "INE257A01026",
+        "nse_symbol": "BHEL"
+      },
+      {
+        "isin": "INE029A01011",
+        "nse_symbol": "BPCL"
+      },
+      {
+        "isin": "INE397D01024",
+        "nse_symbol": "BHARTIARTL"
+      },
+      {
+        "isin": "INE343G01021",
+        "nse_symbol": "BHARTIHEXA"
+      },
+      {
+        "isin": "INE00E101023",
+        "nse_symbol": "BIKAJI"
+      },
+      {
+        "isin": "INE0HOQ01053",
+        "nse_symbol": "GROWW"
+      },
+      {
+        "isin": "INE376G01013",
+        "nse_symbol": "BIOCON"
+      },
+      {
+        "isin": "INE233B01017",
+        "nse_symbol": "BLUEDART"
+      },
+      {
+        "isin": "INE0KBH01020",
+        "nse_symbol": "BLUEJET"
+      },
+      {
+        "isin": "INE472A01039",
+        "nse_symbol": "BLUESTARCO"
+      },
+      {
+        "isin": "INE323A01026",
+        "nse_symbol": "BOSCHLTD"
+      },
+      {
+        "isin": "INE02RE01045",
+        "nse_symbol": "FIRSTCRY"
+      },
+      {
+        "isin": "INE791I01019",
+        "nse_symbol": "BRIGADE"
+      },
+      {
+        "isin": "INE216A01030",
+        "nse_symbol": "BRITANNIA"
+      },
+      {
+        "isin": "INE0BV301023",
+        "nse_symbol": "MAPMYINDIA"
+      },
+      {
+        "isin": "INE421D01022",
+        "nse_symbol": "CCL"
+      },
+      {
+        "isin": "INE482A01020",
+        "nse_symbol": "CEATLTD"
+      },
+      {
+        "isin": "INE486A01021",
+        "nse_symbol": "CESC"
+      },
+      {
+        "isin": "INE067A01029",
+        "nse_symbol": "CGPOWER"
+      },
+      {
+        "isin": "INE536H01010",
+        "nse_symbol": "CIEINDIA"
+      },
+      {
+        "isin": "INE741K01010",
+        "nse_symbol": "CREDITACC"
+      },
+      {
+        "isin": "INE477A01020",
+        "nse_symbol": "CANFINHOME"
+      },
+      {
+        "isin": "INE476A01022",
+        "nse_symbol": "CANBK"
+      },
+      {
+        "isin": "INE01TY01017",
+        "nse_symbol": "CANHLIFE"
+      },
+      {
+        "isin": "INE475E01026",
+        "nse_symbol": "CAPLIPOINT"
+      },
+      {
+        "isin": "INE180C01042",
+        "nse_symbol": "CGCL"
+      },
+      {
+        "isin": "INE120A01034",
+        "nse_symbol": "CARBORUNIV"
+      },
+      {
+        "isin": "INE290S01011",
+        "nse_symbol": "CARTRADE"
+      },
+      {
+        "isin": "INE172A01027",
+        "nse_symbol": "CASTROLIND"
+      },
+      {
+        "isin": "INE686A01026",
+        "nse_symbol": "CEMPRO"
+      },
+      {
+        "isin": "INE483A01010",
+        "nse_symbol": "CENTRALBK"
+      },
+      {
+        "isin": "INE736A01011",
+        "nse_symbol": "CDSL"
+      },
+      {
+        "isin": "INE427F01016",
+        "nse_symbol": "CHALET"
+      },
+      {
+        "isin": "INE085A01013",
+        "nse_symbol": "CHAMBLFERT"
+      },
+      {
+        "isin": "INE178A01016",
+        "nse_symbol": "CHENNPETRO"
+      },
+      {
+        "isin": "INE102B01014",
+        "nse_symbol": "CHOICEIN"
+      },
+      {
+        "isin": "INE149A01033",
+        "nse_symbol": "CHOLAHLDNG"
+      },
+      {
+        "isin": "INE121A01024",
+        "nse_symbol": "CHOLAFIN"
+      },
+      {
+        "isin": "INE059A01026",
+        "nse_symbol": "CIPLA"
+      },
+      {
+        "isin": "INE491A01021",
+        "nse_symbol": "CUB"
+      },
+      {
+        "isin": "INE227W01023",
+        "nse_symbol": "CLEAN"
+      },
+      {
+        "isin": "INE522F01014",
+        "nse_symbol": "COALINDIA"
+      },
+      {
+        "isin": "INE704P01025",
+        "nse_symbol": "COCHINSHIP"
+      },
+      {
+        "isin": "INE591G01025",
+        "nse_symbol": "COFORGE"
+      },
+      {
+        "isin": "INE03QK01018",
+        "nse_symbol": "COHANCE"
+      },
+      {
+        "isin": "INE259A01022",
+        "nse_symbol": "COLPAL"
+      },
+      {
+        "isin": "INE596I01020",
+        "nse_symbol": "CAMS"
+      },
+      {
+        "isin": "INE338H01029",
+        "nse_symbol": "CONCORDBIO"
+      },
+      {
+        "isin": "INE111A01025",
+        "nse_symbol": "CONCOR"
+      },
+      {
+        "isin": "INE169A01031",
+        "nse_symbol": "COROMANDEL"
+      },
+      {
+        "isin": "INE00LO01017",
+        "nse_symbol": "CRAFTSMAN"
+      },
+      {
+        "isin": "INE007A01025",
+        "nse_symbol": "CRISIL"
+      },
+      {
+        "isin": "INE299U01018",
+        "nse_symbol": "CROMPTON"
+      },
+      {
+        "isin": "INE298A01020",
+        "nse_symbol": "CUMMINSIND"
+      },
+      {
+        "isin": "INE136B01020",
+        "nse_symbol": "CYIENT"
+      },
+      {
+        "isin": "INE499A01024",
+        "nse_symbol": "DCMSHRIRAM"
+      },
+      {
+        "isin": "INE271C01023",
+        "nse_symbol": "DLF"
+      },
+      {
+        "isin": "INE321T01012",
+        "nse_symbol": "DOMS"
+      },
+      {
+        "isin": "INE016A01026",
+        "nse_symbol": "DABUR"
+      },
+      {
+        "isin": "INE00R701025",
+        "nse_symbol": "DALBHARAT"
+      },
+      {
+        "isin": "INE0IX101010",
+        "nse_symbol": "DATAPATTNS"
+      },
+      {
+        "isin": "INE501A01019",
+        "nse_symbol": "DEEPAKFERT"
+      },
+      {
+        "isin": "INE288B01029",
+        "nse_symbol": "DEEPAKNTR"
+      },
+      {
+        "isin": "INE148O01028",
+        "nse_symbol": "DELHIVERY"
+      },
+      {
+        "isin": "INE872J01023",
+        "nse_symbol": "DEVYANI"
+      },
+      {
+        "isin": "INE361B01024",
+        "nse_symbol": "DIVISLAB"
+      },
+      {
+        "isin": "INE935N01020",
+        "nse_symbol": "DIXON"
+      },
+      {
+        "isin": "INE600L01024",
+        "nse_symbol": "LALPATHLAB"
+      },
+      {
+        "isin": "INE089A01031",
+        "nse_symbol": "DRREDDY"
+      },
+      {
+        "isin": "INE126A01031",
+        "nse_symbol": "EIDPARRY"
+      },
+      {
+        "isin": "INE230A01023",
+        "nse_symbol": "EIHOTEL"
+      },
+      {
+        "isin": "INE758T01015",
+        "nse_symbol": "ETERNAL"
+      },
+      {
+        "isin": "INE066A01021",
+        "nse_symbol": "EICHERMOT"
+      },
+      {
+        "isin": "INE205B01031",
+        "nse_symbol": "ELECON"
+      },
+      {
+        "isin": "INE285A01027",
+        "nse_symbol": "ELGIEQUIP"
+      },
+      {
+        "isin": "INE548C01032",
+        "nse_symbol": "EMAMILTD"
+      },
+      {
+        "isin": "INE168P01015",
+        "nse_symbol": "EMCURE"
+      },
+      {
+        "isin": "INE1C6T01020",
+        "nse_symbol": "EMMVEE"
+      },
+      {
+        "isin": "INE913H01037",
+        "nse_symbol": "ENDURANCE"
+      },
+      {
+        "isin": "INE510A01028",
+        "nse_symbol": "ENGINERSIN"
+      },
+      {
+        "isin": "INE406M01024",
+        "nse_symbol": "ERIS"
+      },
+      {
+        "isin": "INE042A01014",
+        "nse_symbol": "ESCORTS"
+      },
+      {
+        "isin": "INE302A01020",
+        "nse_symbol": "EXIDEIND"
+      },
+      {
+        "isin": "INE451A01017",
+        "nse_symbol": "FORCEMOT"
+      },
+      {
+        "isin": "INE388Y01029",
+        "nse_symbol": "NYKAA"
+      },
+      {
+        "isin": "INE188A01015",
+        "nse_symbol": "FACT"
+      },
+      {
+        "isin": "INE235A01022",
+        "nse_symbol": "FINCABLES"
+      },
+      {
+        "isin": "INE684F01012",
+        "nse_symbol": "FSL"
+      },
+      {
+        "isin": "INE128S01021",
+        "nse_symbol": "FIVESTAR"
+      },
+      {
+        "isin": "INE061F01013",
+        "nse_symbol": "FORTIS"
+      },
+      {
+        "isin": "INE129A01019",
+        "nse_symbol": "GAIL"
+      },
+      {
+        "isin": "INE200A01026",
+        "nse_symbol": "GVT&D"
+      },
+      {
+        "isin": "INE776C01039",
+        "nse_symbol": "GMRAIRPORT"
+      },
+      {
+        "isin": "INE524A01029",
+        "nse_symbol": "GABRIEL"
+      },
+      {
+        "isin": "INE297H01019",
+        "nse_symbol": "GALLANTT"
+      },
+      {
+        "isin": "INE382Z01011",
+        "nse_symbol": "GRSE"
+      },
+      {
+        "isin": "INE481Y01014",
+        "nse_symbol": "GICRE"
+      },
+      {
+        "isin": "INE322A01010",
+        "nse_symbol": "GILLETTE"
+      },
+      {
+        "isin": "INE068V01023",
+        "nse_symbol": "GLAND"
+      },
+      {
+        "isin": "INE159A01016",
+        "nse_symbol": "GLAXO"
+      },
+      {
+        "isin": "INE935A01035",
+        "nse_symbol": "GLENMARK"
+      },
+      {
+        "isin": "INE474Q01031",
+        "nse_symbol": "MEDANTA"
+      },
+      {
+        "isin": "INE03JT01014",
+        "nse_symbol": "GODIGIT"
+      },
+      {
+        "isin": "INE177H01039",
+        "nse_symbol": "GPIL"
+      },
+      {
+        "isin": "INE260B01028",
+        "nse_symbol": "GODFRYPHLP"
+      },
+      {
+        "isin": "INE102D01028",
+        "nse_symbol": "GODREJCP"
+      },
+      {
+        "isin": "INE233A01035",
+        "nse_symbol": "GODREJIND"
+      },
+      {
+        "isin": "INE484J01027",
+        "nse_symbol": "GODREJPROP"
+      },
+      {
+        "isin": "INE101D01020",
+        "nse_symbol": "GRANULES"
+      },
+      {
+        "isin": "INE371A01025",
+        "nse_symbol": "GRAPHITE"
+      },
+      {
+        "isin": "INE047A01021",
+        "nse_symbol": "GRASIM"
+      },
+      {
+        "isin": "INE024L01027",
+        "nse_symbol": "GRAVITA"
+      },
+      {
+        "isin": "INE09N301011",
+        "nse_symbol": "FLUOROCHEM"
+      },
+      {
+        "isin": "INE131A01031",
+        "nse_symbol": "GMDCLTD"
+      },
+      {
+        "isin": "INE292B01021",
+        "nse_symbol": "HBLENGINE"
+      },
+      {
+        "isin": "INE860A01027",
+        "nse_symbol": "HCLTECH"
+      },
+      {
+        "isin": "INE756I01012",
+        "nse_symbol": "HDBFS"
+      },
+      {
+        "isin": "INE127D01025",
+        "nse_symbol": "HDFCAMC"
+      },
+      {
+        "isin": "INE040A01034",
+        "nse_symbol": "HDFCBANK"
+      },
+      {
+        "isin": "INE795G01014",
+        "nse_symbol": "HDFCLIFE"
+      },
+      {
+        "isin": "INE545A01024",
+        "nse_symbol": "HEGAM"
+      },
+      {
+        "isin": "INE0Y9J01020",
+        "nse_symbol": "HEGRAPHITE"
+      },
+      {
+        "isin": "INE548A01028",
+        "nse_symbol": "HFCL"
+      },
+      {
+        "isin": "INE176B01034",
+        "nse_symbol": "HAVELLS"
+      },
+      {
+        "isin": "INE158A01026",
+        "nse_symbol": "HEROMOTOCO"
+      },
+      {
+        "isin": "INE093A01041",
+        "nse_symbol": "HEXT"
+      },
+      {
+        "isin": "INE019C01026",
+        "nse_symbol": "HSCL"
+      },
+      {
+        "isin": "INE038A01020",
+        "nse_symbol": "HINDALCO"
+      },
+      {
+        "isin": "INE066F01020",
+        "nse_symbol": "HAL"
+      },
+      {
+        "isin": "INE531E01026",
+        "nse_symbol": "HINDCOPPER"
+      },
+      {
+        "isin": "INE094A01015",
+        "nse_symbol": "HINDPETRO"
+      },
+      {
+        "isin": "INE030A01027",
+        "nse_symbol": "HINDUNILVR"
+      },
+      {
+        "isin": "INE267A01025",
+        "nse_symbol": "HINDZINC"
+      },
+      {
+        "isin": "INE07Y701011",
+        "nse_symbol": "POWERINDIA"
+      },
+      {
+        "isin": "INE481N01025",
+        "nse_symbol": "HOMEFIRST"
+      },
+      {
+        "isin": "INE0J5401028",
+        "nse_symbol": "HONASA"
+      },
+      {
+        "isin": "INE671A01010",
+        "nse_symbol": "HONAUT"
+      },
+      {
+        "isin": "INE031A01017",
+        "nse_symbol": "HUDCO"
+      },
+      {
+        "isin": "INE0V6F01027",
+        "nse_symbol": "HYUNDAI"
+      },
+      {
+        "isin": "INE090A01021",
+        "nse_symbol": "ICICIBANK"
+      },
+      {
+        "isin": "INE726G01019",
+        "nse_symbol": "ICICILIFE"
+      },
+      {
+        "isin": "INE765G01017",
+        "nse_symbol": "ICICIGI"
+      },
+      {
+        "isin": "INE346A01027",
+        "nse_symbol": "ICICIAMC"
+      },
+      {
+        "isin": "INE008A01015",
+        "nse_symbol": "IDBI"
+      },
+      {
+        "isin": "INE092T01019",
+        "nse_symbol": "IDFCFIRSTB"
+      },
+      {
+        "isin": "INE039A01010",
+        "nse_symbol": "IFCI"
+      },
+      {
+        "isin": "INE530B01024",
+        "nse_symbol": "IIFL"
+      },
+      {
+        "isin": "INE571A01038",
+        "nse_symbol": "IPCALAB"
+      },
+      {
+        "isin": "INE821I01022",
+        "nse_symbol": "IRB"
+      },
+      {
+        "isin": "INE379A01028",
+        "nse_symbol": "ITCHOTELS"
+      },
+      {
+        "isin": "INE154A01025",
+        "nse_symbol": "ITC"
+      },
+      {
+        "isin": "INE248A01017",
+        "nse_symbol": "ITI"
+      },
+      {
+        "isin": "INE065X01017",
+        "nse_symbol": "INDGN"
+      },
+      {
+        "isin": "INE933S01016",
+        "nse_symbol": "INDIAMART"
+      },
+      {
+        "isin": "INE562A01011",
+        "nse_symbol": "INDIANB"
+      },
+      {
+        "isin": "INE022Q01020",
+        "nse_symbol": "IEX"
+      },
+      {
+        "isin": "INE242A01010",
+        "nse_symbol": "IOC"
+      },
+      {
+        "isin": "INE565A01014",
+        "nse_symbol": "IOB"
+      },
+      {
+        "isin": "INE335Y01020",
+        "nse_symbol": "IRCTC"
+      },
+      {
+        "isin": "INE053F01010",
+        "nse_symbol": "IRFC"
+      },
+      {
+        "isin": "INE202E01016",
+        "nse_symbol": "IREDA"
+      },
+      {
+        "isin": "INE203G01027",
+        "nse_symbol": "IGL"
+      },
+      {
+        "isin": "INE121J01017",
+        "nse_symbol": "INDUSTOWER"
+      },
+      {
+        "isin": "INE095A01012",
+        "nse_symbol": "INDUSINDBK"
+      },
+      {
+        "isin": "INE663F01032",
+        "nse_symbol": "NAUKRI"
+      },
+      {
+        "isin": "INE009A01021",
+        "nse_symbol": "INFY"
+      },
+      {
+        "isin": "INE066P01011",
+        "nse_symbol": "INOXWIND"
+      },
+      {
+        "isin": "INE306R01017",
+        "nse_symbol": "INTELLECT"
+      },
+      {
+        "isin": "INE646L01027",
+        "nse_symbol": "INDIGO"
+      },
+      {
+        "isin": "INE0Q9301021",
+        "nse_symbol": "IGIL"
+      },
+      {
+        "isin": "INE115Q01022",
+        "nse_symbol": "IKS"
+      },
+      {
+        "isin": "INE962Y01021",
+        "nse_symbol": "IRCON"
+      },
+      {
+        "isin": "INE927D01051",
+        "nse_symbol": "JBMA"
+      },
+      {
+        "isin": "INE749A01030",
+        "nse_symbol": "JINDALSTEL"
+      },
+      {
+        "isin": "INE823G01014",
+        "nse_symbol": "JKCEMENT"
+      },
+      {
+        "isin": "INE573A01042",
+        "nse_symbol": "JKTYRE"
+      },
+      {
+        "isin": "INE780C01023",
+        "nse_symbol": "JMFINANCIL"
+      },
+      {
+        "isin": "INE718I01012",
+        "nse_symbol": "JSWCEMENT"
+      },
+      {
+        "isin": "INE133A01029",
+        "nse_symbol": "JSWDULUX"
+      },
+      {
+        "isin": "INE121E01018",
+        "nse_symbol": "JSWENERGY"
+      },
+      {
+        "isin": "INE880J01026",
+        "nse_symbol": "JSWINFRA"
+      },
+      {
+        "isin": "INE019A01038",
+        "nse_symbol": "JSWSTEEL"
+      },
+      {
+        "isin": "INE0YD401026",
+        "nse_symbol": "JAINREC"
+      },
+      {
+        "isin": "INE351F01018",
+        "nse_symbol": "JPPOWER"
+      },
+      {
+        "isin": "INE324A01032",
+        "nse_symbol": "JINDALSAW"
+      },
+      {
+        "isin": "INE220G01021",
+        "nse_symbol": "JSL"
+      },
+      {
+        "isin": "INE758E01017",
+        "nse_symbol": "JIOFIN"
+      },
+      {
+        "isin": "INE797F01020",
+        "nse_symbol": "JUBLFOOD"
+      },
+      {
+        "isin": "INE0BY001018",
+        "nse_symbol": "JUBLINGREA"
+      },
+      {
+        "isin": "INE700A01033",
+        "nse_symbol": "JUBLPHARMA"
+      },
+      {
+        "isin": "INE209L01016",
+        "nse_symbol": "JWL"
+      },
+      {
+        "isin": "INE980O01024",
+        "nse_symbol": "JYOTICNC"
+      },
+      {
+        "isin": "INE930H01031",
+        "nse_symbol": "KPRMILL"
+      },
+      {
+        "isin": "INE389H01022",
+        "nse_symbol": "KEC"
+      },
+      {
+        "isin": "INE878B01027",
+        "nse_symbol": "KEI"
+      },
+      {
+        "isin": "INE04I401011",
+        "nse_symbol": "KPITTECH"
+      },
+      {
+        "isin": "INE217B01036",
+        "nse_symbol": "KAJARIACER"
+      },
+      {
+        "isin": "INE220B01022",
+        "nse_symbol": "KPIL"
+      },
+      {
+        "isin": "INE303R01014",
+        "nse_symbol": "KALYANKJIL"
+      },
+      {
+        "isin": "INE036D01028",
+        "nse_symbol": "KARURVYSYA"
+      },
+      {
+        "isin": "INE918Z01012",
+        "nse_symbol": "KAYNES"
+      },
+      {
+        "isin": "INE138Y01010",
+        "nse_symbol": "KFINTECH"
+      },
+      {
+        "isin": "INE146L01010",
+        "nse_symbol": "KIRLOSENG"
+      },
+      {
+        "isin": "INE237A01036",
+        "nse_symbol": "KOTAKBANK"
+      },
+      {
+        "isin": "INE967H01025",
+        "nse_symbol": "KIMS"
+      },
+      {
+        "isin": "INE498L01015",
+        "nse_symbol": "LTF"
+      },
+      {
+        "isin": "INE010V01017",
+        "nse_symbol": "LTTS"
+      },
+      {
+        "isin": "INE324D01010",
+        "nse_symbol": "LGEINDIA"
+      },
+      {
+        "isin": "INE115A01026",
+        "nse_symbol": "LICHSGFIN"
+      },
+      {
+        "isin": "INE818H01020",
+        "nse_symbol": "LTFOODS"
+      },
+      {
+        "isin": "INE214T01019",
+        "nse_symbol": "LTM"
+      },
+      {
+        "isin": "INE018A01030",
+        "nse_symbol": "LT"
+      },
+      {
+        "isin": "INE0I7C01011",
+        "nse_symbol": "LATENTVIEW"
+      },
+      {
+        "isin": "INE947Q01028",
+        "nse_symbol": "LAURUSLABS"
+      },
+      {
+        "isin": "INE0AQ201015",
+        "nse_symbol": "THELEELA"
+      },
+      {
+        "isin": "INE970X01018",
+        "nse_symbol": "LEMONTREE"
+      },
+      {
+        "isin": "INE956O01016",
+        "nse_symbol": "LENSKART"
+      },
+      {
+        "isin": "INE0J1Y01017",
+        "nse_symbol": "LICI"
+      },
+      {
+        "isin": "INE473A01011",
+        "nse_symbol": "LINDEINDIA"
+      },
+      {
+        "isin": "INE281B01032",
+        "nse_symbol": "LLOYDSME"
+      },
+      {
+        "isin": "INE670K01029",
+        "nse_symbol": "LODHA"
+      },
+      {
+        "isin": "INE326A01037",
+        "nse_symbol": "LUPIN"
+      },
+      {
+        "isin": "INE123F01029",
+        "nse_symbol": "MMTC"
+      },
+      {
+        "isin": "INE883A01011",
+        "nse_symbol": "MRF"
+      },
+      {
+        "isin": "INE002S01010",
+        "nse_symbol": "MGL"
+      },
+      {
+        "isin": "INE774D01024",
+        "nse_symbol": "M&MFIN"
+      },
+      {
+        "isin": "INE101A01026",
+        "nse_symbol": "M&M"
+      },
+      {
+        "isin": "INE522D01027",
+        "nse_symbol": "MANAPPURAM"
+      },
+      {
+        "isin": "INE103A01014",
+        "nse_symbol": "MRPL"
+      },
+      {
+        "isin": "INE634S01028",
+        "nse_symbol": "MANKIND"
+      },
+      {
+        "isin": "INE196A01026",
+        "nse_symbol": "MARICO"
+      },
+      {
+        "isin": "INE585B01010",
+        "nse_symbol": "MARUTI"
+      },
+      {
+        "isin": "INE180A01020",
+        "nse_symbol": "MFSL"
+      },
+      {
+        "isin": "INE027H01010",
+        "nse_symbol": "MAXHEALTH"
+      },
+      {
+        "isin": "INE249Z01020",
+        "nse_symbol": "MAZDOCK"
+      },
+      {
+        "isin": "INE0VDM01015",
+        "nse_symbol": "MEESHO"
+      },
+      {
+        "isin": "INE842C01021",
+        "nse_symbol": "MINDACORP"
+      },
+      {
+        "isin": "INE0FS801015",
+        "nse_symbol": "MSUMI"
+      },
+      {
+        "isin": "INE338I01027",
+        "nse_symbol": "MOTILALOFS"
+      },
+      {
+        "isin": "INE356A01018",
+        "nse_symbol": "MPHASIS"
+      },
+      {
+        "isin": "INE745G01043",
+        "nse_symbol": "MCX"
+      },
+      {
+        "isin": "INE414G01012",
+        "nse_symbol": "MUTHOOTFIN"
+      },
+      {
+        "isin": "INE725A01030",
+        "nse_symbol": "NAVA"
+      },
+      {
+        "isin": "INE095N01031",
+        "nse_symbol": "NBCC"
+      },
+      {
+        "isin": "INE868B01028",
+        "nse_symbol": "NCC"
+      },
+      {
+        "isin": "INE848E01016",
+        "nse_symbol": "NHPC"
+      },
+      {
+        "isin": "INE589A01014",
+        "nse_symbol": "NLCINDIA"
+      },
+      {
+        "isin": "INE584A01023",
+        "nse_symbol": "NMDC"
+      },
+      {
+        "isin": "INE0NNS01018",
+        "nse_symbol": "NSLNISP"
+      },
+      {
+        "isin": "INE0ONG01011",
+        "nse_symbol": "NTPCGREEN"
+      },
+      {
+        "isin": "INE733E01010",
+        "nse_symbol": "NTPC"
+      },
+      {
+        "isin": "INE410P01011",
+        "nse_symbol": "NH"
+      },
+      {
+        "isin": "INE987B01026",
+        "nse_symbol": "NATCOPHARM"
+      },
+      {
+        "isin": "INE139A01034",
+        "nse_symbol": "NATIONALUM"
+      },
+      {
+        "isin": "INE048G01026",
+        "nse_symbol": "NAVINFLUOR"
+      },
+      {
+        "isin": "INE239A01024",
+        "nse_symbol": "NESTLEIND"
+      },
+      {
+        "isin": "INE0NT901020",
+        "nse_symbol": "NETWEB"
+      },
+      {
+        "isin": "INE794A01010",
+        "nse_symbol": "NEULANDLAB"
+      },
+      {
+        "isin": "INE619B01017",
+        "nse_symbol": "NEWGEN"
+      },
+      {
+        "isin": "INE298J01013",
+        "nse_symbol": "NAM-INDIA"
+      },
+      {
+        "isin": "INE995S01015",
+        "nse_symbol": "NIVABUPA"
+      },
+      {
+        "isin": "INE531F01023",
+        "nse_symbol": "NUVAMA"
+      },
+      {
+        "isin": "INE118D01016",
+        "nse_symbol": "NUVOCO"
+      },
+      {
+        "isin": "INE093I01010",
+        "nse_symbol": "OBEROIRLTY"
+      },
+      {
+        "isin": "INE213A01029",
+        "nse_symbol": "ONGC"
+      },
+      {
+        "isin": "INE274J01014",
+        "nse_symbol": "OIL"
+      },
+      {
+        "isin": "INE0LXG01040",
+        "nse_symbol": "OLAELEC"
+      },
+      {
+        "isin": "INE260D01016",
+        "nse_symbol": "OLECTRA"
+      },
+      {
+        "isin": "INE982J01020",
+        "nse_symbol": "PAYTM"
+      },
+      {
+        "isin": "INE013P01021",
+        "nse_symbol": "ONESOURCE"
+      },
+      {
+        "isin": "INE881D01027",
+        "nse_symbol": "OFSS"
+      },
+      {
+        "isin": "INE417T01026",
+        "nse_symbol": "POLICYBZR"
+      },
+      {
+        "isin": "INE602A01031",
+        "nse_symbol": "PCBL"
+      },
+      {
+        "isin": "INE457L01029",
+        "nse_symbol": "PGEL"
+      },
+      {
+        "isin": "INE603J01030",
+        "nse_symbol": "PIIND"
+      },
+      {
+        "isin": "INE572E01012",
+        "nse_symbol": "PNBHOUSING"
+      },
+      {
+        "isin": "INE596F01018",
+        "nse_symbol": "PTCIL"
+      },
+      {
+        "isin": "INE191H01014",
+        "nse_symbol": "PVRINOX"
+      },
+      {
+        "isin": "INE761H01022",
+        "nse_symbol": "PAGEIND"
+      },
+      {
+        "isin": "INE088F01024",
+        "nse_symbol": "PARADEEP"
+      },
+      {
+        "isin": "INE619A01035",
+        "nse_symbol": "PATANJALI"
+      },
+      {
+        "isin": "INE262H01021",
+        "nse_symbol": "PERSISTENT"
+      },
+      {
+        "isin": "INE347G01014",
+        "nse_symbol": "PETRONET"
+      },
+      {
+        "isin": "INE182A01018",
+        "nse_symbol": "PFIZER"
+      },
+      {
+        "isin": "INE0LP301011",
+        "nse_symbol": "PWL"
+      },
+      {
+        "isin": "INE318A01026",
+        "nse_symbol": "PIDILITIND"
+      },
+      {
+        "isin": "INE15B701018",
+        "nse_symbol": "PINELABS"
+      },
+      {
+        "isin": "INE202B01038",
+        "nse_symbol": "PIRAMALFIN"
+      },
+      {
+        "isin": "INE0DK501011",
+        "nse_symbol": "PPLPHARMA"
+      },
+      {
+        "isin": "INE205C01021",
+        "nse_symbol": "POLYMED"
+      },
+      {
+        "isin": "INE455K01017",
+        "nse_symbol": "POLYCAB"
+      },
+      {
+        "isin": "INE511C01022",
+        "nse_symbol": "POONAWALLA"
+      },
+      {
+        "isin": "INE134E01011",
+        "nse_symbol": "PFC"
+      },
+      {
+        "isin": "INE752E01010",
+        "nse_symbol": "POWERGRID"
+      },
+      {
+        "isin": "INE0BS701011",
+        "nse_symbol": "PREMIERENE"
+      },
+      {
+        "isin": "INE811K01011",
+        "nse_symbol": "PRESTIGE"
+      },
+      {
+        "isin": "INE367G01038",
+        "nse_symbol": "PFOCUS"
+      },
+      {
+        "isin": "INE160A01022",
+        "nse_symbol": "PNB"
+      },
+      {
+        "isin": "INE777K01022",
+        "nse_symbol": "RRKABEL"
+      },
+      {
+        "isin": "INE976G01028",
+        "nse_symbol": "RBLBANK"
+      },
+      {
+        "isin": "INE020B01018",
+        "nse_symbol": "RECLTD"
+      },
+      {
+        "isin": "INE743M01012",
+        "nse_symbol": "RHIM"
+      },
+      {
+        "isin": "INE320J01015",
+        "nse_symbol": "RITES"
+      },
+      {
+        "isin": "INE944F01028",
+        "nse_symbol": "RADICO"
+      },
+      {
+        "isin": "INE415G01027",
+        "nse_symbol": "RVNL"
+      },
+      {
+        "isin": "INE0DD101019",
+        "nse_symbol": "RAILTEL"
+      },
+      {
+        "isin": "INE961O01016",
+        "nse_symbol": "RAINBOW"
+      },
+      {
+        "isin": "INE399G01023",
+        "nse_symbol": "RKFORGE"
+      },
+      {
+        "isin": "INE891D01026",
+        "nse_symbol": "REDINGTON"
+      },
+      {
+        "isin": "INE002A01018",
+        "nse_symbol": "RELIANCE"
+      },
+      {
+        "isin": "INE614G01033",
+        "nse_symbol": "RPOWER"
+      },
+      {
+        "isin": "INE0W2G01015",
+        "nse_symbol": "SAGILITY"
+      },
+      {
+        "isin": "INE423Y01016",
+        "nse_symbol": "SBFC"
+      },
+      {
+        "isin": "INE018E01016",
+        "nse_symbol": "SBICARD"
+      },
+      {
+        "isin": "INE123W01016",
+        "nse_symbol": "SBILIFE"
+      },
+      {
+        "isin": "INE070A01015",
+        "nse_symbol": "SHREECEM"
+      },
+      {
+        "isin": "INE002L01015",
+        "nse_symbol": "SJVN"
+      },
+      {
+        "isin": "INE647A01010",
+        "nse_symbol": "SRF"
+      },
+      {
+        "isin": "INE665A01038",
+        "nse_symbol": "SWANCORP"
+      },
+      {
+        "isin": "INE570L01029",
+        "nse_symbol": "SAILIFE"
+      },
+      {
+        "isin": "INE148I01020",
+        "nse_symbol": "SAMMAANCAP"
+      },
+      {
+        "isin": "INE775A01035",
+        "nse_symbol": "MOTHERSON"
+      },
+      {
+        "isin": "INE806T01020",
+        "nse_symbol": "SAPPHIRE"
+      },
+      {
+        "isin": "INE385C01021",
+        "nse_symbol": "SARDAEN"
+      },
+      {
+        "isin": "INE979A01025",
+        "nse_symbol": "SAREGAMA"
+      },
+      {
+        "isin": "INE513A01022",
+        "nse_symbol": "SCHAEFFLER"
+      },
+      {
+        "isin": "INE839M01018",
+        "nse_symbol": "SCHNEIDER"
+      },
+      {
+        "isin": "INE109A01011",
+        "nse_symbol": "SCI"
+      },
+      {
+        "isin": "INE721A01047",
+        "nse_symbol": "SHRIRAMFIN"
+      },
+      {
+        "isin": "INE810G01011",
+        "nse_symbol": "SHYAMMETL"
+      },
+      {
+        "isin": "INE1NPP01017",
+        "nse_symbol": "ENRIN"
+      },
+      {
+        "isin": "INE003A01024",
+        "nse_symbol": "SIEMENS"
+      },
+      {
+        "isin": "INE903U01023",
+        "nse_symbol": "SIGNATURE"
+      },
+      {
+        "isin": "INE671H01015",
+        "nse_symbol": "SOBHA"
+      },
+      {
+        "isin": "INE343H01029",
+        "nse_symbol": "SOLARINDS"
+      },
+      {
+        "isin": "INE073K01018",
+        "nse_symbol": "SONACOMS"
+      },
+      {
+        "isin": "INE269A01021",
+        "nse_symbol": "SONATSOFTW"
+      },
+      {
+        "isin": "INE575P01011",
+        "nse_symbol": "STARHEALTH"
+      },
+      {
+        "isin": "INE062A01020",
+        "nse_symbol": "SBIN"
+      },
+      {
+        "isin": "INE114A01011",
+        "nse_symbol": "SAIL"
+      },
+      {
+        "isin": "INE258G01013",
+        "nse_symbol": "SUMICHEM"
+      },
+      {
+        "isin": "INE044A01036",
+        "nse_symbol": "SUNPHARMA"
+      },
+      {
+        "isin": "INE424H01027",
+        "nse_symbol": "SUNTV"
+      },
+      {
+        "isin": "INE660A01013",
+        "nse_symbol": "SUNDARMFIN"
+      },
+      {
+        "isin": "INE195A01028",
+        "nse_symbol": "SUPREMEIND"
+      },
+      {
+        "isin": "INE663A01033",
+        "nse_symbol": "SPLPETRO"
+      },
+      {
+        "isin": "INE040H01021",
+        "nse_symbol": "SUZLON"
+      },
+      {
+        "isin": "INE00H001014",
+        "nse_symbol": "SWIGGY"
+      },
+      {
+        "isin": "INE398R01022",
+        "nse_symbol": "SYNGENE"
+      },
+      {
+        "isin": "INE0DYJ01015",
+        "nse_symbol": "SYRMA"
+      },
+      {
+        "isin": "INE192A01025",
+        "nse_symbol": "TATACONSUM"
+      },
+      {
+        "isin": "INE673O01025",
+        "nse_symbol": "TBOTEK"
+      },
+      {
+        "isin": "INE615H01020",
+        "nse_symbol": "TITAGARH"
+      },
+      {
+        "isin": "INE494B01023",
+        "nse_symbol": "TVSMOTOR"
+      },
+      {
+        "isin": "INE976I01016",
+        "nse_symbol": "TATACAP"
+      },
+      {
+        "isin": "INE092A01019",
+        "nse_symbol": "TATACHEM"
+      },
+      {
+        "isin": "INE151A01013",
+        "nse_symbol": "TATACOMM"
+      },
+      {
+        "isin": "INE467B01029",
+        "nse_symbol": "TCS"
+      },
+      {
+        "isin": "INE670A01012",
+        "nse_symbol": "TATAELXSI"
+      },
+      {
+        "isin": "INE672A01026",
+        "nse_symbol": "TATAINVEST"
+      },
+      {
+        "isin": "INE1TAE01010",
+        "nse_symbol": "TMCV"
+      },
+      {
+        "isin": "INE155A01022",
+        "nse_symbol": "TMPV"
+      },
+      {
+        "isin": "INE245A01021",
+        "nse_symbol": "TATAPOWER"
+      },
+      {
+        "isin": "INE081A01020",
+        "nse_symbol": "TATASTEEL"
+      },
+      {
+        "isin": "INE142M01025",
+        "nse_symbol": "TATATECH"
+      },
+      {
+        "isin": "INE517B01013",
+        "nse_symbol": "TTML"
+      },
+      {
+        "isin": "INE669C01036",
+        "nse_symbol": "TECHM"
+      },
+      {
+        "isin": "INE285K01026",
+        "nse_symbol": "TECHNOE"
+      },
+      {
+        "isin": "INE011K01018",
+        "nse_symbol": "TEGA"
+      },
+      {
+        "isin": "INE010J01012",
+        "nse_symbol": "TEJASNET"
+      },
+      {
+        "isin": "INE19RI01016",
+        "nse_symbol": "TENNIND"
+      },
+      {
+        "isin": "INE050A01025",
+        "nse_symbol": "BBTC"
+      },
+      {
+        "isin": "INE171A01029",
+        "nse_symbol": "FEDERALBNK"
+      },
+      {
+        "isin": "INE017A01032",
+        "nse_symbol": "GESHIP"
+      },
+      {
+        "isin": "INE383A01012",
+        "nse_symbol": "INDIACEM"
+      },
+      {
+        "isin": "INE053A01029",
+        "nse_symbol": "INDHOTEL"
+      },
+      {
+        "isin": "INE168A01041",
+        "nse_symbol": "J&KBANK"
+      },
+      {
+        "isin": "INE470Y01017",
+        "nse_symbol": "NIACL"
+      },
+      {
+        "isin": "INE211B01039",
+        "nse_symbol": "PHOENIXLTD"
+      },
+      {
+        "isin": "INE331A01037",
+        "nse_symbol": "RAMCOCEM"
+      },
+      {
+        "isin": "INE152A01029",
+        "nse_symbol": "THERMAX"
+      },
+      {
+        "isin": "INE325A01013",
+        "nse_symbol": "TIMKEN"
+      },
+      {
+        "isin": "INE280A01028",
+        "nse_symbol": "TITAN"
+      },
+      {
+        "isin": "INE685A01028",
+        "nse_symbol": "TORNTPHARM"
+      },
+      {
+        "isin": "INE813H01021",
+        "nse_symbol": "TORNTPOWER"
+      },
+      {
+        "isin": "INE763I01026",
+        "nse_symbol": "TARIL"
+      },
+      {
+        "isin": "INE103V01028",
+        "nse_symbol": "TRAVELFOOD"
+      },
+      {
+        "isin": "INE849A01020",
+        "nse_symbol": "TRENT"
+      },
+      {
+        "isin": "INE064C01022",
+        "nse_symbol": "TRIDENT"
+      },
+      {
+        "isin": "INE152M01016",
+        "nse_symbol": "TRITURBINE"
+      },
+      {
+        "isin": "INE974X01010",
+        "nse_symbol": "TIINDIA"
+      },
+      {
+        "isin": "INE691A01018",
+        "nse_symbol": "UCOBANK"
+      },
+      {
+        "isin": "INE405E01023",
+        "nse_symbol": "UNOMINDA"
+      },
+      {
+        "isin": "INE628A01036",
+        "nse_symbol": "UPL"
+      },
+      {
+        "isin": "INE094J01016",
+        "nse_symbol": "UTIAMC"
+      },
+      {
+        "isin": "INE481G01011",
+        "nse_symbol": "ULTRACEMCO"
+      },
+      {
+        "isin": "INE692A01016",
+        "nse_symbol": "UNIONBANK"
+      },
+      {
+        "isin": "INE686F01025",
+        "nse_symbol": "UBL"
+      },
+      {
+        "isin": "INE854D01024",
+        "nse_symbol": "UNITDSPR"
+      },
+      {
+        "isin": "INE0CAZ01013",
+        "nse_symbol": "URBANCO"
+      },
+      {
+        "isin": "INE228A01035",
+        "nse_symbol": "USHAMART"
+      },
+      {
+        "isin": "INE825A01020",
+        "nse_symbol": "VTL"
+      },
+      {
+        "isin": "INE200M01039",
+        "nse_symbol": "VBL"
+      },
+      {
+        "isin": "INE205A01025",
+        "nse_symbol": "VEDL"
+      },
+      {
+        "isin": "INE043W01024",
+        "nse_symbol": "VIJAYA"
+      },
+      {
+        "isin": "INE01EA01019",
+        "nse_symbol": "VMM"
+      },
+      {
+        "isin": "INE669E01016",
+        "nse_symbol": "IDEA"
+      },
+      {
+        "isin": "INE226A01021",
+        "nse_symbol": "VOLTAS"
+      },
+      {
+        "isin": "INE377N01017",
+        "nse_symbol": "WAAREEENER"
+      },
+      {
+        "isin": "INE191B01025",
+        "nse_symbol": "WELCORP"
+      },
+      {
+        "isin": "INE192B01031",
+        "nse_symbol": "WELSPUNLIV"
+      },
+      {
+        "isin": "INE716A01013",
+        "nse_symbol": "WHIRLPOOL"
+      },
+      {
+        "isin": "INE075A01022",
+        "nse_symbol": "WIPRO"
+      },
+      {
+        "isin": "INE049B01025",
+        "nse_symbol": "WOCKPHARMA"
+      },
+      {
+        "isin": "INE528G01035",
+        "nse_symbol": "YESBANK"
+      },
+      {
+        "isin": "INE342J01019",
+        "nse_symbol": "ZFCVINDIA"
+      },
+      {
+        "isin": "INE256A01028",
+        "nse_symbol": "ZEEL"
+      },
+      {
+        "isin": "INE251B01027",
+        "nse_symbol": "ZENTEC"
+      },
+      {
+        "isin": "INE520A01027",
+        "nse_symbol": "ZENSARTECH"
+      },
+      {
+        "isin": "INE010B01027",
+        "nse_symbol": "ZYDUSLIFE"
+      },
+      {
+        "isin": "INE768C01028",
+        "nse_symbol": "ZYDUSWELL"
+      }
+    ],
+    "note": "Membership on 2026-09-29, from the index membership record, which is complete from 2021-07-01. Market cap is not shown for a past date.",
+    "total_rows": 501,
+    "returned_rows": 500,
+    "truncated": true,
+    "next_cursor": "c1.eyJhIjoiZDllZDQ5ODg0OGYwMWMzYSIsImIiOjUwMCwiY292IjowLCJoIjoiYzk0ZTgyZTgwNWUwNzFjYyIsImkiOjAsImsiOltdLCJuIjoyLCJ0IjoibGlzdF9pbmRleF9jb25zdGl0dWVudHMiLCJ0cyI6MTc5Njk1NjkyMSwidiI6MSwieCI6eyJhdCI6NTAwfX0.15d36012e68c8021c2f428c9593e4bab",
+    "page": {
+      "number": 1,
+      "rows_before": 0,
+      "rows_after": 1,
+      "walk": "next",
+      "first_key": [
+        "INE466L01038"
+      ],
+      "last_key": [
+        "INE768C01028"
+      ],
+      "cut_by": "limit",
+      "next_charged": true
+    },
+    "fields": [
+      "isin",
+      "nse_symbol"
+    ],
+    "response_note": "Showing 500 of 501 members (INE466L01038 to INE768C01028). Pass cursor=next_cursor for the next ones; it is charged as a new call."
+  },
+  "cached_at": null,
+  "source": "index-membership",
+  "stale": false,
+  "error": null,
+  "reason_code": null,
+  "reading_notes": [
+    "This answer is one page of a longer one; `next_cursor` returns the next page, and `page` says which rows this one holds."
+  ]
+}

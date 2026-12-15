@@ -1,0 +1,14 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"updatedAt\":\"2026-12-14T13:56:27.314103909Z\",\"stock\":{\"type\":\"SME\",\"symbol\":\"NIRMAN\",\"series\":\"SM\",\"openPrice\":23.8,\"highPrice\":23.8,\"lowPrice\":23.2,\"preClosePrice\":23.65,\"lastTradedPrice\":23.2,\"indicativeClosePrice\":0.0,\"change\":-0.45,\"perChange\":-1.9,\"volume\":5400,\"value\":0.0127764,\"fiftyTwoWeekHigh\":74.7,\"fiftyTwoWeekLow\":22.0,\"perChange30d\":-13.43,\"latestTimestamp\":\"2026-12-14 16:00:00\"}}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structured_content": null,
+  "is_error": false,
+  "result_type": "complete"
+}

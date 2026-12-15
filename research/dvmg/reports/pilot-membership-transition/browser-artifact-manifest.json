@@ -1,0 +1,34 @@
+{
+  "artifacts": [
+    {
+      "id": "heg-dummy-inclusion",
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs03092026.pdf",
+      "retrieved_at": "2026-12-11T02:45:42.954573+00:00",
+      "retrieval_method": "document export from exact official URL in browser; prior urllib timeout retained",
+      "status": "original_pdf_preserved",
+      "sha256": "5086c32763739c50f450a6bbbf0c7fa648ea8ac918b4bb3748e96471c77a211a",
+      "bytes": 342820,
+      "local_path": "data/dvmg/raw/5086c32763739c50f450a6bbbf0c7fa648ea8ac918b4bb3748e96471c77a211a.pdf"
+    },
+    {
+      "id": "heg-dummy-exclusion",
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs03122026.pdf",
+      "retrieved_at": "2026-12-11T02:45:43.380865+00:00",
+      "retrieval_method": "document export from exact official URL in browser; prior urllib timeout retained",
+      "status": "original_pdf_preserved",
+      "sha256": "a27e7bd65117500ab2f0fd7fc6487a5711c09b5a880a61e64208065b6e6298ad",
+      "bytes": 337013,
+      "local_path": "data/dvmg/raw/a27e7bd65117500ab2f0fd7fc6487a5711c09b5a880a61e64208065b6e6298ad.pdf"
+    },
+    {
+      "id": "nifty-rebalance-20260810",
+      "url": "https://niftyindices.com/Press_Release/ind_prs10082026.pdf",
+      "retrieved_at": "2026-12-11T02:45:43.666055+00:00",
+      "retrieval_method": "document export from exact official URL in browser; prior urllib timeout retained",
+      "status": "original_pdf_preserved",
+      "sha256": "56a3d162e4aabd8767686010afb01eb8dd21dc089d5cf8995a8a34091eef9bff",
+      "bytes": 983307,
+      "local_path": "data/dvmg/raw/56a3d162e4aabd8767686010afb01eb8dd21dc089d5cf8995a8a34091eef9bff.pdf"
+    }
+  ]
+}

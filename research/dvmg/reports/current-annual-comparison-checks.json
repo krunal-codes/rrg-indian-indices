@@ -1,0 +1,98 @@
+{
+  "model_version": "current-0.11",
+  "as_of": "2026-12-12",
+  "status": "passed",
+  "previous_version": "current-0.10",
+  "all_500_DVM_unchanged": true,
+  "all_nonbank_G_unchanged": true,
+  "all_published_G_and_queues_unchanged": true,
+  "excluded_or_provenance_updated_inputs": {
+    "ICICIBANK": [
+      "lender_nii_acceleration",
+      "lender_nii_consistency",
+      "lender_nii_yoy",
+      "lender_pat_acceleration",
+      "lender_pat_yoy"
+    ]
+  },
+  "independently_recomputed_bank_industry_NII_changes": [
+    "AXISBANK",
+    "BANKBARODA",
+    "BANKINDIA",
+    "CANBK",
+    "CENTRALBK",
+    "FEDERALBNK",
+    "HDFCBANK",
+    "ICICIBANK",
+    "IDBI",
+    "IDFCFIRSTB",
+    "INDIANB",
+    "INDUSINDBK",
+    "IOB",
+    "J&KBANK",
+    "KOTAKBANK",
+    "MAHABANK",
+    "PNB",
+    "RBLBANK",
+    "SBIN",
+    "UNIONBANK",
+    "YESBANK"
+  ],
+  "bank_G_explanation_or_partial_changes": [
+    "AUBANK",
+    "AXISBANK",
+    "BANDHANBNK",
+    "BANKBARODA",
+    "BANKINDIA",
+    "CANBK",
+    "CENTRALBK",
+    "CUB",
+    "FEDERALBNK",
+    "HDFCBANK",
+    "ICICIBANK",
+    "IDBI",
+    "IDFCFIRSTB",
+    "INDIANB",
+    "INDUSINDBK",
+    "IOB",
+    "J&KBANK",
+    "KARURVYSYA",
+    "KOTAKBANK",
+    "MAHABANK",
+    "PNB",
+    "RBLBANK",
+    "SBIN",
+    "UCOBANK",
+    "UNIONBANK",
+    "YESBANK"
+  ],
+  "counts": {
+    "total": 500,
+    "eligibility": {
+      "eligible": 495,
+      "not_eligible": 4,
+      "pending": 1
+    },
+    "queues": {
+      "insufficient_data": 232,
+      "not_shortlisted": 190,
+      "primary": 59,
+      "borderline": 15,
+      "not_eligible": 4
+    },
+    "standard_scores": {
+      "D": 372,
+      "V": 290,
+      "M": 400,
+      "G": 328
+    }
+  },
+  "source_manifest_verified": true,
+  "all_prior_observation_sources_unchanged": true,
+  "all_prior_claims_preserved": true,
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603",
+  "snapshot_sha256": "0f590dbb09b55d92503aef32dd876ab84151ba25bfdd79513ad0817bfbea3d9d",
+  "config_sha256": "9a4db4d1c16cbf693b7044b4d2bfcee47be9d0d0e1fe88d7cb12168e7461ba3d",
+  "claims_sha256": "dbc2a9488ace80d2a1bb3da7886870a9f1ee0d2b62d07c49878253ca9fb4f8aa",
+  "scope": "Current annual comparison exclusion only. No adjusted financial series, original publication clocks, historical admission or backtest."
+}

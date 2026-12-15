@@ -1,0 +1,14 @@
+{
+  "artifacts": [
+    {
+      "id": "uti-nifty500-sid-amfi",
+      "document_kind": "scheme-information-document",
+      "url": "https://portal.amfiindia.com/spages/14548.pdf"
+    },
+    {
+      "id": "nifty-rebalance-20260810",
+      "document_kind": "official-index-rebalance-notice",
+      "url": "https://niftyindices.com/Press_Release/ind_prs10082026.pdf"
+    }
+  ]
+}

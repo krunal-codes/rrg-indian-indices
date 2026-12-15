@@ -1,0 +1,17 @@
+{
+  "version": "top-down-5",
+  "base_min_weeks": 8,
+  "base_max_weeks": 26,
+  "base_max_depth_pct": 25,
+  "resistance_test_tolerance_pct": 3,
+  "resistance_min_tests": 2,
+  "flat_slope_tolerance_pct": 0.5,
+  "pre_min_distance_pct": -10,
+  "early_max_weeks": 4,
+  "early_max_distance_pct": 10,
+  "trend_reset_weeks": 8,
+  "default_market_cap_min_cr": 500,
+  "default_market_cap_max_cr": null,
+  "basket_min_coverage": 0.8,
+  "sub_industry_min_members": 2
+}

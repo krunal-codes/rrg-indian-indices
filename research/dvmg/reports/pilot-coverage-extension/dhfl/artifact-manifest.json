@@ -1,0 +1,24 @@
+{
+  "artifacts": [
+    {
+      "archive_member": "AR_18041_DHFL_2019_2020_07012021174942.pdf",
+      "uncompressed_bytes": 1739412,
+      "status": "original_pdf_preserved",
+      "sha256": "1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16",
+      "bytes": 1739412,
+      "local_path": "data/dvmg/raw/1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16.pdf",
+      "id": "dhfl-fy2020",
+      "symbol": "DHFL",
+      "document_kind": "annual-consolidated-statements",
+      "period_end": "2020-03-31",
+      "url": "https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip",
+      "retrieved_at": "2026-12-10T17:37:56.577841+00:00",
+      "provenance_limit": "PDF member of preserved official NSE ZIP; exact first-publication time uncertified",
+      "container": {
+        "local_path": "data/dvmg/raw/de1f948d53df81dc8806ba91057b9420791b02ca532bccaa709714ad9a7e05ed.zip",
+        "bytes": 1341324,
+        "sha256": "de1f948d53df81dc8806ba91057b9420791b02ca532bccaa709714ad9a7e05ed"
+      }
+    }
+  ]
+}

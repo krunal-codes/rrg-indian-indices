@@ -1,0 +1,1979 @@
+{
+  "source": "NSE Indices official industry classification structure",
+  "sourceUrl": "https://www.niftyindices.com/docs/default-source/default-document-library/industry-classification/nse-indices_industry-classification-structure-2023-07.pdf",
+  "publishedPeriod": "2023-07",
+  "observedOn": "2026-12-14",
+  "sha256": "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+  "rows": [
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101001",
+      "basicIndustry": "Commodity Chemicals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101002",
+      "basicIndustry": "Specialty Chemicals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101003",
+      "basicIndustry": "Carbon Black"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101004",
+      "basicIndustry": "Dyes And Pigments"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101005",
+      "basicIndustry": "Explosives"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101006",
+      "basicIndustry": "Petrochemicals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101007",
+      "basicIndustry": "Printing Inks"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101008",
+      "basicIndustry": "Trading - Chemicals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010101",
+      "industry": "Chemicals & Petrochemicals",
+      "basicIndustryCode": "IN010101009",
+      "basicIndustry": "Industrial Gases"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010102",
+      "industry": "Fertilizers & Agrochemicals",
+      "basicIndustryCode": "IN010102001",
+      "basicIndustry": "Fertilizers"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0101",
+      "sector": "Chemicals",
+      "industryCode": "IN010102",
+      "industry": "Fertilizers & Agrochemicals",
+      "basicIndustryCode": "IN010102002",
+      "basicIndustry": "Pesticides & Agrochemicals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0102",
+      "sector": "Construction Materials",
+      "industryCode": "IN010203",
+      "industry": "Cement & Cement Products",
+      "basicIndustryCode": "IN010203001",
+      "basicIndustry": "Cement & Cement Products"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0102",
+      "sector": "Construction Materials",
+      "industryCode": "IN010204",
+      "industry": "Other Construction Materials",
+      "basicIndustryCode": "IN010204001",
+      "basicIndustry": "Other Construction Materials"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010301",
+      "industry": "Ferrous Metals",
+      "basicIndustryCode": "IN010301001",
+      "basicIndustry": "Ferro & Silica Manganese"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010301",
+      "industry": "Ferrous Metals",
+      "basicIndustryCode": "IN010301002",
+      "basicIndustry": "Pig Iron"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010301",
+      "industry": "Ferrous Metals",
+      "basicIndustryCode": "IN010301003",
+      "basicIndustry": "Sponge Iron"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010301",
+      "industry": "Ferrous Metals",
+      "basicIndustryCode": "IN010301004",
+      "basicIndustry": "Iron & Steel"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010302",
+      "industry": "Non - Ferrous Metals",
+      "basicIndustryCode": "IN010302001",
+      "basicIndustry": "Aluminium"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010302",
+      "industry": "Non - Ferrous Metals",
+      "basicIndustryCode": "IN010302002",
+      "basicIndustry": "Copper"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010302",
+      "industry": "Non - Ferrous Metals",
+      "basicIndustryCode": "IN010302003",
+      "basicIndustry": "Zinc"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010302",
+      "industry": "Non - Ferrous Metals",
+      "basicIndustryCode": "IN010302004",
+      "basicIndustry": "Precious Metals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010303",
+      "industry": "Diversified Metals",
+      "basicIndustryCode": "IN010303001",
+      "basicIndustry": "Diversified Metals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010304",
+      "industry": "Minerals & Mining",
+      "basicIndustryCode": "IN010304001",
+      "basicIndustry": "Industrial Minerals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010305",
+      "industry": "Metals & Minerals Trading",
+      "basicIndustryCode": "IN010305001",
+      "basicIndustry": "Trading - Metals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0103",
+      "sector": "Metals & Mining",
+      "industryCode": "IN010305",
+      "industry": "Metals & Minerals Trading",
+      "basicIndustryCode": "IN010305002",
+      "basicIndustry": "Trading - Minerals"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0104",
+      "sector": "Forest Materials",
+      "industryCode": "IN010401",
+      "industry": "Paper, Forest & Jute Products",
+      "basicIndustryCode": "IN010401001",
+      "basicIndustry": "Paper & Paper Products"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0104",
+      "sector": "Forest Materials",
+      "industryCode": "IN010401",
+      "industry": "Paper, Forest & Jute Products",
+      "basicIndustryCode": "IN010401002",
+      "basicIndustry": "Forest Products"
+    },
+    {
+      "macroCode": "IN01",
+      "macro": "Commodities",
+      "sectorCode": "IN0104",
+      "sector": "Forest Materials",
+      "industryCode": "IN010401",
+      "industry": "Paper, Forest & Jute Products",
+      "basicIndustryCode": "IN010401003",
+      "basicIndustry": "Jute & Jute Products"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0201",
+      "sector": "Automobile and Auto Components",
+      "industryCode": "IN020101",
+      "industry": "Automobiles",
+      "basicIndustryCode": "IN020101001",
+      "basicIndustry": "Passenger Cars & Utility Vehicles"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0201",
+      "sector": "Automobile and Auto Components",
+      "industryCode": "IN020101",
+      "industry": "Automobiles",
+      "basicIndustryCode": "IN020101002",
+      "basicIndustry": "2/3 Wheelers"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0201",
+      "sector": "Automobile and Auto Components",
+      "industryCode": "IN020101",
+      "industry": "Automobiles",
+      "basicIndustryCode": "IN020101004",
+      "basicIndustry": "Auto Dealer"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0201",
+      "sector": "Automobile and Auto Components",
+      "industryCode": "IN020102",
+      "industry": "Auto Components",
+      "basicIndustryCode": "IN020102001",
+      "basicIndustry": "Auto Components & Equipments"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0201",
+      "sector": "Automobile and Auto Components",
+      "industryCode": "IN020102",
+      "industry": "Auto Components",
+      "basicIndustryCode": "IN020102006",
+      "basicIndustry": "Tyres & Rubber Products"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0201",
+      "sector": "Automobile and Auto Components",
+      "industryCode": "IN020102",
+      "industry": "Auto Components",
+      "basicIndustryCode": "IN020102007",
+      "basicIndustry": "Trading - Auto Components"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201002",
+      "basicIndustry": "Cycles"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201003",
+      "basicIndustry": "Consumer Electronics"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201018",
+      "basicIndustry": "Furniture, Home Furnishing"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201019",
+      "basicIndustry": "Ceramics"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201020",
+      "basicIndustry": "Granites & Marbles"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201005",
+      "basicIndustry": "Gems, Jewellery And Watches"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201006",
+      "basicIndustry": "Glass - Consumer"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201007",
+      "basicIndustry": "Household Appliances"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201008",
+      "basicIndustry": "Houseware"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201009",
+      "basicIndustry": "Leather And Leather Products"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201010",
+      "basicIndustry": "Leisure Products"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201011",
+      "basicIndustry": "Plastic Products - Consumer"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201012",
+      "basicIndustry": "Plywood Boards/ Laminates"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201013",
+      "basicIndustry": "Sanitary Ware"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201015",
+      "basicIndustry": "Paints"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201016",
+      "basicIndustry": "Diversified consumer products"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0202",
+      "sector": "Consumer Durables",
+      "industryCode": "IN020201",
+      "industry": "Consumer Durables",
+      "basicIndustryCode": "IN020201017",
+      "basicIndustry": "Footwear"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0203",
+      "sector": "Textiles",
+      "industryCode": "IN020301",
+      "industry": "Textiles & Apparels",
+      "basicIndustryCode": "IN020301001",
+      "basicIndustry": "Garments & Apparels"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0203",
+      "sector": "Textiles",
+      "industryCode": "IN020301",
+      "industry": "Textiles & Apparels",
+      "basicIndustryCode": "IN020301002",
+      "basicIndustry": "Other Textile Products"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0203",
+      "sector": "Textiles",
+      "industryCode": "IN020301",
+      "industry": "Textiles & Apparels",
+      "basicIndustryCode": "IN020301003",
+      "basicIndustry": "Trading - Textile Products"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020401",
+      "industry": "Media",
+      "basicIndustryCode": "IN020401001",
+      "basicIndustry": "Advertising & Media Agencies"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020401",
+      "industry": "Media",
+      "basicIndustryCode": "IN020401002",
+      "basicIndustry": "Electronic Media"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020401",
+      "industry": "Media",
+      "basicIndustryCode": "IN020401003",
+      "basicIndustry": "Web based media and service"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020401",
+      "industry": "Media",
+      "basicIndustryCode": "IN020401004",
+      "basicIndustry": "Print Media"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020402",
+      "industry": "Entertainment",
+      "basicIndustryCode": "IN020402001",
+      "basicIndustry": "Film Production, Distribution & Exhibition"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020402",
+      "industry": "Entertainment",
+      "basicIndustryCode": "IN020402002",
+      "basicIndustry": "Digital Entertainment"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020402",
+      "industry": "Entertainment",
+      "basicIndustryCode": "IN020402003",
+      "basicIndustry": "Media & Entertainment"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020402",
+      "industry": "Entertainment",
+      "basicIndustryCode": "IN020402004",
+      "basicIndustry": "TV Broadcasting & Software Production"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0204",
+      "sector": "Media, Entertainment & Publication",
+      "industryCode": "IN020403",
+      "industry": "Printing & Publication",
+      "basicIndustryCode": "IN020403001",
+      "basicIndustry": "Printing & Publication"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0205",
+      "sector": "Realty",
+      "industryCode": "IN020501",
+      "industry": "Realty",
+      "basicIndustryCode": "IN020501001",
+      "basicIndustry": "Residential, Commercial Projects"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0205",
+      "sector": "Realty",
+      "industryCode": "IN020501",
+      "industry": "Realty",
+      "basicIndustryCode": "IN020501002",
+      "basicIndustry": "Real Estate related services"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0205",
+      "sector": "Realty",
+      "industryCode": "IN020501",
+      "industry": "Realty",
+      "basicIndustryCode": "IN020501003",
+      "basicIndustry": "Real Estate Investment Trusts (REITs)"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020601",
+      "industry": "Leisure Services",
+      "basicIndustryCode": "IN020601001",
+      "basicIndustry": "Hotels & Resorts"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020601",
+      "industry": "Leisure Services",
+      "basicIndustryCode": "IN020601002",
+      "basicIndustry": "Restaurants"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020601",
+      "industry": "Leisure Services",
+      "basicIndustryCode": "IN020601003",
+      "basicIndustry": "Amusement Parks/ Other Recreation"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020601",
+      "industry": "Leisure Services",
+      "basicIndustryCode": "IN020601004",
+      "basicIndustry": "Wellness"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020601",
+      "industry": "Leisure Services",
+      "basicIndustryCode": "IN020601005",
+      "basicIndustry": "Tour, Travel Related Services"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020602",
+      "industry": "Other Consumer Services",
+      "basicIndustryCode": "IN020602001",
+      "basicIndustry": "Education"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020602",
+      "industry": "Other Consumer Services",
+      "basicIndustryCode": "IN020602002",
+      "basicIndustry": "E-Learning"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020602",
+      "industry": "Other Consumer Services",
+      "basicIndustryCode": "IN020602003",
+      "basicIndustry": "Food Storage Facilities"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020602",
+      "industry": "Other Consumer Services",
+      "basicIndustryCode": "IN020602004",
+      "basicIndustry": "Other Consumer Services"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020603",
+      "industry": "Retailing",
+      "basicIndustryCode": "IN020603001",
+      "basicIndustry": "Speciality Retail"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020603",
+      "industry": "Retailing",
+      "basicIndustryCode": "IN020603002",
+      "basicIndustry": "Pharmacy Retail"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020603",
+      "industry": "Retailing",
+      "basicIndustryCode": "IN020603003",
+      "basicIndustry": "Diversified Retail"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020603",
+      "industry": "Retailing",
+      "basicIndustryCode": "IN020603004",
+      "basicIndustry": "E-Retail/ E- Commerce"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020603",
+      "industry": "Retailing",
+      "basicIndustryCode": "IN020603005",
+      "basicIndustry": "Internet & Catalogue Retail"
+    },
+    {
+      "macroCode": "IN02",
+      "macro": "Consumer Discretionary",
+      "sectorCode": "IN0206",
+      "sector": "Consumer Services",
+      "industryCode": "IN020603",
+      "industry": "Retailing",
+      "basicIndustryCode": "IN020603006",
+      "basicIndustry": "Distributors"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030101",
+      "industry": "Gas",
+      "basicIndustryCode": "IN030101001",
+      "basicIndustry": "Gas Transmission/Mark eting"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030101",
+      "industry": "Gas",
+      "basicIndustryCode": "IN030101003",
+      "basicIndustry": "LPG/CNG/PNG/LN G Supplier"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030101",
+      "industry": "Gas",
+      "basicIndustryCode": "IN030101004",
+      "basicIndustry": "Trading - Gas"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030102",
+      "industry": "Oil",
+      "basicIndustryCode": "IN030102001",
+      "basicIndustry": "Oil Exploration & Production"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030102",
+      "industry": "Oil",
+      "basicIndustryCode": "IN030102002",
+      "basicIndustry": "Offshore Support Solution Drilling"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030102",
+      "industry": "Oil",
+      "basicIndustryCode": "IN030102003",
+      "basicIndustry": "Oil Storage & Transportation"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030102",
+      "industry": "Oil",
+      "basicIndustryCode": "IN030102004",
+      "basicIndustry": "Oil Equipment & Services"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030103",
+      "industry": "Petroleum Products",
+      "basicIndustryCode": "IN030103001",
+      "basicIndustry": "Refineries & Marketing"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030103",
+      "industry": "Petroleum Products",
+      "basicIndustryCode": "IN030103002",
+      "basicIndustry": "Lubricants"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030104",
+      "industry": "Consumable Fuels",
+      "basicIndustryCode": "IN030104001",
+      "basicIndustry": "Coal"
+    },
+    {
+      "macroCode": "IN03",
+      "macro": "Energy",
+      "sectorCode": "IN0301",
+      "sector": "Oil, Gas & Consumable Fuels",
+      "industryCode": "IN030104",
+      "industry": "Consumable Fuels",
+      "basicIndustryCode": "IN030104002",
+      "basicIndustry": "Trading - Coal"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040101",
+      "industry": "Agricultural Food & other Products",
+      "basicIndustryCode": "IN040101001",
+      "basicIndustry": "Edible Oil"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040101",
+      "industry": "Agricultural Food & other Products",
+      "basicIndustryCode": "IN040101002",
+      "basicIndustry": "Sugar"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040101",
+      "industry": "Agricultural Food & other Products",
+      "basicIndustryCode": "IN040101003",
+      "basicIndustry": "Tea & Coffee"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040101",
+      "industry": "Agricultural Food & other Products",
+      "basicIndustryCode": "IN040101004",
+      "basicIndustry": "Other Agricultural Products"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040102",
+      "industry": "Beverages",
+      "basicIndustryCode": "IN040102001",
+      "basicIndustry": "Breweries & Distilleries"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040102",
+      "industry": "Beverages",
+      "basicIndustryCode": "IN040102002",
+      "basicIndustry": "Other Beverages"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040103",
+      "industry": "Cigarettes & Tobacco Products",
+      "basicIndustryCode": "IN040103001",
+      "basicIndustry": "Cigarettes & Tobacco Products"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040104",
+      "industry": "Food Products",
+      "basicIndustryCode": "IN040104001",
+      "basicIndustry": "Animal Feed"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040104",
+      "industry": "Food Products",
+      "basicIndustryCode": "IN040104002",
+      "basicIndustry": "Dairy Products"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040104",
+      "industry": "Food Products",
+      "basicIndustryCode": "IN040104003",
+      "basicIndustry": "Other Food Products"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040104",
+      "industry": "Food Products",
+      "basicIndustryCode": "IN040104004",
+      "basicIndustry": "Packaged Foods"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040104",
+      "industry": "Food Products",
+      "basicIndustryCode": "IN040104005",
+      "basicIndustry": "Seafood"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040104",
+      "industry": "Food Products",
+      "basicIndustryCode": "IN040104006",
+      "basicIndustry": "Meat Products including Poultry"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040105",
+      "industry": "Personal Products",
+      "basicIndustryCode": "IN040105001",
+      "basicIndustry": "Personal Care"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040106",
+      "industry": "Household Products",
+      "basicIndustryCode": "IN040106001",
+      "basicIndustry": "Household Products"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040106",
+      "industry": "Household Products",
+      "basicIndustryCode": "IN040106004",
+      "basicIndustry": "Stationary"
+    },
+    {
+      "macroCode": "IN04",
+      "macro": "Fast Moving Consumer Goods",
+      "sectorCode": "IN0401",
+      "sector": "Fast Moving Consumer Goods",
+      "industryCode": "IN040107",
+      "industry": "Diversified FMCG",
+      "basicIndustryCode": "IN040107001",
+      "basicIndustry": "Diversified FMCG"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050101",
+      "industry": "Finance",
+      "basicIndustryCode": "IN050101001",
+      "basicIndustry": "Financial Institution"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050101",
+      "industry": "Finance",
+      "basicIndustryCode": "IN050101002",
+      "basicIndustry": "Housing Finance Company"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050101",
+      "industry": "Finance",
+      "basicIndustryCode": "IN050101003",
+      "basicIndustry": "Investment Company"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050101",
+      "industry": "Finance",
+      "basicIndustryCode": "IN050101004",
+      "basicIndustry": "Non Banking Financial Company (NBFC)"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050101",
+      "industry": "Finance",
+      "basicIndustryCode": "IN050101005",
+      "basicIndustry": "Other Financial Services"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050101",
+      "industry": "Finance",
+      "basicIndustryCode": "IN050101006",
+      "basicIndustry": "Holding Company"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050101",
+      "industry": "Finance",
+      "basicIndustryCode": "IN050101007",
+      "basicIndustry": "Microfinance Institutions"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050101",
+      "industry": "Finance",
+      "basicIndustryCode": "IN050101008",
+      "basicIndustry": "Securitisation"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050102",
+      "industry": "Banks",
+      "basicIndustryCode": "IN050102001",
+      "basicIndustry": "Public Sector Bank"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050102",
+      "industry": "Banks",
+      "basicIndustryCode": "IN050102002",
+      "basicIndustry": "Private Sector Bank"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050102",
+      "industry": "Banks",
+      "basicIndustryCode": "IN050102003",
+      "basicIndustry": "Other Bank"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050103",
+      "industry": "Capital Markets",
+      "basicIndustryCode": "IN050103001",
+      "basicIndustry": "Asset Management Company"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050103",
+      "industry": "Capital Markets",
+      "basicIndustryCode": "IN050103002",
+      "basicIndustry": "Depositories, Clearing Houses and Other Intermediaries"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050103",
+      "industry": "Capital Markets",
+      "basicIndustryCode": "IN050103003",
+      "basicIndustry": "Financial Products Distributor"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050103",
+      "industry": "Capital Markets",
+      "basicIndustryCode": "IN050103004",
+      "basicIndustry": "Ratings"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050103",
+      "industry": "Capital Markets",
+      "basicIndustryCode": "IN050103005",
+      "basicIndustry": "Exchange and Data Platform"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050103",
+      "industry": "Capital Markets",
+      "basicIndustryCode": "IN050103006",
+      "basicIndustry": "Stockbroking & Allied"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050103",
+      "industry": "Capital Markets",
+      "basicIndustryCode": "IN050103007",
+      "basicIndustry": "Other Capital Market related Services"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050104",
+      "industry": "Insurance",
+      "basicIndustryCode": "IN050104001",
+      "basicIndustry": "General Insurance"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050104",
+      "industry": "Insurance",
+      "basicIndustryCode": "IN050104002",
+      "basicIndustry": "Life Insurance"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050104",
+      "industry": "Insurance",
+      "basicIndustryCode": "IN050104003",
+      "basicIndustry": "Other Insurance Companies"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050104",
+      "industry": "Insurance",
+      "basicIndustryCode": "IN050104004",
+      "basicIndustry": "Insurance Distributors"
+    },
+    {
+      "macroCode": "IN05",
+      "macro": "Financial Services",
+      "sectorCode": "IN0501",
+      "sector": "Financial Services",
+      "industryCode": "IN050105",
+      "industry": "Financial Technology (Fintech)",
+      "basicIndustryCode": "IN050105001",
+      "basicIndustry": "Financial Technology (Fintech)"
+    },
+    {
+      "macroCode": "IN06",
+      "macro": "Healthcare",
+      "sectorCode": "IN0601",
+      "sector": "Healthcare",
+      "industryCode": "IN060101",
+      "industry": "Pharmaceuticals & Biotechnology",
+      "basicIndustryCode": "IN060101001",
+      "basicIndustry": "Pharmaceuticals"
+    },
+    {
+      "macroCode": "IN06",
+      "macro": "Healthcare",
+      "sectorCode": "IN0601",
+      "sector": "Healthcare",
+      "industryCode": "IN060101",
+      "industry": "Pharmaceuticals & Biotechnology",
+      "basicIndustryCode": "IN060101002",
+      "basicIndustry": "Biotechnology"
+    },
+    {
+      "macroCode": "IN06",
+      "macro": "Healthcare",
+      "sectorCode": "IN0601",
+      "sector": "Healthcare",
+      "industryCode": "IN060102",
+      "industry": "Healthcare Equipment & Supplies",
+      "basicIndustryCode": "IN060102001",
+      "basicIndustry": "Medical Equipment & Supplies"
+    },
+    {
+      "macroCode": "IN06",
+      "macro": "Healthcare",
+      "sectorCode": "IN0601",
+      "sector": "Healthcare",
+      "industryCode": "IN060103",
+      "industry": "Healthcare Services",
+      "basicIndustryCode": "IN060103001",
+      "basicIndustry": "Hospital"
+    },
+    {
+      "macroCode": "IN06",
+      "macro": "Healthcare",
+      "sectorCode": "IN0601",
+      "sector": "Healthcare",
+      "industryCode": "IN060103",
+      "industry": "Healthcare Services",
+      "basicIndustryCode": "IN060103002",
+      "basicIndustry": "Healthcare Service Provider"
+    },
+    {
+      "macroCode": "IN06",
+      "macro": "Healthcare",
+      "sectorCode": "IN0601",
+      "sector": "Healthcare",
+      "industryCode": "IN060103",
+      "industry": "Healthcare Services",
+      "basicIndustryCode": "IN060103003",
+      "basicIndustry": "Healthcare Research, Analytics & Technology"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0701",
+      "sector": "Construction",
+      "industryCode": "IN070101",
+      "industry": "Construction",
+      "basicIndustryCode": "IN070101001",
+      "basicIndustry": "Civil Construction"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070201",
+      "industry": "Aerospace & Defense",
+      "basicIndustryCode": "IN070201001",
+      "basicIndustry": "Aerospace & Defense"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070202",
+      "industry": "Agricultural, Commercial & Construction Vehicles",
+      "basicIndustryCode": "IN070202001",
+      "basicIndustry": "Tractors"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070202",
+      "industry": "Agricultural, Commercial & Construction Vehicles",
+      "basicIndustryCode": "IN070202002",
+      "basicIndustry": "Commercial Vehicles"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070202",
+      "industry": "Agricultural, Commercial & Construction Vehicles",
+      "basicIndustryCode": "IN070202003",
+      "basicIndustry": "Construction Vehicles"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070202",
+      "industry": "Agricultural, Commercial & Construction Vehicles",
+      "basicIndustryCode": "IN070202004",
+      "basicIndustry": "Dealers\u2013 Commercial Vehicles, Tractors,"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070203",
+      "industry": "Electrical Equipment",
+      "basicIndustryCode": "IN070203001",
+      "basicIndustry": "Heavy Electrical Equipment"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070203",
+      "industry": "Electrical Equipment",
+      "basicIndustryCode": "IN070203002",
+      "basicIndustry": "Other Electrical Equipment"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070204",
+      "industry": "Industrial Manufacturing",
+      "basicIndustryCode": "IN070204005",
+      "basicIndustry": "Railway Wagons"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070204",
+      "industry": "Industrial Manufacturing",
+      "basicIndustryCode": "IN070204006",
+      "basicIndustry": "Ship Building & Allied Services"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070204",
+      "industry": "Industrial Manufacturing",
+      "basicIndustryCode": "IN070204008",
+      "basicIndustry": "Industrial Products"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205003",
+      "basicIndustry": "Cables - Electricals"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205004",
+      "basicIndustry": "Castings & Forgings"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205008",
+      "basicIndustry": "Packaging"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205009",
+      "basicIndustry": "Plastic Products - Industrial"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205011",
+      "basicIndustry": "Rubber"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205012",
+      "basicIndustry": "Other Industrial Products"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205013",
+      "basicIndustry": "Glass - Industrial"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205014",
+      "basicIndustry": "Aluminium, Copper & Zinc Products"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205015",
+      "basicIndustry": "Iron & Steel Products"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205016",
+      "basicIndustry": "Abrasives & Bearings"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205017",
+      "basicIndustry": "Compressors, Pumps & Diesel Engines"
+    },
+    {
+      "macroCode": "IN07",
+      "macro": "Industrials",
+      "sectorCode": "IN0702",
+      "sector": "Capital Goods",
+      "industryCode": "IN070205",
+      "industry": "Industrial Products",
+      "basicIndustryCode": "IN070205018",
+      "basicIndustry": "Electrodes & Refractories"
+    },
+    {
+      "macroCode": "IN08",
+      "macro": "Information Technology",
+      "sectorCode": "IN0801",
+      "sector": "Information Technology",
+      "industryCode": "IN080101",
+      "industry": "IT - Software",
+      "basicIndustryCode": "IN080101001",
+      "basicIndustry": "Computers - Software & Consulting"
+    },
+    {
+      "macroCode": "IN08",
+      "macro": "Information Technology",
+      "sectorCode": "IN0801",
+      "sector": "Information Technology",
+      "industryCode": "IN080101",
+      "industry": "IT - Software",
+      "basicIndustryCode": "IN080101002",
+      "basicIndustry": "Software Products"
+    },
+    {
+      "macroCode": "IN08",
+      "macro": "Information Technology",
+      "sectorCode": "IN0801",
+      "sector": "Information Technology",
+      "industryCode": "IN080102",
+      "industry": "IT - Services",
+      "basicIndustryCode": "IN080102001",
+      "basicIndustry": "IT Enabled Services"
+    },
+    {
+      "macroCode": "IN08",
+      "macro": "Information Technology",
+      "sectorCode": "IN0801",
+      "sector": "Information Technology",
+      "industryCode": "IN080103",
+      "industry": "IT - Hardware",
+      "basicIndustryCode": "IN080103001",
+      "basicIndustry": "Computers Hardware & Equipments"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090101",
+      "industry": "Engineering Services",
+      "basicIndustryCode": "IN090101001",
+      "basicIndustry": "Dredging"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090102",
+      "industry": "Transport Services",
+      "basicIndustryCode": "IN090102001",
+      "basicIndustry": "Airline"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090102",
+      "industry": "Transport Services",
+      "basicIndustryCode": "IN090102002",
+      "basicIndustry": "Logistics Solution Provider"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090102",
+      "industry": "Transport Services",
+      "basicIndustryCode": "IN090102003",
+      "basicIndustry": "Railways"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090102",
+      "industry": "Transport Services",
+      "basicIndustryCode": "IN090102004",
+      "basicIndustry": "Road Transport"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090102",
+      "industry": "Transport Services",
+      "basicIndustryCode": "IN090102005",
+      "basicIndustry": "Shipping"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090102",
+      "industry": "Transport Services",
+      "basicIndustryCode": "IN090102006",
+      "basicIndustry": "Transport Related Services"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090103",
+      "industry": "Transport Infrastructure",
+      "basicIndustryCode": "IN090103001",
+      "basicIndustry": "Airport & Airport services"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090103",
+      "industry": "Transport Infrastructure",
+      "basicIndustryCode": "IN090103002",
+      "basicIndustry": "Port & Port services"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090103",
+      "industry": "Transport Infrastructure",
+      "basicIndustryCode": "IN090103004",
+      "basicIndustry": "Road Assets\u2013Toll, Annuity, Hybrid- Annuity"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090104",
+      "industry": "Commercial Services & Supplies",
+      "basicIndustryCode": "IN090104001",
+      "basicIndustry": "Trading & Distributors"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090104",
+      "industry": "Commercial Services & Supplies",
+      "basicIndustryCode": "IN090104002",
+      "basicIndustry": "Consulting Services"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090104",
+      "industry": "Commercial Services & Supplies",
+      "basicIndustryCode": "IN090104003",
+      "basicIndustry": "Data Processing Services"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090104",
+      "industry": "Commercial Services & Supplies",
+      "basicIndustryCode": "IN090104004",
+      "basicIndustry": "Diversified Commercial Services"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090104",
+      "industry": "Commercial Services & Supplies",
+      "basicIndustryCode": "IN090104005",
+      "basicIndustry": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090105",
+      "industry": "Public Services",
+      "basicIndustryCode": "IN090105001",
+      "basicIndustry": "Urban Local Bodies"
+    },
+    {
+      "macroCode": "IN09",
+      "macro": "Services",
+      "sectorCode": "IN0901",
+      "sector": "Services",
+      "industryCode": "IN090105",
+      "industry": "Public Services",
+      "basicIndustryCode": "IN090105002",
+      "basicIndustry": "Development Authority"
+    },
+    {
+      "macroCode": "IN10",
+      "macro": "Telecommunic ation",
+      "sectorCode": "IN1001",
+      "sector": "Telecommunic ation",
+      "industryCode": "IN100101",
+      "industry": "Telecom - Services",
+      "basicIndustryCode": "IN100101001",
+      "basicIndustry": "Telecom - Cellular & Fixed line services"
+    },
+    {
+      "macroCode": "IN10",
+      "macro": "Telecommunic ation",
+      "sectorCode": "IN1001",
+      "sector": "Telecommunic ation",
+      "industryCode": "IN100101",
+      "industry": "Telecom - Services",
+      "basicIndustryCode": "IN100101002",
+      "basicIndustry": "Telecom - Infrastructure"
+    },
+    {
+      "macroCode": "IN10",
+      "macro": "Telecommunic ation",
+      "sectorCode": "IN1001",
+      "sector": "Telecommunic ation",
+      "industryCode": "IN100101",
+      "industry": "Telecom - Services",
+      "basicIndustryCode": "IN100101003",
+      "basicIndustry": "Other Telecom Services"
+    },
+    {
+      "macroCode": "IN10",
+      "macro": "Telecommunic ation",
+      "sectorCode": "IN1001",
+      "sector": "Telecommunic ation",
+      "industryCode": "IN100102",
+      "industry": "Telecom - Equipment & Accessories",
+      "basicIndustryCode": "IN100102001",
+      "basicIndustry": "Telecom - Equipment & Accessories"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1101",
+      "sector": "Power",
+      "industryCode": "IN110101",
+      "industry": "Power",
+      "basicIndustryCode": "IN110101004",
+      "basicIndustry": "Power Generation"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1101",
+      "sector": "Power",
+      "industryCode": "IN110101",
+      "industry": "Power",
+      "basicIndustryCode": "IN110101005",
+      "basicIndustry": "Integrated Power Utilities"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1101",
+      "sector": "Power",
+      "industryCode": "IN110101",
+      "industry": "Power",
+      "basicIndustryCode": "IN110101002",
+      "basicIndustry": "Power Trading"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1101",
+      "sector": "Power",
+      "industryCode": "IN110101",
+      "industry": "Power",
+      "basicIndustryCode": "IN110101003",
+      "basicIndustry": "Power - Transmission"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1101",
+      "sector": "Power",
+      "industryCode": "IN110101",
+      "industry": "Power",
+      "basicIndustryCode": "IN110101006",
+      "basicIndustry": "Power Distribution"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1102",
+      "sector": "Utilities",
+      "industryCode": "IN110201",
+      "industry": "Other Utilities",
+      "basicIndustryCode": "IN110201001",
+      "basicIndustry": "Water Supply & Management"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1102",
+      "sector": "Utilities",
+      "industryCode": "IN110201",
+      "industry": "Other Utilities",
+      "basicIndustryCode": "IN110201002",
+      "basicIndustry": "Waste Management"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1102",
+      "sector": "Utilities",
+      "industryCode": "IN110201",
+      "industry": "Other Utilities",
+      "basicIndustryCode": "IN110201003",
+      "basicIndustry": "Emergency Services"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1102",
+      "sector": "Utilities",
+      "industryCode": "IN110201",
+      "industry": "Other Utilities",
+      "basicIndustryCode": "IN110201004",
+      "basicIndustry": "Multi Utilities"
+    },
+    {
+      "macroCode": "IN11",
+      "macro": "Utilities",
+      "sectorCode": "IN1102",
+      "sector": "Utilities",
+      "industryCode": "IN110201",
+      "industry": "Other Utilities",
+      "basicIndustryCode": "IN110201005",
+      "basicIndustry": "Other Utilities"
+    },
+    {
+      "macroCode": "IN12",
+      "macro": "Diversified",
+      "sectorCode": "IN1201",
+      "sector": "Diversified",
+      "industryCode": "IN120101",
+      "industry": "Diversified",
+      "basicIndustryCode": "IN120101001",
+      "basicIndustry": "Diversified"
+    }
+  ]
+}

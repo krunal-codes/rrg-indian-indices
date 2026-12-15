@@ -116,3 +116,14 @@ def test_refresh_preserves_history_and_failed_source_preserves_cache(tmp_path, m
     vs.enrich_volume_signals(rows, pd.DataFrame({'TEST': closes}), later_dates, str(later_dates[-1].date()), refresh=True)
     assert rows[0]['volumeSignal']['sourceAsOf'] == str(dates[-1].date())
     assert rows[0]['volumeSignal']['windowComplete'] is False
+
+
+def test_long_price_history_keeps_volume_spikes_limited_to_one_year():
+    dates = pd.bdate_range('2019-01-02', periods=1600)
+    volumes = pd.Series(100., index=dates)
+    closes = pd.Series(100., index=dates)
+    volumes.iloc[-400] = 400
+    volumes.iloc[-10] = 400
+    result = vs.volume_signal(volumes, closes, dates, str(dates[-1].date()))
+    assert [event['date'] for event in result['spikes1y']] == [str(dates[-10].date())]
+    assert all(pd.Timestamp(event['date']) >= dates[-1] - pd.DateOffset(years=1) for event in result['spikes1y'])

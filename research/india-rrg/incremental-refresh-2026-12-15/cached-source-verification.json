@@ -1,0 +1,18 @@
+{
+  "providerPriceRequests": 0,
+  "priceCacheBytesUnchanged": true,
+  "sources": {
+    "india": {
+      "rows": 1973,
+      "warnings": []
+    },
+    "world": {
+      "rows": 2540,
+      "warnings": []
+    },
+    "risk": {
+      "rows": 5446,
+      "warnings": []
+    }
+  }
+}

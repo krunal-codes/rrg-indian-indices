@@ -1,0 +1,93 @@
+{
+  "scope": "Eight missing planned sessions only; no holiday/weekend probing",
+  "attempts": [
+    {
+      "id": "20260616",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260616_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:35.667107Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260616_F_0000.csv.zip",
+      "sha256": "2200b17310b6ecdc43ddc7fc1bbb500248b86f214919a590d42e385ff6491f2c",
+      "bytes": 192013,
+      "local_path": "data/dvmg/raw/2200b17310b6ecdc43ddc7fc1bbb500248b86f214919a590d42e385ff6491f2c.zip"
+    },
+    {
+      "id": "20260617",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260617_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:35.772050Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260617_F_0000.csv.zip",
+      "sha256": "afd2e229186f6be1901e30f3f63a1154ad52903662990670d4c8a6f2dcccadd8",
+      "bytes": 192928,
+      "local_path": "data/dvmg/raw/afd2e229186f6be1901e30f3f63a1154ad52903662990670d4c8a6f2dcccadd8.zip"
+    },
+    {
+      "id": "20260618",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260618_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:35.849792Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260618_F_0000.csv.zip",
+      "sha256": "db4c2db8ac939b784ec7994048ef6c0b22ecf0bc50045cea2ad6571b8f941977",
+      "bytes": 190643,
+      "local_path": "data/dvmg/raw/db4c2db8ac939b784ec7994048ef6c0b22ecf0bc50045cea2ad6571b8f941977.zip"
+    },
+    {
+      "id": "20260619",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260619_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:35.964138Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260619_F_0000.csv.zip",
+      "sha256": "93b9f4158e0d8c9e313ed16825766cb0bf978af3744e505da1e3b5fdc0dcdfd0",
+      "bytes": 191944,
+      "local_path": "data/dvmg/raw/93b9f4158e0d8c9e313ed16825766cb0bf978af3744e505da1e3b5fdc0dcdfd0.zip"
+    },
+    {
+      "id": "20260622",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260622_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:36.043957Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260622_F_0000.csv.zip",
+      "sha256": "ea7428e0e2600e9106a6c3545698e0905c2fe164632eb017188ca4a417b905c7",
+      "bytes": 194179,
+      "local_path": "data/dvmg/raw/ea7428e0e2600e9106a6c3545698e0905c2fe164632eb017188ca4a417b905c7.zip"
+    },
+    {
+      "id": "20260623",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260623_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:36.122765Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260623_F_0000.csv.zip",
+      "sha256": "7c00d8e34f6a31528b0777c7a59d10b184424112b55418a15d068d1058627f2b",
+      "bytes": 191810,
+      "local_path": "data/dvmg/raw/7c00d8e34f6a31528b0777c7a59d10b184424112b55418a15d068d1058627f2b.zip"
+    },
+    {
+      "id": "20260624",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260624_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:36.206400Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260624_F_0000.csv.zip",
+      "sha256": "34ffaa7a4edb5e6081eca38d15004eac96e1eaf3547ccb45c4bc2713aeedc311",
+      "bytes": 192019,
+      "local_path": "data/dvmg/raw/34ffaa7a4edb5e6081eca38d15004eac96e1eaf3547ccb45c4bc2713aeedc311.zip"
+    },
+    {
+      "id": "20260625",
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260625_F_0000.csv.zip",
+      "retrieved_at": "2026-12-11T05:18:36.285262Z",
+      "status": "daily_identity_checked",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260625_F_0000.csv.zip",
+      "sha256": "edc4cd4db5206ffe3e1969c8effd1bff9b25d5f4c6854143bc69c8fa0bcb758a",
+      "bytes": 192413,
+      "local_path": "data/dvmg/raw/edc4cd4db5206ffe3e1969c8effd1bff9b25d5f4c6854143bc69c8fa0bcb758a.zip"
+    }
+  ]
+}

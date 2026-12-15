@@ -1,0 +1,59 @@
+{
+  "as_of": "2026-12-12",
+  "symbol": "YESBANK",
+  "isin": "INE528G01035",
+  "status": "Primary source frozen and reviewed; production comparability applicability requires consolidated scope review",
+  "production_admission": false,
+  "active_model_version": "current-0.8",
+  "active_snapshot_sha256": "884b18d26b85747bf2aa073bd7a6459917058eeaa9dda6ffa43e75fd3eb531a9",
+  "source": {
+    "url": "https://nsearchives.nseindia.com/annual_reports/AR_27123_YESBANK_2024_2025_A_26072025193953.pdf",
+    "served_url": "https://nsearchives.nseindia.com/annual_reports/AR_27123_YESBANK_2024_2025_A_26072025193953.pdf",
+    "retrieved_at": "2026-12-12T04:20:27.187202+00:00",
+    "content_type": "application/pdf",
+    "bytes": 11266489,
+    "sha256": "08650339c5fd828122ebd2818299d80aaac4df4d8148108fad428dc8a09b8b3f",
+    "status": "research staging; no score admission"
+  },
+  "native_text": {
+    "path": "data/dvmg/current/nifty500/annual-history-staging/YESBANK-annual-2025.txt",
+    "sha256": "4110ae0089c8eee0b8c6019c2b1239bf370ebcd42fa40a3f9ca2a1be7a92ccd1"
+  },
+  "reviewed_pages": [
+    {
+      "pdf_page": 384,
+      "printed_page": 381,
+      "statement_basis": "standalone",
+      "page_guards": [
+        "Standalone Financial Statements",
+        "Transitional Disclosure:",
+        "with effect from April 1, 2024.",
+        "previous financial year are not comparable."
+      ],
+      "review_status": "full_page_visually_reviewed",
+      "render": {
+        "path": "data/dvmg/current/nifty500/annual-history-staging/review-renders/YESBANK-annual-2025-p384.png",
+        "sha256": "68dabd57c99759377c59c6b8444d8c5690fb5f07b2bde37899e3246c6ef2d136"
+      }
+    },
+    {
+      "pdf_page": 476,
+      "printed_page": 473,
+      "statement_basis": "consolidated",
+      "page_guards": [
+        "Consolidated Financial Statements",
+        "17.6.5 Other Reserves:",
+        "on account of transition gain"
+      ],
+      "review_status": "full_page_visually_reviewed",
+      "render": {
+        "path": "data/dvmg/current/nifty500/annual-history-staging/review-renders/YESBANK-annual-2025-p476.png",
+        "sha256": "07fb1781ef9c7e9b0f2bb885e40baf50376cc0aacab7683ebb666c090ecfb5a7"
+      }
+    }
+  ],
+  "current_lender_input_scope": "consolidated",
+  "decision": "Do not alias a standalone non-comparability exclusion to consolidated features. Consolidated reserve transition is corroborating context; its application to the exact group NII/PAT windows requires review.",
+  "next_action": "Review the official April19,2025 financial-results consolidated notes, source https://nsearchives.nseindia.com/corporate/YESBANK_19042025131520_YBL_SE_Intimation_Outcome_BM_April_2025_signed.pdf, and exact consolidated investment accounting policies/perimeter. If supported, add a separately reviewed consolidated exclusion with negative scope tests before candidate release.",
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603"
+}

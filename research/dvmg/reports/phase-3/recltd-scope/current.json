@@ -1,0 +1,55 @@
+{
+  "view": "RECLTD_exact_source_scope_review",
+  "as_of": "2026-12-11T12:49:23.459047Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "30ac1a2792d19090499839c29d5a1dd8cfdc54ee88e09c36b2b3fea541b83037",
+      "status": "source_instant_scope_supported",
+      "reviewed_source_period_kind": "instant",
+      "metric": "total_liabilities",
+      "value_inr_crore": "555103.59",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "source_context_id": "OneI",
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "claim_observation_key": "711397040985e2dadf96e34c9c31580a93f9e17b36597373250d16686d3cf100",
+      "claim_available_observed_at": "2026-12-11T12:49:22.534129Z"
+    },
+    {
+      "observation_key": "5c8d07e822908a4284c3977ab1616861dfdf7554a4679428b46620c125f097e2",
+      "status": "source_instant_scope_supported",
+      "reviewed_source_period_kind": "instant",
+      "metric": "total_assets",
+      "value_inr_crore": "640158",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "source_context_id": "OneI",
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "claim_observation_key": "3038502c7242aab1e7b4d47bf77fd46b5cc7ff1e0c1efe20713b4cd1864edc55",
+      "claim_available_observed_at": "2026-12-11T12:49:22.534129Z"
+    },
+    {
+      "observation_key": "c9b262386c28e8ebf7c8bdf9b336d525d22c0752b776c8692e1fa5a678a89032",
+      "status": "source_instant_scope_supported",
+      "reviewed_source_period_kind": "instant",
+      "metric": "equity_attributable_to_parent",
+      "value_inr_crore": "85054.41",
+      "stored_period_kind": "annual",
+      "stored_period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "source_context_id": "OneI",
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "claim_observation_key": "05979d550919938bf5895e4eac8020b08d803485aee66b5fd33937bfe8ba948a",
+      "claim_available_observed_at": "2026-12-11T12:49:22.534129Z"
+    }
+  ],
+  "supported_scope_count": 3,
+  "stored_scopes_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false,
+  "statement_basis": "consolidated",
+  "accounting_model": "nbfc"
+}

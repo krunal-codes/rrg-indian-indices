@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"status\":\"success\",\"data\":{\"isin\":\"INE07Y701011\",\"statement_type\":null,\"period_type\":\"annual\",\"periods\":[],\"statement_scope\":{\"requested\":\"consolidated\",\"served\":null,\"reason\":\"no_data\",\"consolidated_latest\":null,\"standalone_latest\":\"2026-03-31\"},\"total_rows\":0,\"returned_rows\":0,\"truncated\":false,\"series_coverage\":{\"scope\":\"security\",\"history_start\":\"2020-12-31\",\"history_end\":\"2026-03-31\",\"source_start\":null,\"requested_from\":\"2025-04-01\",\"requested_to\":\"2026-03-31\",\"first_point\":null,\"last_point\":null,\"points\":0,\"reason_code\":\"none_in_window\",\"reason\":\"No statements fall in the requested window (2025-04-01 to 2026-03-31); statements are held from 2020-12-31 to 2026-03-31.\",\"listing_date\":\"2020-03-30\",\"listing_date_source\":\"nse_master\",\"listing_date_basis\":\"exchange_stated\",\"basis_starts\":null,\"points_needed\":null,\"symbol_changed\":false,\"previous_symbols\":null,\"isin_changed\":false,\"previous_isins\":null},\"next_cursor\":null,\"has_more\":false,\"page\":{\"number\":1,\"rows_before\":0,\"rows_after\":0,\"walk\":\"older\",\"first_key\":[],\"last_key\":[],\"cut_by\":null,\"next_charged\":false}},\"cached_at\":null,\"source\":\"cache\",\"stale\":false,\"error\":null,\"reason_code\":\"no_data\",\"no_data_reason\":\"awaiting_first_filing\",\"meta\":{\"history\":{\"requested_from\":\"2025-04-01\",\"requested_to\":\"2026-03-31\",\"effective_from\":\"2025-04-01\",\"effective_to\":\"2026-03-31\",\"earliest_available\":null,\"latest_available\":null,\"plan_max_history_years\":3,\"clipped_by_plan\":false,\"note\":null},\"credits_charged\":0,\"next_cursor\":null},\"reading_notes\":[\"`statement_scope.served` says whether these figures are consolidated (with subsidiaries) or standalone (the parent alone). Say which one a figure is on; do not compare across.\",\"The trailing-twelve-month block is given only with quarterly periods.\"]}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

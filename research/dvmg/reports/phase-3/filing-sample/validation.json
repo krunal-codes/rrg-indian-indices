@@ -1,0 +1,762 @@
+{
+  "validated_at": "2026-12-11T04:46:47.942671Z",
+  "scope": "Ten index additions/removals; one FY2026 period per requested basis",
+  "capture_manifest": {
+    "captured_no_later_than": "2026-12-11T04:42:57.143146+00:00",
+    "clock_basis": "Conservative local manifest creation after tool responses, not first publication",
+    "provider_calls": 12,
+    "provider_payments_inr": 0,
+    "measured_total_credits": null,
+    "query_policy": {
+      "identity": "exact cohort ISIN",
+      "period_type": "annual",
+      "from_fy": 2026,
+      "to_fy": 2026,
+      "limit": 1,
+      "statement_type": "consolidated; separate standalone requests only for POWERINDIA and VAML"
+    },
+    "artifacts": [
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/BSE-financial-response.json",
+        "sha256": "f3735c878ad0551a9727348819a25ab179ecdc9ad3e31729f9a84187007eedaf",
+        "bytes": 18749
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/IDEA-financial-response.json",
+        "sha256": "2e291975bd0aebb32e67e7620ddde161f000ce8193b5775886dbb12ad68c5eba",
+        "bytes": 19701
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/INDHOTEL-financial-response.json",
+        "sha256": "5cb91a5b55be08fc16b0e7844660c4f8d41dfc50d9d7bc126f0855c6df2f282b",
+        "bytes": 21751
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/LODHA-financial-response.json",
+        "sha256": "0c388d95f23a9250318238d3c65df60a84eafce38f1d7e5da17355c960185ba9",
+        "bytes": 18606
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/POLYCAB-financial-response.json",
+        "sha256": "6fab76818fa85ddd80bfc1f3fd25189a296374039e744ccc0a5883491d76f3ea",
+        "bytes": 22076
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/POWERINDIA-financial-response.json",
+        "sha256": "da77c3624dde05853322365ccfa73e7f40c514c86059c551e9c560bf299ebe48",
+        "bytes": 2076
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/POWERINDIA-standalone-response.json",
+        "sha256": "367f11cc4fca74f8bd7ad946bddc065aa1dd92903c3a4eac874fe37eaa296ad8",
+        "bytes": 18338
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/RECLTD-financial-response.json",
+        "sha256": "e0fbb42408931159d10feac9489780798c853ffb96336ff5d00e6357340f0770",
+        "bytes": 11879
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/SHREECEM-financial-response.json",
+        "sha256": "e275de51259e3ed198bc7e733dee1223670992aecb47a87b00ced06eb635152f",
+        "bytes": 18573
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/UNITDSPR-financial-response.json",
+        "sha256": "5a9e5ba15f795c56a4be785342295a7f466b250cee89346be48bef78699f3d0c",
+        "bytes": 371
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/VAML-financial-response.json",
+        "sha256": "1a074ec927e24c4e052deabfbf3747b83fd80ca85c2263485c349c0347a6aecd",
+        "bytes": 2051
+      },
+      {
+        "local_path": "research/dvmg/reports/phase-3/filing-sample/VAML-standalone-response.json",
+        "sha256": "ce969953159fe2bf2cd8de0171ed6c1c0a7a9fb965518a97867fe0e3f7b8834a",
+        "bytes": 13879
+      }
+    ]
+  },
+  "primary_retrieval": {
+    "attempts": [
+      {
+        "symbol": "BSE",
+        "url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1664534_07052026062426_WEB.xml",
+        "retrieved_at": "2026-12-11T04:43:01.725286+00:00",
+        "status": "bytes_preserved_unreviewed",
+        "http_status": 200,
+        "final_url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1664534_07052026062426_WEB.xml",
+        "content_type": "application/xml",
+        "sha256": "4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2",
+        "bytes": 68471,
+        "local_path": "data/dvmg/raw/4d9d9e6704cf2512038c49692bb5c672c9169535690543159f099e290008b1b2.xml"
+      },
+      {
+        "symbol": "VAML",
+        "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_544780_1662026154041_IFIndAs.html",
+        "retrieved_at": "2026-12-11T04:43:16.611001+00:00",
+        "status": "bytes_preserved_unreviewed",
+        "http_status": 200,
+        "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_544780_1662026154041_IFIndAs.html",
+        "content_type": "text/html",
+        "sha256": "1c685be59a631b4dc9368f133a4a8ce6908aa59552f12425b8f0158278aeb8d5",
+        "bytes": 249911,
+        "local_path": "data/dvmg/raw/1c685be59a631b4dc9368f133a4a8ce6908aa59552f12425b8f0158278aeb8d5.html"
+      }
+    ]
+  },
+  "primary_checks": {
+    "BSE": {
+      "identity_matches": true,
+      "basis": "consolidated",
+      "comparisons": [
+        {
+          "concept": "RevenueFromOperations",
+          "provider_field": "income.revenue_from_operations",
+          "context_id": "FourD",
+          "primary_value_inr": "48339500000",
+          "provider_value_inr": "48339500000.0",
+          "difference_inr": "0.0",
+          "matches_exactly": true
+        },
+        {
+          "concept": "ProfitLossForPeriod",
+          "provider_field": "income.net_income",
+          "context_id": "FourD",
+          "primary_value_inr": "24872500000",
+          "provider_value_inr": "24872500000.0",
+          "difference_inr": "0.0",
+          "matches_exactly": true
+        },
+        {
+          "concept": "ProfitOrLossAttributableToOwnersOfParent",
+          "provider_field": "income.net_income_owners",
+          "context_id": "FourD",
+          "primary_value_inr": "24969800000",
+          "provider_value_inr": "24969800000.0",
+          "difference_inr": "0.0",
+          "matches_exactly": true
+        },
+        {
+          "concept": "Assets",
+          "provider_field": "balance_sheet.total_assets",
+          "context_id": "OneI",
+          "primary_value_inr": "134461400000",
+          "provider_value_inr": "134461400000.0",
+          "difference_inr": "0.0",
+          "matches_exactly": true
+        },
+        {
+          "concept": "Liabilities",
+          "provider_field": "balance_sheet.total_liabilities",
+          "context_id": "OneI",
+          "primary_value_inr": "66506400000",
+          "provider_value_inr": "66506400000.0",
+          "difference_inr": "0.0",
+          "matches_exactly": true
+        },
+        {
+          "concept": "EquityAttributableToOwnersOfParent",
+          "provider_field": "balance_sheet.stockholders_equity",
+          "context_id": "OneI",
+          "primary_value_inr": "66730100000",
+          "provider_value_inr": "66730100000.0",
+          "difference_inr": "0.0",
+          "matches_exactly": true
+        },
+        {
+          "concept": "CashFlowsFromUsedInOperatingActivities",
+          "provider_field": "cash_flow.operating_cash_flow",
+          "context_id": "FourD",
+          "primary_value_inr": "31036800000",
+          "provider_value_inr": "31036800000.0",
+          "difference_inr": "0.0",
+          "matches_exactly": true
+        }
+      ]
+    },
+    "VAML": {
+      "identity_matches": true,
+      "observed_fields": {
+        "ISIN": "INE1CDF01017",
+        "Symbol": "VAML",
+        "NatureOfReportStandaloneConsolidated": "Standalone",
+        "DateOfStartOfFinancialYear": "01-04-2025",
+        "DateOfEndOfFinancialYear": "31-03-2026"
+      },
+      "numeric_values_checked": false,
+      "source_notes": {
+        "NoteForNonApplicabilityOfTheDisclosureForTheDefaultOnLoansAndDebtSecuritiesToTheEntity": "Not applicable since the Company is listed on stock exchanges on 15 June 2026",
+        "RemarksForInterestServiceCoverageRatio": "Company depends on funding from Parent company as there is no operation as of now",
+        "DisclosureOfNotesOnFinancialResultsExplanatoryTextBlock": "The Scheme of Demerger involving the Company became effective on 01 May 2026, pursuant to the requisite approvals from regulatory authorities and the Hon'ble National Company Law Tribunal. Further, the equity shares of the Company were listed on the Stock Exchanges on 15 June 2026, thus pursuant to the advice received from BSE Limited to submit the Audited Financial Statements, please find enclosed herewith the Audited Financial Statements of the Company for the year ended March 31, 2026."
+      },
+      "quality_flags": [
+        "pre_demerger_financial_period",
+        "source_states_no_operations",
+        "pre_listing_period_not_tradable_history",
+        "operating_business_continuity_unverified"
+      ],
+      "limitation": "Filing identity and printed financial year only; no listing-date/validity or publication certification."
+    }
+  },
+  "rows": [
+    {
+      "isin": "INE020B01018",
+      "symbol": "RECLTD",
+      "cohort_role": "removal",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2020-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": null,
+            "reason": null,
+            "listing_date": "2008-03-12",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "consolidated",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-04-28T19:45:53+05:30",
+            "source": "bse-xbrl",
+            "source_document_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE053A01029",
+      "symbol": "INDHOTEL",
+      "cohort_role": "removal",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2019-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": null,
+            "reason": null,
+            "listing_date": "1996-07-03",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "consolidated",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-05-11T20:03:31+05:30",
+            "source": "bse-xbrl",
+            "source_document_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_500850_11052026080338_IFIndAs.html",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE070A01015",
+      "symbol": "SHREECEM",
+      "cohort_role": "removal",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2020-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": null,
+            "reason": null,
+            "listing_date": "1995-04-26",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "consolidated",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-05-06T19:56:14+05:30",
+            "source": "bse-xbrl",
+            "source_document_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_500387_652026195614_IFIndAs.html",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE07Y701011",
+      "symbol": "POWERINDIA",
+      "cohort_role": "addition",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "no_period_for_requested_basis",
+          "provider_no_data_reason": "awaiting_first_filing",
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2020-12-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": null,
+            "last_point": null,
+            "points": 0,
+            "reason_code": "none_in_window",
+            "reason": "No statements fall in the requested window (2025-04-01 to 2026-03-31); statements are held from 2020-12-31 to 2026-03-31.",
+            "listing_date": "2020-03-30",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": null
+        },
+        {
+          "requested_basis": "standalone",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2020-12-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": null,
+            "reason": null,
+            "listing_date": "2020-03-30",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "standalone",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-05-25T22:20:05+05:30",
+            "source": "bse-xbrl",
+            "source_document_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543187_25052026102011_IFIndAs.html",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE118H01025",
+      "symbol": "BSE",
+      "cohort_role": "addition",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2018-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": null,
+            "reason": null,
+            "listing_date": "2017-02-03",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "consolidated",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-05-07T18:24:27+05:30",
+            "source": "nse-xbrl",
+            "source_document_url": "https://nsearchives.nseindia.com/corporate/xbrl/INTEGRATED_FILING_INDAS_1664534_07052026062426_WEB.xml",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE1CDF01017",
+      "symbol": "VAML",
+      "cohort_role": "addition",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "no_period_for_requested_basis",
+          "provider_no_data_reason": "awaiting_first_filing",
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2026-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": null,
+            "last_point": null,
+            "points": 0,
+            "reason_code": "listed_too_recently",
+            "reason": "Listed on 2026-06-15; statements start on 2026-03-31, after the requested start 2025-04-01.",
+            "listing_date": "2026-06-15",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": null
+        },
+        {
+          "requested_basis": "standalone",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2026-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": "listed_too_recently",
+            "reason": "Listed on 2026-06-15; statements start on 2026-03-31, after the requested start 2025-04-01.",
+            "listing_date": "2026-06-15",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "standalone",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-06-16T15:40:42+05:30",
+            "source": "bse-xbrl",
+            "source_document_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_544780_1662026154041_IFIndAs.html",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE455K01017",
+      "symbol": "POLYCAB",
+      "cohort_role": "addition",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2019-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": null,
+            "reason": null,
+            "listing_date": "2019-04-16",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "consolidated",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-05-06T16:45:26+05:30",
+            "source": "bse-xbrl",
+            "source_document_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_542652_652026164526_IFIndAs.html",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE669E01016",
+      "symbol": "IDEA",
+      "cohort_role": "addition",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2019-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": null,
+            "reason": null,
+            "listing_date": "2007-03-09",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "consolidated",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-05-16T18:57:45+05:30",
+            "source": "bse-xbrl",
+            "source_document_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532822_1652026185745_IFIndAs.html",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE670K01029",
+      "symbol": "LODHA",
+      "cohort_role": "removal",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "period_available",
+          "provider_no_data_reason": null,
+          "series_coverage": {
+            "scope": "security",
+            "history_start": "2021-03-31",
+            "history_end": "2026-03-31",
+            "source_start": null,
+            "requested_from": "2025-04-01",
+            "requested_to": "2026-03-31",
+            "first_point": "2026-03-31",
+            "last_point": "2026-03-31",
+            "points": 1,
+            "reason_code": null,
+            "reason": null,
+            "listing_date": "2021-04-19",
+            "listing_date_source": "nse_master",
+            "listing_date_basis": "exchange_stated",
+            "basis_starts": null,
+            "points_needed": null,
+            "symbol_changed": false,
+            "previous_symbols": null,
+            "isin_changed": false,
+            "previous_isins": null
+          },
+          "period": {
+            "period_start": "2025-04-01",
+            "period_end": "2026-03-31",
+            "statement_type": "consolidated",
+            "months": 12,
+            "flow_basis": "annual",
+            "filed_at": "2026-04-24T21:35:09+05:30",
+            "source": "bse-xbrl",
+            "source_document_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543287_244202621358_IFIndAs.html",
+            "document_check": {
+              "status": "not_confirmed",
+              "reason": "quarterly_results_only"
+            },
+            "data_basis": "as_filed"
+          }
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "isin": "INE854D01024",
+      "symbol": "UNITDSPR",
+      "cohort_role": "removal",
+      "attempts": [
+        {
+          "requested_basis": "consolidated",
+          "status": "tool_unavailable",
+          "provider_no_data_reason": null,
+          "series_coverage": null,
+          "period": null
+        }
+      ],
+      "historical_identity_certified": false,
+      "original_publication_certified": false
+    }
+  ],
+  "summary": {
+    "securities_requested": 10,
+    "securities_with_period": 9,
+    "periods_by_basis": {
+      "consolidated": 7,
+      "standalone": 2
+    },
+    "attempt_status_counts": {
+      "period_available": 9,
+      "no_period_for_requested_basis": 2,
+      "tool_unavailable": 1
+    },
+    "primary_identity_matches": 2,
+    "primary_numeric_comparisons": 7,
+    "primary_numeric_exact_matches": 7,
+    "certified_historical_identities": 0,
+    "certified_original_vintage_facts": 0
+  },
+  "database_logical_sha256": "a0f0418553ec178759d99593a9e6523ac9ab9495565dc157325452a63334d062",
+  "admitted_financial_observations": 0,
+  "limitations": [
+    "Vendor as_filed/filed_at are not original-byte availability certification.",
+    "Standalone is separately requested and never substituted into consolidated data.",
+    "VAML pre-listing period does not establish pre-listing tradability or predecessor continuity.",
+    "Exact filing identity is a dated-document observation, not a complete identifier validity interval."
+  ]
+}

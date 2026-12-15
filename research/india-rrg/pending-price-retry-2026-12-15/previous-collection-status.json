@@ -1,0 +1,24 @@
+{
+  "requested": 21,
+  "collected": 6,
+  "unavailable": [
+    "ANANTAM",
+    "ANZEN",
+    "BAGMANE",
+    "CAPINVIT",
+    "CITIUSINVT",
+    "CUBEINVIT",
+    "INDUSINVIT",
+    "KRT",
+    "NDRINVIT",
+    "NHIT",
+    "NXT-INFRA",
+    "RIIT",
+    "SEITINVIT",
+    "TVSINVIT",
+    "VERTIS"
+  ],
+  "through": "2026-12-13",
+  "running": false,
+  "completed": 21
+}

@@ -1,0 +1,1960 @@
+{
+  "sector": [
+    {
+      "id": "nse-sector:IN0101",
+      "code": "IN0101",
+      "name": "Chemicals",
+      "count": 218,
+      "label": "Chemicals (218)"
+    },
+    {
+      "id": "nse-sector:IN0102",
+      "code": "IN0102",
+      "name": "Construction Materials",
+      "count": 42,
+      "label": "Construction Materials (42)"
+    },
+    {
+      "id": "nse-sector:IN0103",
+      "code": "IN0103",
+      "name": "Metals & Mining",
+      "count": 69,
+      "label": "Metals & Mining (69)"
+    },
+    {
+      "id": "nse-sector:IN0104",
+      "code": "IN0104",
+      "name": "Forest Materials",
+      "count": 29,
+      "label": "Forest Materials (29)"
+    },
+    {
+      "id": "nse-sector:IN0201",
+      "code": "IN0201",
+      "name": "Automobile and Auto Components",
+      "count": 154,
+      "label": "Automobile and Auto Components (154)"
+    },
+    {
+      "id": "nse-sector:IN0202",
+      "code": "IN0202",
+      "name": "Consumer Durables",
+      "count": 193,
+      "label": "Consumer Durables (193)"
+    },
+    {
+      "id": "nse-sector:IN0203",
+      "code": "IN0203",
+      "name": "Textiles",
+      "count": 179,
+      "label": "Textiles (179)"
+    },
+    {
+      "id": "nse-sector:IN0204",
+      "code": "IN0204",
+      "name": "Media Entertainment & Publication",
+      "count": 84,
+      "label": "Media Entertainment & Publication (84)"
+    },
+    {
+      "id": "nse-sector:IN0205",
+      "code": "IN0205",
+      "name": "Realty",
+      "count": 109,
+      "label": "Realty (109)"
+    },
+    {
+      "id": "nse-sector:IN0206",
+      "code": "IN0206",
+      "name": "Consumer Services",
+      "count": 169,
+      "label": "Consumer Services (169)"
+    },
+    {
+      "id": "nse-sector:IN0301",
+      "code": "IN0301",
+      "name": "Oil Gas & Consumable Fuels",
+      "count": 54,
+      "label": "Oil Gas & Consumable Fuels (54)"
+    },
+    {
+      "id": "nse-sector:IN0401",
+      "code": "IN0401",
+      "name": "Fast Moving Consumer Goods",
+      "count": 220,
+      "label": "Fast Moving Consumer Goods (220)"
+    },
+    {
+      "id": "nse-sector:IN0501",
+      "code": "IN0501",
+      "name": "Financial Services",
+      "count": 311,
+      "label": "Financial Services (311)"
+    },
+    {
+      "id": "nse-sector:IN0601",
+      "code": "IN0601",
+      "name": "Healthcare",
+      "count": 222,
+      "label": "Healthcare (222)"
+    },
+    {
+      "id": "nse-sector:IN0701",
+      "code": "IN0701",
+      "name": "Construction",
+      "count": 128,
+      "label": "Construction (128)"
+    },
+    {
+      "id": "nse-sector:IN0702",
+      "code": "IN0702",
+      "name": "Capital Goods",
+      "count": 568,
+      "label": "Capital Goods (568)"
+    },
+    {
+      "id": "nse-sector:IN0801",
+      "code": "IN0801",
+      "name": "Information Technology",
+      "count": 180,
+      "label": "Information Technology (180)"
+    },
+    {
+      "id": "nse-sector:IN0901",
+      "code": "IN0901",
+      "name": "Services",
+      "count": 238,
+      "label": "Services (238)"
+    },
+    {
+      "id": "nse-sector:IN1001",
+      "code": "IN1001",
+      "name": "Telecommunication",
+      "count": 35,
+      "label": "Telecommunication (35)"
+    },
+    {
+      "id": "nse-sector:IN1101",
+      "code": "IN1101",
+      "name": "Power",
+      "count": 40,
+      "label": "Power (40)"
+    },
+    {
+      "id": "nse-sector:IN1102",
+      "code": "IN1102",
+      "name": "Utilities",
+      "count": 22,
+      "label": "Utilities (22)"
+    },
+    {
+      "id": "nse-sector:IN1201",
+      "code": "IN1201",
+      "name": "Diversified",
+      "count": 9,
+      "label": "Diversified (9)"
+    }
+  ],
+  "industry": [
+    {
+      "id": "nse-industry:IN010101",
+      "code": "IN010101",
+      "name": "Chemicals & Petrochemicals",
+      "count": 169,
+      "label": "Chemicals & Petrochemicals (169)"
+    },
+    {
+      "id": "nse-industry:IN010102",
+      "code": "IN010102",
+      "name": "Fertilizers & Agrochemicals",
+      "count": 49,
+      "label": "Fertilizers & Agrochemicals (49)"
+    },
+    {
+      "id": "nse-industry:IN010203",
+      "code": "IN010203",
+      "name": "Cement & Cement Products",
+      "count": 34,
+      "label": "Cement & Cement Products (34)"
+    },
+    {
+      "id": "nse-industry:IN010204",
+      "code": "IN010204",
+      "name": "Other Construction Materials",
+      "count": 8,
+      "label": "Other Construction Materials (8)"
+    },
+    {
+      "id": "nse-industry:IN010301",
+      "code": "IN010301",
+      "name": "Ferrous Metals",
+      "count": 29,
+      "label": "Ferrous Metals (29)"
+    },
+    {
+      "id": "nse-industry:IN010302",
+      "code": "IN010302",
+      "name": "Non - Ferrous Metals",
+      "count": 15,
+      "label": "Non - Ferrous Metals (15)"
+    },
+    {
+      "id": "nse-industry:IN010303",
+      "code": "IN010303",
+      "name": "Diversified Metals",
+      "count": 5,
+      "label": "Diversified Metals (5)"
+    },
+    {
+      "id": "nse-industry:IN010304",
+      "code": "IN010304",
+      "name": "Minerals & Mining",
+      "count": 11,
+      "label": "Minerals & Mining (11)"
+    },
+    {
+      "id": "nse-industry:IN010305",
+      "code": "IN010305",
+      "name": "Metals & Minerals Trading",
+      "count": 9,
+      "label": "Metals & Minerals Trading (9)"
+    },
+    {
+      "id": "nse-industry:IN010401",
+      "code": "IN010401",
+      "name": "Paper Forest & Jute Products",
+      "count": 29,
+      "label": "Paper Forest & Jute Products (29)"
+    },
+    {
+      "id": "nse-industry:IN020101",
+      "code": "IN020101",
+      "name": "Automobiles",
+      "count": 22,
+      "label": "Automobiles (22)"
+    },
+    {
+      "id": "nse-industry:IN020102",
+      "code": "IN020102",
+      "name": "Auto Components",
+      "count": 132,
+      "label": "Auto Components (132)"
+    },
+    {
+      "id": "nse-industry:IN020201",
+      "code": "IN020201",
+      "name": "Consumer Durables",
+      "count": 193,
+      "label": "Consumer Durables (193)"
+    },
+    {
+      "id": "nse-industry:IN020301",
+      "code": "IN020301",
+      "name": "Textiles & Apparels",
+      "count": 179,
+      "label": "Textiles & Apparels (179)"
+    },
+    {
+      "id": "nse-industry:IN020401",
+      "code": "IN020401",
+      "name": "Media",
+      "count": 26,
+      "label": "Media (26)"
+    },
+    {
+      "id": "nse-industry:IN020402",
+      "code": "IN020402",
+      "name": "Entertainment",
+      "count": 53,
+      "label": "Entertainment (53)"
+    },
+    {
+      "id": "nse-industry:IN020403",
+      "code": "IN020403",
+      "name": "Printing & Publication",
+      "count": 5,
+      "label": "Printing & Publication (5)"
+    },
+    {
+      "id": "nse-industry:IN020501",
+      "code": "IN020501",
+      "name": "Realty",
+      "count": 109,
+      "label": "Realty (109)"
+    },
+    {
+      "id": "nse-industry:IN020601",
+      "code": "IN020601",
+      "name": "Leisure Services",
+      "count": 75,
+      "label": "Leisure Services (75)"
+    },
+    {
+      "id": "nse-industry:IN020602",
+      "code": "IN020602",
+      "name": "Other Consumer Services",
+      "count": 34,
+      "label": "Other Consumer Services (34)"
+    },
+    {
+      "id": "nse-industry:IN020603",
+      "code": "IN020603",
+      "name": "Retailing",
+      "count": 60,
+      "label": "Retailing (60)"
+    },
+    {
+      "id": "nse-industry:IN030101",
+      "code": "IN030101",
+      "name": "Gas",
+      "count": 12,
+      "label": "Gas (12)"
+    },
+    {
+      "id": "nse-industry:IN030102",
+      "code": "IN030102",
+      "name": "Oil",
+      "count": 19,
+      "label": "Oil (19)"
+    },
+    {
+      "id": "nse-industry:IN030103",
+      "code": "IN030103",
+      "name": "Petroleum Products",
+      "count": 17,
+      "label": "Petroleum Products (17)"
+    },
+    {
+      "id": "nse-industry:IN030104",
+      "code": "IN030104",
+      "name": "Consumable Fuels",
+      "count": 6,
+      "label": "Consumable Fuels (6)"
+    },
+    {
+      "id": "nse-industry:IN040101",
+      "code": "IN040101",
+      "name": "Agricultural Food & other Products",
+      "count": 99,
+      "label": "Agricultural Food & other Products (99)"
+    },
+    {
+      "id": "nse-industry:IN040102",
+      "code": "IN040102",
+      "name": "Beverages",
+      "count": 20,
+      "label": "Beverages (20)"
+    },
+    {
+      "id": "nse-industry:IN040103",
+      "code": "IN040103",
+      "name": "Cigarettes & Tobacco Products",
+      "count": 4,
+      "label": "Cigarettes & Tobacco Products (4)"
+    },
+    {
+      "id": "nse-industry:IN040104",
+      "code": "IN040104",
+      "name": "Food Products",
+      "count": 65,
+      "label": "Food Products (65)"
+    },
+    {
+      "id": "nse-industry:IN040105",
+      "code": "IN040105",
+      "name": "Personal Products",
+      "count": 15,
+      "label": "Personal Products (15)"
+    },
+    {
+      "id": "nse-industry:IN040106",
+      "code": "IN040106",
+      "name": "Household Products",
+      "count": 12,
+      "label": "Household Products (12)"
+    },
+    {
+      "id": "nse-industry:IN040107",
+      "code": "IN040107",
+      "name": "Diversified FMCG",
+      "count": 5,
+      "label": "Diversified FMCG (5)"
+    },
+    {
+      "id": "nse-industry:IN050101",
+      "code": "IN050101",
+      "name": "Finance",
+      "count": 187,
+      "label": "Finance (187)"
+    },
+    {
+      "id": "nse-industry:IN050102",
+      "code": "IN050102",
+      "name": "Banks",
+      "count": 41,
+      "label": "Banks (41)"
+    },
+    {
+      "id": "nse-industry:IN050103",
+      "code": "IN050103",
+      "name": "Capital Markets",
+      "count": 55,
+      "label": "Capital Markets (55)"
+    },
+    {
+      "id": "nse-industry:IN050104",
+      "code": "IN050104",
+      "name": "Insurance",
+      "count": 14,
+      "label": "Insurance (14)"
+    },
+    {
+      "id": "nse-industry:IN050105",
+      "code": "IN050105",
+      "name": "Financial Technology (Fintech)",
+      "count": 14,
+      "label": "Financial Technology (Fintech) (14)"
+    },
+    {
+      "id": "nse-industry:IN060101",
+      "code": "IN060101",
+      "name": "Pharmaceuticals & Biotechnology",
+      "count": 151,
+      "label": "Pharmaceuticals & Biotechnology (151)"
+    },
+    {
+      "id": "nse-industry:IN060102",
+      "code": "IN060102",
+      "name": "Healthcare Equipment & Supplies",
+      "count": 19,
+      "label": "Healthcare Equipment & Supplies (19)"
+    },
+    {
+      "id": "nse-industry:IN060103",
+      "code": "IN060103",
+      "name": "Healthcare Services",
+      "count": 52,
+      "label": "Healthcare Services (52)"
+    },
+    {
+      "id": "nse-industry:IN070101",
+      "code": "IN070101",
+      "name": "Construction",
+      "count": 128,
+      "label": "Construction (128)"
+    },
+    {
+      "id": "nse-industry:IN070201",
+      "code": "IN070201",
+      "name": "Aerospace & Defense",
+      "count": 30,
+      "label": "Aerospace & Defense (30)"
+    },
+    {
+      "id": "nse-industry:IN070202",
+      "code": "IN070202",
+      "name": "Agricultural Commercial & Construction Vehicles",
+      "count": 14,
+      "label": "Agricultural Commercial & Construction Vehicles (14)"
+    },
+    {
+      "id": "nse-industry:IN070203",
+      "code": "IN070203",
+      "name": "Electrical Equipment",
+      "count": 97,
+      "label": "Electrical Equipment (97)"
+    },
+    {
+      "id": "nse-industry:IN070204",
+      "code": "IN070204",
+      "name": "Industrial Manufacturing",
+      "count": 105,
+      "label": "Industrial Manufacturing (105)"
+    },
+    {
+      "id": "nse-industry:IN070205",
+      "code": "IN070205",
+      "name": "Industrial Products",
+      "count": 322,
+      "label": "Industrial Products (322)"
+    },
+    {
+      "id": "nse-industry:IN080101",
+      "code": "IN080101",
+      "name": "IT - Software",
+      "count": 83,
+      "label": "IT - Software (83)"
+    },
+    {
+      "id": "nse-industry:IN080102",
+      "code": "IN080102",
+      "name": "IT - Services",
+      "count": 79,
+      "label": "IT - Services (79)"
+    },
+    {
+      "id": "nse-industry:IN080103",
+      "code": "IN080103",
+      "name": "IT - Hardware",
+      "count": 18,
+      "label": "IT - Hardware (18)"
+    },
+    {
+      "id": "nse-industry:IN090101",
+      "code": "IN090101",
+      "name": "Engineering Services",
+      "count": 2,
+      "label": "Engineering Services (2)"
+    },
+    {
+      "id": "nse-industry:IN090102",
+      "code": "IN090102",
+      "name": "Transport Services",
+      "count": 78,
+      "label": "Transport Services (78)"
+    },
+    {
+      "id": "nse-industry:IN090103",
+      "code": "IN090103",
+      "name": "Transport Infrastructure",
+      "count": 25,
+      "label": "Transport Infrastructure (25)"
+    },
+    {
+      "id": "nse-industry:IN090104",
+      "code": "IN090104",
+      "name": "Commercial Services & Supplies",
+      "count": 133,
+      "label": "Commercial Services & Supplies (133)"
+    },
+    {
+      "id": "nse-industry:IN090105",
+      "code": "IN090105",
+      "name": "Public Services",
+      "count": 0,
+      "label": "Public Services (0)"
+    },
+    {
+      "id": "nse-industry:IN100101",
+      "code": "IN100101",
+      "name": "Telecom - Services",
+      "count": 25,
+      "label": "Telecom - Services (25)"
+    },
+    {
+      "id": "nse-industry:IN100102",
+      "code": "IN100102",
+      "name": "Telecom - Equipment & Accessories",
+      "count": 10,
+      "label": "Telecom - Equipment & Accessories (10)"
+    },
+    {
+      "id": "nse-industry:IN110101",
+      "code": "IN110101",
+      "name": "Power",
+      "count": 40,
+      "label": "Power (40)"
+    },
+    {
+      "id": "nse-industry:IN110201",
+      "code": "IN110201",
+      "name": "Other Utilities",
+      "count": 22,
+      "label": "Other Utilities (22)"
+    },
+    {
+      "id": "nse-industry:IN120101",
+      "code": "IN120101",
+      "name": "Diversified",
+      "count": 9,
+      "label": "Diversified (9)"
+    }
+  ],
+  "basic": [
+    {
+      "id": "nse-basic:IN010101001",
+      "code": "IN010101001",
+      "name": "Commodity Chemicals",
+      "count": 30,
+      "label": "Commodity Chemicals (30)"
+    },
+    {
+      "id": "nse-basic:IN010101002",
+      "code": "IN010101002",
+      "name": "Specialty Chemicals",
+      "count": 94,
+      "label": "Specialty Chemicals (94)"
+    },
+    {
+      "id": "nse-basic:IN010101003",
+      "code": "IN010101003",
+      "name": "Carbon Black",
+      "count": 2,
+      "label": "Carbon Black (2)"
+    },
+    {
+      "id": "nse-basic:IN010101004",
+      "code": "IN010101004",
+      "name": "Dyes And Pigments",
+      "count": 18,
+      "label": "Dyes And Pigments (18)"
+    },
+    {
+      "id": "nse-basic:IN010101005",
+      "code": "IN010101005",
+      "name": "Explosives",
+      "count": 3,
+      "label": "Explosives (3)"
+    },
+    {
+      "id": "nse-basic:IN010101006",
+      "code": "IN010101006",
+      "name": "Petrochemicals",
+      "count": 11,
+      "label": "Petrochemicals (11)"
+    },
+    {
+      "id": "nse-basic:IN010101007",
+      "code": "IN010101007",
+      "name": "Printing Inks",
+      "count": 1,
+      "label": "Printing Inks (1)"
+    },
+    {
+      "id": "nse-basic:IN010101008",
+      "code": "IN010101008",
+      "name": "Trading - Chemicals",
+      "count": 6,
+      "label": "Trading - Chemicals (6)"
+    },
+    {
+      "id": "nse-basic:IN010101009",
+      "code": "IN010101009",
+      "name": "Industrial Gases",
+      "count": 4,
+      "label": "Industrial Gases (4)"
+    },
+    {
+      "id": "nse-basic:IN010102001",
+      "code": "IN010102001",
+      "name": "Fertilizers",
+      "count": 22,
+      "label": "Fertilizers (22)"
+    },
+    {
+      "id": "nse-basic:IN010102002",
+      "code": "IN010102002",
+      "name": "Pesticides & Agrochemicals",
+      "count": 27,
+      "label": "Pesticides & Agrochemicals (27)"
+    },
+    {
+      "id": "nse-basic:IN010203001",
+      "code": "IN010203001",
+      "name": "Cement & Cement Products",
+      "count": 34,
+      "label": "Cement & Cement Products (34)"
+    },
+    {
+      "id": "nse-basic:IN010204001",
+      "code": "IN010204001",
+      "name": "Other Construction Materials",
+      "count": 8,
+      "label": "Other Construction Materials (8)"
+    },
+    {
+      "id": "nse-basic:IN010301001",
+      "code": "IN010301001",
+      "name": "Ferro & Silica Manganese",
+      "count": 8,
+      "label": "Ferro & Silica Manganese (8)"
+    },
+    {
+      "id": "nse-basic:IN010301002",
+      "code": "IN010301002",
+      "name": "Pig Iron",
+      "count": 1,
+      "label": "Pig Iron (1)"
+    },
+    {
+      "id": "nse-basic:IN010301003",
+      "code": "IN010301003",
+      "name": "Sponge Iron",
+      "count": 6,
+      "label": "Sponge Iron (6)"
+    },
+    {
+      "id": "nse-basic:IN010301004",
+      "code": "IN010301004",
+      "name": "Iron & Steel",
+      "count": 14,
+      "label": "Iron & Steel (14)"
+    },
+    {
+      "id": "nse-basic:IN010302001",
+      "code": "IN010302001",
+      "name": "Aluminium",
+      "count": 9,
+      "label": "Aluminium (9)"
+    },
+    {
+      "id": "nse-basic:IN010302002",
+      "code": "IN010302002",
+      "name": "Copper",
+      "count": 3,
+      "label": "Copper (3)"
+    },
+    {
+      "id": "nse-basic:IN010302003",
+      "code": "IN010302003",
+      "name": "Zinc",
+      "count": 1,
+      "label": "Zinc (1)"
+    },
+    {
+      "id": "nse-basic:IN010302004",
+      "code": "IN010302004",
+      "name": "Precious Metals",
+      "count": 2,
+      "label": "Precious Metals (2)"
+    },
+    {
+      "id": "nse-basic:IN010303001",
+      "code": "IN010303001",
+      "name": "Diversified Metals",
+      "count": 5,
+      "label": "Diversified Metals (5)"
+    },
+    {
+      "id": "nse-basic:IN010304001",
+      "code": "IN010304001",
+      "name": "Industrial Minerals",
+      "count": 11,
+      "label": "Industrial Minerals (11)"
+    },
+    {
+      "id": "nse-basic:IN010305001",
+      "code": "IN010305001",
+      "name": "Trading - Metals",
+      "count": 7,
+      "label": "Trading - Metals (7)"
+    },
+    {
+      "id": "nse-basic:IN010305002",
+      "code": "IN010305002",
+      "name": "Trading - Minerals",
+      "count": 2,
+      "label": "Trading - Minerals (2)"
+    },
+    {
+      "id": "nse-basic:IN010401001",
+      "code": "IN010401001",
+      "name": "Paper & Paper Products",
+      "count": 26,
+      "label": "Paper & Paper Products (26)"
+    },
+    {
+      "id": "nse-basic:IN010401002",
+      "code": "IN010401002",
+      "name": "Forest Products",
+      "count": 1,
+      "label": "Forest Products (1)"
+    },
+    {
+      "id": "nse-basic:IN010401003",
+      "code": "IN010401003",
+      "name": "Jute & Jute Products",
+      "count": 2,
+      "label": "Jute & Jute Products (2)"
+    },
+    {
+      "id": "nse-basic:IN020101001",
+      "code": "IN020101001",
+      "name": "Passenger Cars & Utility Vehicles",
+      "count": 6,
+      "label": "Passenger Cars & Utility Vehicles (6)"
+    },
+    {
+      "id": "nse-basic:IN020101002",
+      "code": "IN020101002",
+      "name": "2/3 Wheelers",
+      "count": 11,
+      "label": "2/3 Wheelers (11)"
+    },
+    {
+      "id": "nse-basic:IN020101004",
+      "code": "IN020101004",
+      "name": "Auto Dealer",
+      "count": 5,
+      "label": "Auto Dealer (5)"
+    },
+    {
+      "id": "nse-basic:IN020102001",
+      "code": "IN020102001",
+      "name": "Auto Components & Equipments",
+      "count": 117,
+      "label": "Auto Components & Equipments (117)"
+    },
+    {
+      "id": "nse-basic:IN020102006",
+      "code": "IN020102006",
+      "name": "Tyres & Rubber Products",
+      "count": 13,
+      "label": "Tyres & Rubber Products (13)"
+    },
+    {
+      "id": "nse-basic:IN020102007",
+      "code": "IN020102007",
+      "name": "Trading - Auto Components",
+      "count": 2,
+      "label": "Trading - Auto Components (2)"
+    },
+    {
+      "id": "nse-basic:IN020201002",
+      "code": "IN020201002",
+      "name": "Cycles",
+      "count": 1,
+      "label": "Cycles (1)"
+    },
+    {
+      "id": "nse-basic:IN020201003",
+      "code": "IN020201003",
+      "name": "Consumer Electronics",
+      "count": 16,
+      "label": "Consumer Electronics (16)"
+    },
+    {
+      "id": "nse-basic:IN020201018",
+      "code": "IN020201018",
+      "name": "Furniture Home Furnishing",
+      "count": 16,
+      "label": "Furniture Home Furnishing (16)"
+    },
+    {
+      "id": "nse-basic:IN020201019",
+      "code": "IN020201019",
+      "name": "Ceramics",
+      "count": 10,
+      "label": "Ceramics (10)"
+    },
+    {
+      "id": "nse-basic:IN020201020",
+      "code": "IN020201020",
+      "name": "Granites & Marbles",
+      "count": 8,
+      "label": "Granites & Marbles (8)"
+    },
+    {
+      "id": "nse-basic:IN020201005",
+      "code": "IN020201005",
+      "name": "Gems Jewellery And Watches",
+      "count": 54,
+      "label": "Gems Jewellery And Watches (54)"
+    },
+    {
+      "id": "nse-basic:IN020201006",
+      "code": "IN020201006",
+      "name": "Glass - Consumer",
+      "count": 1,
+      "label": "Glass - Consumer (1)"
+    },
+    {
+      "id": "nse-basic:IN020201007",
+      "code": "IN020201007",
+      "name": "Household Appliances",
+      "count": 23,
+      "label": "Household Appliances (23)"
+    },
+    {
+      "id": "nse-basic:IN020201008",
+      "code": "IN020201008",
+      "name": "Houseware",
+      "count": 5,
+      "label": "Houseware (5)"
+    },
+    {
+      "id": "nse-basic:IN020201009",
+      "code": "IN020201009",
+      "name": "Leather And Leather Products",
+      "count": 8,
+      "label": "Leather And Leather Products (8)"
+    },
+    {
+      "id": "nse-basic:IN020201010",
+      "code": "IN020201010",
+      "name": "Leisure Products",
+      "count": 2,
+      "label": "Leisure Products (2)"
+    },
+    {
+      "id": "nse-basic:IN020201011",
+      "code": "IN020201011",
+      "name": "Plastic Products - Consumer",
+      "count": 10,
+      "label": "Plastic Products - Consumer (10)"
+    },
+    {
+      "id": "nse-basic:IN020201012",
+      "code": "IN020201012",
+      "name": "Plywood Boards/ Laminates",
+      "count": 15,
+      "label": "Plywood Boards/ Laminates (15)"
+    },
+    {
+      "id": "nse-basic:IN020201013",
+      "code": "IN020201013",
+      "name": "Sanitary Ware",
+      "count": 2,
+      "label": "Sanitary Ware (2)"
+    },
+    {
+      "id": "nse-basic:IN020201015",
+      "code": "IN020201015",
+      "name": "Paints",
+      "count": 9,
+      "label": "Paints (9)"
+    },
+    {
+      "id": "nse-basic:IN020201016",
+      "code": "IN020201016",
+      "name": "Diversified consumer products",
+      "count": 3,
+      "label": "Diversified consumer products (3)"
+    },
+    {
+      "id": "nse-basic:IN020201017",
+      "code": "IN020201017",
+      "name": "Footwear",
+      "count": 10,
+      "label": "Footwear (10)"
+    },
+    {
+      "id": "nse-basic:IN020301001",
+      "code": "IN020301001",
+      "name": "Garments & Apparels",
+      "count": 47,
+      "label": "Garments & Apparels (47)"
+    },
+    {
+      "id": "nse-basic:IN020301002",
+      "code": "IN020301002",
+      "name": "Other Textile Products",
+      "count": 126,
+      "label": "Other Textile Products (126)"
+    },
+    {
+      "id": "nse-basic:IN020301003",
+      "code": "IN020301003",
+      "name": "Trading - Textile Products",
+      "count": 6,
+      "label": "Trading - Textile Products (6)"
+    },
+    {
+      "id": "nse-basic:IN020401001",
+      "code": "IN020401001",
+      "name": "Advertising & Media Agencies",
+      "count": 14,
+      "label": "Advertising & Media Agencies (14)"
+    },
+    {
+      "id": "nse-basic:IN020401002",
+      "code": "IN020401002",
+      "name": "Electronic Media",
+      "count": 4,
+      "label": "Electronic Media (4)"
+    },
+    {
+      "id": "nse-basic:IN020401003",
+      "code": "IN020401003",
+      "name": "Web based media and service",
+      "count": 2,
+      "label": "Web based media and service (2)"
+    },
+    {
+      "id": "nse-basic:IN020401004",
+      "code": "IN020401004",
+      "name": "Print Media",
+      "count": 6,
+      "label": "Print Media (6)"
+    },
+    {
+      "id": "nse-basic:IN020402001",
+      "code": "IN020402001",
+      "name": "Film Production Distribution & Exhibition",
+      "count": 12,
+      "label": "Film Production Distribution & Exhibition (12)"
+    },
+    {
+      "id": "nse-basic:IN020402002",
+      "code": "IN020402002",
+      "name": "Digital Entertainment",
+      "count": 3,
+      "label": "Digital Entertainment (3)"
+    },
+    {
+      "id": "nse-basic:IN020402003",
+      "code": "IN020402003",
+      "name": "Media & Entertainment",
+      "count": 23,
+      "label": "Media & Entertainment (23)"
+    },
+    {
+      "id": "nse-basic:IN020402004",
+      "code": "IN020402004",
+      "name": "TV Broadcasting & Software Production",
+      "count": 15,
+      "label": "TV Broadcasting & Software Production (15)"
+    },
+    {
+      "id": "nse-basic:IN020403001",
+      "code": "IN020403001",
+      "name": "Printing & Publication",
+      "count": 5,
+      "label": "Printing & Publication (5)"
+    },
+    {
+      "id": "nse-basic:IN020501001",
+      "code": "IN020501001",
+      "name": "Residential Commercial Projects",
+      "count": 98,
+      "label": "Residential Commercial Projects (98)"
+    },
+    {
+      "id": "nse-basic:IN020501002",
+      "code": "IN020501002",
+      "name": "Real Estate related services",
+      "count": 5,
+      "label": "Real Estate related services (5)"
+    },
+    {
+      "id": "nse-basic:IN020501003",
+      "code": "IN020501003",
+      "name": "Real Estate Investment Trusts (REITs)",
+      "count": 6,
+      "label": "Real Estate Investment Trusts (REITs) (6)"
+    },
+    {
+      "id": "nse-basic:IN020601001",
+      "code": "IN020601001",
+      "name": "Hotels & Resorts",
+      "count": 45,
+      "label": "Hotels & Resorts (45)"
+    },
+    {
+      "id": "nse-basic:IN020601002",
+      "code": "IN020601002",
+      "name": "Restaurants",
+      "count": 11,
+      "label": "Restaurants (11)"
+    },
+    {
+      "id": "nse-basic:IN020601003",
+      "code": "IN020601003",
+      "name": "Amusement Parks/ Other Recreation",
+      "count": 4,
+      "label": "Amusement Parks/ Other Recreation (4)"
+    },
+    {
+      "id": "nse-basic:IN020601004",
+      "code": "IN020601004",
+      "name": "Wellness",
+      "count": 3,
+      "label": "Wellness (3)"
+    },
+    {
+      "id": "nse-basic:IN020601005",
+      "code": "IN020601005",
+      "name": "Tour Travel Related Services",
+      "count": 12,
+      "label": "Tour Travel Related Services (12)"
+    },
+    {
+      "id": "nse-basic:IN020602001",
+      "code": "IN020602001",
+      "name": "Education",
+      "count": 21,
+      "label": "Education (21)"
+    },
+    {
+      "id": "nse-basic:IN020602002",
+      "code": "IN020602002",
+      "name": "E-Learning",
+      "count": 7,
+      "label": "E-Learning (7)"
+    },
+    {
+      "id": "nse-basic:IN020602003",
+      "code": "IN020602003",
+      "name": "Food Storage Facilities",
+      "count": 0,
+      "label": "Food Storage Facilities (0)"
+    },
+    {
+      "id": "nse-basic:IN020602004",
+      "code": "IN020602004",
+      "name": "Other Consumer Services",
+      "count": 6,
+      "label": "Other Consumer Services (6)"
+    },
+    {
+      "id": "nse-basic:IN020603001",
+      "code": "IN020603001",
+      "name": "Speciality Retail",
+      "count": 20,
+      "label": "Speciality Retail (20)"
+    },
+    {
+      "id": "nse-basic:IN020603002",
+      "code": "IN020603002",
+      "name": "Pharmacy Retail",
+      "count": 3,
+      "label": "Pharmacy Retail (3)"
+    },
+    {
+      "id": "nse-basic:IN020603003",
+      "code": "IN020603003",
+      "name": "Diversified Retail",
+      "count": 15,
+      "label": "Diversified Retail (15)"
+    },
+    {
+      "id": "nse-basic:IN020603004",
+      "code": "IN020603004",
+      "name": "E-Retail/ E-Commerce",
+      "count": 15,
+      "label": "E-Retail/ E-Commerce (15)"
+    },
+    {
+      "id": "nse-basic:IN020603005",
+      "code": "IN020603005",
+      "name": "Internet & Catalogue Retail",
+      "count": 6,
+      "label": "Internet & Catalogue Retail (6)"
+    },
+    {
+      "id": "nse-basic:IN020603006",
+      "code": "IN020603006",
+      "name": "Distributors",
+      "count": 1,
+      "label": "Distributors (1)"
+    },
+    {
+      "id": "nse-basic:IN030101001",
+      "code": "IN030101001",
+      "name": "Gas Transmission/Marketing",
+      "count": 3,
+      "label": "Gas Transmission/Marketing (3)"
+    },
+    {
+      "id": "nse-basic:IN030101003",
+      "code": "IN030101003",
+      "name": "LPG/CNG/PNG/LNG Supplier",
+      "count": 8,
+      "label": "LPG/CNG/PNG/LNG Supplier (8)"
+    },
+    {
+      "id": "nse-basic:IN030101004",
+      "code": "IN030101004",
+      "name": "Trading - Gas",
+      "count": 1,
+      "label": "Trading - Gas (1)"
+    },
+    {
+      "id": "nse-basic:IN030102001",
+      "code": "IN030102001",
+      "name": "Oil Exploration & Production",
+      "count": 7,
+      "label": "Oil Exploration & Production (7)"
+    },
+    {
+      "id": "nse-basic:IN030102002",
+      "code": "IN030102002",
+      "name": "Offshore Support Solution Drilling",
+      "count": 5,
+      "label": "Offshore Support Solution Drilling (5)"
+    },
+    {
+      "id": "nse-basic:IN030102003",
+      "code": "IN030102003",
+      "name": "Oil Storage & Transportation",
+      "count": 2,
+      "label": "Oil Storage & Transportation (2)"
+    },
+    {
+      "id": "nse-basic:IN030102004",
+      "code": "IN030102004",
+      "name": "Oil Equipment & Services",
+      "count": 5,
+      "label": "Oil Equipment & Services (5)"
+    },
+    {
+      "id": "nse-basic:IN030103001",
+      "code": "IN030103001",
+      "name": "Refineries & Marketing",
+      "count": 8,
+      "label": "Refineries & Marketing (8)"
+    },
+    {
+      "id": "nse-basic:IN030103002",
+      "code": "IN030103002",
+      "name": "Lubricants",
+      "count": 9,
+      "label": "Lubricants (9)"
+    },
+    {
+      "id": "nse-basic:IN030104001",
+      "code": "IN030104001",
+      "name": "Coal",
+      "count": 5,
+      "label": "Coal (5)"
+    },
+    {
+      "id": "nse-basic:IN030104002",
+      "code": "IN030104002",
+      "name": "Trading - Coal",
+      "count": 1,
+      "label": "Trading - Coal (1)"
+    },
+    {
+      "id": "nse-basic:IN040101001",
+      "code": "IN040101001",
+      "name": "Edible Oil",
+      "count": 15,
+      "label": "Edible Oil (15)"
+    },
+    {
+      "id": "nse-basic:IN040101002",
+      "code": "IN040101002",
+      "name": "Sugar",
+      "count": 28,
+      "label": "Sugar (28)"
+    },
+    {
+      "id": "nse-basic:IN040101003",
+      "code": "IN040101003",
+      "name": "Tea & Coffee",
+      "count": 18,
+      "label": "Tea & Coffee (18)"
+    },
+    {
+      "id": "nse-basic:IN040101004",
+      "code": "IN040101004",
+      "name": "Other Agricultural Products",
+      "count": 38,
+      "label": "Other Agricultural Products (38)"
+    },
+    {
+      "id": "nse-basic:IN040102001",
+      "code": "IN040102001",
+      "name": "Breweries & Distilleries",
+      "count": 18,
+      "label": "Breweries & Distilleries (18)"
+    },
+    {
+      "id": "nse-basic:IN040102002",
+      "code": "IN040102002",
+      "name": "Other Beverages",
+      "count": 2,
+      "label": "Other Beverages (2)"
+    },
+    {
+      "id": "nse-basic:IN040103001",
+      "code": "IN040103001",
+      "name": "Cigarettes & Tobacco Products",
+      "count": 4,
+      "label": "Cigarettes & Tobacco Products (4)"
+    },
+    {
+      "id": "nse-basic:IN040104001",
+      "code": "IN040104001",
+      "name": "Animal Feed",
+      "count": 7,
+      "label": "Animal Feed (7)"
+    },
+    {
+      "id": "nse-basic:IN040104002",
+      "code": "IN040104002",
+      "name": "Dairy Products",
+      "count": 10,
+      "label": "Dairy Products (10)"
+    },
+    {
+      "id": "nse-basic:IN040104003",
+      "code": "IN040104003",
+      "name": "Other Food Products",
+      "count": 20,
+      "label": "Other Food Products (20)"
+    },
+    {
+      "id": "nse-basic:IN040104004",
+      "code": "IN040104004",
+      "name": "Packaged Foods",
+      "count": 21,
+      "label": "Packaged Foods (21)"
+    },
+    {
+      "id": "nse-basic:IN040104005",
+      "code": "IN040104005",
+      "name": "Seafood",
+      "count": 4,
+      "label": "Seafood (4)"
+    },
+    {
+      "id": "nse-basic:IN040104006",
+      "code": "IN040104006",
+      "name": "Meat Products including Poultry",
+      "count": 3,
+      "label": "Meat Products including Poultry (3)"
+    },
+    {
+      "id": "nse-basic:IN040105001",
+      "code": "IN040105001",
+      "name": "Personal Care",
+      "count": 15,
+      "label": "Personal Care (15)"
+    },
+    {
+      "id": "nse-basic:IN040106001",
+      "code": "IN040106001",
+      "name": "Household Products",
+      "count": 4,
+      "label": "Household Products (4)"
+    },
+    {
+      "id": "nse-basic:IN040106004",
+      "code": "IN040106004",
+      "name": "Stationary",
+      "count": 8,
+      "label": "Stationary (8)"
+    },
+    {
+      "id": "nse-basic:IN040107001",
+      "code": "IN040107001",
+      "name": "Diversified FMCG",
+      "count": 5,
+      "label": "Diversified FMCG (5)"
+    },
+    {
+      "id": "nse-basic:IN050101001",
+      "code": "IN050101001",
+      "name": "Financial Institution",
+      "count": 7,
+      "label": "Financial Institution (7)"
+    },
+    {
+      "id": "nse-basic:IN050101002",
+      "code": "IN050101002",
+      "name": "Housing Finance Company",
+      "count": 14,
+      "label": "Housing Finance Company (14)"
+    },
+    {
+      "id": "nse-basic:IN050101003",
+      "code": "IN050101003",
+      "name": "Investment Company",
+      "count": 45,
+      "label": "Investment Company (45)"
+    },
+    {
+      "id": "nse-basic:IN050101004",
+      "code": "IN050101004",
+      "name": "Non Banking Financial Company (NBFC)",
+      "count": 76,
+      "label": "Non Banking Financial Company (NBFC) (76)"
+    },
+    {
+      "id": "nse-basic:IN050101005",
+      "code": "IN050101005",
+      "name": "Other Financial Services",
+      "count": 27,
+      "label": "Other Financial Services (27)"
+    },
+    {
+      "id": "nse-basic:IN050101006",
+      "code": "IN050101006",
+      "name": "Holding Company",
+      "count": 13,
+      "label": "Holding Company (13)"
+    },
+    {
+      "id": "nse-basic:IN050101007",
+      "code": "IN050101007",
+      "name": "Microfinance Institutions",
+      "count": 5,
+      "label": "Microfinance Institutions (5)"
+    },
+    {
+      "id": "nse-basic:IN050101008",
+      "code": "IN050101008",
+      "name": "Securitisation",
+      "count": 0,
+      "label": "Securitisation (0)"
+    },
+    {
+      "id": "nse-basic:IN050102001",
+      "code": "IN050102001",
+      "name": "Public Sector Bank",
+      "count": 12,
+      "label": "Public Sector Bank (12)"
+    },
+    {
+      "id": "nse-basic:IN050102002",
+      "code": "IN050102002",
+      "name": "Private Sector Bank",
+      "count": 20,
+      "label": "Private Sector Bank (20)"
+    },
+    {
+      "id": "nse-basic:IN050102003",
+      "code": "IN050102003",
+      "name": "Other Bank",
+      "count": 9,
+      "label": "Other Bank (9)"
+    },
+    {
+      "id": "nse-basic:IN050103001",
+      "code": "IN050103001",
+      "name": "Asset Management Company",
+      "count": 10,
+      "label": "Asset Management Company (10)"
+    },
+    {
+      "id": "nse-basic:IN050103002",
+      "code": "IN050103002",
+      "name": "Depositories Clearing Houses and Other Intermediaries",
+      "count": 3,
+      "label": "Depositories Clearing Houses and Other Intermediaries (3)"
+    },
+    {
+      "id": "nse-basic:IN050103003",
+      "code": "IN050103003",
+      "name": "Financial Products Distributor",
+      "count": 2,
+      "label": "Financial Products Distributor (2)"
+    },
+    {
+      "id": "nse-basic:IN050103004",
+      "code": "IN050103004",
+      "name": "Ratings",
+      "count": 2,
+      "label": "Ratings (2)"
+    },
+    {
+      "id": "nse-basic:IN050103005",
+      "code": "IN050103005",
+      "name": "Exchange and Data Platform",
+      "count": 3,
+      "label": "Exchange and Data Platform (3)"
+    },
+    {
+      "id": "nse-basic:IN050103006",
+      "code": "IN050103006",
+      "name": "Stockbroking & Allied",
+      "count": 33,
+      "label": "Stockbroking & Allied (33)"
+    },
+    {
+      "id": "nse-basic:IN050103007",
+      "code": "IN050103007",
+      "name": "Other Capital Market related Services",
+      "count": 2,
+      "label": "Other Capital Market related Services (2)"
+    },
+    {
+      "id": "nse-basic:IN050104001",
+      "code": "IN050104001",
+      "name": "General Insurance",
+      "count": 6,
+      "label": "General Insurance (6)"
+    },
+    {
+      "id": "nse-basic:IN050104002",
+      "code": "IN050104002",
+      "name": "Life Insurance",
+      "count": 6,
+      "label": "Life Insurance (6)"
+    },
+    {
+      "id": "nse-basic:IN050104003",
+      "code": "IN050104003",
+      "name": "Other Insurance Companies",
+      "count": 0,
+      "label": "Other Insurance Companies (0)"
+    },
+    {
+      "id": "nse-basic:IN050104004",
+      "code": "IN050104004",
+      "name": "Insurance Distributors",
+      "count": 2,
+      "label": "Insurance Distributors (2)"
+    },
+    {
+      "id": "nse-basic:IN050105001",
+      "code": "IN050105001",
+      "name": "Financial Technology (Fintech)",
+      "count": 14,
+      "label": "Financial Technology (Fintech) (14)"
+    },
+    {
+      "id": "nse-basic:IN060101001",
+      "code": "IN060101001",
+      "name": "Pharmaceuticals",
+      "count": 147,
+      "label": "Pharmaceuticals (147)"
+    },
+    {
+      "id": "nse-basic:IN060101002",
+      "code": "IN060101002",
+      "name": "Biotechnology",
+      "count": 4,
+      "label": "Biotechnology (4)"
+    },
+    {
+      "id": "nse-basic:IN060102001",
+      "code": "IN060102001",
+      "name": "Medical Equipment & Supplies",
+      "count": 19,
+      "label": "Medical Equipment & Supplies (19)"
+    },
+    {
+      "id": "nse-basic:IN060103001",
+      "code": "IN060103001",
+      "name": "Hospital",
+      "count": 30,
+      "label": "Hospital (30)"
+    },
+    {
+      "id": "nse-basic:IN060103002",
+      "code": "IN060103002",
+      "name": "Healthcare Service Provider",
+      "count": 16,
+      "label": "Healthcare Service Provider (16)"
+    },
+    {
+      "id": "nse-basic:IN060103003",
+      "code": "IN060103003",
+      "name": "Healthcare Research Analytics & Technology",
+      "count": 6,
+      "label": "Healthcare Research Analytics & Technology (6)"
+    },
+    {
+      "id": "nse-basic:IN070101001",
+      "code": "IN070101001",
+      "name": "Civil Construction",
+      "count": 128,
+      "label": "Civil Construction (128)"
+    },
+    {
+      "id": "nse-basic:IN070201001",
+      "code": "IN070201001",
+      "name": "Aerospace & Defense",
+      "count": 30,
+      "label": "Aerospace & Defense (30)"
+    },
+    {
+      "id": "nse-basic:IN070202001",
+      "code": "IN070202001",
+      "name": "Tractors",
+      "count": 3,
+      "label": "Tractors (3)"
+    },
+    {
+      "id": "nse-basic:IN070202002",
+      "code": "IN070202002",
+      "name": "Commercial Vehicles",
+      "count": 4,
+      "label": "Commercial Vehicles (4)"
+    },
+    {
+      "id": "nse-basic:IN070202003",
+      "code": "IN070202003",
+      "name": "Construction Vehicles",
+      "count": 5,
+      "label": "Construction Vehicles (5)"
+    },
+    {
+      "id": "nse-basic:IN070202004",
+      "code": "IN070202004",
+      "name": "Dealers\u2013Commercial Vehicles, Tractors, Construction Vehicles",
+      "count": 2,
+      "label": "Dealers\u2013Commercial Vehicles, Tractors, Construction Vehicles (2)"
+    },
+    {
+      "id": "nse-basic:IN070203001",
+      "code": "IN070203001",
+      "name": "Heavy Electrical Equipment",
+      "count": 42,
+      "label": "Heavy Electrical Equipment (42)"
+    },
+    {
+      "id": "nse-basic:IN070203002",
+      "code": "IN070203002",
+      "name": "Other Electrical Equipment",
+      "count": 55,
+      "label": "Other Electrical Equipment (55)"
+    },
+    {
+      "id": "nse-basic:IN070204005",
+      "code": "IN070204005",
+      "name": "Railway Wagons",
+      "count": 4,
+      "label": "Railway Wagons (4)"
+    },
+    {
+      "id": "nse-basic:IN070204006",
+      "code": "IN070204006",
+      "name": "Ship Building & Allied Services",
+      "count": 4,
+      "label": "Ship Building & Allied Services (4)"
+    },
+    {
+      "id": "nse-basic:IN070204008",
+      "code": "IN070204008",
+      "name": "Industrial Products",
+      "count": 97,
+      "label": "Industrial Products (97)"
+    },
+    {
+      "id": "nse-basic:IN070205003",
+      "code": "IN070205003",
+      "name": "Cables - Electricals",
+      "count": 19,
+      "label": "Cables - Electricals (19)"
+    },
+    {
+      "id": "nse-basic:IN070205004",
+      "code": "IN070205004",
+      "name": "Castings & Forgings",
+      "count": 16,
+      "label": "Castings & Forgings (16)"
+    },
+    {
+      "id": "nse-basic:IN070205008",
+      "code": "IN070205008",
+      "name": "Packaging",
+      "count": 56,
+      "label": "Packaging (56)"
+    },
+    {
+      "id": "nse-basic:IN070205009",
+      "code": "IN070205009",
+      "name": "Plastic Products - Industrial",
+      "count": 35,
+      "label": "Plastic Products - Industrial (35)"
+    },
+    {
+      "id": "nse-basic:IN070205011",
+      "code": "IN070205011",
+      "name": "Rubber",
+      "count": 11,
+      "label": "Rubber (11)"
+    },
+    {
+      "id": "nse-basic:IN070205012",
+      "code": "IN070205012",
+      "name": "Other Industrial Products",
+      "count": 35,
+      "label": "Other Industrial Products (35)"
+    },
+    {
+      "id": "nse-basic:IN070205013",
+      "code": "IN070205013",
+      "name": "Glass - Industrial",
+      "count": 5,
+      "label": "Glass - Industrial (5)"
+    },
+    {
+      "id": "nse-basic:IN070205014",
+      "code": "IN070205014",
+      "name": "Aluminium Copper & Zinc Products",
+      "count": 21,
+      "label": "Aluminium Copper & Zinc Products (21)"
+    },
+    {
+      "id": "nse-basic:IN070205015",
+      "code": "IN070205015",
+      "name": "Iron & Steel Products",
+      "count": 88,
+      "label": "Iron & Steel Products (88)"
+    },
+    {
+      "id": "nse-basic:IN070205016",
+      "code": "IN070205016",
+      "name": "Abrasives & Bearings",
+      "count": 7,
+      "label": "Abrasives & Bearings (7)"
+    },
+    {
+      "id": "nse-basic:IN070205017",
+      "code": "IN070205017",
+      "name": "Compressors Pumps & Diesel Engines",
+      "count": 16,
+      "label": "Compressors Pumps & Diesel Engines (16)"
+    },
+    {
+      "id": "nse-basic:IN070205018",
+      "code": "IN070205018",
+      "name": "Electrodes & Refractories",
+      "count": 13,
+      "label": "Electrodes & Refractories (13)"
+    },
+    {
+      "id": "nse-basic:IN080101001",
+      "code": "IN080101001",
+      "name": "Computers - Software & Consulting",
+      "count": 63,
+      "label": "Computers - Software & Consulting (63)"
+    },
+    {
+      "id": "nse-basic:IN080101002",
+      "code": "IN080101002",
+      "name": "Software Products",
+      "count": 20,
+      "label": "Software Products (20)"
+    },
+    {
+      "id": "nse-basic:IN080102001",
+      "code": "IN080102001",
+      "name": "IT Enabled Services",
+      "count": 79,
+      "label": "IT Enabled Services (79)"
+    },
+    {
+      "id": "nse-basic:IN080103001",
+      "code": "IN080103001",
+      "name": "Computers Hardware & Equipments",
+      "count": 18,
+      "label": "Computers Hardware & Equipments (18)"
+    },
+    {
+      "id": "nse-basic:IN090101001",
+      "code": "IN090101001",
+      "name": "Dredging",
+      "count": 2,
+      "label": "Dredging (2)"
+    },
+    {
+      "id": "nse-basic:IN090102001",
+      "code": "IN090102001",
+      "name": "Airline",
+      "count": 3,
+      "label": "Airline (3)"
+    },
+    {
+      "id": "nse-basic:IN090102002",
+      "code": "IN090102002",
+      "name": "Logistics Solution Provider",
+      "count": 59,
+      "label": "Logistics Solution Provider (59)"
+    },
+    {
+      "id": "nse-basic:IN090102003",
+      "code": "IN090102003",
+      "name": "Railways",
+      "count": 0,
+      "label": "Railways (0)"
+    },
+    {
+      "id": "nse-basic:IN090102004",
+      "code": "IN090102004",
+      "name": "Road Transport",
+      "count": 5,
+      "label": "Road Transport (5)"
+    },
+    {
+      "id": "nse-basic:IN090102005",
+      "code": "IN090102005",
+      "name": "Shipping",
+      "count": 9,
+      "label": "Shipping (9)"
+    },
+    {
+      "id": "nse-basic:IN090102006",
+      "code": "IN090102006",
+      "name": "Transport Related Services",
+      "count": 2,
+      "label": "Transport Related Services (2)"
+    },
+    {
+      "id": "nse-basic:IN090103001",
+      "code": "IN090103001",
+      "name": "Airport & Airport services",
+      "count": 2,
+      "label": "Airport & Airport services (2)"
+    },
+    {
+      "id": "nse-basic:IN090103002",
+      "code": "IN090103002",
+      "name": "Port & Port services",
+      "count": 4,
+      "label": "Port & Port services (4)"
+    },
+    {
+      "id": "nse-basic:IN090103004",
+      "code": "IN090103004",
+      "name": "Road Assets - Toll Annuity Hybrid-Annuity",
+      "count": 19,
+      "label": "Road Assets - Toll Annuity Hybrid-Annuity (19)"
+    },
+    {
+      "id": "nse-basic:IN090104001",
+      "code": "IN090104001",
+      "name": "Trading & Distributors",
+      "count": 41,
+      "label": "Trading & Distributors (41)"
+    },
+    {
+      "id": "nse-basic:IN090104002",
+      "code": "IN090104002",
+      "name": "Consulting Services",
+      "count": 7,
+      "label": "Consulting Services (7)"
+    },
+    {
+      "id": "nse-basic:IN090104003",
+      "code": "IN090104003",
+      "name": "Data Processing Services",
+      "count": 1,
+      "label": "Data Processing Services (1)"
+    },
+    {
+      "id": "nse-basic:IN090104004",
+      "code": "IN090104004",
+      "name": "Diversified Commercial Services",
+      "count": 72,
+      "label": "Diversified Commercial Services (72)"
+    },
+    {
+      "id": "nse-basic:IN090104005",
+      "code": "IN090104005",
+      "name": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+      "count": 12,
+      "label": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO) (12)"
+    },
+    {
+      "id": "nse-basic:IN090105001",
+      "code": "IN090105001",
+      "name": "Urban Local Bodies",
+      "count": 0,
+      "label": "Urban Local Bodies (0)"
+    },
+    {
+      "id": "nse-basic:IN090105002",
+      "code": "IN090105002",
+      "name": "Development Authority",
+      "count": 0,
+      "label": "Development Authority (0)"
+    },
+    {
+      "id": "nse-basic:IN100101001",
+      "code": "IN100101001",
+      "name": "Telecom - Cellular & Fixed line services",
+      "count": 8,
+      "label": "Telecom - Cellular & Fixed line services (8)"
+    },
+    {
+      "id": "nse-basic:IN100101002",
+      "code": "IN100101002",
+      "name": "Telecom - Infrastructure",
+      "count": 9,
+      "label": "Telecom - Infrastructure (9)"
+    },
+    {
+      "id": "nse-basic:IN100101003",
+      "code": "IN100101003",
+      "name": "Other Telecom Services",
+      "count": 8,
+      "label": "Other Telecom Services (8)"
+    },
+    {
+      "id": "nse-basic:IN100102001",
+      "code": "IN100102001",
+      "name": "Telecom - Equipment & Accessories",
+      "count": 10,
+      "label": "Telecom - Equipment & Accessories (10)"
+    },
+    {
+      "id": "nse-basic:IN110101004",
+      "code": "IN110101004",
+      "name": "Power Generation",
+      "count": 29,
+      "label": "Power Generation (29)"
+    },
+    {
+      "id": "nse-basic:IN110101005",
+      "code": "IN110101005",
+      "name": "Integrated Power Utilities",
+      "count": 5,
+      "label": "Integrated Power Utilities (5)"
+    },
+    {
+      "id": "nse-basic:IN110101002",
+      "code": "IN110101002",
+      "name": "Power Trading",
+      "count": 1,
+      "label": "Power Trading (1)"
+    },
+    {
+      "id": "nse-basic:IN110101003",
+      "code": "IN110101003",
+      "name": "Power - Transmission",
+      "count": 4,
+      "label": "Power - Transmission (4)"
+    },
+    {
+      "id": "nse-basic:IN110101006",
+      "code": "IN110101006",
+      "name": "Power Distribution",
+      "count": 1,
+      "label": "Power Distribution (1)"
+    },
+    {
+      "id": "nse-basic:IN110201001",
+      "code": "IN110201001",
+      "name": "Water Supply & Management",
+      "count": 9,
+      "label": "Water Supply & Management (9)"
+    },
+    {
+      "id": "nse-basic:IN110201002",
+      "code": "IN110201002",
+      "name": "Waste Management",
+      "count": 13,
+      "label": "Waste Management (13)"
+    },
+    {
+      "id": "nse-basic:IN110201003",
+      "code": "IN110201003",
+      "name": "Emergency Services",
+      "count": 0,
+      "label": "Emergency Services (0)"
+    },
+    {
+      "id": "nse-basic:IN110201004",
+      "code": "IN110201004",
+      "name": "Multi Utilities",
+      "count": 0,
+      "label": "Multi Utilities (0)"
+    },
+    {
+      "id": "nse-basic:IN110201005",
+      "code": "IN110201005",
+      "name": "Other Utilities",
+      "count": 0,
+      "label": "Other Utilities (0)"
+    },
+    {
+      "id": "nse-basic:IN120101001",
+      "code": "IN120101001",
+      "name": "Diversified",
+      "count": 9,
+      "label": "Diversified (9)"
+    }
+  ],
+  "unmapped": [],
+  "mappingSources": {
+    "NSE": 3259,
+    "BSE": 11,
+    "Screener": 3
+  }
+}

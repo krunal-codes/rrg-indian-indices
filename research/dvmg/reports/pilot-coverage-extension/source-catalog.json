@@ -1,0 +1,29 @@
+{
+  "scope": "Explicit public URLs discovered from issuer/search/viewer links; preserve prior manifests",
+  "artifacts": [
+    {
+      "id": "tcs-annual-mirror",
+      "symbol": "TCS",
+      "document_kind": "annual-report",
+      "period_end": "2026-03-31",
+      "url": "https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf",
+      "provenance_limit": "mirror of issuer filing; exact primary-host bytes not compared"
+    },
+    {
+      "id": "yesbank-q2-mirror",
+      "symbol": "YESBANK",
+      "document_kind": "quarterly-results",
+      "period_end": "2026-09-30",
+      "url": "https://cdn.financialreports.eu/financialreports/media/filings/61580/2026/RNS/61580_rns_2026-10-17_7e2bbedd-582d-417e-9ef2-d3d5a66c7073.pdf",
+      "provenance_limit": "mirror of signed exchange filing; exact primary-host bytes not compared"
+    },
+    {
+      "id": "bajaj-qip",
+      "symbol": "BAJFINANCE",
+      "document_kind": "placement-document-with-statements",
+      "period_end": "2026-09-30",
+      "url": "https://cms-assets.bajajfinserv.in/is/content/bajajfinance/bajaj-finance-limited-ppd-2026?fmt=pdf&scl=1",
+      "provenance_limit": "issuer-hosted later compilation; older periods are not original vintage"
+    }
+  ]
+}

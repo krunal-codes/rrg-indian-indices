@@ -1,0 +1,51 @@
+{
+  "model_version": "current-0.3",
+  "as_of": "2026-12-12",
+  "universe": "Nifty 50 current-source pilot",
+  "population_complete": true,
+  "config_sha256": "906a88079684098b5bd4be35e1723afeefbd69ec5c607deffb6ec152c74ca52a",
+  "counts": {
+    "total": 50,
+    "eligibility": {
+      "eligible": 50
+    },
+    "queues": {
+      "insufficient_data": 38,
+      "borderline": 4,
+      "not_shortlisted": 7,
+      "primary": 1
+    },
+    "standard_scores": {
+      "D": 37,
+      "V": 13,
+      "M": 14,
+      "G": 32
+    }
+  },
+  "limitations": [
+    "Current-data research only; thresholds and weights are provisional.",
+    "Scores measure relative factor strength, not probability of future returns.",
+    "Equal scores across different accounting models do not imply equal absolute financial risk.",
+    "Local internal use only; provider exchange-data display and redistribution rights are not certified.",
+    "No historical recall, future multibagger prediction or backtesting claims.",
+    "Specialized financial models without reliable inputs remain unavailable; no industrial ratios substituted."
+  ],
+  "active_patterns": [
+    "quality_compounder",
+    "growth_at_reasonable_price",
+    "early_accumulation",
+    "earnings_acceleration",
+    "valuation_rerating"
+  ],
+  "deferred_patterns": [
+    "emerging_quality",
+    "financial_turnaround",
+    "stage2_growth_breakout",
+    "exceptional_individual_strength",
+    "business_transformation",
+    "premium_compounder",
+    "cyclical_recovery"
+  ],
+  "generated_at": "2026-12-11T21:30:38.333704+00:00",
+  "source_as_of": "2026-12-11"
+}

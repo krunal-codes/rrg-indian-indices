@@ -1,0 +1,37 @@
+{
+  "retrieved_at": "2026-12-11T02:59:11.604290+00:00",
+  "artifacts": [
+    {
+      "id": "dhfl-no-equity-consideration",
+      "document_kind": "issuer-shareholder-clarification",
+      "url": "https://nsearchives.nseindia.com/corporate/DHFL_09062021105829_1960_clarification__regarding_resolution_plan_status_dt_09062021.pdf",
+      "retrieved_at": "2026-12-11T02:59:11.604694+00:00",
+      "status": "unavailable",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "id": "dhfl-nse-suspension",
+      "document_kind": "equity-trading-suspension",
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML48571.pdf",
+      "retrieved_at": "2026-12-11T02:59:28.648909+00:00",
+      "status": "unavailable",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "id": "dhfl-nse-delisting",
+      "document_kind": "equity-delisting",
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML49771.pdf",
+      "retrieved_at": "2026-12-11T02:59:45.705456+00:00",
+      "status": "unavailable",
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "id": "pel-nov2021-results",
+      "document_kind": "post-transaction-results",
+      "url": "https://nsearchives.nseindia.com/corporate/PEL_SE_BM_Outcome_11112021_signed_11112021151854.pdf",
+      "retrieved_at": "2026-12-11T03:00:02.744682+00:00",
+      "status": "unavailable",
+      "error": "TimeoutError: The read operation timed out"
+    }
+  ]
+}

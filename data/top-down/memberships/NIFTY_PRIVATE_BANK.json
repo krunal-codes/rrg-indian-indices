@@ -1,0 +1,160 @@
+{
+  "index": "NIFTY_PRIVATE_BANK",
+  "source": "NSE Indices membership via DalalOS",
+  "sourceUrl": "https://www.niftyindices.com/indices/equity/sectoral-indices",
+  "retrievedOn": "2026-12-14",
+  "membershipAsOf": "2026-12-13",
+  "symbols": [
+    "HDFCBANK",
+    "ICICIBANK",
+    "KOTAKBANK",
+    "AXISBANK",
+    "FEDERALBNK",
+    "INDUSINDBK",
+    "IDFCFIRSTB",
+    "RBLBANK",
+    "YESBANK",
+    "BANDHANBNK"
+  ],
+  "identities": [
+    {
+      "isin": "INE040A01034",
+      "nse_symbol": "HDFCBANK"
+    },
+    {
+      "isin": "INE090A01021",
+      "nse_symbol": "ICICIBANK"
+    },
+    {
+      "isin": "INE237A01036",
+      "nse_symbol": "KOTAKBANK"
+    },
+    {
+      "isin": "INE238A01034",
+      "nse_symbol": "AXISBANK"
+    },
+    {
+      "isin": "INE171A01029",
+      "nse_symbol": "FEDERALBNK"
+    },
+    {
+      "isin": "INE095A01012",
+      "nse_symbol": "INDUSINDBK"
+    },
+    {
+      "isin": "INE092T01019",
+      "nse_symbol": "IDFCFIRSTB"
+    },
+    {
+      "isin": "INE976G01028",
+      "nse_symbol": "RBLBANK"
+    },
+    {
+      "isin": "INE528G01035",
+      "nse_symbol": "YESBANK"
+    },
+    {
+      "isin": "INE545U01014",
+      "nse_symbol": "BANDHANBNK"
+    }
+  ],
+  "raw": {
+    "status": "success",
+    "data": {
+      "index": "NIFTY PRIVATE BANK",
+      "count": 10,
+      "total_members": 10,
+      "offset": 0,
+      "has_more": false,
+      "next_offset": null,
+      "membership_source": "securities.indices:niftyindices",
+      "membership_as_of": "2026-12-13",
+      "constituents": [
+        {
+          "isin": "INE040A01034",
+          "nse_symbol": "HDFCBANK"
+        },
+        {
+          "isin": "INE090A01021",
+          "nse_symbol": "ICICIBANK"
+        },
+        {
+          "isin": "INE237A01036",
+          "nse_symbol": "KOTAKBANK"
+        },
+        {
+          "isin": "INE238A01034",
+          "nse_symbol": "AXISBANK"
+        },
+        {
+          "isin": "INE171A01029",
+          "nse_symbol": "FEDERALBNK"
+        },
+        {
+          "isin": "INE095A01012",
+          "nse_symbol": "INDUSINDBK"
+        },
+        {
+          "isin": "INE092T01019",
+          "nse_symbol": "IDFCFIRSTB"
+        },
+        {
+          "isin": "INE976G01028",
+          "nse_symbol": "RBLBANK"
+        },
+        {
+          "isin": "INE528G01035",
+          "nse_symbol": "YESBANK"
+        },
+        {
+          "isin": "INE545U01014",
+          "nse_symbol": "BANDHANBNK"
+        }
+      ],
+      "membership_metadata": {
+        "publication_state": "published",
+        "expected_member_count": null,
+        "published_member_count": 10,
+        "published_at": "2026-12-12 19:43:15",
+        "last_source_attempt_at": "2026-12-12 19:43:15",
+        "last_source_attempt_status": "published",
+        "last_source_member_count": 10,
+        "last_source_resolved_member_count": 10,
+        "last_source_unresolved_member_count": 0,
+        "last_source_error": null,
+        "source_file_date": "2026-12-13"
+      },
+      "total_rows": 10,
+      "returned_rows": 10,
+      "truncated": false,
+      "next_cursor": null,
+      "page": {
+        "number": 1,
+        "rows_before": 0,
+        "rows_after": 0,
+        "walk": "next",
+        "first_key": [
+          "INE040A01034"
+        ],
+        "last_key": [
+          "INE545U01014"
+        ],
+        "cut_by": null,
+        "next_charged": false
+      },
+      "fields": [
+        "isin",
+        "nse_symbol"
+      ]
+    },
+    "cached_at": "2026-12-13T14:45:02+00:00",
+    "source": "niftyindices",
+    "stale": false,
+    "error": null,
+    "reason_code": null,
+    "data_age_seconds": 16713.247,
+    "meta": {
+      "credits_charged": 1
+    }
+  }
+}

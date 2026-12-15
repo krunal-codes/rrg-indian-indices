@@ -5,10 +5,19 @@ from __future__ import annotations
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import hashlib
+import gzip
+import re
 import os
 from pathlib import Path
 import sys
+import time
 from threading import Lock
+from refresh_step import run_refresh_step
+from refresh_plan import MARKET_STEPS, MARKET_PHASE, PACED_PHASE
+from refresh_stock_prices import refresh_stock_prices
+from data_freshness import freshness_report, freshness_warnings
+from business_fundamentals import payload as business_payload, start_collection as start_business_collection, queue_collection as queue_business_collection, status as business_collection_status
 from urllib.parse import parse_qs, urlsplit
 
 import requests
@@ -48,36 +57,190 @@ _SUB_INDUSTRIES_RRG_CACHE: dict[tuple[str, str, int], dict] = {}
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("RRG_API_PORT", "8787"))
 _REFRESH_ALL_LOCK = Lock()
+_REFRESH_ALL_STATUS = {}
+
+
+def persist_refresh_status():
+    snapshot=dict(_REFRESH_ALL_STATUS)
+    started=snapshot.pop('started',None);finished=snapshot.pop('finished',None)
+    snapshot['elapsedSeconds']=int((finished or time.monotonic())-started) if started else snapshot.get('elapsedSeconds',0)
+    path=ROOT/'.runtime/refresh-all-status.json';path.parent.mkdir(exist_ok=True)
+    temporary=path.with_suffix('.tmp');temporary.write_text(json.dumps(snapshot));temporary.replace(path)
+
+
+def refresh_all_status():
+    snapshot=dict(_REFRESH_ALL_STATUS)
+    if not snapshot:
+        try:snapshot=json.loads((ROOT/'.runtime/refresh-all-status.json').read_text())
+        except (OSError,ValueError):snapshot={}
+    started=snapshot.pop('started',None);finished=snapshot.pop('finished',None)
+    elapsed=int((finished or time.monotonic())-started) if started else snapshot.pop('elapsedSeconds',0)
+    market_running=_REFRESH_ALL_LOCK.locked();paced_running=False
+    snapshot['marketState']=snapshot.get('state','idle')
+    if snapshot.get('phase')==PACED_PHASE:
+        collector=business_collection_status()
+        snapshot['pacedSources']={'source':'Screener.in',**collector}
+        paced_running=collector.get('state')=='running'
+        if paced_running:snapshot.update(state='running',phaseLabel='Paced source updates',label='Screener.in fundamentals')
+        elif collector.get('state') in ('blocked','interrupted') or collector.get('failures',0):snapshot['state']='partial'
+    return {'ok':True,**snapshot,'refreshOrder':[MARKET_PHASE,PACED_PHASE],
+            'marketRunning':market_running,'pacedRunning':paced_running,
+            'running':market_running or paced_running,'elapsedSeconds':elapsed}
 BOOTSTRAP_PATH = ROOT / "src" / "data" / "indianIndicesBootstrap.json"
 WORLD_BOOTSTRAP_PATH = ROOT / "src" / "data" / "worldIndicesBootstrap.json"
 TERMINAL_PATH = ROOT / "src" / "data" / "terminalIntelligence.json"
 RISK_REGIME_PATH = ROOT / "src" / "data" / "riskRegimeData.json"
 
 
+def perform_refresh_step(step_id):
+    """Executed only in the bounded refresh worker; returns observed payloads."""
+    warnings = []
+    error = None
+    if step_id == 'india':
+        daily, warnings = refresh_official_prices()
+        payload = build_bootstrap_payload(daily)
+    elif step_id == 'world':
+        daily, warnings = refresh_world_prices()
+        payload = build_world_bootstrap_payload(daily)
+    elif step_id == 'riskRegime':
+        payload = generate_risk_regime_payload(refresh_cache=True)
+    elif step_id == 'terminal':
+        refresh_terminal()
+        payload = json.loads(TERMINAL_PATH.read_text())
+    elif step_id == 'stage2':
+        warnings.extend(refresh_stock_prices())
+        refresh_stage2()
+        payload = json.loads((ROOT / 'src/data/stage2Stocks.json').read_text())
+        saved_warnings = refresh_saved_stocks()
+        warnings.extend(saved_warnings)
+        error = '; '.join(saved_warnings) or None
+    elif step_id == 'athBreakouts':
+        refresh_ath_breakouts()
+        payload = json.loads((ROOT / 'src/data/athBreakouts.json').read_text())
+    else:
+        raise ValueError('Unknown refresh step')
+    warnings.extend(freshness_warnings(step_id,payload))
+    return {'payload': payload, 'warnings': warnings, 'error': error}
+
+
 class RrgApiHandler(BaseHTTPRequestHandler):
     def _send_json(self, status: int, body: dict) -> None:
-        raw = json.dumps(body, separators=(",", ":")).encode("utf-8")
+        raw = json.dumps(body, separators=(",", ":"), allow_nan=False).encode("utf-8")
+        headers=getattr(self,'headers',{})
+        etag='"'+hashlib.sha256(raw).hexdigest()+'"'
+        if self.command=='GET' and status==200 and headers.get('If-None-Match')==etag:
+            self.send_response(304);self.send_header('ETag',etag);self.end_headers();return
+        compressed=len(raw)>1024 and any(part.strip().split(';')[0]=='gzip' and 'q=0' not in part for part in headers.get('Accept-Encoding','').split(','))
+        if compressed:raw=gzip.compress(raw,compresslevel=1)
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header('Cache-Control','private, no-cache')
+        self.send_header('Vary','Accept-Encoding, Origin')
+        self.send_header('ETag',etag)
+        self.send_header('X-Content-Type-Options','nosniff')
+        if compressed:self.send_header('Content-Encoding','gzip')
+        origin=headers.get('Origin','')
+        if self._allowed_origin(origin) and origin:self.send_header('Access-Control-Allow-Origin',origin)
         self.end_headers()
-        self.wfile.write(raw)
+        try:self.wfile.write(raw)
+        except (BrokenPipeError,ConnectionResetError):pass
+
+    def _allowed_origin(self,origin):
+        host=getattr(self,'headers',{}).get('Host','')
+        if host and urlsplit('//'+host).hostname not in ('localhost','127.0.0.1','::1'):return False
+        if not origin:return True
+        parsed=urlsplit(origin)
+        return (parsed.scheme in ('http','https') and parsed.netloc==host) or bool(re.fullmatch(r'http://(?:127\.0\.0\.1|localhost)(?::[0-9]{1,5})?',origin))
 
     def _read_json_body(self) -> dict:
-        length = int(self.headers.get("Content-Length", "0") or "0")
-        if length <= 0:
-            return {}
-        return json.loads(self.rfile.read(length).decode("utf-8"))
+        try:length=int(self.headers.get('Content-Length','0'))
+        except ValueError:raise ValueError('Invalid request length')
+        if length<0 or length>1024*1024:raise ValueError('Request body exceeds the 1 MB limit')
+        if length==0:return {}
+        try:body=json.loads(self.rfile.read(length).decode('utf-8'))
+        except (ValueError,UnicodeDecodeError):raise ValueError('Request must contain valid JSON')
+        if not isinstance(body,dict):raise ValueError('Request must be a JSON object')
+        return body
 
-    def do_OPTIONS(self) -> None:  # noqa: N802
+    def do_OPTIONS(self) -> None:
+        origin=self.headers.get('Origin','')
+        if not self._allowed_origin(origin):
+            self._send_json(403,{'ok':False,'error':'This origin is not allowed'});return
         self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        if origin:self.send_header('Access-Control-Allow-Origin',origin)
+        self.send_header('Access-Control-Allow-Methods','GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers','Content-Type')
+        self.send_header('Vary','Origin')
         self.end_headers()
 
     def do_GET(self) -> None:  # noqa: N802
+        if not self._allowed_origin(getattr(self,'headers',{}).get('Origin','')):
+            self._send_json(403,{'ok':False,'error':'This origin is not allowed'});return
+        if self.path.startswith('/api/india/top-down/candles?'):
+            try:
+                from top_down import load_candles
+                params = parse_qs(urlsplit(self.path).query)
+                self._send_json(200, {'ok': True, 'payload': load_candles(params.get('symbol', [''])[0], params.get('asOf', [''])[0])})
+            except Exception as exc:
+                self._send_json(503, {'ok': False, 'error': str(exc)})
+            return
+        if self.path == '/api/india/top-down':
+            try:
+                from top_down_service import current_payload
+                self._send_json(200, current_payload())
+            except Exception as exc:
+                self._send_json(503, {'ok': False, 'error': str(exc)})
+            return
+        if self.path == '/api/india/business-fundamentals':
+            self._send_json(200, {'ok':True, **business_payload()})
+            return
+        if self.path == '/api/data-freshness':
+            self._send_json(200, {'ok':True, **freshness_report()})
+            return
+        if self.path == '/api/refresh-jobs/status':
+            try:
+                from refresh_jobs import statuses
+                self._send_json(200, statuses())
+            except Exception:
+                self._send_json(503, {'ok':False, 'error':'Refresh status unavailable; saved data is preserved'})
+            return
+        if self.path == '/api/refresh-jobs/result':
+            from refresh_jobs import read, RUNTIME
+            result = read(RUNTIME / 'refresh-market-result.json')
+            files = {'india':'indianIndicesBootstrap', 'world':'worldIndicesBootstrap',
+                     'terminal':'terminalIntelligence', 'riskRegime':'riskRegimeData',
+                     'stage2':'stage2Stocks', 'athBreakouts':'athBreakouts'}
+            # Serve current files, including later individual refreshes, never an older job's frozen copy.
+            keys = result.get('datasets', result.get('payloads', {}).keys())
+            payloads = {key:read(ROOT / f'src/data/{files[key]}.json') for key in keys if key in files}
+            if result:
+                _SECTOR_STOCKS_CACHE.clear()
+                _INDUSTRY_STOCKS_CACHE.clear()
+                _SUB_INDUSTRY_STOCKS_CACHE.clear()
+                _SUB_INDUSTRIES_RRG_CACHE.clear()
+            self._send_json(200, {'ok': True, 'id':result.get('id'), 'payloads':payloads})
+            return
+        if self.path == '/api/refresh-all/status':
+            self._send_json(200,refresh_all_status())
+            return
+        if self.path == '/api/india/dvmg':
+            base = ROOT / 'data/dvmg/current'
+            path = base / 'snapshot.json'
+            try:
+                active_path=base/'active.json'
+                if active_path.exists():
+                    active=json.loads(active_path.read_text())
+                    path=(base/active['snapshot']).resolve()
+                    if not path.is_relative_to(base) or hashlib.sha256(path.read_bytes()).hexdigest()!=active['sha256']:
+                        raise ValueError('Active snapshot changed or is outside the current-data directory')
+                if not path.exists():
+                    self._send_json(503, {'ok': False, 'error': 'Current DVMG snapshot unavailable. Build from verified source inputs first.'})
+                else:
+                    self._send_json(200, {'ok': True, 'payload': json.loads(path.read_text())})
+            except (OSError, ValueError, KeyError, TypeError):
+                self._send_json(503, {'ok': False, 'error': 'Current DVMG snapshot unreadable; no scores substituted.'})
+            return
         if self.path == '/api/india/dvm':
             try:
                 self._send_json(200, {'ok': True, **get_dvm_cache(), 'collector': collector_status()})
@@ -118,6 +281,18 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             self._send_json(200, {"ok": True, "payload": payload})
             return
         parsed = urlsplit(self.path)
+        if parsed.path in ('/api/india/nse-classification-rrg','/api/india/nse-classification-stocks'):
+            from nse_industry_rrg import build_nse_rrg, build_nse_group_stocks
+            qs=parse_qs(parsed.query)
+            level=(qs.get('level') or ['basic'])[0]
+            try:
+                payload=build_nse_rrg(level) if parsed.path.endswith('-rrg') else build_nse_group_stocks(level,(qs.get('code') or [''])[0])
+                self._send_json(200,{'ok':True,**payload})
+            except ValueError as exc:
+                self._send_json(400,{'ok':False,'error':str(exc)})
+            except Exception as exc:
+                self._send_json(500,{'ok':False,'error':str(exc)})
+            return
         if parsed.path == "/api/india/sector-stocks":
             qs = parse_qs(parsed.query)
             sector_id = (qs.get("sectorId") or [""])[0].strip()
@@ -292,7 +467,34 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             return
         self._send_json(404, {"ok": False, "error": "Not found"})
 
-    def do_POST(self) -> None:  # noqa: N802
+    def do_POST(self) -> None:
+        if not self._allowed_origin(getattr(self,'headers',{}).get('Origin','')):
+            self._send_json(403,{'ok':False,'error':'This origin is not allowed'});return
+        try:self._handle_POST()
+        except (ValueError,UnicodeDecodeError) as exc:self._send_json(400,{'ok':False,'error':str(exc)})
+
+    def _handle_POST(self) -> None:  # noqa: N802
+        if self.path == '/api/refresh-jobs/start':
+            from refresh_jobs import start
+            if _REFRESH_ALL_LOCK.locked():
+                self._send_json(409, {'ok':False, 'error':'Refresh Everything is already running'})
+                return
+            result = start(self._read_json_body().get('mode'))
+            self._send_json(202 if result['ok'] else 409, result)
+            return
+        if self.path == '/api/india/business-fundamentals/collect':
+            origin=self.headers.get('Origin')
+            if origin and urlsplit(origin).hostname not in ('127.0.0.1','localhost'):
+                self._send_json(403, {'ok':False,'error':'Local dashboard required'});return
+            try:
+                body=self._read_json_body()
+                from refresh_jobs import status as job_status, ACTIVE
+                market_active = (_REFRESH_ALL_LOCK.locked() and _REFRESH_ALL_STATUS.get('phase')==MARKET_PHASE) or job_status('market').get('state') in ACTIVE
+                collector=(queue_business_collection if market_active else start_business_collection)(body.get('symbols',[]))
+                self._send_json(200, {'ok':True,'collector':collector})
+            except Exception:
+                self._send_json(503, {'ok':False,'error':'Screener fundamental collector unavailable'})
+            return
         if self.path == '/api/india/dvm/collect':
             # Browser-start actions are same-origin UI/local CLI operations.
             origin = self.headers.get('Origin')
@@ -342,82 +544,63 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             if not _REFRESH_ALL_LOCK.acquire(blocking=False):
                 self._send_json(409, {"ok": False, "error": "Refresh All is already running. Wait for it to finish."})
                 return
+            from refresh_jobs import reserve_legacy, release_legacy
+            if not reserve_legacy():
+                _REFRESH_ALL_LOCK.release()
+                self._send_json(409, {'ok':False, 'error':'A refresh is already running'})
+                return
             try:
                 steps: list[dict[str, object]] = []
                 all_warnings: list[str] = []
                 payloads: dict[str, object] = {}
 
-                try:
-                    daily, warnings = refresh_official_prices()
-                    india_payload = build_bootstrap_payload(daily)
-                    payloads["india"] = india_payload
-                    all_warnings.extend(warnings)
-                    steps.append({"id": "india", "label": "India RRG", "ok": True, "asOfDate": india_payload.get("asOfDate")})
-                except Exception as exc:
-                    steps.append({"id": "india", "label": "India RRG", "ok": False, "error": str(exc)})
-
-                try:
-                    daily_w, warnings_w = refresh_world_prices()
-                    world_payload = build_world_bootstrap_payload(daily_w)
-                    payloads["world"] = world_payload
-                    all_warnings.extend(warnings_w)
-                    steps.append({"id": "world", "label": "World RRG", "ok": True, "asOfDate": world_payload.get("asOfDate")})
-                except Exception as exc:
-                    steps.append({"id": "world", "label": "World RRG", "ok": False, "error": str(exc)})
-
-                try:
-                    rr_payload = generate_risk_regime_payload(refresh_cache=True)
-                    payloads["riskRegime"] = rr_payload
-                    steps.append({"id": "riskRegime", "label": "Risk Regime", "ok": True, "asOfDate": rr_payload.get("asOfDate")})
-                except Exception as exc:
-                    steps.append({"id": "riskRegime", "label": "Risk Regime", "ok": False, "error": str(exc)})
-
-                try:
-                    refresh_terminal()
-                    term = json.loads(TERMINAL_PATH.read_text(encoding="utf-8"))
-                    payloads["terminal"] = term
-                    steps.append({"id": "terminal", "label": "Macro, Breadth & Phase", "ok": True, "asOfDate": term.get("asOfDate")})
-                except Exception as exc:
-                    steps.append({"id": "terminal", "label": "Macro, Breadth & Phase", "ok": False, "error": str(exc)})
-
-                try:
-                    refresh_stage2()
-                    s2 = json.loads((ROOT / "src" / "data" / "stage2Stocks.json").read_text(encoding="utf-8"))
-                    payloads["stage2"] = s2
-                    saved_warnings = refresh_saved_stocks()
-                    all_warnings.extend(saved_warnings)
-                    steps.append({"id": "stage2", "label": "Stage 2 & Saved Stocks", "ok": not saved_warnings, "asOfDate": s2.get("asOfDate"), **({'error': '; '.join(saved_warnings)} if saved_warnings else {})})
-                except Exception as exc:
-                    steps.append({"id": "stage2", "label": "Stage 2 Screener", "ok": False, "error": str(exc)})
-
-                try:
-                    refresh_ath_breakouts()
-                    ath = json.loads((ROOT / "src" / "data" / "athBreakouts.json").read_text(encoding="utf-8"))
-                    payloads["athBreakouts"] = ath
-                    steps.append({"id": "athBreakouts", "label": "ATH Breakout", "ok": True, "asOfDate": ath.get("asOfDate")})
-                except Exception as exc:
-                    steps.append({"id": "athBreakouts", "label": "ATH Breakout", "ok": False, "error": str(exc)})
+                labels = dict(MARKET_STEPS)
+                _REFRESH_ALL_STATUS.clear()
+                _REFRESH_ALL_STATUS.update(started=time.monotonic(), completed=0, total=len(labels), state='running', phase=MARKET_PHASE, phaseLabel='Market data first', pacedSources={'state':'waiting','source':'Screener.in'})
+                for step_id, label in labels.items():
+                    _REFRESH_ALL_STATUS.update(stepId=step_id, label=label)
+                    try:
+                        result = run_refresh_step(step_id)
+                        payload = result['payload']
+                        payloads[step_id] = payload
+                        all_warnings.extend(result.get('warnings', []))
+                        error = result.get('error')
+                        steps.append({'id': step_id, 'label': label, 'ok': not error,
+                                      'asOfDate': payload.get('asOfDate'), **({'error': error} if error else {})})
+                    except Exception as exc:
+                        steps.append({'id': step_id, 'label': label, 'ok': False, 'error': str(exc)})
+                    _REFRESH_ALL_STATUS['completed'] = len(steps)
+                    print(f"Refresh All: {label}: {'complete' if steps[-1]['ok'] else steps[-1].get('error', 'failed')}", flush=True)
 
                 if payloads:
                     _SECTOR_STOCKS_CACHE.clear()
                     _INDUSTRY_STOCKS_CACHE.clear()
                     _SUB_INDUSTRY_STOCKS_CACHE.clear()
                     _SUB_INDUSTRIES_RRG_CACHE.clear()
+                _REFRESH_ALL_STATUS.update(phase=PACED_PHASE,phaseLabel='Starting paced source updates',label='Screener.in fundamentals')
+                try:fundamentals = start_business_collection()
+                except Exception:fundamentals = {'state':'unavailable','message':'Fundamental collector unavailable'}
+                _REFRESH_ALL_STATUS['pacedSources']={'source':'Screener.in',**fundamentals}
                 ok_count = sum(1 for s in steps if s.get("ok"))
-                self._send_json(
-                    200 if ok_count > 0 else 500,
-                    {
-                        "ok": ok_count > 0,
-                        "refreshedCount": ok_count,
-                        "totalSteps": len(steps),
-                        "steps": steps,
-                        "warnings": all_warnings,
-                        "payloads": payloads,
-                    },
-                )
-                return
+                response_status=200 if ok_count > 0 else 500
+                response_body={
+                    "ok":ok_count>0,"refreshedCount":ok_count,"fundamentals":fundamentals,
+                    "refreshOrder":[MARKET_PHASE,PACED_PHASE],"marketPhaseComplete":True,
+                    "totalSteps":len(steps),"steps":steps,"warnings":all_warnings,"payloads":payloads,
+                }
+                _REFRESH_ALL_STATUS.update(state='complete' if ok_count==len(labels) else 'partial' if ok_count else 'failed',
+                    refreshedCount=ok_count,warningCount=len(all_warnings),steps=steps)
             finally:
+                # Provider jobs are complete before response delivery. A slow or
+                # disconnected browser must not hold the shared refresh lock.
+                _REFRESH_ALL_STATUS.update(finished=time.monotonic())
                 _REFRESH_ALL_LOCK.release()
+                release_legacy()
+                try:persist_refresh_status()
+                except OSError:print('Refresh status could not be saved; live results remain available.',flush=True)
+            self._send_json(response_status,response_body)
+            return
+
 
         if self.path == "/api/refresh":
             try:

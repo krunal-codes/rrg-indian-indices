@@ -1,0 +1,29 @@
+{
+  "prior_rows_retained": true,
+  "financial_rows_unchanged": true,
+  "separate_definition_claims": 6,
+  "claims_hidden_before_admission": true,
+  "pre_admission_cutoff": "2026-12-11T19:06:21.260149+00:00",
+  "readiness_pending_decrease": 6,
+  "stored_gap_counts_unchanged": true,
+  "original_vintage_empty": true,
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 118,
+      "evidence_issue": 5,
+      "financial": 202,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 245,
+    "artifacts": 194,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "7f53ca329c31d459f8ade6c2627ed9e2ae487132a0ac9dbb3f1c3f897ff7c319"
+  },
+  "rebuild_and_replay": "passed",
+  "checked_at": "2026-12-11T19:06:23.441756Z"
+}

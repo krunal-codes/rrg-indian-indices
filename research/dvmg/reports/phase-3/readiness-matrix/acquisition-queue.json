@@ -1,0 +1,622 @@
+{
+  "as_of": "2026-12-11T19:41:05.003827Z",
+  "accounting_scope_reviews": [],
+  "balance_context_reviews": [],
+  "definition_reviews": [
+    {
+      "entity_ref": "pilot:DHFL",
+      "observations": 18,
+      "accounting_models_recorded": [
+        "nbfc"
+      ],
+      "specialized_model_required": true
+    },
+    {
+      "entity_ref": "pilot:HDFCBANK",
+      "observations": 2,
+      "accounting_models_recorded": [],
+      "specialized_model_required": true
+    },
+    {
+      "entity_ref": "pilot:KEI",
+      "observations": 11,
+      "accounting_models_recorded": [],
+      "specialized_model_required": false
+    },
+    {
+      "entity_ref": "pilot:POLYCAB",
+      "observations": 8,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false
+    },
+    {
+      "entity_ref": "pilot:SUZLON",
+      "observations": 5,
+      "accounting_models_recorded": [],
+      "specialized_model_required": false
+    },
+    {
+      "entity_ref": "pilot:TATASTEEL",
+      "observations": 12,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "observations": 11,
+      "accounting_models_recorded": [
+        "non_financial"
+      ],
+      "specialized_model_required": false
+    },
+    {
+      "entity_ref": "pilot:YESBANK",
+      "observations": 10,
+      "accounting_models_recorded": [
+        "bank"
+      ],
+      "specialized_model_required": true
+    }
+  ],
+  "ordering": "Queues are alphabetical worklists, not financial quality rankings or automatic provider requests.",
+  "bounded_next_step": "Review pending pilot:DHFL source definitions using preserved PDFs; do not infer global aliases.",
+  "publication_constraint": "Require a new independent witness before repeating exhausted publication probes.",
+  "uncovered_cohort_identities": [
+    {
+      "isin": "INE002A01018",
+      "symbols": [
+        "RELIANCE"
+      ]
+    },
+    {
+      "isin": "INE003A01024",
+      "symbols": [
+        "SIEMENS"
+      ]
+    },
+    {
+      "isin": "INE009A01021",
+      "symbols": [
+        "INFY"
+      ]
+    },
+    {
+      "isin": "INE010B01027",
+      "symbols": [
+        "ZYDUSLIFE"
+      ]
+    },
+    {
+      "isin": "INE018A01030",
+      "symbols": [
+        "LT"
+      ]
+    },
+    {
+      "isin": "INE019A01038",
+      "symbols": [
+        "JSWSTEEL"
+      ]
+    },
+    {
+      "isin": "INE021A01026",
+      "symbols": [
+        "ASIANPAINT"
+      ]
+    },
+    {
+      "isin": "INE027H01010",
+      "symbols": [
+        "MAXHEALTH"
+      ]
+    },
+    {
+      "isin": "INE028A01039",
+      "symbols": [
+        "BANKBARODA"
+      ]
+    },
+    {
+      "isin": "INE029A01011",
+      "symbols": [
+        "BPCL"
+      ]
+    },
+    {
+      "isin": "INE030A01027",
+      "symbols": [
+        "HINDUNILVR"
+      ]
+    },
+    {
+      "isin": "INE038A01020",
+      "symbols": [
+        "HINDALCO"
+      ]
+    },
+    {
+      "isin": "INE044A01036",
+      "symbols": [
+        "SUNPHARMA"
+      ]
+    },
+    {
+      "isin": "INE047A01021",
+      "symbols": [
+        "GRASIM"
+      ]
+    },
+    {
+      "isin": "INE053F01010",
+      "symbols": [
+        "IRFC"
+      ]
+    },
+    {
+      "isin": "INE059A01026",
+      "symbols": [
+        "CIPLA"
+      ]
+    },
+    {
+      "isin": "INE062A01020",
+      "symbols": [
+        "SBIN"
+      ]
+    },
+    {
+      "isin": "INE066A01021",
+      "symbols": [
+        "EICHERMOT"
+      ]
+    },
+    {
+      "isin": "INE066F01020",
+      "symbols": [
+        "HAL"
+      ]
+    },
+    {
+      "isin": "INE067A01029",
+      "symbols": [
+        "CGPOWER"
+      ]
+    },
+    {
+      "isin": "INE075A01022",
+      "symbols": [
+        "WIPRO"
+      ]
+    },
+    {
+      "isin": "INE079A01024",
+      "symbols": [
+        "AMBUJACEM"
+      ]
+    },
+    {
+      "isin": "INE089A01031",
+      "symbols": [
+        "DRREDDY"
+      ]
+    },
+    {
+      "isin": "INE090A01021",
+      "symbols": [
+        "ICICIBANK"
+      ]
+    },
+    {
+      "isin": "INE0V6F01027",
+      "symbols": [
+        "HYUNDAI"
+      ]
+    },
+    {
+      "isin": "INE101A01026",
+      "symbols": [
+        "M&M"
+      ]
+    },
+    {
+      "isin": "INE102D01028",
+      "symbols": [
+        "GODREJCP"
+      ]
+    },
+    {
+      "isin": "INE117A01022",
+      "symbols": [
+        "ABB"
+      ]
+    },
+    {
+      "isin": "INE118A01012",
+      "symbols": [
+        "BAJAJHLDNG"
+      ]
+    },
+    {
+      "isin": "INE121A01024",
+      "symbols": [
+        "CHOLAFIN"
+      ]
+    },
+    {
+      "isin": "INE123W01016",
+      "symbols": [
+        "SBILIFE"
+      ]
+    },
+    {
+      "isin": "INE127D01025",
+      "symbols": [
+        "HDFCAMC"
+      ]
+    },
+    {
+      "isin": "INE129A01019",
+      "symbols": [
+        "GAIL"
+      ]
+    },
+    {
+      "isin": "INE134E01011",
+      "symbols": [
+        "PFC"
+      ]
+    },
+    {
+      "isin": "INE154A01025",
+      "symbols": [
+        "ITC"
+      ]
+    },
+    {
+      "isin": "INE155A01022",
+      "symbols": [
+        "TMPV"
+      ]
+    },
+    {
+      "isin": "INE160A01022",
+      "symbols": [
+        "PNB"
+      ]
+    },
+    {
+      "isin": "INE192A01025",
+      "symbols": [
+        "TATACONSUM"
+      ]
+    },
+    {
+      "isin": "INE192R01011",
+      "symbols": [
+        "DMART"
+      ]
+    },
+    {
+      "isin": "INE1CDF01017",
+      "symbols": [
+        "VAML"
+      ]
+    },
+    {
+      "isin": "INE1NPP01017",
+      "symbols": [
+        "ENRIN"
+      ]
+    },
+    {
+      "isin": "INE1TAE01010",
+      "symbols": [
+        "TMCV"
+      ]
+    },
+    {
+      "isin": "INE200M01039",
+      "symbols": [
+        "VBL"
+      ]
+    },
+    {
+      "isin": "INE205A01025",
+      "symbols": [
+        "VEDL"
+      ]
+    },
+    {
+      "isin": "INE213A01029",
+      "symbols": [
+        "ONGC"
+      ]
+    },
+    {
+      "isin": "INE214T01019",
+      "symbols": [
+        "LTM"
+      ]
+    },
+    {
+      "isin": "INE216A01030",
+      "symbols": [
+        "BRITANNIA"
+      ]
+    },
+    {
+      "isin": "INE237A01036",
+      "symbols": [
+        "KOTAKBANK"
+      ]
+    },
+    {
+      "isin": "INE238A01034",
+      "symbols": [
+        "AXISBANK"
+      ]
+    },
+    {
+      "isin": "INE239A01024",
+      "symbols": [
+        "NESTLEIND"
+      ]
+    },
+    {
+      "isin": "INE242A01010",
+      "symbols": [
+        "IOC"
+      ]
+    },
+    {
+      "isin": "INE245A01021",
+      "symbols": [
+        "TATAPOWER"
+      ]
+    },
+    {
+      "isin": "INE249Z01020",
+      "symbols": [
+        "MAZDOCK"
+      ]
+    },
+    {
+      "isin": "INE263A01024",
+      "symbols": [
+        "BEL"
+      ]
+    },
+    {
+      "isin": "INE267A01025",
+      "symbols": [
+        "HINDZINC"
+      ]
+    },
+    {
+      "isin": "INE271C01023",
+      "symbols": [
+        "DLF"
+      ]
+    },
+    {
+      "isin": "INE280A01028",
+      "symbols": [
+        "TITAN"
+      ]
+    },
+    {
+      "isin": "INE298A01020",
+      "symbols": [
+        "CUMMINSIND"
+      ]
+    },
+    {
+      "isin": "INE318A01026",
+      "symbols": [
+        "PIDILITIND"
+      ]
+    },
+    {
+      "isin": "INE323A01026",
+      "symbols": [
+        "BOSCHLTD"
+      ]
+    },
+    {
+      "isin": "INE343H01029",
+      "symbols": [
+        "SOLARINDS"
+      ]
+    },
+    {
+      "isin": "INE361B01024",
+      "symbols": [
+        "DIVISLAB"
+      ]
+    },
+    {
+      "isin": "INE364U01010",
+      "symbols": [
+        "ADANIGREEN"
+      ]
+    },
+    {
+      "isin": "INE397D01024",
+      "symbols": [
+        "BHARTIARTL"
+      ]
+    },
+    {
+      "isin": "INE414G01012",
+      "symbols": [
+        "MUTHOOTFIN"
+      ]
+    },
+    {
+      "isin": "INE423A01024",
+      "symbols": [
+        "ADANIENT"
+      ]
+    },
+    {
+      "isin": "INE437A01024",
+      "symbols": [
+        "APOLLOHOSP"
+      ]
+    },
+    {
+      "isin": "INE476A01022",
+      "symbols": [
+        "CANBK"
+      ]
+    },
+    {
+      "isin": "INE481G01011",
+      "symbols": [
+        "ULTRACEMCO"
+      ]
+    },
+    {
+      "isin": "INE494B01023",
+      "symbols": [
+        "TVSMOTOR"
+      ]
+    },
+    {
+      "isin": "INE522F01014",
+      "symbols": [
+        "COALINDIA"
+      ]
+    },
+    {
+      "isin": "INE585B01010",
+      "symbols": [
+        "MARUTI"
+      ]
+    },
+    {
+      "isin": "INE646L01027",
+      "symbols": [
+        "INDIGO"
+      ]
+    },
+    {
+      "isin": "INE669C01036",
+      "symbols": [
+        "TECHM"
+      ]
+    },
+    {
+      "isin": "INE685A01028",
+      "symbols": [
+        "TORNTPHARM"
+      ]
+    },
+    {
+      "isin": "INE692A01016",
+      "symbols": [
+        "UNIONBANK"
+      ]
+    },
+    {
+      "isin": "INE721A01047",
+      "symbols": [
+        "SHRIRAMFIN"
+      ]
+    },
+    {
+      "isin": "INE733E01010",
+      "symbols": [
+        "NTPC"
+      ]
+    },
+    {
+      "isin": "INE742F01042",
+      "symbols": [
+        "ADANIPORTS"
+      ]
+    },
+    {
+      "isin": "INE749A01030",
+      "symbols": [
+        "JINDALSTEL"
+      ]
+    },
+    {
+      "isin": "INE752E01010",
+      "symbols": [
+        "POWERGRID"
+      ]
+    },
+    {
+      "isin": "INE758E01017",
+      "symbols": [
+        "JIOFIN"
+      ]
+    },
+    {
+      "isin": "INE758T01015",
+      "symbols": [
+        "ETERNAL"
+      ]
+    },
+    {
+      "isin": "INE775A01035",
+      "symbols": [
+        "MOTHERSON"
+      ]
+    },
+    {
+      "isin": "INE795G01014",
+      "symbols": [
+        "HDFCLIFE"
+      ]
+    },
+    {
+      "isin": "INE814H01029",
+      "symbols": [
+        "ADANIPOWER"
+      ]
+    },
+    {
+      "isin": "INE849A01020",
+      "symbols": [
+        "TRENT"
+      ]
+    },
+    {
+      "isin": "INE860A01027",
+      "symbols": [
+        "HCLTECH"
+      ]
+    },
+    {
+      "isin": "INE917I01010",
+      "symbols": [
+        "BAJAJ-AUTO"
+      ]
+    },
+    {
+      "isin": "INE918I01026",
+      "symbols": [
+        "BAJAJFINSV"
+      ]
+    },
+    {
+      "isin": "INE931S01010",
+      "symbols": [
+        "ADANIENSOL"
+      ]
+    },
+    {
+      "isin": "INE976I01016",
+      "symbols": [
+        "TATACAP"
+      ]
+    }
+  ]
+}

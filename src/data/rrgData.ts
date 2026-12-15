@@ -1,6 +1,8 @@
 import type { AssetType, RrgBootstrapPayload } from '../types/rrg';
-import indianIndicesBootstrap from './indianIndicesBootstrap.json';
-import worldIndicesBootstrap from './worldIndicesBootstrap.json';
+import indiaUrl from './indianIndicesBootstrap.json?url';
+import {loadAsset} from './loadAsset';
+import worldUrl from './worldIndicesBootstrap.json?url';
+const [indianIndicesBootstrap,worldIndicesBootstrap]=await Promise.all([loadAsset<RrgBootstrapPayload>(indiaUrl),loadAsset<RrgBootstrapPayload>(worldUrl)]);
 
 export const DEFAULT_SELECTED_IDS = [
   'NIFTY_FINANCIAL_SERVICES',

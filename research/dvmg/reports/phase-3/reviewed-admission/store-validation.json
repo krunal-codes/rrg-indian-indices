@@ -1,0 +1,60 @@
+{
+  "validated_at": "2026-12-11T04:59:54.868383Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 8,
+      "evidence_issue": 2,
+      "financial": 172,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 100,
+    "artifacts": 83,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "81692bb25acd4ad6d955320deb37485ff45fa15936b924933bd811478a108e6a"
+  },
+  "previous_rows_retained_unchanged": {
+    "store_meta": true,
+    "artifacts": true,
+    "sources": true,
+    "securities": true,
+    "observations": true,
+    "evidence_links": true,
+    "membership_members": true,
+    "version_links": true,
+    "version_link_observations": true
+  },
+  "previous_logical_sha256": "a0f0418553ec178759d99593a9e6523ac9ab9495565dc157325452a63334d062",
+  "knowledge_cutoff_before_import": "2026-12-11T04:58:01.095517Z",
+  "financial_before_import": 109,
+  "current_group_status_counts": {
+    "selected": 169,
+    "unavailable": 3
+  },
+  "new_observations": 63,
+  "new_numeric_values": 60,
+  "new_unavailable_fields": 3,
+  "new_issuers": [
+    "pilot:BSE",
+    "pilot:IDEA",
+    "pilot:INDHOTEL",
+    "pilot:LODHA",
+    "pilot:POLYCAB",
+    "pilot:POWERINDIA",
+    "pilot:RECLTD",
+    "pilot:SHREECEM",
+    "pilot:UNITDSPR"
+  ],
+  "new_rows_hidden_before_import": true,
+  "historical_financial_query_empty": true,
+  "original_vintage_query_empty": true,
+  "vaml_numeric_admission": false,
+  "read_only_queries_preserve_digest": true,
+  "rebuild_same_digest": true,
+  "repeat_import_same_digest": true,
+  "limitation": "Local observations only; no original-publication, historical-security or financial-quality certification."
+}

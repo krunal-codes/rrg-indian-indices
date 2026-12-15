@@ -1,0 +1,297 @@
+{
+  "observedOn": "2026-12-14",
+  "source": "NSE official quote-page Securities Information / Basic Industry",
+  "records": [
+    {
+      "symbol": "AGASTYAEN",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/AGASTYAEN/Agastya-Energy-and-Infrastructure-Limited",
+      "basicIndustry": "Specialty Chemicals",
+      "name": "Agastya Energy and Infrastructure Limited (INE753W01010)",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BEESM-2 | EPS based on prev. 4 trailing Qtrs. in the scrip is zeroView More\u00a0"
+    },
+    {
+      "symbol": "AKANKSHA",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/AKANKSHA/Akanksha-Power-and-Infrastructure-Limited",
+      "basicIndustry": "Other Electrical Equipment",
+      "name": "Akanksha Power and Infrastructure Limited (INE0PCY01014)",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "STESM-2 | Scrip PE is greater than 50 for prev. 4 trailing Qtrs.View More\u00a0"
+    },
+    {
+      "symbol": "ARIHANT",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/ARIHANT/Arihant-Foundations-Housing-Limited",
+      "basicIndustry": "RESIDENTIAL/COMMERCIAL/SEZ Project",
+      "name": "Arihant Foundations & Housing Limited (INE413D01011)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQLess than 100 unique PAN traded in prev. 30 days\u00a0"
+    },
+    {
+      "symbol": "BAFNAPH",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/BAFNAPH/Bafna-Pharmaceuticals-Limited",
+      "basicIndustry": "Pharmaceuticals",
+      "name": "Bafna Pharmaceuticals Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BEESM-2 | Scrip PE is greater than 50 for prev. 4 trailing Qtrs.View More\u00a0"
+    },
+    {
+      "symbol": "BATLIBOI",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/BATLIBOI/Batliboi-Limited",
+      "basicIndustry": "Industrial Equipments",
+      "name": "Batliboi Limited (INE177C01022)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQLess than 100 unique PAN traded in prev. 30 days\u00a0"
+    },
+    {
+      "symbol": "BHAGYANGR",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/BHAGYANGR/Bhagyanagar-India-Limited",
+      "basicIndustry": "Copper",
+      "name": "Bhagyanagar India Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BEESM-2\u00a0"
+    },
+    {
+      "symbol": "BIMETAL",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/BIMETAL/Bimetal-Bearings-Limited",
+      "basicIndustry": "AUTO ANCILLARIES",
+      "name": "Bimetal Bearings Limited (INE469A01019)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQLess than 100 unique PAN traded in prev. 30 days\u00a0"
+    },
+    {
+      "symbol": "COREIN",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/COREIN/Coreintegra-Consulting-Services-Limited",
+      "basicIndustry": "Diversified Commercial Services",
+      "name": "Coreintegra Consulting Services Limited (INE11ES01010)",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "STESM-2 | Scrip PE is greater than 50 for prev. 4 trailing Qtrs.View More\u00a0"
+    },
+    {
+      "symbol": "DCMFINSERV",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/DCMFINSERV/DCM-Financial-Services-Limited",
+      "basicIndustry": "Investment Company",
+      "name": "DCM Financial Services Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "EQGSM-0 | Loss making for last 8 quartersView More\u00a0"
+    },
+    {
+      "symbol": "DKEGL",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/DKEGL/D-K-Enterprises-Global-Limited",
+      "basicIndustry": "-",
+      "name": "D.K. Enterprises Global Limited",
+      "series": "SM"
+    },
+    {
+      "symbol": "ELCIDIN",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/ELCIDIN/EL-CID-Investments-Limited",
+      "basicIndustry": "-",
+      "name": "EL CID Investments Limited",
+      "series": "BE"
+    },
+    {
+      "symbol": "GUJVICTORY",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/GUJVICTORY/Gujarat-Victory-Forgings-Limited",
+      "basicIndustry": "Aluminium Copper & Zinc Products",
+      "name": "Gujarat Victory Forgings Limited (INE2CH301028)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQ"
+    },
+    {
+      "symbol": "INNOMET",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/INNOMET/Innomet-Advanced-Materials-Limited",
+      "basicIndustry": "Diversified Metals",
+      "name": "Innomet Advanced Materials Limited (INE0S1D01010)",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "STESM-2 | Scrip PE is greater than 50 for prev. 4 trailing Qtrs.View More\u00a0"
+    },
+    {
+      "symbol": "IPRINGLTD",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/IPRINGLTD/IP-Rings-Limited",
+      "basicIndustry": "AUTO ANCILLARIES",
+      "name": "IP Rings Limited (INE558A01019)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQLess than 100 unique PAN traded in prev. 30 days\u00a0"
+    },
+    {
+      "symbol": "KAYA",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/KAYA/Kaya-Limited",
+      "basicIndustry": "Wellness",
+      "name": "Kaya Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BEESM-2 | Loss making for last 8 quartersView More\u00a0"
+    },
+    {
+      "symbol": "KOVAI",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/KOVAI/Kovai-Medical-Center-Hospital-Limited",
+      "basicIndustry": "HOSPITAL",
+      "name": "Kovai Medical Center & Hospital Limited (INE177F01017)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQ"
+    },
+    {
+      "symbol": "KSE",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/KSE/KSE-Limited",
+      "basicIndustry": "CONSUMER FOOD",
+      "name": "KSE Limited (INE953E01022)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQ"
+    },
+    {
+      "symbol": "LAKSHMIMIL",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/LAKSHMIMIL/Lakshmi-Mills-Company-Limited",
+      "basicIndustry": "SPINNING-COTTON/BLENDED",
+      "name": "Lakshmi Mills Company Limited (INE938C01019)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQLess than 100 unique PAN traded in prev. 30 days\u00a0"
+    },
+    {
+      "symbol": "MILTON",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/MILTON/Milton-Industries-Limited",
+      "basicIndustry": "Plywood Boards/ Laminates",
+      "name": "Milton Industries Limited (INE376Y01016)",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "STESM-2 | Scrip PE is greater than 50 for prev. 4 trailing Qtrs.View More\u00a0"
+    },
+    {
+      "symbol": "NATCAPSUQ",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/NATCAPSUQ/Natural-Capsules-Limited",
+      "basicIndustry": "Pharmaceuticals",
+      "name": "Natural Capsules Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BEESM-2 | EPS based on prev. 4 trailing Qtrs. in the scrip is zeroView More\u00a0"
+    },
+    {
+      "symbol": "NIRMAN",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/NIRMAN/Nirman-Agri-Genetics-Limited",
+      "basicIndustry": "-",
+      "name": "Nirman Agri Genetics Limited",
+      "series": "SM"
+    },
+    {
+      "symbol": "PANACHE",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/PANACHE/Panache-Digilife-Limited",
+      "basicIndustry": "IT Enabled Services",
+      "name": "Panache Digilife Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BEESM-2 | Scrip PE is greater than 50 for prev. 4 trailing Qtrs.View More\u00a0"
+    },
+    {
+      "symbol": "PKTEA",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/PKTEA/The-Peria-Karamalai-Tea-Produce-Company-Limited",
+      "basicIndustry": "Tea & Coffee",
+      "name": "The Peria Karamalai Tea & Produce Company Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BE"
+    },
+    {
+      "symbol": "QUINTEGRA",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/QUINTEGRA/Quintegra-Solutions-Limited",
+      "basicIndustry": "Computers - Software & Consulting",
+      "name": "Quintegra Solutions Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BEGSM-0 | ESM-2View More\u00a0"
+    },
+    {
+      "symbol": "ROLLT",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/ROLLT/Rollatainers-Limited",
+      "basicIndustry": "Packaging",
+      "name": "Rollatainers Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BEGSM-0 | ESM-2View More\u00a0"
+    },
+    {
+      "symbol": "SAMBANDAM",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/SAMBANDAM/Sambandam-Spinning-Mills-Limited",
+      "basicIndustry": "SPINNING-COTTON/BLENDED",
+      "name": "Sambandam Spinning Mills Limited (INE304D01012)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQLess than 100 unique PAN traded in prev. 30 days\u00a0"
+    },
+    {
+      "symbol": "SAYAJIHOTL",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/SAYAJIHOTL/Sayaji-Hotels-Limited",
+      "basicIndustry": "HOTELS/RESORTS",
+      "name": "Sayaji Hotels Limited (INE318C01014)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQLess than 100 unique PAN traded in prev. 30 days\u00a0"
+    },
+    {
+      "symbol": "SFABTECH",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/SFABTECH/Shreyas-Fabtech-Limited",
+      "basicIndustry": "Iron & Steel Products",
+      "name": "Shreyas Fabtech Limited (INE0QB701013)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "ST"
+    },
+    {
+      "symbol": "SICAGEN",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/SICAGEN/Sicagen-India-Limited",
+      "basicIndustry": "TRADING",
+      "name": "Sicagen India Limited (INE176J01011)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQLess than 100 unique PAN traded in prev. 30 days\u00a0"
+    },
+    {
+      "symbol": "SUPREMEENG",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/SUPREMEENG/Supreme-Engineering-Limited",
+      "basicIndustry": "Iron & Steel Products",
+      "name": "Supreme Engineering Limited",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "BZGSM-0 | ESM-2View More\u00a0"
+    },
+    {
+      "symbol": "TANFACIND",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/TANFACIND/Tanfac-Industries-Limited",
+      "basicIndustry": "CHEMICALS - SPECIALITY",
+      "name": "Tanfac Industries Limited (INE639B01023)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "EQ"
+    },
+    {
+      "symbol": "TIMESCAN",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/TIMESCAN/Timescan-Logistics-India-Limited",
+      "basicIndustry": "-",
+      "name": "Timescan Logistics (India) Limited",
+      "series": "SM"
+    },
+    {
+      "symbol": "UHTL",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/UHTL/United-Heat-Transfer-Limited",
+      "basicIndustry": "Other Industrial Products",
+      "name": "United Heat Transfer Limited (INE0SMR01011)",
+      "quoteAsOf": "14-Dec-2026 15:14:33 IST (All price values in \u20b9)",
+      "series": "STESM-2 | Scrip PE is greater than 50 for prev. 4 trailing Qtrs.View More\u00a0"
+    },
+    {
+      "symbol": "WILLAMAGOR",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/WILLAMAGOR/Williamson-Magor-Company-Limited",
+      "basicIndustry": "-",
+      "name": "Williamson Magor & Company Limited",
+      "series": "BE"
+    },
+    {
+      "symbol": "YOGIRAJ",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/YOGIRAJ/Yogiraj-Powertech-Limited",
+      "basicIndustry": "Civil Construction",
+      "name": "Yogiraj Powertech Limited (INE22RC01013)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "ST"
+    },
+    {
+      "symbol": "OSEINTRUST",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/OSEINTRUST/Oriental-InfraTrust",
+      "basicIndustry": "Road Assets - Toll Annuity Hybrid-Annuity",
+      "name": "Oriental InfraTrust (INE07Z523018)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "IV"
+    },
+    {
+      "symbol": "INTERISE",
+      "sourceUrl": "https://www.nseindia.in/get-quote/equity/INTERISE/Interise-Trust",
+      "basicIndustry": "Road Assets - Toll Annuity Hybrid-Annuity",
+      "name": "Interise Trust (INE790Z23019)",
+      "quoteAsOf": "14-Dec-2026 16:00:00 IST (All price values in \u20b9)",
+      "series": "IV"
+    }
+  ]
+}

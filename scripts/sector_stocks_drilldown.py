@@ -74,13 +74,16 @@ def _load_caches() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
         _CACHE_DF_STOCKS = (
             pd.read_csv(STOCKS_500_CACHE, parse_dates=["Date"], index_col="Date")
             .sort_index()
-            .ffill(limit=3)
         )
     if _CACHE_DF_INDICES is None:
         _CACHE_DF_INDICES = (
             pd.read_csv(INDIA_INDICES_CACHE, parse_dates=["date"], index_col="date")
             .sort_index()
         )
+    tri_path = ROOT / 'rrg-indian-indices/data/processed/risk_regime_tri_daily.csv.gz'
+    if 'NIFTY_50_TRI' not in _CACHE_DF_INDICES and tri_path.exists():
+        tri = pd.read_csv(tri_path, parse_dates=['date'], index_col='date')['NIFTY_50_TRI']
+        _CACHE_DF_INDICES = _CACHE_DF_INDICES.join(tri)
     if _CACHE_CONSTITUENTS is None:
         _CACHE_CONSTITUENTS = pd.read_csv(CONSTITUENTS_CSV)
     return _CACHE_DF_STOCKS, _CACHE_DF_INDICES, _CACHE_CONSTITUENTS

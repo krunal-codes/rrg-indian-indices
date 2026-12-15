@@ -70,6 +70,17 @@ def refresh_market_caps(symbols: list[str], path: Path = CACHE_PATH, screen=None
 
 
 def enrich_market_caps(stocks: list[dict], refresh: bool = False) -> None:
-    values = refresh_market_caps([row['symbol'] for row in stocks]) if refresh else load_market_caps()
+    """Current displayed company fundamentals are verified consolidated Screener only.
+
+    Existing Yahoo cache/parser remain archived evidence; no alternate-provider fallback
+    or collection is performed here, including when a price refresh requests enrichment.
+    """
+    from top_down import screener_caps
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    cutoff=(datetime.now(ZoneInfo('Asia/Kolkata')).date()+timedelta(days=1)).isoformat()
+    values=screener_caps(cutoff)
     for row in stocks:
-        row.update(values.get(row['symbol'], {'marketCapCr': None, 'marketCapAsOf': None, 'marketCapSource': None, 'marketCapSourceUrl': None}))
+        observed=values.get(row['symbol'])
+        row.update(observed or {'marketCapCr':None,'marketCapAsOf':None,'marketCapSource':None,'marketCapSourceUrl':None})
+        if observed:row['marketCapSourceUrl']=f"https://www.screener.in/company/{row['symbol']}/consolidated/"

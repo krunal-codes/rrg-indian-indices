@@ -25,7 +25,7 @@ def test_india_refresh_reads_the_shipped_config_and_writes_its_own_cache(monkeyp
     observed = pd.Series([100., 101.], index=dates)
     monkeypatch.setattr(india, 'CACHE_PATH', cache)
     monkeypatch.setattr(india, '_official_catalog', lambda: {india._normal_name(name): name for name in names})
-    monkeypatch.setattr(india, '_fetch_official_index', lambda _: observed)
+    monkeypatch.setattr(india, '_fetch_official_index', lambda _,start: observed)
     monkeypatch.setattr(india, '_fetch_yahoo_etf', lambda *args: observed)
     monkeypatch.setattr(india, '_fetch_india_stocks', lambda: pd.DataFrame())
     frame, warnings = india.refresh_official_prices()

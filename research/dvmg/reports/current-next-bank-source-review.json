@@ -1,0 +1,90 @@
+{
+  "status": "passed_staging_only",
+  "as_of": "2026-12-12",
+  "active_model": "current-0.11",
+  "active_snapshot_sha256": "0f590dbb09b55d92503aef32dd876ab84151ba25bfdd79513ad0817bfbea3d9d",
+  "review_sha256": "6783a0afb8ed52802692b4085e01c6296ee272100c58f00837ce3b0a66add951",
+  "reviewed_banks": [
+    {
+      "symbol": "SBIN",
+      "isin": "INE062A01020",
+      "pdf_page": 292,
+      "reviewed_pages": [
+        292,
+        291
+      ],
+      "source_url": "https://sbi.bank.in/documents/17826/35696/Annual%2BReport%2BFY2025.pdf",
+      "native_text_reconstructed": true,
+      "matching_current_feature_basis": true,
+      "prospective_cross_policy_exclusions": [
+        "lender_nii_acceleration",
+        "lender_nii_consistency",
+        "lender_pat_acceleration"
+      ],
+      "latest_YoY_comparability": "Not certified; FY2026 source review pending",
+      "production_blockers": [
+        "Exact ordinal day-first native date needs strict production parser support",
+        "Latest FY2026 consolidated comparison and perimeter review required"
+      ]
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "isin": "INE237A01036",
+      "pdf_page": 22,
+      "reviewed_pages": [
+        22
+      ],
+      "source_url": "https://www.kotak.bank.in/content/dam/Kotak/investor-relation/governance/governance-sebi-tab/2025/asset-cover-03-05-2025-signed/asset-cover-03-05-2025-signed.pdf",
+      "native_text_reconstructed": true,
+      "matching_current_feature_basis": true,
+      "prospective_cross_policy_exclusions": [
+        "lender_nii_acceleration",
+        "lender_nii_consistency",
+        "lender_pat_acceleration"
+      ],
+      "latest_YoY_comparability": "Not certified; FY2026 source review pending",
+      "production_blockers": [
+        "Native date uses letter I in Ist; another occurrence splits Apri l. Do not silently repair",
+        "Clean primary native date or reproducible pinned OCR review required before production claim",
+        "Latest FY2026 comparison, insurance divestment and exceptional profit treatment need review"
+      ]
+    },
+    {
+      "symbol": "AXISBANK",
+      "isin": "INE238A01034",
+      "pdf_page": 454,
+      "reviewed_pages": [
+        454,
+        453
+      ],
+      "source_url": "https://www.axis.bank.in/annual-reports/2024-2025/pdf/Axis%20Bank%20IR%2024-25.pdf",
+      "native_text_reconstructed": true,
+      "matching_current_feature_basis": true,
+      "prospective_cross_policy_exclusions": [
+        "lender_nii_acceleration",
+        "lender_nii_consistency",
+        "lender_pat_acceleration"
+      ],
+      "latest_YoY_comparability": "Not certified; FY2026 source review pending",
+      "production_blockers": [
+        "Exact day-first native date needs strict production parser support",
+        "Latest FY2026 consolidated comparison and perimeter review required"
+      ]
+    }
+  ],
+  "rejected_scope_pages": [
+    {
+      "symbol": "KOTAKBANK",
+      "pdf_page": 33,
+      "reason": "Note13 identifies these as Standalone Financial Results; mention of consolidated is not group scope",
+      "render": {
+        "path": "review-renders/KOTAKBANK-results-2025-p33.png",
+        "sha256": "40a6406055ccade7bab159a5b54703ceb70bb5b83071fd8d9308f5c5ccb7de25"
+      },
+      "page_guard": "along with these Standalone Financial Results."
+    }
+  ],
+  "production_admission": false,
+  "all_active_inputs_unchanged": true,
+  "historical_database_sha256": "70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603"
+}

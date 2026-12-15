@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 26,
+    "evidence_issue": 3,
+    "financial": 172,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 123,
+  "artifacts": 105,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "4061d173e1d3942f0bc827ae32654dfaa349fe11d2b465284efa30765df2e893",
+  "backup": "data/dvmg/backups/evidence-before-window-2026-12-11T051947618703Z.sqlite",
+  "before_logical_sha256": "676da5768499a3115bb44d9a3733fe9e7f77f1b45e7e8ce780ab43964059bcc6",
+  "import_observed_at": "2026-12-11T05:19:47.682139Z",
+  "observation_keys": [
+    "a67db840bfe6185dc1448952effab206055551b242248143c4b894c9817ab1ef",
+    "7d8d887bd88687c443691c4a409d7ab586a44fe168cbf4925688dd2a6ca8432d",
+    "78e91725f4c171384dd5ab58a9ac3a95657784e92aca949442da7cfdaf311488",
+    "fca8facee9bd6d3a7861207cccab86d990f202b20bbb8df8e10bdf1d5962f842",
+    "65ae924150b4aead511ae7f5357b7566cf218fc4828149e892edc777a0a2d0ae",
+    "bd11f1fa091c66800e7a3c8ba97755ff5ab83252be4218363b314b139653013c",
+    "efc467960535cd892d0ac8a240d4a222fd12d0382a630837efedb8f7ca970b2d",
+    "5c9897719be490b5b95ed3889987315619cf6a193c0b734fdb051ad170cc8cc0",
+    "017a612eed84092eb51ce65f6133dcbb73662e3670758009119d5a558e9a5c2e"
+  ]
+}

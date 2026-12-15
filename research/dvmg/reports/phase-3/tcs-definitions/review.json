@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-11T08:47:21.030615Z",
+  "visual_renders": [
+    {
+      "sha256": "0017936f012c9541d01abb5be51a6bef8d170ca01e48775f9526e85b3c187b38",
+      "bytes": 250108,
+      "local_path": "data/dvmg/raw/0017936f012c9541d01abb5be51a6bef8d170ca01e48775f9526e85b3c187b38.png",
+      "pdf_page_1_based": 167,
+      "review": "Entire page rendered and visually inspected in this session"
+    },
+    {
+      "sha256": "d4cd1604b5de421362bd146cc724eba609fc21533d5277e8f78e146377c8b0af",
+      "bytes": 264577,
+      "local_path": "data/dvmg/raw/d4cd1604b5de421362bd146cc724eba609fc21533d5277e8f78e146377c8b0af.png",
+      "pdf_page_1_based": 168,
+      "review": "Entire page rendered and visually inspected in this session"
+    },
+    {
+      "sha256": "013e96adf296f439f98542c7f8cd0df31085adb127e2f1b31d9dd9e843f834b7",
+      "bytes": 319338,
+      "local_path": "data/dvmg/raw/013e96adf296f439f98542c7f8cd0df31085adb127e2f1b31d9dd9e843f834b7.png",
+      "pdf_page_1_based": 173,
+      "review": "Entire page rendered and visually inspected in this session"
+    }
+  ],
+  "claims": [
+    {
+      "observation_key": "121310060d2106ae2b38c3de1eae0be0a35c1a5c21348de21ce0217410449b98",
+      "stored_metric": "revenue_from_operations",
+      "stored_metric_definition": null,
+      "source_concept": "RevenueFromOperations",
+      "source_label": "Revenue from operations",
+      "reviewed_definition": "Reported consolidated revenue from operations, excluding the separately presented other income line.",
+      "pdf_page_1_based": 168,
+      "pdf_printed_page": 197,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "value_inr_crore": "267021",
+      "status": "current_period_line_item_scope_supported",
+      "historical_uniformity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "observation_key": "f8569cb72cf6d1d32d4ca11da498053efcb9ff89ae2b79458db162518a98f3af",
+      "stored_metric": "profit_after_tax",
+      "stored_metric_definition": null,
+      "source_concept": "ProfitLossForPeriod",
+      "source_label": "PROFIT FOR THE YEAR",
+      "reviewed_definition": "Reported consolidated profit after tax including non-controlling interests; not owners-only profit or comprehensive income.",
+      "pdf_page_1_based": 168,
+      "pdf_printed_page": 197,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "value_inr_crore": "49454",
+      "status": "current_period_line_item_scope_supported",
+      "historical_uniformity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "observation_key": "e899a873c0228d16758670117580911ebe135f8bcab7c5d09ed87c53c33413a0",
+      "stored_metric": "profit_attributable_to_parent",
+      "stored_metric_definition": null,
+      "source_concept": "ProfitOrLossAttributableToOwnersOfParent",
+      "source_label": "Shareholders of the Company",
+      "reviewed_definition": "Reported share of annual consolidated profit attributable to shareholders of the Company, excluding non-controlling interests.",
+      "pdf_page_1_based": 168,
+      "pdf_printed_page": 197,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "value_inr_crore": "49210",
+      "status": "current_period_line_item_scope_supported",
+      "historical_uniformity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "observation_key": "26c521f10b5041f98a32108749afc7333d3c16bae0f6e44c8380eda746113b9e",
+      "stored_metric": "cash_flow_from_operations",
+      "stored_metric_definition": null,
+      "source_concept": "CashFlowsFromUsedInOperatingActivities",
+      "source_label": "Net cash flows generated from operating activities",
+      "reviewed_definition": "Reported net operating cash flow after taxes paid net of refunds; not the earlier cash-generated subtotal.",
+      "pdf_page_1_based": 173,
+      "pdf_printed_page": 202,
+      "period_start": "2025-04-01",
+      "period_end": "2026-03-31",
+      "period_kind": "annual",
+      "statement_basis": "consolidated",
+      "value_inr_crore": "52094",
+      "status": "current_period_line_item_scope_supported",
+      "historical_uniformity_certified": false,
+      "original_publication_certified": false
+    },
+    {
+      "observation_key": "8555326f055b7a7741077b438676ecc0114afdb12c30bc0136a2d20bb3b56bdc",
+      "stored_metric": "total_assets",
+      "stored_metric_definition": null,
+      "source_concept": "Assets",
+      "source_label": "TOTAL ASSETS",
+      "reviewed_definition": "Reported consolidated total assets at the balance-sheet date, covering current and non-current assets.",
+      "pdf_page_1_based": 167,
+      "pdf_printed_page": 196,
+      "period_start": null,
+      "period_end": "2026-03-31",
+      "period_kind": "instant",
+      "statement_basis": "consolidated",
+      "value_inr_crore": "182372",
+      "status": "current_period_line_item_scope_supported",
+      "historical_uniformity_certified": false,
+      "original_publication_certified": false
+    }
+  ],
+  "inputs": [
+    {
+      "id": "tcs-annual-mirror",
+      "symbol": "TCS",
+      "document_kind": "annual-report",
+      "period_end": "2026-03-31",
+      "url": "https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf",
+      "provenance_limit": "mirror of issuer filing; exact primary-host bytes not compared",
+      "retrieved_at": "2026-12-10T17:26:42.386925+00:00",
+      "http_status": 200,
+      "final_url": "https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf",
+      "status": "original_pdf_preserved",
+      "sha256": "d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8",
+      "bytes": 17427580,
+      "local_path": "data/dvmg/raw/d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8.pdf"
+    },
+    {
+      "period_end": "2026-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:01:06.241315Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+      "bytes": 336047,
+      "local_path": "data/dvmg/raw/0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f.html",
+      "retrieved_at": "2026-12-11T08:01:06.390107Z"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/tcs-admission/batch.json",
+      "sha256": "917a6e3114a0c2d3b6856c91a77f17966ae0b81ff72e75bc6a129d0695ff23d2",
+      "bytes": 45073
+    },
+    {
+      "local_path": "research/dvmg/reports/pilot-coverage-extension/artifact-manifest.json",
+      "sha256": "f422149459da766dac6dc1c3dccb999067d6d8b86c1e41f611336d1cdd186930",
+      "bytes": 2731
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/tcs-window/network-recovery.json",
+      "sha256": "573dcb46abbbff1d6405e962309ed8c0cb4fcb089a4ce47d2cd925fdec263f20",
+      "bytes": 2737
+    }
+  ],
+  "cash_flow_layout_diagnostic": {
+    "bse_reported_signed_values_inr_crore": {
+      "CashFlowsFromUsedInOperations": "70367.00",
+      "InterestReceivedClassifiedAsOperatingActivities": "-3854.00",
+      "DividendsReceivedClassifiedAsOperatingActivities": "-35.00",
+      "IncomeTaxesPaidRefundClassifiedAsOperatingActivities": "14384.00"
+    },
+    "pdf_cash_generated_subtotal_inr_crore": "66478",
+    "pdf_tax_paid_inr_crore": "14384",
+    "shared_net_operating_cash_flow_inr_crore": "52094",
+    "layout_bridge_matches": true,
+    "production_financial_observations_added": 0,
+    "note": "BSE subtracts the displayed operating interest/dividend adjustments before tax; the PDF subtotal already reflects them. No subtotal alias is authorized."
+  },
+  "scope": "Five TCS consolidated FY2026 legacy observations only",
+  "pdf_provenance_limit": "mirror of issuer filing; exact primary-host bytes not compared",
+  "uniform_feature_inputs_certified": false,
+  "global_alias_merge_allowed": false,
+  "admitted_observations": 0
+}

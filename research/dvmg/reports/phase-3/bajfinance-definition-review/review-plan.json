@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-11T19:14:11.283191Z",
+  "entity_ref": "pilot:BAJFINANCE",
+  "status": "source_review_plan_only_not_admitted",
+  "source": {
+    "local_path": "data/dvmg/raw/2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777.pdf",
+    "sha256": "2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777",
+    "bytes": 1339554,
+    "url": "https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf"
+  },
+  "targets": [
+    {
+      "observation": {
+        "observation_key": "7ff558b3b61a285ee36cd8c14c7c372ce208aeae541b16294c2a9f70be27afa9",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:cash_flow_from_operations",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:cash_flow_from_operations\",\"metric\":\"cash_flow_from_operations\",\"pdf_page_1_based\":19,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"(65789.80)\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"-65789.80\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Net cash used in operating activities (I)",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "894c77cf0441408e5b8c2f706e35147af02b3f4a59a6061c5f0233e4a209da5e",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:exceptional_items_signed",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:exceptional_items_signed\",\"metric\":\"exceptional_items_signed\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"(265.22)\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"-265.22\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Exceptional items",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "2735b81288ce425b0dd9653f86fb5feeecf054c4aa56c9b7fcb0701417ca264e",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:interest_income",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:interest_income\",\"metric\":\"interest_income\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"72776.01\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"72776.01\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Interest income",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "f2904d231aff5192d478c1e9c792bcd8e877286468538036059da67880c92ca6",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:other_income",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:other_income\",\"metric\":\"other_income\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"7.12\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"7.12\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Other income",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "3f9b2c2d2a2b04c41aded14ce8fbe5c1a90388bd679557e1056b4bb3d5d920be",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:profit_after_tax",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:profit_after_tax\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"19332.36\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"19332.36\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Profit after tax",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "56b24254cdf579a8da4ff6d377bdf19e5c9f7df556733aae0593628a19913d19",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:profit_attributable_to_non_controlling_interests",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:profit_attributable_to_non_controlling_interests\",\"metric\":\"profit_attributable_to_non_controlling_interests\",\"pdf_page_1_based\":16,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"314.97\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"314.97\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Profit after tax attributable to: Non-controlling interest",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "9334a40bfcbad8f8a11771741f81b12d84c487be60eefbd2f43b0a8a0a12067a",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:profit_attributable_to_parent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:profit_attributable_to_parent\",\"metric\":\"profit_attributable_to_parent\",\"pdf_page_1_based\":16,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"19017.39\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"19017.39\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Profit after tax attributable to: Owner's of the Company",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "2594183959082357648806546cbe8db9d73fb131f0c53442be9f5c3ecf30e9de",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:profit_before_exceptional_items_and_tax",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:profit_before_exceptional_items_and_tax\",\"metric\":\"profit_before_exceptional_items_and_tax\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"26081.87\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"26081.87\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Profit before exceptional items and tax",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "c61e501c4868150ddd8d9251829da5866646d9dfae45bfaa6dd02d50bd21eaee",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:profit_before_tax",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:profit_before_tax\",\"metric\":\"profit_before_tax\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"25816.65\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"25816.65\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Profit before tax",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "68b3a37360ff3c23f4e2ff6b64aba5095eae670e802384b120b82f997ac273c6",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:revenue_from_operations",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:revenue_from_operations\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"81982.38\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"81982.38\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Total revenue from operations",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "79f1538d40f069ce0b877d61233513dddf31acdcd9f4b693f660094cf171612b",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:tax_expense",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:tax_expense\",\"metric\":\"tax_expense\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"6484.29\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"6484.29\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Total tax expense",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "a3a12de9015f57290788520d205d5e2e4ac36e461975a6f8dee215ae5720975c",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:annual:2026-03-31:total_income",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:annual:2026-03-31:total_income\",\"metric\":\"total_income\",\"pdf_page_1_based\":15,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"81989.50\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"81989.50\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Total income",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "aea58c9db3c04e089aacaa35280212dfc16ec236e6f2c1664d89549e8fb7f804",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:instant:2026-03-31:financial_liabilities",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:instant:2026-03-31:financial_liabilities\",\"metric\":\"financial_liabilities\",\"pdf_page_1_based\":13,\"period_end\":\"2026-03-31\",\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"441248.56\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"441248.56\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Unlabelled total beneath Financial liabilities",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "d3812235496062fd0566cae82c8b9fe20753104fe387301eb8fe395a32a604d9",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:instant:2026-03-31:non_financial_liabilities",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:instant:2026-03-31:non_financial_liabilities\",\"metric\":\"non_financial_liabilities\",\"pdf_page_1_based\":14,\"period_end\":\"2026-03-31\",\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"1718.26\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"1718.26\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Unlabelled total beneath Non-financial liabilities",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "80521fb7201b33c9331f77b428b098491ca4ed03892806c5f8764aed596111fd",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:instant:2026-03-31:total_assets",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:instant:2026-03-31:total_assets\",\"metric\":\"total_assets\",\"pdf_page_1_based\":13,\"period_end\":\"2026-03-31\",\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"559952.36\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"559952.36\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Total assets",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "849038dc31fb9ac4482dd65d5b3edf81f166d8a9209feeb6f79402d055e9cba9",
+        "kind": "financial",
+        "entity_ref": "pilot:BAJFINANCE",
+        "security_key": null,
+        "natural_key": "BAJFINANCE:instant:2026-03-31:total_equity",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"BAJFINANCE:instant:2026-03-31:total_equity\",\"metric\":\"total_equity\",\"pdf_page_1_based\":14,\"period_end\":\"2026-03-31\",\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"116985.54\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"bajaj-annual\",\"source_sha256\":\"2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777\",\"source_url\":\"https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"BAJFINANCE\",\"value_inr_crore\":\"116985.54\"}"
+      },
+      "original_sources": [
+        "cd777abddcfcbeb95d44649eae53a2a462749b73b2b1715d68b2bd7ac2fdb2b6"
+      ],
+      "proposed_source_label": "Total Equity",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    }
+  ],
+  "visual_renders": [
+    {
+      "sha256": "e592aa4e91f545d78e939146ce21331ae62f6f1f848fbec9ca6d874176aa1e13",
+      "bytes": 353527,
+      "local_path": "data/dvmg/raw/e592aa4e91f545d78e939146ce21331ae62f6f1f848fbec9ca6d874176aa1e13.png",
+      "pdf_page_1_based": 13,
+      "printed_page": 378,
+      "source_sha256": "2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777",
+      "review": "Entire page visually inspected; no definition claim admitted"
+    },
+    {
+      "sha256": "87d0712fa92f9b7579aa254b541e3b6a744ae3594e2afefce1fea3235ad2637d",
+      "bytes": 271805,
+      "local_path": "data/dvmg/raw/87d0712fa92f9b7579aa254b541e3b6a744ae3594e2afefce1fea3235ad2637d.png",
+      "pdf_page_1_based": 14,
+      "printed_page": 379,
+      "source_sha256": "2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777",
+      "review": "Entire page visually inspected; no definition claim admitted"
+    },
+    {
+      "sha256": "0ddb8b50ba0573819a38327190dce5046326c02ea9448124de77a41584b7de84",
+      "bytes": 466014,
+      "local_path": "data/dvmg/raw/0ddb8b50ba0573819a38327190dce5046326c02ea9448124de77a41584b7de84.png",
+      "pdf_page_1_based": 15,
+      "printed_page": 380,
+      "source_sha256": "2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777",
+      "review": "Entire page visually inspected; no definition claim admitted"
+    },
+    {
+      "sha256": "cb2452be8895b4660c87a3237af30b502cab9490257a5665eb61032cc39338d9",
+      "bytes": 279783,
+      "local_path": "data/dvmg/raw/cb2452be8895b4660c87a3237af30b502cab9490257a5665eb61032cc39338d9.png",
+      "pdf_page_1_based": 16,
+      "printed_page": 381,
+      "source_sha256": "2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777",
+      "review": "Entire page visually inspected; no definition claim admitted"
+    },
+    {
+      "sha256": "303394143c4c8c1f81c09978f9e9008db40d9aeb0f72cd4ddd8dd17f62252aa6",
+      "bytes": 570502,
+      "local_path": "data/dvmg/raw/303394143c4c8c1f81c09978f9e9008db40d9aeb0f72cd4ddd8dd17f62252aa6.png",
+      "pdf_page_1_based": 19,
+      "printed_page": 384,
+      "source_sha256": "2c28901f844de2daa482bd88f2c31ac41106587f955b6211eac970fbee3a2777",
+      "review": "Entire page visually inspected; no definition claim admitted"
+    }
+  ],
+  "new_definition_claims": 0,
+  "review_requirements": [
+    "Reconstruct every old amount, sign, unit, period and source label independently.",
+    "Bind unlabelled financial/non-financial liability subtotals to exact layout and component diagnostics.",
+    "Separate total equity including NCI from owners-only equity; parent/group/NCI profits are distinct.",
+    "Retain the signed exceptional item and its profit-before-tax bridge.",
+    "Net operating cash includes lending working-capital flows; retain NBFC interpretation and tax/interest layout.",
+    "No source-definition or feature-readiness promotion follows from this plan."
+  ],
+  "store_logical_sha256": "e4c0226efbd198545e70e2f764667d01870a447b340f15314339ace5ed78ff32"
+}

@@ -1,0 +1,14 @@
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"available\":true,\"lastCrawled\":\"2026-12-14T13:56:27.314103909Z\",\"crawlIntervalMinutes\":1,\"segmentCounts\":{\"EQUITY\":3176,\"SME\":591,\"CALL_AUCTION\":757,\"BONDS\":6590,\"TOTAL\":10357}}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structured_content": null,
+  "is_error": false,
+  "result_type": "complete"
+}

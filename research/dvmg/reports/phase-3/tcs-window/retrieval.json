@@ -1,0 +1,37 @@
+{
+  "captured_at": "2026-12-11T08:00:41.066574Z",
+  "provider": {
+    "sha256": "91d737396ed126b83dea29ee0878e493129e9ccce03430b03b0d43d3a2f6294a",
+    "bytes": 33675,
+    "local_path": "data/dvmg/raw/91d737396ed126b83dea29ee0878e493129e9ccce03430b03b0d43d3a2f6294a.json"
+  },
+  "provider_calls": 1,
+  "credits_charged": 2,
+  "scope": "Three explicit annual consolidated TCS filing URLs",
+  "attempts": [
+    {
+      "period_end": "2026-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:00:41.067333Z",
+      "status": "unavailable",
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "retrieved_at": "2026-12-11T08:00:41.081572Z"
+    },
+    {
+      "period_end": "2025-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:00:41.081829Z",
+      "status": "unavailable",
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "retrieved_at": "2026-12-11T08:00:41.086958Z"
+    },
+    {
+      "period_end": "2024-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+      "retrieval_started_at": "2026-12-11T08:00:41.087149Z",
+      "status": "unavailable",
+      "error": "URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>",
+      "retrieved_at": "2026-12-11T08:00:41.091870Z"
+    }
+  ]
+}

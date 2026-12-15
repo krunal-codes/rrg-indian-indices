@@ -1,0 +1,22 @@
+{
+  "captured_no_later_than": "2026-12-11T05:02:45.204331+00:00",
+  "clock_basis": "Conservative local capture after two tool responses, not historical publication",
+  "provider_calls": 2,
+  "provider_payments_inr": 0,
+  "measured_total_credits": null,
+  "raw_responses_location": "ignored local data; stale exchange-price payload is not a report export",
+  "artifacts": [
+    {
+      "response_label": "vaml-security-history-response.json",
+      "sha256": "10d0435c670332501ee2a7f57594af71c7f0b974bbe620b03b31cc07e0e0952a",
+      "bytes": 1496,
+      "local_path": "data/dvmg/raw/10d0435c670332501ee2a7f57594af71c7f0b974bbe620b03b31cc07e0e0952a.json"
+    },
+    {
+      "response_label": "vaml-be-history-response.json",
+      "sha256": "1d0fe6e273d92d782f31b3cd86257d403ca7f3368be462125bbe5a6421b6f1b7",
+      "bytes": 1929,
+      "local_path": "data/dvmg/raw/1d0fe6e273d92d782f31b3cd86257d403ca7f3368be462125bbe5a6421b6f1b7.json"
+    }
+  ]
+}

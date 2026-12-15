@@ -1,0 +1,49 @@
+{
+  "observedOn": "2026-12-14",
+  "checks": [
+    {
+      "dataset": "indianIndicesBootstrap",
+      "finiteValues": true,
+      "instruments": 138,
+      "uniqueIds": true,
+      "uniqueSeriesDates": true,
+      "points": 21657
+    },
+    {
+      "dataset": "worldIndicesBootstrap",
+      "finiteValues": true,
+      "instruments": 51,
+      "uniqueIds": true,
+      "uniqueSeriesDates": true,
+      "points": 7491
+    },
+    {
+      "dataset": "riskRegimeData",
+      "finiteValues": true
+    },
+    {
+      "dataset": "terminalIntelligence",
+      "finiteValues": true
+    },
+    {
+      "dataset": "stage2Stocks",
+      "finiteValues": true,
+      "stocks": 1362,
+      "uniqueSymbols": true,
+      "verifiedScreenerCaps": 460
+    },
+    {
+      "dataset": "athBreakouts",
+      "finiteValues": true,
+      "stocks": 37,
+      "uniqueSymbols": true
+    },
+    {
+      "dataset": "topDown",
+      "finiteValues": true,
+      "stocks": 3271,
+      "uniqueSymbols": true
+    }
+  ],
+  "note": "Integrity checks do not certify provider accuracy, data licensing or future returns."
+}

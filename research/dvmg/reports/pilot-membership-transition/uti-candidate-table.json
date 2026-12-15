@@ -1,0 +1,2529 @@
+{
+  "source": {
+    "id": "uti-nifty500-sid-amfi",
+    "document_kind": "scheme-information-document",
+    "url": "https://portal.amfiindia.com/spages/14548.pdf",
+    "retrieved_at": "2026-12-11T02:40:56.987726+00:00",
+    "http_status": 200,
+    "final_url": "https://portal.amfiindia.com/spages/14548.pdf",
+    "status": "original_pdf_preserved",
+    "sha256": "6c36ca6e2c3493a9b8d642c3e2d2bafde022502ca4ae6c943eec03786cb76d14",
+    "bytes": 3955702,
+    "local_path": "data/dvmg/raw/6c36ca6e2c3493a9b8d642c3e2d2bafde022502ca4ae6c943eec03786cb76d14.pdf"
+  },
+  "claimed_as_of": "2026-06-30",
+  "document_edition": "November 2026",
+  "extracted_name_rows": 501,
+  "reported_weight_sum_percent": "100.05",
+  "identity_coverage": "names only, no ISIN in this table; no guessed symbol mappings",
+  "admission_status": "quarantined_date_and_scope_evidence",
+  "reason": "Later document contains a June heading, September inclusion names and both HEG name rows; not an independently certified June anchor",
+  "rows": [
+    {
+      "name_raw": "HDFC BANK LIMITED",
+      "reported_weight_percent": "5.66",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "ICICI BANK LTD",
+      "reported_weight_percent": "4.93",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "RELIANCE INDUSTRIES LTD.",
+      "reported_weight_percent": "4.13",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "BHARTI AIRTEL LTD.",
+      "reported_weight_percent": "2.78",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "LARSEN & TOUBRO LTD.",
+      "reported_weight_percent": "2.29",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "STATE BANK OF INDIA",
+      "reported_weight_percent": "2.07",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "AXIS BANK LTD.",
+      "reported_weight_percent": "1.84",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "INFOSYS LTD.",
+      "reported_weight_percent": "1.83",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "KOTAK MAHINDRA BANK LTD.",
+      "reported_weight_percent": "1.60",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "MAHINDRA & MAHINDRA LTD.",
+      "reported_weight_percent": "1.37",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "BAJAJ FINANCE LTD.",
+      "reported_weight_percent": "1.36",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "ITC LTD.",
+      "reported_weight_percent": "1.32",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "ETERNAL LIMITED",
+      "reported_weight_percent": "1.21",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "TATA CONSULTANCY SERVICES LTD.",
+      "reported_weight_percent": "1.09",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "SUN PHARMACEUTICALS INDUSTRIES",
+      "reported_weight_percent": "1.00",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "TITAN COMPANY LTD.",
+      "reported_weight_percent": "0.99",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "HINDUSTAN UNILEVER LTD",
+      "reported_weight_percent": "0.87",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "MARUTI SUZUKI INDIA LTD.",
+      "reported_weight_percent": "0.81",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "NTPC LTD.",
+      "reported_weight_percent": "0.80",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "TATA STEEL LTD.",
+      "reported_weight_percent": "0.80",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "ADANI PORTS AND SPECIAL ECONO",
+      "reported_weight_percent": "0.73",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "BHARAT ELECTRONICS LTD.",
+      "reported_weight_percent": "0.72",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "SHRIRAM FINANCE LTD",
+      "reported_weight_percent": "0.72",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "HINDALCO INDUSTRIES LTD.",
+      "reported_weight_percent": "0.71",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "ULTRATECH CEMENT LTD.",
+      "reported_weight_percent": "0.68",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "HCL TECHNOLOGIES LTD.",
+      "reported_weight_percent": "0.67",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "BSE LTD",
+      "reported_weight_percent": "0.66",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "JSW STEEL LTD.",
+      "reported_weight_percent": "0.63",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "BAJAJ AUTO LTD.",
+      "reported_weight_percent": "0.62",
+      "pdf_page_1_based": 46
+    },
+    {
+      "name_raw": "DIVIS LABORATORIES LTD.",
+      "reported_weight_percent": "0.62",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "POWER GRID CORPORATION OF INDI",
+      "reported_weight_percent": "0.61",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "GRASIM INDUSTRIES LTD.",
+      "reported_weight_percent": "0.60",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "INTERGLOBE AVIATION LTD",
+      "reported_weight_percent": "0.59",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "ASIAN PAINTS (INDIA) LTD.",
+      "reported_weight_percent": "0.57",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "COAL INDIA LTD.",
+      "reported_weight_percent": "0.53",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "BAJAJ FINSERV LTD.",
+      "reported_weight_percent": "0.52",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "EICHER MOTORS LTD",
+      "reported_weight_percent": "0.51",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "ADANI ENTERPRISES LTD.",
+      "reported_weight_percent": "0.51",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "TECH MAHINDRA LTD.",
+      "reported_weight_percent": "0.50",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "TVS MOTOR COMPANY LTD",
+      "reported_weight_percent": "0.50",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "NESTLE INDIA LTD.",
+      "reported_weight_percent": "0.49",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "HINDUSTAN AERONAUTICS LTD",
+      "reported_weight_percent": "0.46",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "TATA MOTORS LTD",
+      "reported_weight_percent": "0.46",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "OIL & NATURAL GAS CORPORATION",
+      "reported_weight_percent": "0.46",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "TRENT LIMITED",
+      "reported_weight_percent": "0.45",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "ADANI POWER LTD.",
+      "reported_weight_percent": "0.44",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "MULTI COMMODITY EXCHANGE OF IN",
+      "reported_weight_percent": "0.44",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "APOLLO HOSPITALS ENTERPRISE LT",
+      "reported_weight_percent": "0.44",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "FEDERAL BANK LTD.",
+      "reported_weight_percent": "0.41",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "LAURUS LABS LTD.",
+      "reported_weight_percent": "0.40",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "SBI LIFE INSURANCE COMPANY LTD",
+      "reported_weight_percent": "0.40",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "CIPLA LTD.",
+      "reported_weight_percent": "0.39",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "DR REDDYS LABORATORIES LTD.",
+      "reported_weight_percent": "0.39",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "ONE 97 COMMUNICATIONS LTD",
+      "reported_weight_percent": "0.38",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "SAMVARDHANA MOTHERSON INTL LTD",
+      "reported_weight_percent": "0.38",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "JIO FINANCIAL SERVICES LTD",
+      "reported_weight_percent": "0.37",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "TORRENT PHARMACEUTICALS LTD.",
+      "reported_weight_percent": "0.37",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "CHOLAMANDALAM INVESTMENT & FIN",
+      "reported_weight_percent": "0.37",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "VEDANTA ALUMINIUM METAL LTD.",
+      "reported_weight_percent": "0.36",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "MAX HEALTHCARE INSTITUTE LTD",
+      "reported_weight_percent": "0.36",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "HERO MOTOCORP LTD.",
+      "reported_weight_percent": "0.35",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "CUMMINS INDIA LTD.",
+      "reported_weight_percent": "0.33",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "INDIAN HOTELS COMPANY LTD.",
+      "reported_weight_percent": "0.33",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "TATA CONSUMER PRODUCTS LTD",
+      "reported_weight_percent": "0.32",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "AVENUE SUPERMARTS LTD.",
+      "reported_weight_percent": "0.32",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "COFORGE LTD",
+      "reported_weight_percent": "0.32",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "BHARAT PETROLEUM CORPN LTD.",
+      "reported_weight_percent": "0.32",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "BHARAT HEAVY ELECTRICALS LTD.",
+      "reported_weight_percent": "0.32",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "TATA POWER COMPANY LTD.",
+      "reported_weight_percent": "0.31",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "INDUSIND BANK",
+      "reported_weight_percent": "0.31",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "TATA MOTORS PASSENGER VEHICLES LTD.",
+      "reported_weight_percent": "0.31",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "VARUN BEVERAGES LTD",
+      "reported_weight_percent": "0.31",
+      "pdf_page_1_based": 47
+    },
+    {
+      "name_raw": "AU SMALL FINANCE BANK LTD",
+      "reported_weight_percent": "0.31",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "CG POWER & IND SOLUTIONS LTD",
+      "reported_weight_percent": "0.31",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "PERSISTENT SYSTEMS LTD.",
+      "reported_weight_percent": "0.30",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "BRITANNIA INDUSTRIES LTD.",
+      "reported_weight_percent": "0.30",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "HDFC LIFE INSURANCE COMPANY LI",
+      "reported_weight_percent": "0.29",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "DIXON TECHNOLOGIES (INDIA) LTD",
+      "reported_weight_percent": "0.28",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "IDFC FIRST BANK LTD",
+      "reported_weight_percent": "0.28",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "BHARAT FORGE LTD.",
+      "reported_weight_percent": "0.28",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "GE VERNOVA T & D INDIA LTD",
+      "reported_weight_percent": "0.27",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "INDIAN OIL CORPORATION LTD.",
+      "reported_weight_percent": "0.26",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "LENSKART SOLUTIONS LTD",
+      "reported_weight_percent": "0.26",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "LIC OF INDIA",
+      "reported_weight_percent": "0.26",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "LUPIN LTD.",
+      "reported_weight_percent": "0.26",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "SUZLON ENERGY LTD.",
+      "reported_weight_percent": "0.25",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "INDUS TOWERS LIMITED",
+      "reported_weight_percent": "0.25",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "SOLAR INDUSTRIES INDIA LTD.",
+      "reported_weight_percent": "0.25",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "POWER FINANCE CORPORATION LTD.",
+      "reported_weight_percent": "0.25",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "INFO-EDGE (INDIA) LTD.",
+      "reported_weight_percent": "0.25",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "BAJAJ HOLDINGS & INVESTMENT LT",
+      "reported_weight_percent": "0.24",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "HDFC ASSET MANAGEMENT COMPANY",
+      "reported_weight_percent": "0.24",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "AUROBINDO PHARMA LTD.",
+      "reported_weight_percent": "0.24",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "GAIL ( INDIA )LTD.",
+      "reported_weight_percent": "0.24",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "VEDANTA LTD",
+      "reported_weight_percent": "0.24",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "PIDILITE INDUSTRIES LTD.",
+      "reported_weight_percent": "0.24",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "ASHOK LEYLAND LTD",
+      "reported_weight_percent": "0.23",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "FSN E-COMMERCE VENTURES(NYKAA)",
+      "reported_weight_percent": "0.23",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "DLF LTD.",
+      "reported_weight_percent": "0.23",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "WIPRO LIMITED",
+      "reported_weight_percent": "0.22",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "POLYCAB INDIA LTD",
+      "reported_weight_percent": "0.22",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "ADANI ENERGY SOLUTIONS LTD",
+      "reported_weight_percent": "0.22",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "ADANI GREEN ENERGY LTD",
+      "reported_weight_percent": "0.22",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "BANK OF BARODA",
+      "reported_weight_percent": "0.22",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "JINDAL STEEL LIMITED",
+      "reported_weight_percent": "0.22",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "MARICO LTD",
+      "reported_weight_percent": "0.22",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "BOSCH LTD.",
+      "reported_weight_percent": "0.21",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "CANARA BANK",
+      "reported_weight_percent": "0.21",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "FORTIS HEALTHCARE LTD.",
+      "reported_weight_percent": "0.21",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "UNITED SPIRITS LTD.",
+      "reported_weight_percent": "0.21",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "APL APOLLO TUBES LTD",
+      "reported_weight_percent": "0.21",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "HITACHI ENERGY INDIA LTD",
+      "reported_weight_percent": "0.20",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "PUNJAB NATIONAL BANK",
+      "reported_weight_percent": "0.20",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "ICICI LOMBARD GENERAL INSURANC",
+      "reported_weight_percent": "0.20",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "REIT- EMBASSY OFFICE PARKS",
+      "reported_weight_percent": "0.20",
+      "pdf_page_1_based": 48
+    },
+    {
+      "name_raw": "PB FINTECH LTD",
+      "reported_weight_percent": "0.20",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "SWIGGY LTD",
+      "reported_weight_percent": "0.20",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "LTM Limited",
+      "reported_weight_percent": "0.20",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "REC LTD",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "SONA BLW PRECISION FORGING LTD",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "YES BANK LTD.",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "MAX FINANCIAL SERVICES LTD.",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "PHOENIX MILLS LTD",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "SRF LTD.",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "VODAFONE IDEA LTD",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "WELSPUN CORP LTD.",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "ABB INDIA LTD.",
+      "reported_weight_percent": "0.19",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "GLENMARK PHARMACEUTICALS LTD.",
+      "reported_weight_percent": "0.18",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "RADICO KHAITAN LTD.",
+      "reported_weight_percent": "0.18",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "GODREJ CONSUMER PRODUCTS LTD",
+      "reported_weight_percent": "0.18",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "LODHA DEVELOPERSLIMITED",
+      "reported_weight_percent": "0.18",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "HINDUSTAN PETROLEUM CORPN. LTD",
+      "reported_weight_percent": "0.18",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "UNION BANK OF INDIA",
+      "reported_weight_percent": "0.17",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "GMR AIRPORTS LIMITED",
+      "reported_weight_percent": "0.17",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "SIEMENS INDIA LTD.",
+      "reported_weight_percent": "0.17",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "ADITYA BIRLA CAPITAL LTD",
+      "reported_weight_percent": "0.17",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "APAR INDUSTRIES LTD",
+      "reported_weight_percent": "0.17",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "ALKEM LABORATORIES LTD",
+      "reported_weight_percent": "0.16",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "KARUR VYSYA BANK LTD.",
+      "reported_weight_percent": "0.16",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "NATIONAL ALUMINIUM CO. LTD.",
+      "reported_weight_percent": "0.16",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "NAVIN FLUORINE INTERNATIONAL L",
+      "reported_weight_percent": "0.16",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "JSW ENERGY LTD",
+      "reported_weight_percent": "0.16",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "UPL LTD.",
+      "reported_weight_percent": "0.16",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "SUNDARAM FINANCE LTD.",
+      "reported_weight_percent": "0.16",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "SHREE CEMENT LTD.",
+      "reported_weight_percent": "0.16",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "MUTHOOT FINANCE LTD.",
+      "reported_weight_percent": "0.15",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "HYUNDAI MOTOR INDIA LTD",
+      "reported_weight_percent": "0.15",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "ZYDUS LIFESCIENCES LTD",
+      "reported_weight_percent": "0.15",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "MPHASIS LTD",
+      "reported_weight_percent": "0.15",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "INDIAN BANK",
+      "reported_weight_percent": "0.15",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "MANKIND PHARMA LTD",
+      "reported_weight_percent": "0.15",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "VISHAL MEGA MART LTD",
+      "reported_weight_percent": "0.15",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "SIEMENS ENERGY INDIA LIMITED",
+      "reported_weight_percent": "0.15",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "KEI INDUSTRIES LTD.",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "NHPC LTD.",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "HINDUSTAN ZINC LTD.",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "360 ONE WAM LIMITED",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "ATHER ENERGY LTD.",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 49
+    },
+    {
+      "name_raw": "IPCA LABORATORIES LTD.",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "PIRAMAL FINANCE LTD",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "STERLITE TECHNOLOGIES LTD",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "NMDC LTD.",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "BILLIONBRAINS GARAGE VENTURES LTD",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "STEEL AUTHORITY OF INDIA LTD.",
+      "reported_weight_percent": "0.14",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "BIOCON LTD.",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "LLOYDS METALS & ENERGY LTD.",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "HAVELLS INDIA LTD.",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "MRF LTD.",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "ORACLE FINANCIAL SERVICES SOFT",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "TUBE INVESTMENTS OF INDIA LTD",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "PRESTIGE ESTATES PROJECTS LTD",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "RBL BANK LTD",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "DELHIVERY LTD.",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "OIL INDIA LTD.",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "VOLTAS LTD.",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "REDINGTON LTD",
+      "reported_weight_percent": "0.13",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "TORRENT POWER LTD.",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "JINDAL STAINLESS LTD.",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "AMBUJA CEMENTS LTD.",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "HFCL LTD",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "COLGATE PALMOLIVE INDIA LTD.",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "GLAND PHARMA LTD.",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "PAGE INDUSTRIES",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "WAAREE ENERGIES LIMITED",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "L&T FINANCE LIMITED",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "REIT- BROOKFIELD INDIA REAL ESTATE TRUST",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "CENTRAL DEPOSITORY SERVICES",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "DABUR INDIA LTD.",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "SUPREME INDUSTRIES LTD.",
+      "reported_weight_percent": "0.12",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "GODREJ PROPERTIES LTD.",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "CITY UNION BANK",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "MAHINDRA & MAHINDRA FINANCIAL",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "PETRONET LNG LTD.",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "UNO MINDA LTD",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "JSW INFRASTRUCTURE LIMITED",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "KALYAN JEWELLERS INDIA LTD.",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "J.K.CEMENT LTD",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "SAI LIFE SCIENCES LTD",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "PNB HOUSING FINANCE LTD.",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "CUPID LIMITED",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "COROMANDEL INTERNATIONAL LTD.",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 50
+    },
+    {
+      "name_raw": "MEESHO LTD",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "OBEROI REALTY LIMITED",
+      "reported_weight_percent": "0.11",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "SANSERA ENGINEERING LTD",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "KRISHNA INSTITUTE OF MEDI SCIE",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "BLUE STAR LIMITED",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "TATA COMMUNICATIONS LTD.",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "ANAND RATHI WEALTH LTD",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "NIPPON LIFE INDIA ASSET MANAGE",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "KIRLOSKAR OIL ENGINES LTD",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "EXIDE INDUSTRIES LTD.",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "P I INDUSTRIES LTD",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "ASTER DM QUALITY CARE LIMITED",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "GUJARAT FLUROCHEMICALS LTD",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "NEULAND LABORATORIES LTD.",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "ITC HOTELS LTD.",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "LIMITED",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "HINDUSTAN COPPER LTD.",
+      "reported_weight_percent": "0.10",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "TATA CAPITAL LTD",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "JUBILANT FOODWORKS LTD.",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "TD POWER SYSTEMS LTD.",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "ANGEL ONE LTD",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "INDIAN RAILWAYS FIN CORPN LTD",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "ICICI PRUDENTIAL LIFE INSURA L",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "LG ELECTRONICS INDIA LTD",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "BANDHAN BANK LTD.",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "WOCKHARDT LTD",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "MANAPPURAM FINANCE LTD.",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "AEGIS LOGISTICS LTD",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "SBI CARDS & PAYMENTS SERVICES",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "ACUTAAS CHEMICALS LIMITED",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "BALKRISHNA INDUSTRIES LTD.",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "MTAR TECHNOLOGIES LTD",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "ASTRAL LTD.",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "AJANTA PHARMA LTD.",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "ADANI TOTAL GAS LTD",
+      "reported_weight_percent": "0.09",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "BANK OF MAHARASHTRA",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "COMPUTER AGE MANAGEMENT SERV",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "MAZAGOAN DOCK SHIPBUILDERS LTD",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "HIMADRI SPECIALITY CHEMICALS L",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "LIC HOUSING FINANCE LTD.",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "POONAWALLA FINCORP LTD.",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "MOTILAL OSWAL FINANCIAL SERVIC",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "BANK OF INDIA",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 51
+    },
+    {
+      "name_raw": "CRAFTSMAN AUTOMATION LTD.",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "SCHAEFFLER INDIA LTD",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "KALPATARU PROJECTS INTERNATIONAL LIMITED",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "DR LAL PATHLABS LTD.",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "GREAT EASTERN SHIPPING CO. LTD",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "CONTAINER CORP. OF INDIA LTD",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "AIA ENGINEERING LTD.",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "AMBER ENTERPRISES INDIA LTD",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "AUTHUM INVESTMENT & INFRASTUCTURE LTD",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "CARBORANDUM UNIVERSAL LTD.",
+      "reported_weight_percent": "0.08",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "ABBOTT INDIA LTD.",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "IIFL FINANCE LTD",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "SYRMA SGS TECHNOLOGY LTD.",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "INDIAN RAILWAY CATERING & TOUR",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "CHOLAMANDALAM FINANCIAL HOLDIN",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "PTC INDUSTRIES LTD",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "CROMPTON GREAVES CONSUMER ELEC",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "DALMIA BHARAT LTD",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "NUVAMA WEALTH MANAGEMENT LTD",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "LINDE INDIA LTD.",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "HDB FINANCIAL SERVICES LIMITED",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "GENERAL INSURANCE CORPORATION",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "THERMAX LTD.",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "ELGI EQUIPMENTS LTD.",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "APOLLO TYRES LTD.",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "DATA PATTERNS (INDIA) LTD.",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "BERGER PAINTS INDIA LTD.",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "PIRAMAL PHARMA LTD",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "COCHIN SHIPYARD LTD",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "PREMIER ENERGIES LIMITED",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "PATANJALI FOODS LIMITED",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "STAR HEALTH & ALLIED INSURANCE",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "GRANULES INDIA LTD",
+      "reported_weight_percent": "0.07",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "CARTRADE TECH LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "NARAYANA HRUDAYALAYA LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "K.P.R.MILL LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "TATA TECHNOLOGIES LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "GLOBAL HEALTH LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "ONESOURCE SPECIALITY PHARMA LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "ASAHI INDIA GLASS LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "GLAXOSMITHKLINE PHARMACEUTICA",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "RAIL VIKAS NIGAM LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "TIMKEN INDIA LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 52
+    },
+    {
+      "name_raw": "KFIN TECHNOLOGIES LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "FINOLEX CABLES LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "KAYNES TECHNOLOGY INDIA LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "CRISIL LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "BHARTI HEXACOM LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "RAMCO CEMENTS LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "HOME FIRST FINANCE COMPANY IND",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "BRIGADE ENTERPRISES LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "TATA ELXSI LTD.",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "SAMMAAN CAPITAL LTD",
+      "reported_weight_percent": "0.06",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "DEEPAK NITRITE LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "ADITYA INFOTECH LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "BHARAT DYNAMICS LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "INDRAPRASTHA GAS LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "KAJARIA CERAMICS LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "FIVE-STAR BUSINESS FINANCE LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "AWL AGRI BUSINESS LIMITED",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "AARTI INDUSTRIES LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "SAGILITY LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "PINE LABS LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "AFFLE 3I LIMITED",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "TATA CHEMICALS LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "CAPRI GLOBAL CAPITAL LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "CASTROL INDIA LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "NLC INDIA LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "ATUL LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "ENDURANCE TECHNOLOGIES LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "ANTHEM BIOSCIENCES LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "AMARA RAJA ENERGY & MOBILITY LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "INVENTURUS KNOWLEDGE SOLUTIONS LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "ANANT RAJ LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "USHA MARTIN LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "BAJAJ HOUSING FINANCE LIMITED",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "BELRISE INDUSTRIES LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "DEEPAK FERTILISERS AND PETROCH",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "ESCORTS KUBOTA LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "HBL ENGINEERING LTD.",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "NETWEB TECHNOLOGIES INDIA LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "L&T TECHNOLOGY SERVICES LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "AGENCY LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "PVR INOX LIMITED",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 53
+    },
+    {
+      "name_raw": "JYOTI CNC AUTOMATION LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "ACME SOLAR HOLDINGS LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "NTPC GREEN ENERGY LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "MOTHERSON SUMI WIRING INDIA LTD",
+      "reported_weight_percent": "0.05",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "CYIENT LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "INDIAN ENERGY EXCHANGE LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "ENGINEERS INDIA LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "OLA ELECTRIC MOBILITY LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "CESC LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "AZAD ENGINEERING LIMITED",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "APTUS VALUE HOUSNG FINANCE INDI",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "R R KABEL LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "UNITED BREWERIES LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "HOUSING & URBAN DEVT CORP LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "KPIT TECHNOLOGIES LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "SPR Auto Technologies Limited",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "FORCE MOTORS LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "EMCURE PHARMACEUTICALS LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "NBCC (INDIA) LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "FIRSTSOURCE SOLUTIONS LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "TATA INVESTMENT CORPORATION LT",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "PG ELECTROPLAST LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "GABRIEL INDIA LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "NAVA LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "GODFREY PHILIPS INDIA LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "BEML LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "BALRAMPUR CHINI MILLS LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "SHYAM METALICS & ENERGY LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "EMAMI LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "NATCO PHARMA LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "ECLERX SERVICES LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "ZEN TECHNOLOGIES LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "HONEYWELL AUTOMATION INDIA LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "JAIPRAKASH POWER VENTURES LT",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "HEXAWARE TECHNOLOGIES LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "ADITYA BIRLA SUN LIFE AMC LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "PHYSICSWALLAH LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "RAMKRISHNA FORGINGS LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "COHANCE LIFESCIENCES LIMITED",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "ACC LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "CCL PRODUCTS (INDIA) LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "WELSPUN LIVING LIMITED",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "E.I.D.-PARRY (INDIA) LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 54
+    },
+    {
+      "name_raw": "VIJAYA DIAGNOSTIC CENTRE LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "SCHNEIDER ELECTRIC INFRASTRUCT",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "SYNGENE INTERNATIONAL LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "CREDITACCESS GRAMEEN LTD",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "CHENNAI PETROLEUM LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "IRB INFRASTRUCTURE DEV LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "CEAT LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "ZEE ENTERTAINMENT ENTERPRISES",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "WHIRLPOOL OF INDIA LTD.",
+      "reported_weight_percent": "0.04",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "INOX WIND LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "PARADEEP PHOSPHATES LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "CEMINDIA PROJECTS LIMITED",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "TITAGARH RAIL SYSTEMS LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "RAINBOW CHILDRENS MEDICARE LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "JINDAL SAW LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "POLY MEDICURE LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "GARDEN REACH SHIPBUILDERS & EN",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "HONASA CONSUMER LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "REIT - BAGMANE PRIME OFFICE",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "TRIVENI TURBINE LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "CHOICE INTERNATIONAL LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "JAMMU & KASHMIR BANK LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "CHAMBAL FERTILISERS & CHEMICAL",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "CANFIN HOMES LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "Thangamayil Jewellery Limited",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "MAHANAGAR GAS LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "SUN TV NETWORK LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "EIH LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "ADITYA BIRLA REAL ESTATE LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "TBO TEK LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "PCBL CHEMICAL LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "RUBICON RESEARCH LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "RELIANCE POWER LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "GILLETTE INDIA LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "AETHER INDUSTRIES LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "VEDANTA OIL AND GAS LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "MINDA CORPORATION LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "VEDANTA POWER LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "INTELLECT DESIGN ARENA LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "DEVYANI INTERNATIONAL LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "LT FOODS LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "JUBILANT INGREVIA LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "VEDANTA IRON AND STEEL LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 55
+    },
+    {
+      "name_raw": "URBAN COMPANY LIMITED",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "GODAVARI POWER & ISPAT LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "CAPLIN POINT LABORATORIES LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "SOBHA LIMITED",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "VARDHMAN TEXTILES LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "SUMITOMO CHEMICAL INDIA LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "CANARA HSBC LIFE INSURANCE COMPANY LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "CENTRAL BANK OF INDIA",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "NCC LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "TENNECO CLEAN AIR INDIA LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "LEMON TREE HOTELS LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "GRAPHITE INDIA LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "ACTION CONSTRUCTION EQUIPMENT",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "TECHNO ELECTRIC & ENGINEERING",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "INDIAMART INTERMESH LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "JM FINANCIAL LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "ZYDUS WELLNESS LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "CIE AUTOMOTIVE INDIA LTD",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "KEC INTERNATIONAL LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "AAVAS FINANCIERS LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "ZENSAR TECHNOLOGIES LTD.",
+      "reported_weight_percent": "0.03",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "PRIVI SPECIALITY SERVICES LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "NMDC STEEL LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "AADHAR HOUSING FINANCE LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "FERTILISERS & CHEMICALS TRAVAN",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "DOMS INDUSTRIES LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "INOX INDIA LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "OLECTRA GREENTECH LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "IDBI BANK LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "IFCI LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "GRAVITA INDIA LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "SHIPPING CORPN. OF INDIA",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "SARDA ENERGY & MINERALS LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "CONCORD BIOTECH LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "INDIAN OVERSEAS BANK",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "BIRLASOFT LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "KIRLOSKAR BROTHERS LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "KSB LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "GODREJ INDUSTRIES LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "EMMVEE PHOTOVOLTAIC POWER LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "JK TYRE & INDUSTRIES LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "AEGIS VOPAK TERMINALS LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "SJVN LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 56
+    },
+    {
+      "name_raw": "GUJ MINERAL DEV COR LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "BRAINBEES SOLUTIONS LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "ELECON ENGINEERING CO. LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "CLEAN MAX ENVIRO ENERGY SOLUTIONS LIMITED",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "TEJAS NETWORKS LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "THE NEW INDIA ASSURANCE COMPAN",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "BATA INDIA LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "SWAN CORP LIMITED",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "HEG GRAPHITE LIMITED",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "AFCONS INFRASTRUCTURE LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "ALLIED BLENDERS AND DISTILLERS LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "IRCON INTERNATIONAL LIMITED.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "BLACK BOX LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "CLEAN SCIENCE & TECHNOLOGY LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "UTI ASSET MANAGEMENT COMPANY L",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "JSW CEMENT LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "FRACTAL ANALYTICS LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "ANUPAM RASAYAN INDIA LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "TEGA INDUSTRIES LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "NUVOCO VISTAS CORPORATION LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "INTERNATIONAL GEMOLOGICAL INSTITUTE LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "JUPITER WAGONS LTD",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "PRIME FOCUS LTD.",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "MANGALORE REFINERY & PETROCHEM",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "TRANSFORMERS & RECTIFIERS (IND",
+      "reported_weight_percent": "0.02",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "SIGNATUREGLOBAL (INDIA) LTD",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "AVANTI FEEDS LTD",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "TRIDENT LTD.",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "RITES LTD",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "UCO BANK",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "BLS INTERNATIONAL SERVICES LTD.",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "RHI MAGNESITA INDIA LTD",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "ITI LTD.",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "RAILTEL CORPORATION OF INDIA L",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "CENTRAL MINE PLANNING & DESIGN INSTITUTE LTD",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "JBM AUTO LTD.",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "INDIA CEMENTS LTD.",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "JAIN RESOURCE RECYCLING LTD",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "HEG Advanced Materials Limited",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "TATA TELESERVICES (MHTRA) LTD.",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "GALLANTT ISPAT LTD",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "BHARAT COKING COAL LIMITED",
+      "reported_weight_percent": "0.01",
+      "pdf_page_1_based": 57
+    },
+    {
+      "name_raw": "MMTC LTD",
+      "reported_weight_percent": "0.00",
+      "pdf_page_1_based": 57
+    }
+  ],
+  "point_in_time_ready": false
+}

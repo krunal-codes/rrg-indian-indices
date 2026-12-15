@@ -1,0 +1,187 @@
+{
+  "view": "separate_financial_metadata",
+  "entity_ref": "pilot:RECLTD",
+  "as_of": "2026-12-11T14:06:35.054928Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "30ac1a2792d19090499839c29d5a1dd8cfdc54ee88e09c36b2b3fea541b83037",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "entity_ref": "pilot:RECLTD",
+      "metric": "total_liabilities",
+      "value_inr_crore": "555103.59",
+      "stored_metadata": {
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "pdf_page_1_based": 20,
+      "classification_basis": "Regime only from exact-year consolidated note 2. Recorded NBFC model, stored annual scopes and prior separate instant claims are not reviewed or rewritten by this claim.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d5dfb6cd-9b26-4160-a8cd-30dbcf8d6693.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:05:50.277874Z",
+      "claim_observation_key": "97b7693dcd5e3bacf248581ae69781894bc78954eb0ff5272936d06ce1bf0df4"
+    },
+    {
+      "observation_key": "48243187e636e9277a34a210b99b192438ac81919fa9fd46d8ce814fdac2aab1",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "entity_ref": "pilot:RECLTD",
+      "metric": "profit_attributable_to_parent",
+      "value_inr_crore": "16308.17",
+      "stored_metadata": {
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "pdf_page_1_based": 20,
+      "classification_basis": "Regime only from exact-year consolidated note 2. Recorded NBFC model, stored annual scopes and prior separate instant claims are not reviewed or rewritten by this claim.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d5dfb6cd-9b26-4160-a8cd-30dbcf8d6693.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:05:50.277874Z",
+      "claim_observation_key": "75d4e452cf7b2ec1eceea4e26d3701127cc8ceff109b9c78d17a439d65001bbf"
+    },
+    {
+      "observation_key": "5c8d07e822908a4284c3977ab1616861dfdf7554a4679428b46620c125f097e2",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "entity_ref": "pilot:RECLTD",
+      "metric": "total_assets",
+      "value_inr_crore": "640158",
+      "stored_metadata": {
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "pdf_page_1_based": 20,
+      "classification_basis": "Regime only from exact-year consolidated note 2. Recorded NBFC model, stored annual scopes and prior separate instant claims are not reviewed or rewritten by this claim.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d5dfb6cd-9b26-4160-a8cd-30dbcf8d6693.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:05:50.277874Z",
+      "claim_observation_key": "25f89436877444a95dc77ca30bf4605ad26d4b797906c6d0de303757796b40bf"
+    },
+    {
+      "observation_key": "61eaf3f59e220261c12db1249c479a272a4df077c400ce1bcf63dfdbd86d7728",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "entity_ref": "pilot:RECLTD",
+      "metric": "profit_after_tax_including_nci",
+      "value_inr_crore": "16308.17",
+      "stored_metadata": {
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "pdf_page_1_based": 20,
+      "classification_basis": "Regime only from exact-year consolidated note 2. Recorded NBFC model, stored annual scopes and prior separate instant claims are not reviewed or rewritten by this claim.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d5dfb6cd-9b26-4160-a8cd-30dbcf8d6693.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:05:50.277874Z",
+      "claim_observation_key": "abcd235831c4a25b4e9e9ad7a03627319bbd40fa60874fc5b91667fbad888acb"
+    },
+    {
+      "observation_key": "6c7b8f9dd29ea77ca4430f125c4f524da47bec5b6984580ed6092de3026406e3",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "entity_ref": "pilot:RECLTD",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": null,
+      "stored_metadata": {
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "pdf_page_1_based": 20,
+      "classification_basis": "Regime only from exact-year consolidated note 2. Recorded NBFC model, stored annual scopes and prior separate instant claims are not reviewed or rewritten by this claim.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d5dfb6cd-9b26-4160-a8cd-30dbcf8d6693.pdf",
+      "financial_status": "unavailable",
+      "claim_available_observed_at": "2026-12-11T14:05:50.277874Z",
+      "claim_observation_key": "bfd65fb6bea4dbe37c85e133bd8699ea2510c51ef4f7a6abceb08d92f4057e14"
+    },
+    {
+      "observation_key": "a4d58493af0ef0da4c1c1350561824cf2b5d9bedcc3f4d03d5331ada21fa19a2",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "entity_ref": "pilot:RECLTD",
+      "metric": "net_operating_cash_flow",
+      "value_inr_crore": "5971.57",
+      "stored_metadata": {
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "pdf_page_1_based": 20,
+      "classification_basis": "Regime only from exact-year consolidated note 2. Recorded NBFC model, stored annual scopes and prior separate instant claims are not reviewed or rewritten by this claim.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d5dfb6cd-9b26-4160-a8cd-30dbcf8d6693.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:05:50.277874Z",
+      "claim_observation_key": "0216792e93796c6f02d71d6cbf5e25184da5fd9071d203812e532e07f877b0d2"
+    },
+    {
+      "observation_key": "c9b262386c28e8ebf7c8bdf9b336d525d22c0752b776c8692e1fa5a678a89032",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_regime": "Ind AS"
+      },
+      "entity_ref": "pilot:RECLTD",
+      "metric": "equity_attributable_to_parent",
+      "value_inr_crore": "85054.41",
+      "stored_metadata": {
+        "accounting_model": "nbfc",
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://www.bseindia.com/XBRLFILES/IFNBFCDuplicateUploadDocument/Integrated_Finance_NBFC532955_28042026081157_IFNBFC.xml",
+      "pdf_page_1_based": 20,
+      "classification_basis": "Regime only from exact-year consolidated note 2. Recorded NBFC model, stored annual scopes and prior separate instant claims are not reviewed or rewritten by this claim.",
+      "metadata_source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/d5dfb6cd-9b26-4160-a8cd-30dbcf8d6693.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T14:05:50.277874Z",
+      "claim_observation_key": "e87b0593132971390969adb278dc31d268c3f048b01fd83b706a9c2caca2421a"
+    }
+  ],
+  "supported_metadata_count": 7,
+  "stored_metadata_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

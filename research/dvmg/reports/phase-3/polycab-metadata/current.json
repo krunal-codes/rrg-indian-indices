@@ -1,0 +1,236 @@
+{
+  "view": "separate_financial_metadata",
+  "entity_ref": "pilot:POLYCAB",
+  "as_of": "2026-12-11T13:54:51.047100Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "3512ede6bf796ba86a305965271baf1470acc4730046fc9648bd361bdc2090a3",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "current_liabilities",
+      "value_inr_crore": "7965.244",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+      "pdf_page_1_based": 10,
+      "classification_basis": "Research non-financial model from consolidated Wires and Cables / FMEG / EPC segment disclosure; original PDF accounting regime independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:54:49.278156Z",
+      "claim_observation_key": "04a009e06b99adcbdac90d9da6aeec2a4f078ac4990d1ef58a854775a4cc93ea"
+    },
+    {
+      "observation_key": "3bc71d854c3bb1dacbacd23e2df0208cb19400c43d5e6a540ac9a08e2eac34e9",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "net_operating_cash_flow",
+      "value_inr_crore": "3810.667",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+      "pdf_page_1_based": 11,
+      "classification_basis": "Research non-financial model from consolidated Wires and Cables / FMEG / EPC segment disclosure; original PDF accounting regime independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:54:49.278156Z",
+      "claim_observation_key": "443ef6cf36b7d0d1f838684080c559c3ec5157b48b6fcd879b39f4af17434b1b"
+    },
+    {
+      "observation_key": "486a30629cdb322e529755f7d603a71a8b8b6c2021d63a6a88a1ac4472f6432c",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "noncurrent_liabilities",
+      "value_inr_crore": "384.177",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+      "pdf_page_1_based": 10,
+      "classification_basis": "Research non-financial model from consolidated Wires and Cables / FMEG / EPC segment disclosure; original PDF accounting regime independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:54:49.278156Z",
+      "claim_observation_key": "34c83b9d19feddf490d654e22541a30f744f5793282d5e969764bbf360724a7e"
+    },
+    {
+      "observation_key": "8d6ecb47ed3e88afde3b3133a0e8753b925288c2b01dfc513409871f93b7c4b4",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "profit_attributable_to_parent",
+      "value_inr_crore": "2672.033",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+      "pdf_page_1_based": 8,
+      "classification_basis": "Research non-financial model from consolidated Wires and Cables / FMEG / EPC segment disclosure; original PDF accounting regime independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:54:49.278156Z",
+      "claim_observation_key": "094db027a72b2d2c1610c99b5519d6999ba3c54fc3a0a366b8480fd8f1da3f2e"
+    },
+    {
+      "observation_key": "8d9054eefadb356529b627d81fd76bc598bc5cde306719fece6ba52b42fdca2a",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "total_assets",
+      "value_inr_crore": "20476.19",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+      "pdf_page_1_based": 10,
+      "classification_basis": "Research non-financial model from consolidated Wires and Cables / FMEG / EPC segment disclosure; original PDF accounting regime independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:54:49.278156Z",
+      "claim_observation_key": "c9dcc95071ce5821f9641576e5ed6ca010f57ec9b1fa698487fbd17f09fe6242"
+    },
+    {
+      "observation_key": "af11ee0e1c3fc1424f3117a181eec112da3c9edbbeeba819b15e3d34dc78a0e7",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "profit_after_tax_including_nci",
+      "value_inr_crore": "2708.427",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+      "pdf_page_1_based": 8,
+      "classification_basis": "Research non-financial model from consolidated Wires and Cables / FMEG / EPC segment disclosure; original PDF accounting regime independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:54:49.278156Z",
+      "claim_observation_key": "b0d845cd3d5d36eabf26a8b723294c7297b7f2f4272871238ca96214ab4e5a0c"
+    },
+    {
+      "observation_key": "bccdfebbf5043c4650091953dc20e94bfb568bf652a83da2ca3734d6c900dd93",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "total_equity_including_nci",
+      "value_inr_crore": "12126.769",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+      "pdf_page_1_based": 10,
+      "classification_basis": "Research non-financial model from consolidated Wires and Cables / FMEG / EPC segment disclosure; original PDF accounting regime independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:54:49.278156Z",
+      "claim_observation_key": "fc1869da2127ea54dfbb7a7e86033a1ef0e8a682583b692bfb3c37d8b06b5b1b"
+    },
+    {
+      "observation_key": "e446266cd20d0b08744bc9607c7339eb1e167ea27437432aa0534543a5d1650f",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:POLYCAB",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "28883.792",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://cms.polycab.com/media/qbqlzcrq/financial-results-q4fy26.pdf",
+      "pdf_page_1_based": 8,
+      "classification_basis": "Research non-financial model from consolidated Wires and Cables / FMEG / EPC segment disclosure; original PDF accounting regime independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:54:49.278156Z",
+      "claim_observation_key": "a2d444ce8d5c9297270fbee57575d43891d278bdee9f7db90b32c185f22e5816"
+    }
+  ],
+  "supported_metadata_count": 8,
+  "stored_metadata_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

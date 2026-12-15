@@ -1,3 +1,12 @@
+import {stepWindowEndIndex} from './data/rrgWindow';
+import {replaceCheckedType,toggleCheckedView} from './data/rrgSelection';
+import {supportedBenchmarkIds} from './data/benchmarkSupport';
+import {selectNseChartGroups} from './data/nseClassification';
+import {ErrorBoundary} from './components/ErrorBoundary';
+import {LatestRequest} from './data/latestRequest';
+import {modules,moduleFromSearch,moduleUrl} from './data/navigation';
+import {RefreshControls} from './components/RefreshControls';
+import { DataFreshness } from './components/DataFreshness';
 import { readApiJson } from './data/apiResponse';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -10,7 +19,6 @@ import {
   Maximize2,
   Minimize2,
   Moon,
-  RefreshCw,
   Search,
   Sun,
   Wand2,
@@ -19,6 +27,7 @@ import {
 import { RrgChart } from './components/RrgChart';
 import { RrgSidebar } from './components/RrgSidebar';
 import { RrgTable } from './components/RrgTable';
+import {NseMembers,type NseMember} from './components/NseMembers';
 import { SectorRotationIntel } from './components/SectorRotationIntel';
 import { CommandPalette } from './components/CommandPalette';
 import { SectorInspectorCard } from './components/SectorInspectorCard';
@@ -29,6 +38,8 @@ const MarketOverview = lazy(() =>
 const MacroFlowsDashboard = lazy(() =>
   import('./components/MacroFlowsDashboard').then((m) => ({ default: m.MacroFlowsDashboard })),
 );
+const TopDownView = lazy(() => import('./components/TopDownView').then(m => ({ default: m.TopDownView })));
+const DvmgView = lazy(() => import('./components/DvmgView').then((m) => ({ default: m.DvmgView })));
 const Stage2View = lazy(() =>
   import('./components/Stage2View').then((m) => ({ default: m.Stage2View })),
 );
@@ -71,8 +82,26 @@ const ZONE_OPTIONS: ZoneFilter[] = [
 
 export function App() {
   const savedStocks = useSavedStocks();
-  const [activeModule, setActiveModule] = useState<TerminalModule>('india');
-  const [universe, setUniverse] = useState<RrgUniverse>('india');
+  const indiaRequests=useRef(new LatestRequest());
+  const [activeModule,setActiveModule]=useState<TerminalModule>(()=>moduleFromSearch(window.location.search));
+  useEffect(()=>{
+    const update=()=>setActiveModule(moduleFromSearch(window.location.search));
+    window.addEventListener('popstate',update);
+    return()=>window.removeEventListener('popstate',update);
+  },[]);
+  useEffect(()=>{
+    const next=moduleUrl(window.location.href,activeModule);
+    if(next!==window.location.pathname+window.location.search+window.location.hash)window.history.pushState(null,'',next);
+    if(activeModule==='india'||activeModule==='world'){
+      setUniverse(activeModule);
+      setTimeframeByUniverse(prev=>({...prev,[activeModule]:'monthly'}));
+    }
+    setRefreshFeedback(null);
+    if(activeModule!=='india')indiaRequests.current.cancel();
+    setIsAnimating(false);
+    document.title=`${modules.find(m=>m.id===activeModule)?.label??'India RRG'} · Relative Strength Terminal`;
+  },[activeModule]);
+  const [universe, setUniverse] = useState<RrgUniverse>(()=>moduleFromSearch(window.location.search)==='world'?'world':'india');
   const [dataByUniverse, setDataByUniverse] = useState<
     Record<RrgUniverse, RrgBootstrapPayload>
   >(() => ({
@@ -89,53 +118,33 @@ export function App() {
       ? bootstrap.benchmarksLocal
       : bootstrap.benchmarks;
 
-  const refreshInFlight = useRef(false);
-  const [isRefreshingAll, setIsRefreshingAll] = useState<boolean>(false);
-  const [refreshFeedback, setRefreshFeedback] = useState<{
-    kind: 'success' | 'error';
-    text: string;
-  } | null>(null);
+  const [refreshFeedback, setRefreshFeedback] = useState<{kind: 'success' | 'error'; text: string} | null>(null);
+  const [nseMembership,setNseMembership]=useState<{name:string;members:NseMember[]}|null>(null);
 
   const [timeframeByUniverse, setTimeframeByUniverse] = useState<
     Record<RrgUniverse, Timeframe>
   >({
-    india: 'weekly',
+    india: 'monthly',
     world: 'monthly',
   });
   const timeframe = timeframeByUniverse[universe];
-  const getLeadingImprovingSubIds = (
-    insts: RrgBootstrapPayload['instruments'],
-    tf: Timeframe,
-  ): string[] => {
-    return insts
-      .filter((inst) => {
-        const pts = inst.series[tf] ?? [];
-        const completed = pts.filter((p) => !p.isPartial);
-        const last = completed[completed.length - 1] ?? pts[pts.length - 1];
-        if (!last) return false;
-        const q = getQuadrant(last.rsRatio, last.rsMomentum);
-        return q === 'Leading' || q === 'Improving';
-      })
-      .map((i) => i.id);
-  };
-
   const setTimeframe = (nextTf: Timeframe) => {
     setTimeframeByUniverse((prev) => ({ ...prev, [universe]: nextTf }));
     if (
       universe === 'india' &&
       activeTab === 'Index' &&
       selectedIds.length > 0 &&
-      selectedIds.every((id) => id.startsWith('SUB_'))
+      selectedIds.every((id) => id.startsWith('SUB_')||id.startsWith('IND_NSE_')||id.startsWith('SEC_NSE_'))
     ) {
-      const liIds = getLeadingImprovingSubIds(selectedInstruments, nextTf);
-      const plotted = (liIds.length > 0 ? liIds : selectedIds).slice(0, 20);
+      const selection = selectNseChartGroups(selectedInstruments, nextTf);
+      const plotted = selection.plotted;
       setCheckedByUniverse((prev) => ({
         ...prev,
-        india: new Set(plotted),
+        india: replaceCheckedType(prev.india,dataByUniverse.india.instruments,'Index',plotted),
       }));
       setRefreshFeedback({
         kind: 'success',
-        text: `All ${selectedIds.length} Sub-Industries (${liIds.length} Leading/Improving on ${nextTf}; ${plotted.length} plotted). Use Zone filter or table checkboxes, and click "Stocks →" to drill down.`,
+        text: `${selection.ready.length} NSE groups with confirmed ${nextTf} RRG · ${plotted.length} plotted. Use Zone or table checkboxes to change the selection.`,
       });
     }
   };
@@ -144,6 +153,7 @@ export function App() {
     Record<RrgUniverse, string>
   >(() => ({
     india:
+      dataByUniverse.india.benchmarks.find((b) => b.id === 'NIFTY_50_TRI')?.id ??
       dataByUniverse.india.benchmarks.find((b) => b.id === 'NIFTY_50')?.id ??
       dataByUniverse.india.benchmarks[0]?.id ??
       'NIFTY_50',
@@ -158,7 +168,7 @@ export function App() {
     Record<RrgUniverse, number>
   >({
     india: 6,
-    world: 12,
+    world: 6,
   });
   const tailLength = tailLengthByUniverse[universe];
   const setTailLength = (nextLen: number) => {
@@ -212,12 +222,8 @@ export function App() {
     india: 'Index',
     world: 'Index',
   });
-  const CORE_INDIA_BENCHMARKS = new Set(['NIFTY_TOTAL_MARKET', 'NIFTY_50', 'NIFTY_500']);
+  const CORE_INDIA_BENCHMARKS = new Set(['NIFTY_TOTAL_MARKET', 'NIFTY_50', 'NIFTY_500', 'NIFTY_50_TRI']);
   const activeTab = tabByUniverse[universe];
-  const visibleBenchmarks = useMemo(() => {
-    if (universe !== 'india' || activeTab === 'Stock') return benchmarks;
-    return benchmarks.filter((b) => CORE_INDIA_BENCHMARKS.has(b.id));
-  }, [universe, activeTab, benchmarks]);
 
   const setActiveTab = (nextTab: AssetType) => {
     setTabByUniverse((prev) => ({ ...prev, [universe]: nextTab }));
@@ -258,6 +264,19 @@ export function App() {
   const checkedIds = checkedByUniverse[universe];
 
   const selectedIds = selectedIdsByType[activeTab];
+  const visibleBenchmarks = useMemo(() => {
+    if (universe !== 'india') return benchmarks;
+    const candidates=activeTab==='Stock'?benchmarks:benchmarks.filter(b=>CORE_INDIA_BENCHMARKS.has(b.id));
+    const selected=allInstruments.filter(instrument=>selectedIds.includes(instrument.id));
+    const supported=new Set(supportedBenchmarkIds(selected,candidates.map(b=>b.id)));
+    return candidates.filter(b=>supported.has(b.id));
+  }, [universe,activeTab,benchmarks,allInstruments,selectedIds]);
+  useEffect(()=>{
+    if(universe==='india'&&visibleBenchmarks.length&&!visibleBenchmarks.some(b=>b.id===benchmarkId)){
+      setBenchmarkByUniverse(prev=>({...prev,india:visibleBenchmarks.find(b=>b.id==='NIFTY_50_TRI')?.id??visibleBenchmarks[0].id}));
+    }
+  },[universe,visibleBenchmarks,benchmarkId]);
+
 
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -289,7 +308,7 @@ export function App() {
           inst.localSeries ??
           inst.seriesByBenchmark?.[benchmarkId] ??
           inst.series
-        : inst.seriesByBenchmark?.[benchmarkId] ?? inst.series;
+        : inst.seriesByBenchmark?.[benchmarkId] ?? (universe==='india'&&inst.seriesByBenchmark?{weekly:[],monthly:[]}:inst.series);
       return {
         ...inst,
         changePct:
@@ -344,8 +363,13 @@ export function App() {
     );
   }, [selectedInstruments, activeInstruments, timeframe, effectiveWindowEndIndex, bootstrap.asOfDate]);
 
+  const availableSelectedInstruments = useMemo(()=>selectedInstruments.filter(inst=>{
+    const {endPoint}=resolveSeriesWindow(inst.series[timeframe],effectiveWindowEndIndex,0,currentEndDate);
+    return endPoint&&Number.isFinite(endPoint.rsRatio)&&Number.isFinite(endPoint.rsMomentum);
+  }),[selectedInstruments,timeframe,effectiveWindowEndIndex,currentEndDate]);
+
   const zoneFilteredInstruments = useMemo(() => {
-    return selectedInstruments.filter((inst) => {
+    return availableSelectedInstruments.filter((inst) => {
       const { endPoint: pt } = resolveSeriesWindow(
         inst.series[timeframe],
         effectiveWindowEndIndex,
@@ -363,7 +387,7 @@ export function App() {
       }
       return true;
     });
-  }, [selectedInstruments, zoneFilter, displayMode, timeframe, effectiveWindowEndIndex, currentEndDate]);
+  }, [availableSelectedInstruments, zoneFilter, displayMode, timeframe, effectiveWindowEndIndex, currentEndDate]);
 
   const visibleIds = useMemo(() => {
     const allowed = new Set(zoneFilteredInstruments.map((i) => i.id));
@@ -410,7 +434,7 @@ export function App() {
   const handleToggleAll = (checked: boolean) => {
     setCheckedByUniverse((prev) => ({
       ...prev,
-      [universe]: checked ? new Set(selectedIds) : new Set<string>(),
+      [universe]: toggleCheckedView(prev[universe],zoneFilteredInstruments.map(item=>item.id),checked),
     }));
   };
 
@@ -542,6 +566,7 @@ export function App() {
 
   const handleOpenModule = (mod: TerminalModule) => {
     setActiveModule(mod);
+    setRefreshFeedback(null);
     if (mod === 'india') setUniverse('india');
     if (mod === 'world') setUniverse('world');
     if (typeof window !== 'undefined') {
@@ -562,23 +587,32 @@ export function App() {
   };
 
   const handleDrillSectorStocks = async (sectorId: string) => {
+    const request=indiaRequests.current.begin();
     setIsAnimating(false);
     setZoneFilter('All');
     setUniverse('india');
     setActiveModule('india');
     setTabByUniverse((prev) => ({ ...prev, india: 'Stock' }));
+    setNseMembership(null);
+    const isNseUnclassified=sectorId==='nse-unclassified';
+    const isNseSector=sectorId.startsWith('nse-sector:');
+    const isNseBasic=sectorId.startsWith('nse-basic:');
+    const isNseIndustry=sectorId.startsWith('nse-industry:');
     const isIndustry = sectorId.startsWith('ind:');
     const isSubIndustry = sectorId.startsWith('sub:');
     const displayLabel = isIndustry || isSubIndustry ? sectorId.slice(4) : sectorId;
     setRefreshFeedback({ kind: 'success', text: `Loading ${displayLabel} constituent stocks (Weekly & Monthly)…` });
     try {
-      const url = isSubIndustry
-        ? `/api/india/sub-industry-stocks?subIndustry=${encodeURIComponent(displayLabel)}&benchmark=NIFTY_50`
+      const url = isNseBasic||isNseIndustry||isNseSector||isNseUnclassified
+        ? `/api/india/nse-classification-stocks?level=${isNseUnclassified?'unclassified':isNseBasic?'basic':isNseSector?'sector':'industry'}&code=${encodeURIComponent(sectorId.split(':')[1]||'')}`
+        : isSubIndustry
+        ? `/api/india/sub-industry-stocks?subIndustry=${encodeURIComponent(displayLabel)}&benchmark=NIFTY_50_TRI`
         : isIndustry
           ? `/api/india/industry-stocks?industry=${encodeURIComponent(displayLabel)}&benchmark=NIFTY_50`
           : `/api/india/sector-stocks?sectorId=${encodeURIComponent(sectorId)}`;
-      const resp = await fetch(url);
+      const resp = await fetch(url,{signal:request.signal});
       const data = await readApiJson(resp);
+      if(!request.isCurrent())return;
       if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {
         throw new Error(data.error || `Failed to load ${sectorId} stocks`);
       }
@@ -594,8 +628,7 @@ export function App() {
         }
         const benchMap = new Map(cur.benchmarks.map((b) => [b.id, b]));
         for (const fb of fetchedBenchmarks) {
-          const existing = benchMap.get(fb.id);
-          if (!existing) benchMap.set(fb.id, fb);
+          benchMap.set(fb.id, fb);
         }
         return {
           ...prev,
@@ -607,8 +640,10 @@ export function App() {
         };
       });
 
+      if(Array.isArray(data.members))setNseMembership({name:data.membershipName||displayLabel,members:data.members});
       const stockIds = fetchedInsts.map((i) => i.id);
-      const initialChecked = stockIds.length <= 30 ? stockIds : stockIds.slice(0, 20);
+      const readyIds=selectNseChartGroups(fetchedInsts,timeframe).ready;
+      const initialChecked = readyIds.length <= 30 ? readyIds : readyIds.slice(0, 20);
       setBenchmarkByUniverse((prev) => ({ ...prev, india: defaultBench }));
       setWindowEndIndex(999);
       setSelectedByUniverse((prev) => ({
@@ -624,12 +659,13 @@ export function App() {
       }));
       setRefreshFeedback({
         kind: 'success',
-        text: `Loaded ${stockIds.length} stocks for ${sectorId} vs ${defaultBench} (Weekly & Monthly).${stockIds.length > 30 ? ' Top 20 checked on chart; use table checkboxes for all.' : ''}`,
+        text: `Loaded ${stockIds.length} priced stocks for ${data.membershipName||displayLabel} vs ${defaultBench} (Weekly & Monthly).${stockIds.length > 30 ? ' Top 20 checked on chart; use table checkboxes for all.' : ''}`,
       });
       if (typeof window !== 'undefined') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     } catch (err) {
+      if(!request.isCurrent())return;
       setRefreshFeedback({
         kind: 'error',
         text: err instanceof Error ? err.message : 'Failed to load sector stocks',
@@ -637,23 +673,30 @@ export function App() {
     }
   };
 
-  const handleLoadSubIndustriesIndex = async () => {
+  const handleLoadSubIndustriesIndex = async (level:'sector'|'industry'|'basic'='sector') => {
+    const request=indiaRequests.current.begin();
+    loadedNseHierarchy.current=level;
+    setNseMembership(null);
+    const groupLabel={sector:'NSE Sectors',industry:'NSE Industries',basic:'NSE Basic Industries'}[level];
     setIsAnimating(false);
     setZoneFilter('All');
     setUniverse('india');
     setActiveModule('india');
     setTabByUniverse((prev) => ({ ...prev, india: 'Index' }));
-    setRefreshFeedback({ kind: 'success', text: 'Loading all 94 Nifty 500 Sub-Industries (Weekly & Monthly)…' });
+    setRefreshFeedback({ kind: 'success', text: `Loading ${groupLabel} against Nifty 50 TRI…` });
     try {
-      const resp = await fetch('/api/india/sub-industries-rrg?benchmark=NIFTY_50&minStocks=1');
+      const resp = await fetch(`/api/india/nse-classification-rrg?level=${level}`,{signal:request.signal});
       const data = await readApiJson(resp);
+      if(!request.isCurrent())return;
       if (!resp.ok || !data.ok || !Array.isArray(data.instruments)) {
         throw new Error(data.error || 'Failed to load sub-industries');
       }
+      confirmedNseHierarchy.current=level;
       const fetchedInsts = data.instruments as RrgBootstrapPayload['instruments'];
+      const fetchedBenchmarks=(data.benchmarks??[]) as RrgBootstrapPayload['benchmarks'];
       setDataByUniverse((prev) => {
         const cur = prev.india;
-        const instMap = new Map(cur.instruments.map((i) => [i.id, i]));
+        const instMap = new Map(cur.instruments.filter(i=>!i.id.startsWith('SUB_')&&!i.id.startsWith('IND_')&&!i.id.startsWith('SEC_NSE_')).map((i) => [i.id, i]));
         for (const fi of fetchedInsts) {
           instMap.set(fi.id, fi);
         }
@@ -661,14 +704,15 @@ export function App() {
           ...prev,
           india: {
             ...cur,
+            benchmarks:[...cur.benchmarks.filter(b=>!fetchedBenchmarks.some(next=>next.id===b.id)),...fetchedBenchmarks],
             instruments: Array.from(instMap.values()),
           },
         };
       });
       const subIds = fetchedInsts.map((i) => i.id);
-      const liForActiveTf = getLeadingImprovingSubIds(fetchedInsts, timeframe);
-      const initialChecked = (liForActiveTf.length > 0 ? liForActiveTf : subIds).slice(0, 20);
-      setBenchmarkByUniverse((prev) => ({ ...prev, india: 'NIFTY_50' }));
+      const selection = selectNseChartGroups(fetchedInsts, timeframe);
+      const initialChecked = selection.plotted;
+      setBenchmarkByUniverse((prev) => ({ ...prev, india: 'NIFTY_50_TRI' }));
       setWindowEndIndex(999);
       setSelectedByUniverse((prev) => ({
         ...prev,
@@ -676,13 +720,14 @@ export function App() {
       }));
       setCheckedByUniverse((prev) => ({
         ...prev,
-        india: new Set(initialChecked),
+        india: replaceCheckedType(prev.india,[...dataByUniverse.india.instruments,...fetchedInsts],'Index',initialChecked),
       }));
       setRefreshFeedback({
         kind: 'success',
-        text: `Loaded all ${subIds.length} Sub-Industries (${liForActiveTf.length} Leading/Improving on ${timeframe}; ${initialChecked.length} plotted). Use Zone filter or table checkboxes, and click "Stocks →" to drill down.`,
+        text: `${data.catalogCount} ${groupLabel} · ${selection.ready.length} with confirmed ${timeframe} RRG · ${initialChecked.length} plotted · ${data.mappedStocks}/${data.totalStocks} stocks mapped.`,
       });
     } catch (err) {
+      if(!request.isCurrent())return;
       setRefreshFeedback({
         kind: 'error',
         text: err instanceof Error ? err.message : 'Failed to load sub-industries',
@@ -690,50 +735,20 @@ export function App() {
     }
   };
 
-  const handleRefreshAllData = async () => {
-    if (refreshInFlight.current) return;
-    refreshInFlight.current = true;
-    setIsRefreshingAll(true);
-    setRefreshFeedback({
-      kind: 'success',
-      text: 'Refreshing all datasets. This may take a few minutes; you can continue using the app.',
-    });
-    try {
-      const resp = await fetch('/api/refresh-all', { method: 'POST' });
-      const data = await readApiJson(resp);
-      if (!resp.ok || !data.ok) {
-        throw new Error(data.error || `Refresh failed (HTTP ${resp.status})`);
-      }
-      applyRefreshedPayloads(data.payloads ?? {});
-      if (data.payloads?.india || data.payloads?.world) {
-        setDataByUniverse((prev) => ({
-          india: data.payloads.india ?? prev.india,
-          world: data.payloads.world ?? prev.world,
-        }));
-      }
-      const failed = Array.isArray(data.steps) ? data.steps.filter((s: { ok: boolean }) => !s.ok) : [];
-      const warnText =
-        Array.isArray(data.warnings) && data.warnings.length > 0
-          ? ` (${data.warnings.length} partial warnings)`
-          : '';
-      const latestDate = data.payloads?.india?.asOfDate || data.payloads?.world?.asOfDate || bootstrap.asOfDate;
-      setRefreshFeedback({
-        kind: failed.length === 0 ? 'success' : 'error',
-        text:
-          failed.length === 0
-            ? `All ${data.refreshedCount}/${data.totalSteps} datasets refreshed through ${latestDate}${warnText}.`
-            : `Refreshed ${data.refreshedCount}/${data.totalSteps} datasets (${failed.map((f: { label: string }) => f.label).join(', ')} failed).`,
-      });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Refresh failed';
-      setRefreshFeedback({
-        kind: 'error',
-        text: `${msg}. Make sure the local refresh server is running.`,
-      });
-    } finally {
-      refreshInFlight.current = false;
-      setIsRefreshingAll(false);
+  const loadedNseHierarchy=useRef<'sector'|'industry'|'basic'|null>(null);
+  const confirmedNseHierarchy=useRef<'sector'|'industry'|'basic'|null>(null);
+  useEffect(()=>{
+    if(activeModule==='india'&&(!confirmedNseHierarchy.current||confirmedNseHierarchy.current!==loadedNseHierarchy.current)){
+      void handleLoadSubIndustriesIndex(loadedNseHierarchy.current??'sector');
     }
+    const refresh=()=>{if(activeModule==='india'&&loadedNseHierarchy.current)void handleLoadSubIndustriesIndex(loadedNseHierarchy.current);};
+    window.addEventListener('rrg-refresh-complete',refresh);
+    return()=>window.removeEventListener('rrg-refresh-complete',refresh);
+  },[activeModule,timeframe]);
+
+  const handleMarketUpdated = (payloads: Parameters<typeof applyRefreshedPayloads>[0]) => {
+    applyRefreshedPayloads(payloads);
+    setDataByUniverse(prev => ({india: payloads.india ?? prev.india, world: payloads.world ?? prev.world}));
   };
 
   const handleDownloadSnapshot = () => {
@@ -782,6 +797,7 @@ export function App() {
   return (
     <div className={`rrg-page ${activeModule === 'market-overview' ? 'overview-screen' : activeModule === 'ath-breakout' ? 'ath-screen' : (activeModule === 'stage2' || activeModule === 'saved-stocks') ? 'stage-screen' : ''}`}>
       <header className="rrg-topbar">
+        <label className="mobile-module-nav">Workspace<select aria-label="Open workspace" value={activeModule} onChange={e=>handleOpenModule(e.target.value as TerminalModule)}>{modules.map(m=><option key={m.id} value={m.id}>{m.label}</option>)}</select></label>
         <nav className="rrg-page-nav" aria-label="Terminal Modules">
           <button type="button" className={`page-nav-btn ${activeModule === 'market-overview' ? 'active' : ''}`}
             onClick={() => handleOpenModule('market-overview')}>Market Overview</button>
@@ -789,7 +805,7 @@ export function App() {
           <button
             type="button"
             className={`page-nav-btn ${activeModule === 'macro-flows' ? 'active' : ''}`}
-            onClick={() => setActiveModule('macro-flows')}
+            onClick={() => handleOpenModule('macro-flows')}
           >
             <span>Macro &amp; Flows</span>
           </button>
@@ -826,37 +842,27 @@ export function App() {
           <button
             type="button"
             className={`page-nav-btn ${activeModule === 'stage2' ? 'active' : ''}`}
-            onClick={() => setActiveModule('stage2')}
+            onClick={() => handleOpenModule('stage2')}
           >
             <span>Stage 2</span>
           </button>
           <button
             type="button"
             className={`page-nav-btn ${activeModule === 'ath-breakout' ? 'active' : ''}`}
-            onClick={() => setActiveModule('ath-breakout')}
+            onClick={() => handleOpenModule('ath-breakout')}
           >
             <span>ATH Breakout</span>
           </button>
+          <button type="button" className={`page-nav-btn ${activeModule === 'top-down' ? 'active' : ''}`} onClick={() => handleOpenModule('top-down')}>Top-Down Opportunities</button>
+          <button type="button" className={`page-nav-btn ${activeModule === 'dvmg' ? 'active' : ''}`} onClick={() => handleOpenModule('dvmg')}>DVMG Research</button>
           <button type="button" className={`page-nav-btn ${activeModule === 'saved-stocks' ? 'active' : ''}`} onClick={()=>handleOpenModule('saved-stocks')}>Saved Stocks{savedStocks.payload.totalStocks ? ` (${savedStocks.payload.totalStocks})` : ''}</button>
         </nav>
         <div className="topbar-actions-group">
           <div className="topbar-meta">
-            <span>Data through {bootstrap.asOfDate}</span>
+            <span>RRG observations through {bootstrap.asOfDate}</span>
           </div>
-          <button
-            type="button"
-            className="refresh-all-btn"
-            onClick={handleRefreshAllData}
-            disabled={isRefreshingAll}
-            title="Refresh all datasets (India RRG, World RRG, Risk Regime, Macro/Breadth, Stage 2, ATH Breakout)"
-          >
-            <RefreshCw
-              size={13}
-              className={isRefreshingAll ? 'spin' : undefined}
-              aria-hidden="true"
-            />
-            <span>{isRefreshingAll ? 'Refreshing all…' : 'Refresh All'}</span>
-          </button>
+          <RefreshControls onMarketUpdated={handleMarketUpdated}/>
+          <DataFreshness />
           <button
             type="button"
             className="cmd-trigger-btn"
@@ -888,34 +894,24 @@ export function App() {
         onDrillSubIndustry={handleDrillSectorStocks}
       />
 
-      {refreshFeedback && (
-        <div className="global-refresh-banner-wrap">
-          <div className={`refresh-banner ${refreshFeedback.kind}`} role="status">
-            <span>{refreshFeedback.text}</span>
-            <button
-              type="button"
-              className="refresh-banner-close"
-              aria-label="Dismiss refresh status"
-              onClick={() => setRefreshFeedback(null)}
-            >
-              <X size={13} />
-            </button>
-          </div>
-        </div>
-      )}
 
-      <Suspense fallback={<div className="terminal-page"><div className="module-skeleton">Loading intelligence module…</div></div>}>
+
+      <ErrorBoundary key={activeModule} onReset={()=>handleOpenModule('india')}><Suspense fallback={<div className="terminal-page"><div className="module-skeleton">Loading intelligence module…</div></div>}>
       {activeModule === 'market-overview' && <MarketOverview onOpenIndiaRrg={() => handleOpenModule('india')} />}
       {(activeModule === 'stage2' || activeModule === 'saved-stocks') && <Stage2View savedOnly={activeModule === 'saved-stocks'} onOpenResults={()=>handleOpenModule('stage2')} />}
       {activeModule === 'ath-breakout' && <AthBreakoutView />}
+      {activeModule === 'dvmg' && <DvmgView />}
+      {activeModule === 'top-down' && <TopDownView />}
       {activeModule === 'macro-flows' && (
         <MacroFlowsDashboard onJumpToIndiaSector={handleJumpToIndiaSector} />
       )}
-      </Suspense>
+      </Suspense></ErrorBoundary>
+      {activeModule==='india'&&activeTab==='Stock'&&nseMembership&&<NseMembers {...nseMembership}/>}
       {(activeModule === 'india' || activeModule === 'world') && (
       <div className="rrg-layout">
         {/* Left Main Card */}
-        <main className={`rrg-main-card ${isFullscreen ? 'rrg-fullscreen' : ''}`}>
+        {refreshFeedback && <div className="global-refresh-banner-wrap"><div className={`refresh-banner ${refreshFeedback.kind}`} role="status"><span>{refreshFeedback.text}</span><button type="button" className="refresh-banner-close" aria-label="Dismiss refresh status" onClick={() => setRefreshFeedback(null)}><X size={13}/></button></div></div>}
+      <main className={`rrg-main-card ${isFullscreen ? 'rrg-fullscreen' : ''}`}>
           {/* Header Row */}
           <div className="rrg-header-row">
             <div className="rrg-title-group">
@@ -1000,8 +996,11 @@ export function App() {
                   id="benchmark-select"
                   className="sharp-select full-w"
                   value={benchmarkId}
+                  disabled={visibleBenchmarks.length<=1}
+                  title="Only benchmarks with computed coordinates for every selected item are available"
                   onChange={(e) => setBenchmarkId(e.target.value)}
                 >
+                  {!visibleBenchmarks.length&&<option value={benchmarkId}>No common calculated benchmark</option>}
                   {visibleBenchmarks.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.name}
@@ -1096,7 +1095,7 @@ export function App() {
                   aria-label="Step backward"
                   onClick={() => {
                     setIsAnimating(false);
-                    setWindowEndIndex((prev) => Math.max(Math.min(Math.max(1, tailLength), maxWindowIndex), prev - 1));
+                    setWindowEndIndex((prev) => stepWindowEndIndex(prev,maxWindowIndex,tailLength,-1));
                   }}
                 >
                   <ChevronLeft size={13} />
@@ -1116,7 +1115,7 @@ export function App() {
                   aria-label="Step forward"
                   onClick={() => {
                     setIsAnimating(false);
-                    setWindowEndIndex((prev) => Math.min(maxWindowIndex, prev + 1));
+                    setWindowEndIndex((prev) => stepWindowEndIndex(prev,maxWindowIndex,tailLength,1));
                   }}
                 >
                   <ChevronRight size={13} />
@@ -1215,7 +1214,7 @@ export function App() {
                   className={`mode-pill ${displayMode === mode ? 'active' : ''}`}
                   onClick={() => setDisplayMode(mode)}
                 >
-                  {mode === 'All' ? `All (${selectedInstruments.length})` : mode}
+                  {mode === 'All' ? `All (${availableSelectedInstruments.length})` : mode}
                 </button>
               ))}
             </div>
@@ -1337,7 +1336,7 @@ export function App() {
       </div>
       )}
       {activeModule === 'india' && (
-        <div className="rotation-intel-outer">
+        <details className="rotation-intel-outer optional-rotation"><summary>Published-index rotation &amp; institutional flows</summary>
           <SectorRotationIntel
             instruments={dataByUniverse.india.instruments}
             onFocusInstrument={handleAddInstrument}
@@ -1345,7 +1344,7 @@ export function App() {
             onOpenMarketOverview={() => handleOpenModule('market-overview')}
             onOpenMacroFlows={() => handleOpenModule('macro-flows')}
           />
-        </div>
+        </details>
       )}
     </div>
   );

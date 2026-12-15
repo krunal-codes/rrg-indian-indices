@@ -1,0 +1,28 @@
+{
+  "before_logical_sha256": "85b14bc2d1656ef9bb71fc6d3d6d6e479bfe9c155c4d301860cc5e69d267a8a9",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 118,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 245,
+  "artifacts": 194,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "7f53ca329c31d459f8ade6c2627ed9e2ae487132a0ac9dbb3f1c3f897ff7c319",
+  "batch_observation_keys": [
+    "64ad24d9708b74a025b22e0daa82c4e3d36321ac97bbee296401751e56b069cd",
+    "cdb806c6cffb7fa964ff95a6b74757417bab6e2ac89b4b9dbe55b10f07a9c03a",
+    "97f889452bf47b9254ba5acd5026668b5d2810edbcbb0094e691f4e709fe1782",
+    "f23f21f6dbd3df4b0b0ef363e0c0f7f6c8bf96840be1da29f11ec1b7a20f1adb",
+    "4b5c751ffdd99b7d7ba09ce07743c194771840064474787fbdefb21b3da299a8",
+    "da3216f6bc12530331f4edcd14c82d9f017cc03fef30f6ddab3e5c40ae24c0d9"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-apar-annual-definitions-scope-2026-12-11T190621225259Z.sqlite",
+  "import_observed_at": "2026-12-11T19:06:21.260150Z"
+}

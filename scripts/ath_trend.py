@@ -10,7 +10,7 @@ def build_ath_trend(series: pd.Series, prior_month: str, as_of: str | None = Non
     if closes.empty:
         return None
     closes = closes[~closes.index.duplicated(keep='last')]
-    start = min(pd.Timestamp(prior_month + '-01'), closes.index[-1] - pd.DateOffset(years=2))
+    start = closes.index[-1] - pd.DateOffset(years=10)
     closes = closes.loc[closes.index >= start]
     # Actual session dates avoid placing a current-month quote at a future month end.
     points = closes.groupby(closes.index.to_period('M')).tail(1)

@@ -1,0 +1,125 @@
+{
+  "observedOn": "2026-12-14",
+  "sourceUrl": "https://trendlyne.com/tools/data-downloader/stock-data-downloader/",
+  "rawFile": "data/top-down/classification/sources/nifty-500-2026-12-14.xlsx",
+  "rawSha256": "12e23e9e2bb9b285254291f74e1a360dd6b3d8f1c541ffc6330cc884cc66753a",
+  "verifiedAgainst": "Exact NSE symbol and saved Nifty 500 ISIN; industry must belong to127-name catalog",
+  "additions": [
+    {
+      "symbol": "HDFCLIFE",
+      "name": "HDFC Life Insurance Company Ltd.",
+      "isin": "INE795G01014",
+      "industry": "Life Insurance",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "HINDPETRO",
+      "name": "Hindustan Petroleum Corporation Ltd.",
+      "isin": "INE094A01015",
+      "industry": "Refineries/Petro-Products",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "IOC",
+      "name": "Indian Oil Corporation Ltd.",
+      "isin": "INE242A01010",
+      "industry": "Oil Marketing & Distribution",
+      "sector": "Oil & Gas"
+    },
+    {
+      "symbol": "INFY",
+      "name": "Infosys Ltd.",
+      "isin": "INE009A01021",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "KFINTECH",
+      "name": "KFIN Technologies Ltd.",
+      "isin": "INE138Y01010",
+      "industry": "Other Financial Services",
+      "sector": "Banking and Finance"
+    },
+    {
+      "symbol": "LTM",
+      "name": "LTM Ltd.",
+      "isin": "INE214T01019",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "MRF",
+      "name": "MRF Ltd.",
+      "isin": "INE883A01011",
+      "industry": "Auto Tyres & Rubber Products",
+      "sector": "Automobiles & Auto Components"
+    },
+    {
+      "symbol": "MPHASIS",
+      "name": "Mphasis Ltd.",
+      "isin": "INE356A01018",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "NUVOCO",
+      "name": "Nuvoco Vistas Corporation Ltd.",
+      "isin": "INE118D01016",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "SRF",
+      "name": "SRF Ltd.",
+      "isin": "INE647A01010",
+      "industry": "Specialty Chemicals",
+      "sector": "Chemicals & Petrochemicals"
+    },
+    {
+      "symbol": "SAGILITY",
+      "name": "Sagility Ltd.",
+      "isin": "INE0W2G01015",
+      "industry": "Healthcare Services",
+      "sector": "Healthcare"
+    },
+    {
+      "symbol": "SHREECEM",
+      "name": "Shree Cements Ltd.",
+      "isin": "INE070A01015",
+      "industry": "Cement & Cement Products",
+      "sector": "Cement and Construction"
+    },
+    {
+      "symbol": "TCS",
+      "name": "Tata Consultancy Services Ltd.",
+      "isin": "INE467B01029",
+      "industry": "IT Consulting & Software",
+      "sector": "Software & Services"
+    },
+    {
+      "symbol": "TATACONSUM",
+      "name": "Tata Consumer Products Ltd.",
+      "isin": "INE192A01025",
+      "industry": "Tea & Coffee",
+      "sector": "Food, Beverages & Tobacco"
+    }
+  ],
+  "previousSnapshot": "094c564d5ffcabd7fcbcd2876a541b9ad84e943f4f6ec9c3f0c1461730859774",
+  "verification": {
+    "snapshot": "be0bdf6d3a775fce5c951e53bd157cc66ddee9fa9291e50eff6beefe0684d32e",
+    "mappedCurrentStocks": 492,
+    "unmappedCurrentStocks": 882,
+    "qualifyingStocks": 22,
+    "qualifyingIndustries": 15,
+    "preStage2": 13,
+    "earlyStage2": 9,
+    "unmappedQualifyingStocks": 0,
+    "allPreviousStockMetricsUnchanged": true,
+    "sectorResultsUnchanged": true,
+    "pythonTargetedTests": 24,
+    "frontendHelperTests": 9,
+    "dashboardFormulaComparisons": 120,
+    "productionBuild": "passed",
+    "browser": "All22uniqueDOMstockrows under15industrytables; EarlyStage2filter9; Reset22/min500/maxblank; unmappedsetupnoticeabsent; noconsoleerrors"
+  }
+}

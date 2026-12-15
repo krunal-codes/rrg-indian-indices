@@ -1,0 +1,1719 @@
+{
+  "as_of": "2026-12-12",
+  "model_version": "current-0.11",
+  "snapshot_sha256": "0f590dbb09b55d92503aef32dd876ab84151ba25bfdd79513ad0817bfbea3d9d",
+  "lender_count": 59,
+  "by_model": {
+    "bank": 26,
+    "nbfc": 33
+  },
+  "source_file_count_verified": 59,
+  "policy_reviewed_banks": 4,
+  "latest_annual_explicit_exclusions": 1,
+  "latest_annual_comparability_certified_count": 0,
+  "unreviewed_latest_annual_comparisons": 58,
+  "published_lender_G_count": 0,
+  "coverage_distribution": {
+    "bank": {
+      "55%": 21,
+      "30%": 3,
+      "0%": 2
+    },
+    "nbfc": {
+      "55%": 19,
+      "50%": 3,
+      "30%": 4,
+      "0%": 4,
+      "38%": 1,
+      "35%": 1,
+      "10%": 1
+    }
+  },
+  "policy": "A saved source, available secondary input, positive partial score or absence of an issuer warning does not certify annual comparability. This ledger creates no scores or historical admissions.",
+  "records": [
+    {
+      "symbol": "AUBANK",
+      "isin": "INE949L01017",
+      "model": "bank",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/AUBANK-annual.json",
+      "source_sha256": "7b2e412437567146a53b59d141f69996994f757b2728b006fefd2b4fe317346c",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "AXISBANK",
+      "isin": "INE238A01034",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/AXISBANK-annual.json",
+      "source_sha256": "eb38ca32cbe6325edc75dd516a26679263edb19ae0131a92eed9817143ff94ee",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "isin": "INE545U01014",
+      "model": "bank",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/BANDHANBNK-annual.json",
+      "source_sha256": "286a5575cd20d950335f0827f9f20ea2959f7d8c93ace5a168ade3886b1ddd93",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "BANKBARODA",
+      "isin": "INE028A01039",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/BANKBARODA-annual.json",
+      "source_sha256": "ac9b32bf257dcc6b4c3f35c2734758b520121e9d5fe9b98ad8cce3b3360621be",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "BANKINDIA",
+      "isin": "INE084A01016",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/BANKINDIA-annual.json",
+      "source_sha256": "810ddd98c2861eda31ed5b8f283a00357f461ff5a6a7f08be5c7b171ef991165",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "CANBK",
+      "isin": "INE476A01022",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/CANBK-annual.json",
+      "source_sha256": "eba55232f1124a0d6da4800add114881c0a9c5c20eab633b50e66181232df6d9",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "CENTRALBK",
+      "isin": "INE483A01010",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/CENTRALBK-annual.json",
+      "source_sha256": "4b41af302f1cff9c6f0dc118607201bb5153872afdc6d935e305e4114129dd5e",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "CUB",
+      "isin": "INE491A01021",
+      "model": "bank",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/CUB-annual.json",
+      "source_sha256": "56e82ddd6de00632e8490e44362e2e10138d323672bfcdbaf84372dd87139023",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.3,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": true,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [
+        {
+          "effect": "withhold_cross_policy_growth",
+          "statement_basis": "standalone",
+          "source_url": "https://www.cityunionbank.com/filemanager/Jul25/CUB_AR_INNER_2024-2025_FINAL.pdf#page=177",
+          "pdf_sha256": "265394ac90017b19e46284dca4a3796c3fe199c1dd12d1c305836e4e32a82350"
+        }
+      ],
+      "next_evidence": "Issuer latest annual comparison review needed; policy break already identified"
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "isin": "INE171A01029",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/FEDERALBNK-annual.json",
+      "source_sha256": "5e6418feefee08f59c2214643c066971a918a3abac3e8f5a87868092d84412a1",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "isin": "INE040A01034",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/HDFCBANK-annual.json",
+      "source_sha256": "a7f29b8f3fcbb983bd94522de428c201ac1c7658f692b06017b63b01437c04a6",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.3,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": true,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [
+        {
+          "effect": "withhold_cross_policy_growth",
+          "statement_basis": "consolidated",
+          "source_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_19042025150107_SERsultMRF31032025.pdf#page=14",
+          "pdf_sha256": "771ea082ef816ef545a461386c754b28a179c54122c2bff719969a7d2826f116"
+        }
+      ],
+      "next_evidence": "Issuer latest annual comparison review needed; policy break already identified"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "isin": "INE090A01021",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/ICICIBANK-annual.json",
+      "source_sha256": "d307a317d51dc08c86d139c040455d25e8e54bf81253438ea1f170a28eb1151a",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.0,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": true,
+      "latest_annual_comparison_explicitly_excluded": true,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [
+        {
+          "effect": "withhold_cross_policy_growth",
+          "statement_basis": "consolidated",
+          "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_19042025154957_NSEBSE.pdf#page=14",
+          "pdf_sha256": "185da6e4ef6d4b4f4d46651fca44fa5d03aaa9896f23dacb8c4632cf231cf62c"
+        },
+        {
+          "effect": "withhold_reviewed_annual_comparison",
+          "statement_basis": "consolidated",
+          "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_18042026150959_NSEBSE_18042026.pdf#page=16",
+          "pdf_sha256": "44317bd3945fc8e057864c0f12468d47523e8d2529fc915bcbc89d599e2d3a4b"
+        }
+      ],
+      "next_evidence": "Comparable reconciled latest annual evidence needed; explicit issuer exclusion"
+    },
+    {
+      "symbol": "IDBI",
+      "isin": "INE008A01015",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/IDBI-annual.json",
+      "source_sha256": "f1fe1a5537b13cca45c92520b2a4315eaa70db854fae7e180e292ec5773b6600",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "isin": "INE092T01019",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/IDFCFIRSTB-annual.json",
+      "source_sha256": "fba01d838c15a54378740b3c64e98817588fc8e8d81c9233a795e09c6e182dcc",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "INDIANB",
+      "isin": "INE562A01011",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/INDIANB-annual.json",
+      "source_sha256": "5a223fa195b30d2e85424d4643ff113bc2fa281104ab621abaddf276cf48079a",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "isin": "INE095A01012",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/INDUSINDBK-annual.json",
+      "source_sha256": "4f486805787a8c54500e0b9403cb659f0e0e8c9a00801c58b4afd024fb693c74",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "IOB",
+      "isin": "INE565A01014",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/IOB-annual.json",
+      "source_sha256": "396eddfc6881d9be0d9930e9fb277335b4da5e9930b0367ccd2fb016155f5ed4",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "J&KBANK",
+      "isin": "INE168A01041",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/J&KBANK-annual.json",
+      "source_sha256": "26bcf224104fc25a31adf770f6654535dddf0be863d73e57f94ff36f67d69563",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "isin": "INE036D01028",
+      "model": "bank",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/KARURVYSYA-annual.json",
+      "source_sha256": "71e1541e7676d117e881924e1aed8f9ab6a5d6e8da81c104204367d11ff32ce6",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.0,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "isin": "INE237A01036",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/KOTAKBANK-annual.json",
+      "source_sha256": "002ad21c76fc6e97cc9dfc6f78480eaedbc6dba619da2fef7f01ffe2ffd2ec0e",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "MAHABANK",
+      "isin": "INE457A01014",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/MAHABANK-annual.json",
+      "source_sha256": "c84b2ff1bd5de893959bb3344370b09a08d6b2a62e7766a951d89e29665a8251",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "PNB",
+      "isin": "INE160A01022",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/PNB-annual.json",
+      "source_sha256": "490ed62c6ef04da27ea93f74a3cf8cd4127ef2f9a858eb322a14e4d3d0d93f7f",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "RBLBANK",
+      "isin": "INE976G01028",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/RBLBANK-annual.json",
+      "source_sha256": "b3af640b25806ecf8a6769cdbc4a97c27c186d0b7364db6f825534c7aeed0187",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "SBIN",
+      "isin": "INE062A01020",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/SBIN-annual.json",
+      "source_sha256": "0630272e7a0065c59667f62d76851878f42031b0cf8d7dc5161474c77523c5dd",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "UCOBANK",
+      "isin": "INE691A01018",
+      "model": "bank",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/UCOBANK-annual.json",
+      "source_sha256": "1f4b1c8708c8e7e8a7a43dec9bc3d3539b604f10a6a711b78b4a7bd4c41d1234",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "UNIONBANK",
+      "isin": "INE692A01016",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/UNIONBANK-annual.json",
+      "source_sha256": "3e2d5dffbd59fff4f8d2cb647d63037bc936f16024cb8dacaf1df504b4890824",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "Issuer latest annual scope and policy review needed"
+    },
+    {
+      "symbol": "YESBANK",
+      "isin": "INE528G01035",
+      "model": "bank",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/YESBANK-annual.json",
+      "source_sha256": "ef0c1dbd6d0009bab3351842cb788f042df102ad45430054bb32ede446a80ae1",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.3,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": true,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [
+        {
+          "effect": "withhold_cross_policy_growth",
+          "statement_basis": "consolidated",
+          "source_url": "https://nsearchives.nseindia.com/corporate/YESBANK_19042025131520_YBL_SE_Intimation_Outcome_BM_April_2025_signed.pdf#page=20",
+          "pdf_sha256": "cd461082c8307b1add7ff10a1451ccf3346b6fea3fae261226893a22579db87f"
+        }
+      ],
+      "next_evidence": "Issuer latest annual comparison review needed; policy break already identified"
+    },
+    {
+      "symbol": "AADHARHFC",
+      "isin": "INE883F01010",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/AADHARHFC-annual.json",
+      "source_sha256": "58ec2a008767d65e77372c4263e8d3c4eef41b407d9381408ea5c9a1281417ab",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "AAVAS",
+      "isin": "INE216P01012",
+      "model": "nbfc",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/AAVAS-annual.json",
+      "source_sha256": "c590bdf02bbcdaeda40e1eb16f41a4600062df378d4c74c154575c6e792067a0",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "AIIL",
+      "isin": "INE206F01022",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/AIIL-annual.json",
+      "source_sha256": "c68403fe1bf686d11d241ebd015899cdffc8614b711405cd9c9c04c9a0fe9571",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.5,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "APTUS",
+      "isin": "INE852O01025",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/APTUS-annual.json",
+      "source_sha256": "d16fc0ff6e50e469fb6939e7643b9084a5be53b9bd45a2361391ff7c2a1e76e2",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "BAJAJHFL",
+      "isin": "INE377Y01014",
+      "model": "nbfc",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/BAJAJHFL-annual.json",
+      "source_sha256": "703f6ae0d9f876663ad7307263bb63bdd57a071e9bea956d096547e7b78d26ff",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.3,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "isin": "INE296A01032",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/BAJFINANCE-annual.json",
+      "source_sha256": "76796be322bf23ab356d2d87f612f1b97514bac348670ea6a22c18779cca545d",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "CANFINHOME",
+      "isin": "INE477A01020",
+      "model": "nbfc",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/CANFINHOME-annual.json",
+      "source_sha256": "628766a72fce9539f940e3325e3edb5d7f78e1b6b96b06bde822f6f7f7ae08fb",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "CGCL",
+      "isin": "INE180C01042",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/CGCL-annual.json",
+      "source_sha256": "cc0b9cc72f23a289bf9cd1898eec5d1c3c3c3978b08c0fa5103bea0e8ad420ac",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "isin": "INE121A01024",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/CHOLAFIN-annual.json",
+      "source_sha256": "b4bd779b2330d835f4db65299696bb2843ccf7fe8fddd8d8386423f2448c15dd",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "CREDITACC",
+      "isin": "INE741K01010",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/CREDITACC-annual.json",
+      "source_sha256": "3376132e2cf510f24d0cec9643e91b50498ae06f977ada512f1500d6d8d0b890",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "FIVESTAR",
+      "isin": "INE128S01021",
+      "model": "nbfc",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/FIVESTAR-annual.json",
+      "source_sha256": "129b8cc32be89381bc88dceb65a716688d13d003ccc4d7d4f097b0852e50c6d4",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.5,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "HDBFS",
+      "isin": "INE756I01012",
+      "model": "nbfc",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/HDBFS-annual.json",
+      "source_sha256": "c4fd8430bcd529c14760c99e1a592832e0d2666ce8ef6775ccfdea01d45bd2f5",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.0,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "HOMEFIRST",
+      "isin": "INE481N01025",
+      "model": "nbfc",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/HOMEFIRST-annual.json",
+      "source_sha256": "922c93a486faaa0b668281dc43edcf7edf1420b8363e983bbda46019a5884a19",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "HUDCO",
+      "isin": "INE031A01017",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/HUDCO-annual.json",
+      "source_sha256": "f931fa9110e4f5aeb8dcb6be3257bebd712e3627b47bd4620ca7badb9c2745e3",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.375,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "IFCI",
+      "isin": "INE039A01010",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/IFCI-annual.json",
+      "source_sha256": "d60dcdd871a88e3fcd320d8f0111731ba4af71ea85378b2f815e9b73acc03bb7",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.3,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_nii_acceleration",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "IIFL",
+      "isin": "INE530B01024",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/IIFL-annual.json",
+      "source_sha256": "d788308cc80421f67f1cc68fd7ca989fcd77ec4b4949927c1c080fca5c32cedb",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "IREDA",
+      "isin": "INE202E01016",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/IREDA-annual.json",
+      "source_sha256": "ab8545bcaf3bf56544c94936aa9ee9ea64275e66a320bb1459bca2dc3aa2dd75",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.3,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "IRFC",
+      "isin": "INE053F01010",
+      "model": "nbfc",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/IRFC-annual.json",
+      "source_sha256": "0aae2cb470522b5ef6162703a648e29c5764ba4c405dced33a65dde93ae6fd1f",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.3,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_nii_acceleration",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "isin": "INE115A01026",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/LICHSGFIN-annual.json",
+      "source_sha256": "256a7631c90f176ea0a8695c26c9117acac17b195c705eaf1eba1605c8c2dcfd",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "LTF",
+      "isin": "INE498L01015",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/LTF-annual.json",
+      "source_sha256": "3399cba6275f558ea8607fe50130cbbc16f81c2e06919e5cf6d734d25526ec97",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "M&MFIN",
+      "isin": "INE774D01024",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/M&MFIN-annual.json",
+      "source_sha256": "60db6d3002aeea87a261eb6b4f36d2b735218b29861466968da9ff09d5bb29a2",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "MANAPPURAM",
+      "isin": "INE522D01027",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/MANAPPURAM-annual.json",
+      "source_sha256": "17553bda4d62ab400b02f9b3ced96d83d0ce5bec14fbe960d01f9f19b8a642b6",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "MUTHOOTFIN",
+      "isin": "INE414G01012",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/MUTHOOTFIN-annual.json",
+      "source_sha256": "8d83b65d49f7c612f0a5814745fce026b79eee524d62c47b3acec90c537eca1b",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "PFC",
+      "isin": "INE134E01011",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/PFC-annual.json",
+      "source_sha256": "dc1700a2b39966dcec2bdfea9a757c78b78e51520694f18ef4c06bb59c07572f",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "PIRAMALFIN",
+      "isin": "INE202B01038",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/PIRAMALFIN-annual.json",
+      "source_sha256": "d285e7b5c18a74c332d4e9d0286e15f86ad2b3e641cec6d977bfb8475c86f516",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.0,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "PNBHOUSING",
+      "isin": "INE572E01012",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/PNBHOUSING-annual.json",
+      "source_sha256": "ee3543a235cdce144deca121bbf79fe0dfaac8bf011f89cc447ed597381fc08d",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "POONAWALLA",
+      "isin": "INE511C01022",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/POONAWALLA-annual.json",
+      "source_sha256": "a6baf5f56423abac9a1f9791d2d00973d9426a786c24c3e8cdca6c8f59881e9f",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.35,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_pat_yoy",
+        "lender_pat_acceleration",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "RECLTD",
+      "isin": "INE020B01018",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/RECLTD-annual.json",
+      "source_sha256": "f6444094a8022d17d6ec612698a58fbf0b63bf6dacce9a6f558fc2c41c7d4e46",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "SAMMAANCAP",
+      "isin": "INE148I01020",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/SAMMAANCAP-annual.json",
+      "source_sha256": "2604508224a8ee503dc915631e677bd0ac695ee3d97c6516c4ab32405748c2c5",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.1,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "SBICARD",
+      "isin": "INE018E01016",
+      "model": "nbfc",
+      "statement_basis": "standalone",
+      "source_path": "data/dvmg/current/nifty500/lenders/SBICARD-annual.json",
+      "source_sha256": "4d1da19e03f21ef0e11c95ab6d52194980da0e3a60aa1d554d8cc6db09f07584",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.5,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "isin": "INE721A01047",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/SHRIRAMFIN-annual.json",
+      "source_sha256": "3e29275125ee95ebf10e3de38d592d33c1fe81769be6e463f76cd069898f64ed",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2024-03-31",
+        "2025-03-31",
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.55,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_efficiency_improvement"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "SUNDARMFIN",
+      "isin": "INE660A01013",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/SUNDARMFIN-annual.json",
+      "source_sha256": "ae4129029ff502a6239dd63abd130005c5efdbf65199fcfdbfe5350b3f0b63f6",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.0,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    },
+    {
+      "symbol": "TATACAP",
+      "isin": "INE976I01016",
+      "model": "nbfc",
+      "statement_basis": "consolidated",
+      "source_path": "data/dvmg/current/nifty500/lenders/TATACAP-annual.json",
+      "source_sha256": "3d11bf32097fba8f47fca278029ee8a0db2f57e5b93ee654ce00c6e7de80fdf6",
+      "source_kind": "Secondary exchange-XBRL current vintage; independently certified history unavailable",
+      "annual_endpoints": [
+        "2026-03-31"
+      ],
+      "latest_annual_period": "2026-03-31",
+      "G_published": null,
+      "G_coverage": 0.0,
+      "missing_G_features": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ],
+      "policy_exclusion_reviewed": false,
+      "latest_annual_comparison_explicitly_excluded": false,
+      "latest_annual_comparability_certified": false,
+      "review_sources": [],
+      "next_evidence": "NBFC definitions, asset-quality/capital evidence and comparable annual source review needed"
+    }
+  ]
+}

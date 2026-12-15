@@ -1,0 +1,29 @@
+{
+  "before_logical_sha256": "23ce76b3dba71dd6612531e73af58d83b42db0a053c1fe6f28cce374616eb8d2",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 107,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 224,
+  "artifacts": 181,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "175f3f0a2a5477e127b13ef664d67c97be0532bfee6de13ade7592302411e62e",
+  "batch_observation_keys": [
+    "97b7693dcd5e3bacf248581ae69781894bc78954eb0ff5272936d06ce1bf0df4",
+    "75d4e452cf7b2ec1eceea4e26d3701127cc8ceff109b9c78d17a439d65001bbf",
+    "25f89436877444a95dc77ca30bf4605ad26d4b797906c6d0de303757796b40bf",
+    "abcd235831c4a25b4e9e9ad7a03627319bbd40fa60874fc5b91667fbad888acb",
+    "bfd65fb6bea4dbe37c85e133bd8699ea2510c51ef4f7a6abceb08d92f4057e14",
+    "0216792e93796c6f02d71d6cbf5e25184da5fd9071d203812e532e07f877b0d2",
+    "e87b0593132971390969adb278dc31d268c3f048b01fd83b706a9c2caca2421a"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-rec-metadata-scope-2026-12-11T140550223421Z.sqlite",
+  "import_observed_at": "2026-12-11T14:05:50.277874Z"
+}

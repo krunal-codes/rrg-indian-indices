@@ -1,0 +1,23 @@
+{
+  "scope": "Two exact NSE circular references, no URL grid",
+  "attempts": [
+    {
+      "id": "NSE-CML-74659",
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML74659.pdf",
+      "retrieved_at": "2026-12-11T05:02:21.052724+00:00",
+      "status": "unavailable",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "NSE-CML-74703",
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML74703.pdf",
+      "retrieved_at": "2026-12-11T05:02:21.220335+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/circulars/CML74703.pdf",
+      "sha256": "7c72fede1217f4ce91a585009efd5c85198847a216a6680b80d1040ada3b67a5",
+      "bytes": 225631,
+      "local_path": "data/dvmg/raw/7c72fede1217f4ce91a585009efd5c85198847a216a6680b80d1040ada3b67a5.pdf"
+    }
+  ]
+}

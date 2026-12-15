@@ -1,3 +1,285 @@
+# GitHub handoff verified — December 15, 2026
+
+User-authorized handoff branch: codex/rrg-handoff-2026-12-15 on origin krunal-codes/rrg-indian-indices. Root ANTIGRAVITY_HANDOFF.md is the canonical starting point. Published package includes implementation/tests/config, current analytics, NSE evidence and portable compressed price inputs; excludes secrets/personal watchlists/local raw DVMG/fundamentals/provider HTTP caches/rebuildable TopDown archives. Clean staged checkout:726Python/77frontend/productionbuild pass. Evidence byte preservation enforced via .gitattributes; all3302 official source hashes match in portable checkout. No India classification assignments or TopDown scope changed in handoff. See handoff for exact pending official source fetch/new listing work and required isolation before future India-only source changes. No automatic data refresh or DVMG admissions authorized by opening the handoff.
+
+# Empty NSE categories checked; no verified additions — December 15, 2026
+
+User requested correct NSE constituents for Public Services and nine empty basic industries. No supported eligible constituent was found to admit. Verified all3302 archived evidence hashes and3273 saved mappings; liveNSEIRCTC→TourTravelRelatedServices,GICRE→GeneralInsurance confirm no name-based reassignment. Freshmainboard2651 contains2newDec15identities(MEHTAHITEC/MILEGEARS),officialclassificationsnotyetverified,notadmitted. SME587/staticInvIT5/REIT3 savedDec14mastersallcovered;freshdownloads timeout,so currentfulluniverseverification remainslimited. NoIndiaRRGconfig/classification/priceorTopDownmodulechange. Evidence research/india-rrg/empty-categories-2026-12-15/audit.json; explanation docs/reviews/NSE_EMPTY_CATEGORIES_2026-12-15.md. Targeted30Python/77frontend/build andofficialbrowserchecks passed. Nextifcontinuing:whenofficialdownloadsavailable,fetchfreshSME/InvIT/REIT andverifyofficialclassificationofnewmainboardidentities;do not invent categorymembersorimportBSE-only/debtissuersintoNSEequityscope. No collection remains running.
+
+# India RRG and Top-Down review completed — December 15, 2026
+
+Corrected unsupported benchmark labels, stock/benchmark session alignment, lost Index/Stock selections, unavailable timeframe counts, invalid filter bounds, historical step controls, mobile overflow and repeated help. Evidence chart candle scaling uses the displayed window. Full verification: 726 Python checks, 77 frontend checks, production build, whitespace check and live browser at phone/desktop sizes. All 3273 mappings and 377 confirmed signals reconcile; monthly18/43/94, weekly21/54/147, fullcatalog22/59/197. Sector0/industry1/basic3 priority groups are supported by actual data; industry SAGILITY and basic SAGILITY/BANKBARODA render correctly. No JavaScript errors or stuck recalculation status in final checks. No bulk provider refresh/fundamental collector started. Details: docs/reviews/INDIA_RRG_TOP_DOWN_2026-12-15.md; evidence: research/india-rrg/review-2026-12-15/shared-data-verification.json.
+
+# Incremental refresh completed and verified — December15,2026
+
+Implemented per-series saved-history refresh across India indices, starterstocks/ETFs, Worldprices/FX, RiskTRI, stockscreen/IndiaRRGoverlay, saved/customstocks, MarketOverview/Yahoohistory, FRED/WorldBank and publicmacroreports. Current series skiprequests; deltas use5calendar-daypriceoverlap, FRED90daycorrectionwindow,WB recentyears. Newseries/historyadjustmentverificationalone need initial/fullrange. Registrymissing/newIPO no longer forcesalltickerhistorydownloads; no new forwardfills. Atomicvalue-idempotentCSVsavepreservesbytes/mtimewhenunchanged; per-cachefilelocks acrossprocesses. Stockoverlayincludedindailyupdates; consolidationcannotoverwrite newer dailyupdateswitholdper-stockarchives. CustomOHLCVcachespersist ratherthan10yfetchoneverylookup. Macroone-timeinitialrawcachecompleted;daily/crisisviewsreuse13savedseries. PublicreportHTTPcache1h+conditionalETag/LastModified,RetryAfter/timeoutcooldown,nocookiespersisted. Snapshot-onlyproviderscannotreturndeltas. Screenerchecked_todayrequiresconsolidatedsuccessoractualfailedattempttoday; no same-dayrepeatfailures;minimum6-secondspacing/10requestsperrollingminute/oneworker/consolidated-onlypolicyunchanged. DVMsourcepolicyunchanged.
+
+Verified724Pythonchecks,67frontendchecks,productionbuild,gitdiffwhitespacecheck. ActualcachedIndia/World/Riskrefresh0providerpricecallsandall4sourceCSVhashesunchanged. ActualStage2delta1606requested/1362currentreused,Stage2/Saved,Terminal,ATHcompletedwithoutengineerror;7unverifiedrevisionsand1596older/missinglatestquotes(2968cachedprovideridentities)preserved/labelled. Terminalfirstinitializationstoredrawobservations;secondTerminalgenerationpassedwithcachedseriesandretainedmacroreleasewarnings. Explicitsecondstock/macro13prices/FRED14/WB2check:0providerrequests,all7checkedCSVbytesunchanged. Evidence research/india-rrg/incremental-refresh-2026-12-15/{cached-source-verification.json,repeated-refresh-verification.json,stage2-verification.json,terminal-verification.json,terminal-repeated-verification.json,athBreakouts-verification.json}. docs/INCREMENTAL_REFRESH.md documentsexceptions/retention.
+
+SharedTopDownauditall3273membersand377confirmedcoordinatespassed;fingerprintf5e34e67fa0f37634b81568454866a1d01a823a4f493893caa6d19bf6f7b24b6. Fallbackrebuilt/productioncompiled. BrowserMarketOverview10Yphase/breadthrendersafterrefresh,TopDown18/43/94monthlyand22/59/197catalogmatched;IndiaMonthlyTRI/tail6/18sectorsready,zeroJSerrors. No providerjobremains. Existing308unpriced andolderquotegapsremainexplicit;no fakecurrentpricesorforcedsignals.
+
+ServicesAPI78663port8801session41026,production78669port8802session94222,Vite24877port5188session7274;runtimePIDrecordupdated. Tab25IndiaRRGMonthlytail6. No queuedwork;nextwaitforuserrequest,donotstartanotherbulkrefreshautomatically. No PR/commit/deploymentrequested.
+
+# Pending Top-Down status and missing-price retry completed — December15,2026
+
+Screenshot showedolderDec14snapshot2/11/37monthly/272checks. LiveAPIsalreadycorrect18/43/94/377;frontend60secpollcouldretainUpdating afterworkerfinished. TopDownnowpolls3secwhilecalculating,60secwhenidle,andreloadsstatusonfocus/visibility/refreshcompletion. Retainedpublicationguard/stalesnapshoterrorsunchanged. RenamedGroupsawaitingdata→Groupswithoutmonthlysignals andStockshistorymissing→Pricehistoryunavailable;observedpriceslabeldoesnotimplysufficientRRGhistory.
+
+Retriedexact314unpricedcanonicalNSEsymbolsONCEusingexistingYahooadjusted-closecollector;noaccessbypass/fills.6newpricedstocks:GUJVICTORY,SKCIL,SWARA,TIERAMET,TMCINDIA,TRAVELPLUS. Only1–3dailyobservations each;noteligibleRRGsetups. Missing308,priced2965/3273. Providerreturnednoobservedhistoryfor308,notpendingcollector. Overlayconsolidatedonlyactualsavedprices. Evidence:research/india-rrg/pending-price-retry-2026-12-15/{requested-symbols.json,result.json,recovered-histories.json,collector.log,data-flow.json}. Priorcollectorstatusarchivedbeforeattempt.
+
+BothAPIscompletednewpublicationfingerprint44768b3e9accc886ea13f839a04ed115fa233c454df21160ef672262deec808a,recalculatingfalse/errornone,2965priced/308unpriced. All3273membersand377signalsmatchIndiaRRG;monthly18/43/94weekly21/54/147 unchanged. Independent377coordinateauditpassedafternewprices. Focused19backenddelivery/publicationchecks+67frontendregressionspassed,productionbuildpassed. BrowserobservedUpdatingautomaticallycleartoUpdatedwithnew12:13snapshotand308unpricedwithoutmanualrefresh;noJSerrors. Updatedofflinefallbacktothesameverifiedpayload. Finalbuildpassed;browserreloadverified18/43/94monthly,377matchedsignals,2965priced/308unavailable,newunavailablelabels,andUpdatedstatuswithnoJSerrors. PageleftTopDownDataCoverageexpanded. Nosourcecollectororrecalculationremainspending. NoDVM/Screenercollectionorfullmarketrefreshstarted.
+
+# Retained observed India RRG history and six-point tails — December 15, 2026
+
+Verified all22sectors/59industries/197basicindustry catalog entries remain in IndiaRRG, each level accounts for3273stocks. Found a genuine midnight cutoff defect:Dec14 row had only1358quotes versus2960onDec11; latest-session coverage failures discarded entire historic baskets afterDec15asofcutoff. Live beforefix0monthlysectors,6industries,23basic; afterfix18/43/94monthly and21/54/147weeklyrestored. build_group_baskets now retains lastcontiguous validobserved segment throughDec11 instead of deleting it when newer sessions have partial prices. No filledreturns, across-gapchaining, reducedcoverage orthresholdrelaxation. aligned_basket_periods requires matching stock/benchmark actual endpoints, so truncatedperiods cannot borrow laterTRIcloses. Older confirmedperiods are flaggedisStale and cannot receive currentP1–P4. IndiaRRGrows showObserved date+coveragewarning;TopDownsummary hasretaineddate/incompletecoverage note.
+
+Full708Pythonregressionspassed,plusnewstaleprioritycase in43targetedchecks;67frontendtests/buildpassed. Independent377coordinatechecksandfullTopDownmembership/signalpublicationgatepassed,fingerprint89aad69ea1c06d4f3394eabebd4a85e422ab627409e7a857bddc24019dbbf8b2. CompleteCSV+JSONaudit:research/india-rrg/missing-categories-2026-12-15/{all-categories.csv,audit.json};script scripts/audit_nse_category_availability.py. Missingmonthlysectorhistories:MediaEntertainment&Publication,Services,Utilities each33completedmonths since2024-03-18;Diversified4months/17weeks since2026-08-18. Allrequire39completeperiods forfull10/30/9calculation+twoobservations. Industries16withoutmonthly:15shorthistory+1unrepresented;basic103:79shorthistory,12singlemember,3novalidbasketreturns,9unrepresented.
+
+User accepts coverage and specifies tail6. Indiaalready6;Worlddefaultchanged12→6. Explainedtaildisplaydoesnotchange39periodmath(30SMA,first9ratioSMAat38,secondfullpoint39). Browserverifiedbothdefault6/Monthly;Indiaall3restoredcounts,observeddatebadges,TRIbenchmark;TopDownnewfallback/IndiaRRGmatched,noJSerrors. No providercollection ordatarefreshstarted. Existingtheme preserved. Next:waitfornewuserrequest;no pendinganalysis/providerjob.
+
+# Separate background refresh controls and India RRG corrections — December 14, 2026
+
+Implemented two topbar controls in the existing theme: **Refresh Market Data** and **Refresh Fundamentals & Scores**. Each has persistent independent job progress, source/update dates and expandable failure details. The menu retains **Refresh Everything**, reserving both jobs and running market steps plus Top-Down verification before paced sources. New asynchronous API returns immediately; detached workers survive page reloads, use cross-process admission across dev/production and reject duplicate requests, including the legacy synchronous refresh route. Latest result delivery reads current files rather than overwriting later individual refreshes with an older job's payload. Failures retain cached data and successful observation dates. Screener now records precise retrieval timestamps for future successful observations; older observations retain their original date precision. Trendlyne DVM remains separately labelled and provider-safe pacing is unchanged.
+
+Fixed India RRG equity-session alignment: ETF-only observations on the official January 15, 2026 cash-market holiday no longer create a false missing equity-return session. Genuine observed trading-day gaps are retained. No history fill, benchmark substitution or threshold relaxation. Corrected monthly readiness: **18 sectors /43 industries /94 basic industries**; weekly21/54/147. Full catalog22/59/197; all3273 stocks mapped,2959 with prices,314 without. Source mapping NSE3259/BSE11/Screener3 (the latter provider-reported). Independent reconstructed coordinates:377 checked; full shared-member/confirmed-signal publication audit passed. Official source-code and mainboard/SME identity reconciliation passed.
+
+Fixed bare NSE volume-column aliases sent to Yahoo:1374 unique provider symbols replace2736 mixed raw keys, with correct mapping back to original adjusted-price/volume cache names. Real refresh verifies14 batches instead of28. Twelve symbols lack the latest quote; seven revised histories remain unverified and preserve original observations.
+
+Final verification: **706 Python tests,67 frontend tests, production build**. Browser verified independent live progress on both real buttons, reload persistence, menu duplicate prevention, Market Overview after refresh and zero console errors. India RRG Monthly defaults and all22/59/197 controls verified; World Monthly default verified. Top-Down shows India RRG matched,377 confirmed comparisons, corrected monthly18/43/94 and P1–P4 at all levels; expandable tables show SAGILITY under IT Enabled Services and BANKBARODA under Public Sector Bank without duplicate stock tables. Live market job completed **7/7**, including the publication gate, at23:52:44 IST. Its completion timestamp survived a controlled server restart. Snapshot fingerprint4251431db909829adc4205666c4761205ea7f81614debfb91737772f06cfae25. Live source-button run finished partial:47/47 consolidated requests unavailable,427 retained available records, Trendlyne needs sign-in; successful dates did not advance. Evidence:research/india-rrg/background-refresh-2026-12-14/separate-{market,slow}-completion.json andseparate-refresh-data-flow.json.
+
+Also removed automatic provider collection when opening stock cards. Cards now read/poll saved observations; explicit refresh controls own slow provider collection. An already-running collector remains visible and is not duplicated. Final browser check opened Stage 2 after the legacy automatic batch finished and confirmed no new collector started; both topbar controls and Refresh Everything were enabled, with saved timestamps intact. Automatic requests from older clients are queued during asynchronous market refreshes; Refresh Everything is disabled/rejected while another source collector is running. These guards preserve market-first sequencing across dev/production processes.
+
+# Internal NSE MCP, all mappings and verified data flow — December 14, 2026
+
+User explicitly clarifies this is a personal/internal tool, NOT commercial, and authorizes official/free/open-source NSE MCP use. This supersedes earlier subscription planning. No commercial-use approval blocker applies to current internal work.
+
+Completed all14remaining mappings:11current BSEquote classifications matched by exact displayedISIN;3NSE-onlySMEs use exact published ScreenerNSEtaxonomycodechains(DKEGLPackaging,TIMESCANLogisticsSolutionProvider,NIRMANOtherAgriculturalProducts). The3are explicitly provider-reported, not falsely claimedexchangeverified. RawNSE/BSEobservations preserved; Screenerimport contains ONLY name/symbol/exchangelink/classificationlinks, nofinancialvalues. NIRMANconsolidatedpagehadnoclassification; rootcompanypagewasreadONLYforclassification, notafundamentalstandalonefallback. All3273stocks mapped,0pending. SourcesNSE3259/BSE11/Screener3. Fullcatalog22/59/197shared; represented22/58/188. ResolutionCSVresearch/india-rrg/resolved-classifications-2026-12-14.csv.
+
+Added scripts/nse_data_flow.py: every freshTopDownsnapshot is publication-gated on allcanonicaltaxonomycode sets, completeactualstockuniverses/memberlists/counts, Nifty50TRI, confirmedperioddates/coordinates/quadrants andindependentP1–P4 rules vs IndiaRRG. Missing/duplicate/swappedmembership, omittedcatalogentry, wrongbenchmarkorsignalraise and preventpublication; service retainslastsnapshotwitherror. Sourceinputs changing duringcalculation alsoblockpublication. Enginefilehashincludesguard. UIcollapsedDataCoverage showsstatus, per-levelcatalog/members/weekly/monthly/prioritycounts, sources, groupsawaitinghistory, unpricedstocks. Saved/staleverificationlabelretainedonAPIerrors. No fabricatedpricefillorpriority.
+
+Live verified fingerprint3208f19f65280807cd1a14c75be37228d3343e4116825477df97f6d060a42900,272confirmedcomparisons. Sharedprices2959stocks,314unpricedexplicit. Weeklyready21/54/147;monthly2/11/37. Sector/industry0priorities;basic2P4groups,1uniquequalifyingstockBANKBARODA. Addingcorrectmemberscanwithholdabasketwhenreturncoveragefalls; thisisvisibledatareadiness, notamissingcatalogentry.
+
+Found/fixedIndiachartfallback selectingunavailablemonthlygroupswhennoLeading/Improvingcandidates. src/data/nseClassification.ts now choosesconfirmedfinitepointsinselectedtimeframeonly, caps20, andusesallconfirmedgroupsifnoleaders. Loaderstatusdistinguishesfullcatalogfromconfirmedready/plottedcounts. MonthlydefaultonIndia/Worldandmodule reentrypreserved. Browserverifiedall3IndialevelsTRI/monthly,weeklyswitch147ready, moduledefaults, KSEAnimalFeedBSEsource andNIRMANOtherAgriculturalProductsScreener-source drills, allcatalogoptions,TopDownP4toggle/stocktableBANKBARODA, coveragecounts/nohorizontaloverflow/noalerts/noJSerrors.
+
+OfficialNSEMCPremote services tested: Bhavcopy25tools,CM18tools. Archivedschemas/realsamplesresearch/india-rrg/nse-mcp-2026-12-14. Added scripts/nse_mcp.py read-onlywhitelist/schema validation,oneworkerfilelock,persistent6secspacing/10perrollingminute,cache,immutableobservations,timeout/noautomaticretry/cooldown. TestedstatusandbulkSMEquotes. Rawproviderclocksandunadjustedbasis retainedunderdata/nse-mcp, nevermergedintoadjustedRRGorTRIorcompanyfundamentals. No third-partyMCPcodewasinstalled/run. ClientusesexistingPyPIMCPSDK (newAPI2streams/legacy3streamscompatible). CLIexample: uv run --with-requirements requirements-mcp.txt python scripts/nse_mcp.py --server cm-market --tool cm_get_allstocks_status .
+
+Verified690Pythonchecks,67frontendchecks,productionbuild,272independentRRGmathchecks plusfullmembershipparity, currentofficialidentity/catalogreconciliation. NoRefreshAll, providerpricebulkimport orfundamentalcollection. Temporaryevidenceimporter stopped. ServicesAPI66537port8801session84030,production66539port8802session43621,Vite24877port5188session7274; runtimePIDrecordupdated. Browsertab25leftTopDownBasicIndustries197withDataCoverageexpanded andmatched. No unfinishedcollector/calculation. Nextuserworkmayaddress314pricecoveragegaps usingactualobservations andcorporateactionvalidation; do notclaimallmappedstocks havefullsignals. Screener3assignmentsremainproviderreported with source attribution.
+
+# Full shared NSE catalog, trusts and quote-page reconciliation — December 14, 2026
+
+Implemented and browser verified the full official catalog **22 sectors /59 industries /197 basic industries** in India RRG and Top-Down. Previously Top-Down kept only represented categories (22/58/188); it now includes zero-verified-member categories with unavailable periods and no priority. Counts appear directly beside hierarchy controls. The compact filters contain every category; P1–P4 cards and expandable qualifying-stock tables are preserved. No invented price history or forced priorities.
+
+Added OSEINTRUST and INTERISE (formerly INDINFR) from official static trust lists, preserving all market-export trusts. Official NSE/CML/64913 verifies INDINFR→INTERISE effective2024-11-12. Raw PDF/CSV evidence and hashes saved. Universe now3273uniqueISINs, including19InvITs/6REITs; no missing mainboard/SME/statictrust identities after reviewed rename reconciliation. Former-symbol search in India membership directory findsINTERISE. Both trusts map to Services→Transport Infrastructure→Road Assets–Toll Annuity Hybrid-Annuity; both explicitly lack observed prices and do not receive invented stock signals.
+
+Rechecked all35pending+2trusts through normal official NSE quote pages, paced one at a time with6seconds between reads;37immutableobservations archived. Exact displayed basic industry uniquely resolves the official taxonomy parent chain; identity requires exact official-master symbol/companyname and matching displayedISIN where provided. Parent labels are explicitly labelled taxonomy-derived, not claimed displayed. Resolved21of35pending, plus2newtrusts: **3259mapped/3273total,14pending**. Nine legacy labels remain outside current taxonomy; five pages return no current basicindustry. No fuzzy mapping or third-party fundamental fallback.
+
+Verified674Pythonchecks,65frontendchecks,productionbuild, independent273confirmedcoordinate/date/quadrantchecks and exact group-member parity. Audited snapshot fingerprint26fa4685a57a79ea7c5b4b10fd7447ce0a32940a57c61a795d8cc19cd706f2ed. Catalog22/59/197; readyweekly21/54/148,monthly2/11/37. P1–P4currentsector0,industry0,basic2P4;1uniquequalifyingstockBANKBARODA. Browser verified each catalog count,MonthlyIndia default, zero-member labels, oldsymbolsearch, both trusts withUnavailableprices, clean layout/nohorizontalpageoverflow/noJSerrors. API8801/prod8802restarted;runtimePIDrecordupdated. Temporaryimportserverstopped. NoRefreshAll/market/fundamentalcollection initiated.
+
+Also researched free/open-source NSE MCPs. NSE hosts its own free/no-keyBhavcopy+CMservices; officialpage expressly excludes commercialproducts and documents unadjusted history. Reviewed clientlicenses:shivendra-agarwal/nse-mcp-agentsMIT;manitgupta/NSE-MCP LICENSEApache2.0 despiteREADMEmitclaim. NoMCPinstalled,connectedormarketdataimported; capabilities/networkresponsesnotindependentlytested. Detailedreview:research/india-rrg/free-nse-mcp-review-2026-12-14.md.
+
+Remaining source blockers (not guessed):
+- ARIHANT: NSE quote page reports legacy label 'RESIDENTIAL/COMMERCIAL/SEZ Project' outside the current official taxonomy
+- BATLIBOI: NSE quote page reports legacy label 'Industrial Equipments' outside the current official taxonomy
+- BIMETAL: NSE quote page reports legacy label 'AUTO ANCILLARIES' outside the current official taxonomy
+- DKEGL: NSE quote page does not provide a current basic industry
+- ELCIDIN: NSE quote page does not provide a current basic industry
+- IPRINGLTD: NSE quote page reports legacy label 'AUTO ANCILLARIES' outside the current official taxonomy
+- KSE: NSE quote page reports legacy label 'CONSUMER FOOD' outside the current official taxonomy
+- LAKSHMIMIL: NSE quote page reports legacy label 'SPINNING-COTTON/BLENDED' outside the current official taxonomy
+- NIRMAN: NSE quote page does not provide a current basic industry
+- SAMBANDAM: NSE quote page reports legacy label 'SPINNING-COTTON/BLENDED' outside the current official taxonomy
+- SICAGEN: NSE quote page reports legacy label 'TRADING' outside the current official taxonomy
+- TANFACIND: NSE quote page reports legacy label 'CHEMICALS - SPECIALITY' outside the current official taxonomy
+- TIMESCAN: NSE quote page does not provide a current basic industry
+- WILLAMAGOR: NSE quote page does not provide a current basic industry
+
+Full catalog/shared data task verified. Complete all-stock classification remains blocked on current primary assignments for these14; next independent work requires authoritative modern basic-industry evidence rather than inferred business labels. Browsertab25leftTopDownBasicIndustries197. ServicesAPI44295/prod97225/Vite7274; nounfinishedcollectororcalculation.
+
+# Monthly RRG defaults and fresh official NSE comparison — December 14, 2026
+
+India and World RRG now default to Monthly on startup and when reopening either module; manual Weekly remains available. Fixed a related navigation race: an aborted first NSE load previously marked the requested hierarchy as already loaded, so returning to India could leave the old published-index selection visible. Track a confirmed successful hierarchy separately and retry an uncompleted selection on return. Browser verified IndiaMonthly, WorldMonthly, manually changing WorldWeekly then reentering India/World resets toMonthly, rapid navigation eventually loads the real NSE classifications rather than the old index presets. No consoleerrors.
+
+Rechecked current official NSE industry-classification page and downloaded its linked structure PDF, main-board, SME, InvIT and REIT CSVs once. Fresh official structure PDF SHA256 exactly matches the imported July2023document. Every sector/industry/basic code set matches the fresh PDF: **22 /59 /197**. Main-board2661 and SME587 symbols/ISINs match the app exactly with no missing/extra identities or symbol conflicts. Taxonomy is a classification system, not a published index/constituent portfolio for every category.
+
+Current saved3271 identities:3236verified assignments,35unclassified. Representedgroups **22/58/188**. Weekly-ready baskets **21/54/148**; Monthly-ready **2/11/37**. Basic12single-membergroups cannot form the diversified baskets; return coverage/gaps and39confirmedperiodfullwarmup also withhold groups. Initial chart selection prefersLeading/Improving and plots at most20; a lower plotted count is not the full official catalog count. Public Services has no verified mapped stock;9basic categories have none (names in audit). Do not claim these categories have no NSE stocks—only no admitted members in this snapshot.
+
+Fresh static trust-list reconciliation found **OSEINTRUST and INDINFR** ISINs absent from the app. Staticdownloads include5InvITs/3REITs, while archived officialmarketexport supports17InvITs/6REITsinapp; app has14otherInvITs/3otherREITs not listed in those static downloads. Trust sources differ, so full constituent equality is **not certified**. These2were reported, not silently imported/classified during this requested comparison. Previously admitted trust evidence remains preserved.
+
+Stock selector now exposes all22/59/197catalog entries; zero-verified-member categories are labelled and disabled rather than hidden. Added collapsed Coverage explanation under NSE controls, retaining clean layout and honest unpriced/unclassified data. No market/fundamental collection, basketmath/threshold, TopDown or DVMG changes.
+
+Verified670Pythonchecks,65frontendchecks,productionbuild and browser defaults/fullcatalog counts. Reproducible evidence: `scripts/audit_nse_official_coverage.py`, `research/india-rrg/nse-official-check-2026-12-14/comparison.json` (every group/member list/reason), `group-coverage.csv`, and fresh rawdownload manifest. Current official source https://www.niftyindices.com/resources/industry-classification and https://www.nseindia.in/static/market-data/securities-available-for-trading .
+
+# Post-refresh Top-Down verification and status correction — December 14, 2026
+
+Verified Top-Down against current saved inputs after the live market refresh. Served fingerprint `b591915d073645e4e431ec10d3bda38dea5c1a6b7dc75452475c9145a932a302` equals the complete current input manifest; generated16:51:26IST, confirmed weekly data throughDecember11. All273confirmed coordinate/date/quadrant checks and complete group memberships match India RRG. Current priorities:Sector0,Industry0,Basic2P4groups(Exchange and Data Platform;Public Sector Bank),one qualifyingBANKBARODA EarlyStage2 stock. Zero sector/industry matches are valid under current history/quadrant rules.
+
+Found/fixed persistent-looking Updating calculations status: the service previously started a cached check every poll regardless of input changes. It now compares input file signatures plus the India date and only starts a worker for changed/unverified inputs; records a stable signature after successful calculation and rechecks if inputs change during the build. Background single-worker scheduling, retry spacing, explicit errors and retained real snapshot behavior preserved. Browser now settles to Updated16:51:26; no calculation/error alert. No analytical math or provider acquisition changed.
+
+Browser verified all3mode switches/4cards;P4toggle to0 andrestore1;stagePre0/Early1;search0;optionalcap200000excludes/resetrestoresoff,min500,nomax;one expandable stockgroup/one row;BANKBARODA drawer with3evidencecharts andadjustedcandles. No browser consoleerrors/alerts. Verified670Pythonchecks,65frontendchecks,productionbuild. Evidence:research/app-audit/top-down-post-refresh-2026-12-14.json; parityreportresearch/top-down/nse-shared-parity-2026-12-14.json. No extra RefreshAll/provider collector started. Existing Yahoo/Screener source gaps remain explicit.
+
+# Live Refresh All and post-refresh Overview verified — December 14, 2026
+
+User explicitly requested a real Refresh All and post-refresh browser verification, with paced sources last. Clicked the compiled8802 Refresh All once and monitored the same run through completion; no extra refresh initiated for verification. All six market step processes completed in **395seconds**, with **10source/data warnings**. Live chronology retained phase=market/pacedSources=waiting and the previous completed Screener worker throughout market processing; phase switched to paced only after completed6/6.
+
+Screener worker59995 then ran47targets, 2026-12-14T16:48:46.867469+05:30 to 2026-12-14T16:53:23.362149+05:30. Observed47request starts, minimum separation **6.000249seconds**, maximum **10requests per rolling minute**. Worker completed47/47attempts, all47without a usable new consolidated update; observed reasons are predominantly recent quarters marked standalone/mixed basis, plus unavailable reported quarter. Consolidated-only policy preserved, no fallback/invented values. Yahoo also returned rate-limit errors during stock refresh; older cached quotes/source dates and missing coverage remain explicit. Completing a refresh step does not mean every underlying stock/source updated successfully. No immediate retry or rate-limit bypass performed.
+
+After returned payloads applied, Market Overview browser check passed: headline/date2026-12-14,14SVGcharts,no error alerts or consoleerrors;1Yrange,2020-03-31historicaldate,Weekly(Tactical),Latest reset and Resources dialog open/close all work. Final browser left on working Market Overview in tab25. Dataset integrity audit passed for all seven saved payloads (finite values, unique identities/series dates, Screener-only caps). No code changes or additional automated test run required in this action-only verification.
+
+Evidence: `research/app-audit/live-refresh-2026-12-14.json`, `live-paced-source-2026-12-14.json`, `live-refresh-result-2026-12-14.json`. Both local APIs now report running=false and no refresh_step/Screener collection process remains. Source warnings remain genuine limitations, not silently suppressed.
+
+# Market Overview recovery and ordered Refresh All — December 14, 2026
+
+Reproduced the reported overview error at original Vite5188: dynamic MarketOverview module import failed; compiled8802 rendered successfully. Isolated live dependency optimization in `.runtime/vite-cache`, pre-optimized React/lucide runtime dependencies, and gave proxy integration tests their own temporary Vite cache instead of sharing the interactive server cache. After full frontend tests, a fresh reload opens overview at both5188and8802 with14SVGs/no alerts. Verified1Yrange,2020-03-31historical date,Weekly(Tactical),LatestresetandResourcesopen/close; no new compiled-page consoleerrors. Added an explicit unavailable-history state instead of dereferencing empty risk timelines.
+
+Refresh All explicitly runs **market phase → paced phase**. Six market feed/calculation steps finish/attempt first; stock download still precedes breadth. Then Screener starts/resumes in background with existing10requests/minute,6secondspacing,cooldowns andsingleworker unchanged. Visible-stock Screener requests arriving during the market phase persist in the pending queue instead of starting another worker. Pending targets participate in later start eligibility, including when all standard Stage2 targets are already fresh. Progress/status/response exposes phase/order, and UI describes market-first/paced-next. Market providers may still throttle; no provider is treated as permission for unlimited requests. Existing standalone DVM collection remains separate; no industry import re-enabled.
+
+Verified **668 Python tests,65frontend tests,production build**, ordered continuation after market feed failure, blocked-provider cooldown preservation, and queued visible-stock requests without early provider start. Both live APIs expose refreshOrder[market,paced]. Existing user-triggered market refresh completed6/6(342seconds,10datawarnings) before restarting services; its separately running paced Screener worker was preserved. No duplicate full refresh was launched just to test. Evidence:research/app-audit/overview-refresh-fix-2026-12-14.json. No fabricated analytics, source-policy or DVMG changes.
+
+# Whole-app audit and subscription-quality hardening — December 14, 2026
+
+User asked to test all data/functionality/UI/UX, remove redundant information and target a ₹1,000–₹2,000/month experience. Completed an app-wide audit and concrete hardening increment; **not certified for a paid multi-customer launch**. See `docs/PRODUCTION_READINESS.md` and `research/app-audit/verification-2026-12-14.json`.
+
+Verified **665 Python checks, 65 frontend checks, production typecheck/build, 13 live production API responses**, zero published npm audit vulnerabilities, dataset finite values/identity and date uniqueness, and 273 actual India/Top-Down confirmed point/date/quadrant comparisons. Browser exercised all nine modules at desktop and 390px phone width with no page overflow or final-path console errors; tested search, stage/priority filters, pagination, native freshness dialog focus/Escape, reload/deep links, currency mode, factor evidence drawer and filtered research CSV. Saved BANKBARODA, verified persistence across reload, removed it, and restored original five saved members; exported five unique saved rows/35 columns and one filtered DVMG row.
+
+Fixed blank-app failure recovery at startup/module boundaries; URL/history workspace navigation; mobile workspace selector; stale async India group responses overriding newer choices or leaking notices onto other modules; confirmed observation freshness rather than payload generation dates. Top-Down returns the last observed snapshot while one background worker calculates, labels it and preserves old values on failure. Measured production response 0.099s vs baseline >90s wait. No synchronous replay per UI request.
+
+Removed default singlefile delivery: separate hashed code/data assets, compressed local production API/assets, private API ETags, bounded JSON bodies, restricted local origins/hosts, private-path denial, security response headers. Added same-origin compiled local delivery via `npm run build && npm run serve` (loopback8802). HTML0.79KB, main React runtime217.77KB and App111.02KB; historical JSON remains a sizeable43MB raw and explicitly documented. No misleading claim that total data transfer shrank to code-only sizes.
+
+Cleaned empty Top-Down stock groups while retaining priority summary counts; collapsed source/collector controls and optional published-index rotation, removed stale command-search terminology, added missing Top-Down search entry, simplified classification notices. Preserved essential unavailable/provisional/source labels and existing theme. Market caps in current stock screens and Saved Stocks now use verified consolidated Screener only:460/1362 current stock records have verified caps; others unavailable. Technical fields unchanged; original Yahoo cap cache hash preserved (`c31bffeefe682f11899367e3ef60923d12c62180f0e4bd303c4bfa82857d8cc8`). DVMG historical evidence/methodology untouched. No new provider collection initiated by this audit. Existing user-started Refresh All finished6/6; its paced Screener background worker remains independently active.
+
+Remaining commercial blockers: no authentication/tenant isolation (local saved stocks and provider operations remain shared), billing/entitlements, commercial provider permissions, managed public hosting/TLS/backup/monitoring/capacity testing. **12 live data-gap rows** remain explicit, including stale macro data, unsupported/revised stock histories, partial Screener coverage and missing verified caps. Official NSE35 unclassified identities and unavailable price/volume histories are retained; no invented fixes or backtests. Python suite retains382 existing Pandas deprecation warnings; no failing tests. No public deployment, payment product, paid infrastructure or source licensing agreement created.
+
+# Shared NSE hierarchy and priorities in Top-Down — December 14, 2026
+
+Top-Down now offers **NSE Sectors / NSE Industries / NSE Basic Industries** with the same P1–P4 cards, priority filters, summary, breadth, stock counts and expandable stock tables at all three levels. Existing theme/layout retained; no duplicate stock table. Market-cap filter remains off by default, optional minimum ₹500 Cr/no maximum. Only Pre-Stage 2 / Early Stage 2 setups pass stock screening.
+
+Uses India RRG’s canonical input loader/config, 3,271 identities, 3,236 verified memberships (35 pending), separate observed adjusted-price overlay, official-session alignment, equal-weight basket policy and Nifty 50 TRI. Stable group IDs and full member sets match across modules. Represented groups: 22 sectors / 58 industries / 188 basic industries; the complete official taxonomy remains 22 / 59 / 197, with no invented members for empty categories. Stock indicators include newly priced stocks; unavailable volume and consolidated Screener market caps remain explicitly missing. No provider collection, fundamental snapshot changes or DVMG evidence changes.
+
+All levels independently require both confirmed monthly/weekly quadrants: P1 Improving/Improving; P2 Improving/Leading; P3 Leading/Improving; P4 Leading/Leading. Empty priority selection means no priorities, consistently at every level. Singleton/history-short baskets retain explicit reasons and no fabricated priority. Currently 0 sector / 0 industry / 2 basic-industry P4 groups (Exchange and Data Platform; Public Sector Bank), one qualifying BANKBARODA Early Stage 2 setup. Twenty sectors and 47 industries lack full monthly windows; remaining confirmed groups fail the weekly priority combination. Expanded-universe baskets legitimately differ from the previous published Nifty sectoral indices.
+
+Verification: **658 Python tests, 61 JS/TS tests, production build**, all member sets reconciled and **273 confirmed coordinate/quadrant/date parity checks**. Browser verified three switches, four cards at every level, P4 toggling to zero and restoring the one setup, expandable BANKBARODA table, and unchanged optional cap defaults. Audit: `research/top-down/nse-shared-parity-2026-12-14.json`. Snapshot fingerprint `ddb9010e4ce5f1ece6e870ec14b5e36661a60d12d60010186bc198f63c63f502`.
+
+## Expanded NSE universe imported in India RRG only — December 14, 2026
+
+Imported the broader published NSE universe: **3,271 unique identities / ISINs**, comprising **2,661 main-board equities, 587 SME equities, six REITs and 17 InvITs**. Official current main/SME CSVs and the NSE All REIT/InvIT market export are archived under `data/india-rrg/sources/2026-12-14/`. Retrieved 1,879 additional main/SME classification responses plus the trust responses, reusing exact current-symbol/ISIN matches from previous evidence. No market-cap restriction or fundamental-provider request.
+
+**3,236 securities admitted** to verified official Sector / Industry / Basic Industry assignments. **35 remain explicitly unclassified**: NSE returns no company/classification data or a hierarchy inconsistent with the published taxonomy; KOVAI remains among these. BAGMANE/BIRET/EMBASSY are resolved using their official RR series. Verified the dealer Basic Industry cell across PDF pages 15–16 and repaired that extraction before exact admission, resolving JKIPL/KALYANI without fuzzy mapping. Malformed quote spellings do not replace the complete official PDF label.
+
+Represented memberships now span **22 sectors, 58 industries and 188 basic industries** (full official 22/59/197 catalog retained). Every admitted stock belongs to exactly one group at each level; aggregate member counts reconcile to 3,236. India RRG stock drilldown now provides a searchable, expandable full constituent directory, including stocks with unavailable prices and their three classification labels. A Classification pending entry exposes all 35 unresolved identities and reasons. Browser verified all six REIT members (two have unavailable histories), newly imported 20MICRONS → Metals & Mining / Minerals & Mining / Industrial Minerals (11 members), and pending KOVAI without inferred labels.
+
+Added **1,599 actual adjusted-close histories** in a separate India RRG price overlay; original shared stock caches remain unchanged. **2,932 mapped stocks** have observed price history. Raw unsupported/stale observations remain explicit. Vendor-only dates without an observed official NSE session are excluded from basket calculations; raw files are retained. This fixes a vendor holiday-only quote that restarted all group warmups, while missing member returns on genuine NSE sessions remain missing. No backtesting or reconstructed prices. Price provenance is saved in `data/india-rrg/price-import-manifest-2026-12-14.json`.
+
+Weekly-ready baskets are **21 sectors / 54 industries / 148 basic industries**; singleton exclusions and coverage/warmup gaps remain explicit (one sector, four industries and 28 additional multi-stock basic industries await usable history; 12 basic industries are singletons). All use Nifty 50 TRI and full confirmed 10/30/9 windows. Current membership expansion legitimately changes India RRG basket values; the earlier same-membership parity audit is superseded by the expanded-universe audit.
+
+Verified **657 Python checks, 61 JS/TS checks, production build**, **273 independent confirmed coordinate/date reconstructions**, full identity uniqueness and membership reconciliation. Browser verified coverage, full member directory, missing prices, unclassified search, TRI and clean reload with no new errors. **Top-Down unchanged**, fingerprint `3b5a9748041fe4ff0c69e2f9e67c3e2762f60d37f41964e239194883f032830e`; no other module, fundamental snapshot, DVMG evidence or shared price cache was changed by the import.
+
+Active configuration: `config/india_rrg.json` points to `data/india-rrg/classification/nse-universe-2026-12-14.json` plus `data/india-rrg/adjusted-daily.csv.gz`. Universe builder and collector are India-only; no Top-Down dependency. Evidence: `research/india-rrg/nse-universe-audit-2026-12-14.json`. API8801 PID50672/session33665, frontend5188 PID24877/session7274. Collection workers are stopped, no acquisition or verification command pending. Classification and extra-stock price imports are dated snapshots; no recurring acquisition is scheduled.
+
+## India RRG classification replacement only — December 14, 2026
+
+User clarified that the old India RRG sector/industry/sub-industry grouping must be replaced by the current official NSE **Sector → Industry → Basic Industry** hierarchy, in **India RRG only**. Implemented a separate `config/india_rrg.json` and immutable India source `data/india-rrg/classification/nse-current-2026-12-14.json`; India no longer reads the Top-Down configuration. The NSE builder now updates the India artifact and catalog only. Current observed exchange spellings replace PDF line-wrap artifacts after verified code/hierarchy admission; original taxonomy/evidence remains intact.
+
+India RRG opens with 22 NSE Sector baskets and offers three replacement controls: NSE Sectors, NSE Industries, NSE Basic Industries. Old classification dropdown entries and mixed sector/broad-industry shortcuts are removed from the India classification selector; represented stock groups use official stable codes. Selecting a level replaces prior classification instruments. Refresh All reloads the selected classification level from current cached inputs. Constituent drilldowns and every new basket use Nifty 50 TRI. General published-index families remain separate price-series features.
+
+Full catalog: 22 sectors / 59 industries / 197 basic industries. Current saved-universe coverage: 1,370 / 1,374 mapped identities; 22 / 55 / 141 weekly-ready baskets. Industry singleton/history exclusions 2/1; Basic Industry exclusions 26/2. Empty groups and insufficient full monthly windows are not fabricated. Source observations dated December 14; published official structure remains July 2023, rechecked against the current official NSE classification page. Four unresolved records remain documented (BAGMANE/BIRET/EMBASSY/KOVAI).
+
+Verified 653 Python checks, 61 JS/TS checks, production build, 204 direct confirmed-coordinate/date comparisons, and live API coverage. Browser verified automatic Sector startup, all three levels, clean Telecommunication label, TRI selection, Sector Information Technology drilldown (71 priced stocks), and only official taxonomy optgroups. Fresh reload produces no new browser errors. **Top-Down unchanged**: fingerprint `3b5a9748041fe4ff0c69e2f9e67c3e2762f60d37f41964e239194883f032830e`; no Top-Down source/config/bootstrap or fundamental changes in this increment.
+
+Evidence: `research/india-rrg/classification-replacement-2026-12-14.json`. API8801 PID41303/session27595; frontend5188 PID24877/session7274. No provider collection or unfinished implementation work.
+
+## Official NSE classifications and India RRG import — December 14, 2026
+
+Replaced the active partial Trendlyne mapping with verified primary NSE company classifications. Archived official July 2023 hierarchy (12 macro sectors / 22 sectors / 59 industries / 197 basic industries), current NSE security master, classification-only quote observations, and NSE/CML/77724 rename evidence. All 1,374 saved identities checked; 1,370 admitted. Exact symbols/ISINs and a unique four-level hierarchy match are required; punctuation/spacing normalization only. Nine BE-series stocks resolved using the official master, and MAHSCOOTER is mapped through the official BAJAJNIV rename without changing its cached price identity. Expanded Trendlyne import remains inactive.
+
+Top-Down uses Basic Industry codes, retains the clean Sector / Sub-industry switch and expandable stock tables, and shows all **34 unique qualifying setups across 19 groups**. Market-cap filtering now starts off, per the include-first instruction; optional minimum remains ₹500 crore / no maximum. All 1,374 stock technical/fundamental records match the prior snapshot after excluding classification fields. Sector results remain three P4 index groups; official classification sectors (22) are distinct from published sectoral indices (34).
+
+India RRG now offers **NSE Industries** and **NSE Basic Industries** buttons, official classification dropdowns/command-palette entries, and stable-code constituent drilldowns. Current cached coverage supplies **55 Industry baskets and 141 Basic Industry baskets** with sufficient weekly history. Two Industry / 26 Basic Industry singleton groups are excluded; one / two additional multi-stock groups await history. Monthly results are withheld until the full confirmed 10/30/9 window is available. Both loaders and their stock drilldowns select Nifty 50 TRI and include its benchmark metadata. These are our observed current-stock equal-weight baskets, not published NSE industry index series or historical constituent reconstructions.
+
+Verified: **653 Python tests, 61 JS/TS tests, production build**, 204 full-window same-input generator comparisons, another 204 direct India RRG versus Top-Down coordinate/date comparisons, and 68 sector/timeframe comparisons. Live API/bootstrap fingerprint matches. Browser verified 34 unique rows / 19 expandable groups without a duplicate stock table, cap off after reload, both import buttons (55 / 141), TRI selector, and Public Sector Bank drilldown (12 stocks), with no console errors. Source gaps remain BAGMANE/BIRET/EMBASSY (no EQ response / outside the equity master) and KOVAI (exchange hierarchy differs from published taxonomy); none is a current qualifying setup. No fundamentals, DVMG evidence, historical data or backtest changes.
+
+Evidence: `research/top-down/nse-classification-audit-2026-12-14.json`, `research/top-down/nse-india-rrg-parity.json`, and `research/top-down/current-industry-formula-check.json`. Active source `data/top-down/classification/nse-basic-industries-2026-12-14.json`; source builder `scripts/build_nse_classifications.py`; live importer module `scripts/nse_industry_rrg.py`. API8801 PID39954/session46980; frontend5188 PID24877/session7274. Temporary collector stopped. No acquisition or unfinished command remains.
+
+## Expanded Trendlyne import cancelled — December14,2026
+
+User explicitly stopped import. Full5561constituent source/downloads are archived but inactive; restoredconfigtoverifiedtop-down-3/sourcev2. LiveAPI fingerprint be0bdf6d3a77 matchesprior1374stocks/492mapped/22qualifying/15industries. Noengine/UIeditsforcancelledincrement, noTrendlyneacquisition/rebuildpending. API8801PID36487restored/frontend5188retained. NewNSEclassificationquestion is read-only; noNSEmigrationperformed.
+
+## Completed remaining14setupindustrymappings — December14,2026
+
+Verified all14 requested setup identities from the supported currentNifty500export(501rows): exactNSEsymbols and all14locallyrecordedISINsmatch; classifications admitted only fromexisting127industrycatalog. Saved immutable sourcev2 `data/top-down/classification/current-industries-2026-12-14-setups.json`, previous478mappings retained; new14only,492mapped/882otheridentitiesstillunmapped. Rawexportarchived under classification/sources withSHA256; onlyidentity/classificationfields consumed, no vendorfinancialvalues admitted. Configpoints tosourcev2; sourcehashsnapshot regenerated. Engine/UIcode unchanged.
+
+DefaultSub-industry result: **22unique qualifyingstocks across15industries:13Pre-Stage2,9EarlyStage2. Zeroqualifyingsetupsawaitmapping.** Other882unmappedstocks mustnotbeclaimedmapped; theydonotpasscurrentstockfilters. HDFCLIFE→LifeInsurance;HINDPETRO→Refineries/Petro-Products;INFY/LTM/MPHASIS/TCS→ITConsulting&Software;IOC→OilMarketing&Distribution;KFINTECH→OtherFinancialServices;MRF→AutoTyres&RubberProducts;NUVOCO/SHREECEM→Cement&CementProducts;SAGILITY→HealthcareServices;SRF→SpecialtyChemicals;TATACONSUM→Tea&Coffee. Single-stockbasketexclusionretained:all14belongtogroupswith2+savedmembers.
+
+Verified24targetedPythonchecks/9frontendhelperchecks/productionbuild; all1374stocktechnical/fundamentalvaluesandsectorresultsidenticaltoprevioussnapshotexceptclassificationfields.120availableindustry/timeframecoordinates/datesmatchsame-inputdashboardgenerator. LiveAPI/bootstrapfingerprintmatch. Browserexpandedall15groups:exact22uniquerowsincludingall14additions,16tablesincludingonesummary(no duplicate stocktable),Earlyfilter9/reset22,min500/maxblank,unmappedsetupnoticegone,noconsoleerrors. Returnedcompacttables/firstopen; existingthemeandsaved5stockmemberships unchanged. Nohistorypurchase/backtest/providerfundamentalfallback.
+
+Evidence [setupmappingaudit](research/top-down/setup-industry-mappings-2026-12-14.json). API8801PID33381/frontend5188PID24877running; runtimeupdated. Nojobsorrequireduserinputpending.
+
+## Current stocks grouped by industry — December 14, 2026
+
+Implemented the user's narrowed current-data scope: Top-Down Sub-industry mode now groups existing qualifying Pre-Stage2 / EarlyStage2 stocks by the verified127industry catalog, using supported export identities and existing adjusted price caches. No backtesting or paid history acquisition. ₹500Cr minimum/no maximum retained. Sector mode remains3P4sectors/1uniqueBANKBARODA; industry mode defaults Allindustries(stage-qualifiedonly), with P1–P4available as optional explicit rotation filters. Empty result groups hidden, one expandable table per industry; no duplicate stock table. Unknown marketcap inputs remain pending. Coverage sentence and collapsed unmappedsetup list avoid silent omissions.
+
+Source admission:478/1374exact NSE-symbol matches, no known ISIN mismatches; duplicates identical and collapsed, conflicts rejected, source knowledge date enforced.896unmapped identities are not assigned old/fuzzy labels.127catalog names,110represented bycurrentstocks,86multi-stockbaskets,24single-stockgroups excluded,17emptygroups;30baskets have both fullmonthly+weeklyhistory. Current-stock equalweight baskets are not full provider industry indices. Observed returns only,2+memberreturns/80%coverage, gaprestart/freshwarmup, strictfull10/30/9history vsNifty50TRI. Insufficient history remains unavailable; stock-stage setups can still be displayed unless a rotation priority is explicitly selected.
+
+Observed default industry results:8unique setups across7industries(5Pre,3Early);14additional stock-filterpassing setups awaitverifiedindustrymapping;8mapped candidates remainpending requireddata. Eight mapped results:APOLLOTYRE,BALKRISIND,BANKBARODA,CHOICEIN,COROMANDEL,BAJAJFINSV,CIPLA,BPCL. NoindustrycurrentlymeetsP1–P4; selectingP4correctly yieldszero and Allindustries restores8. No threshold/fundamental-source relaxation.
+
+Verification:648Python tests,59JS/TS tests, production typecheck/build, live API/bootstrap fingerprint match,116availableindustry/timeframe coordinate+date comparisons againstsame-inputexistingdashboardgenerator. Browser existingdarktheme:7groups/8setups, expandBanks showsBANKBARODA, EarlyStage2=3, reset8/min500/maxblank, P4zero/Allrestore, Sectorback3P4/1unique, no consoleerrors. Pending-data reporting includes groups with zero passes. API8801PID31929/frontend5188PID24877 running; runtime stateupdated. Live tab left in Sub-industry mode.
+
+Source: `data/top-down/classification/current-industries-2026-12-14.json`; admission `scripts/industry_classification.py`; reproducible arithmetic check `scripts/audit_current_industries.py`, evidence `research/top-down/current-industry-formula-check.json`. Earlier full-universe/history feasibility blockers do not block this now-authorized partial current-stock display. Fundamentals/caps remain verified Screener consolidated only. DVMG evidence, existingSavedStocks5memberships and othermoduleclassification sources preserved.
+
+## Trendlyne access rechecked after verification — December 14, 2026
+
+OTP resolved; authenticated constituent exports work. Exported127unique directory names and11WasteManagementidentities. Broad export explicitly curtailed2000rows:478/1374saved symbols matched,896unmatched. Complete latest snapshot redirects toStratQupgrade; historical snapshot requiresStratQ/ProPlus and startsafter2024-10-30(too short for39completedmonthlywarmup). No127migration activated, no paid action; clean layout/current groups retained. Research-only identity/classification artifact and source hashes: [feasibility report](research/top-down/TRENDLYNE_FEASIBILITY.md), [access audit](research/top-down/trendlyne-access-2026-12-14.json). Prior OTP-blocker notes superseded. No production code change; structural source count/identity/overlap assertions passed.
+
+## Trendlyne industry replacement — December 14, 2026
+
+Conditional migration pending access verification:127dashboard rows verified; example constituent table11vs summary10needs reconciliation. Connector code1009and website WhatsApp/OTP verification block supported export. Daily industry price-history access unverified. Current groups retained; see [feasibility report](research/top-down/TRENDLYNE_FEASIBILITY.md). No app/data change for this check.
+
+# December 14, 2026 — Inspected existing India RRG sub-industries
+
+User requested inspecting existing sub-industries before choosing a new mode. Verified live India RRG Top-Down Funnel → Sub-Industries(All94),94 returned/4weekly Leading-or-Improving plotted, monthly and weekly Banks-Regional coordinates match local builder. Saved501stock identities map to94 groups:67multi-stock/27single-stock. Existing derived equal-weight baskets use shared10/30/9 RRG against Nifty50PR, with group-to-stock drilldown. No new opportunity mode or basket methodology change made.
+
+Found and fixed an earlier candlestick-route regression: a local urlsplit/parse_qs import shadowed module parsers throughout do_GET, disconnecting existing routes. Removed the redundant local import; added3 actual-handler tests. Waited for user's RefreshAll to finish6/6 before restarting API8801. Full638Python/56JS-TS/build passed; live94 view now loads.
+
+Inspection found23 baskets with flat base100 history preceding their first observed member quote, due to all-missing returns becoming0. This is an open coverage defect for strict P1–P4 integration; do not reuse unchanged or claim point-in-time historical membership.27single-name groups must be explicit. Recommendation: reuse existing grouping with a Sector/Sub-industry mode and independent basket priorities against TRI after coverage correction. Details research/top-down/SUB_INDUSTRY_INSPECTION.md. Earlier suggestion that every sub-industry needs an official index was too restrictive for the existing labelled derived-basket model.
+
+# December 14, 2026 — Reference layout in the existing theme
+
+Implemented the approved clean sector-first structure: compact P1–P4 selectors beside the sector summary on desktop, one filter bar, and expandable sector-wise stock tables as the only results view. Removed the duplicate consolidated stock table. The first sector with matches opens on entry; sector-summary buttons scroll to/toggle their corresponding stock group. Aggregate counts remain deduplicated by ticker across index memberships.
+
+Summary shows essential quadrant/breadth/stage/count information; confirmed dates, heading and duration remain in relevant tooltips. Stock tables show essential indicators plus relative volume by default; extra indicators remain in column controls and the stock drawer. Priorities explicitly label monthly/weekly and retain sector/stage/total counts. Existing theme variables drive surfaces, borders, selection and semantic colors. Responsive overview stacks below1000px with a two-column priority grid, then one column on very narrow screens.
+
+Verified browser desktop1440: priority/sidebar and sector summary share a row; narrow600: panels stack. Group collapse/expand and summary-to-group interaction passed; only sector-summary plus the expanded sector stock table remain, no consolidated table or audit headings. Current3P4 sectors/1unique BANKBARODA, ₹500Cr minimum/no maximum unchanged. Six TS helper checks/14Python engine checks/build passed. No data/engine or watchlist changes.
+
+# December 14, 2026 — Top-Down UI simplified
+
+User requested removal of unnecessary clutter, explicitly the34-sector audit table. Removed the main audit/comparison table, duplicate excluded-sector/classification lists and raw configuration dump. Removed decorative workflow/redundant explanatory copy. Missing-data disclosure appears only when selected results actually have pending stocks. Concise methodology and source limitations remain behind How it works; technical tooltips and sector coverage remain. Stock drawer now renders four independent DVMG values instead of a raw JSON dump.
+
+Priority cards, sector summary, filters, deduplicated stock results, grouped drilldowns, charts and Saved Stocks remain functional. No engine/data/qualification change; defaults min500/no maximum and current3P4/1BANKBARODA preserved. Browser verified removed headings, preserved result and open/close help in the user's current dark theme. Six TS helper checks /14Python engine checks / production build passed. Audit evidence remains in research reports.
+
+# December 14, 2026 — Default market cap ₹500 Cr minimum, no maximum
+
+User requested removal of the default maximum while retaining the minimum. Top-Down defaults/reset now keep market-cap filtering enabled with min500 and a blank/unlimited maximum. Config max is null; the input says No maximum. Rebuilt source-vintage bootstrap. Browser confirmed min500/maxblank and BANKBARODA shown once by default, with legitimate Nifty Bank/PSU memberships;3P4 sectors/1unique EarlyStage2 result. No other qualification rule changed. Six TS helper checks and14 Python engine checks passed; boundary verification confirmed499fails,500passes,large caps pass. Production build verified for this increment. Existing missing membership/fundamental-source limitations remain.
+
+# December 14, 2026 — Corrected full Top-Down sector coverage
+
+Supersedes the earlier zero-sector conclusion below. User requested verification and correction. Audit found the screener used17 broad industry mappings as the index universe, omitting17 of the dashboard's34 Sectoral indices. All34 are now classified independently of stock mappings. Nifty Bank, Private Bank and PSU Bank are confirmed P4 (monthly Nov30 / weekly Dec11, Nifty50TRI).
+
+All68 sector/timeframe observations match independent arithmetic and the existing dashboard generator with identical TRI inputs. All68 original Nifty50PR dashboard points reproduce as well. Existing dashboard benchmarks/formula unchanged; Bank weekly is Weakening with PR vs Leading with TRI. Full visible audit and reproducible report: research/top-down/sector-verification-2026-12-14.md / .json; scripts/audit_top_down_sectors.py.
+
+Obtained membership-only NSE Indices lineage via connected DalalOS: Bank14 / Private10 / PSU12, membership date Dec13, local observation Dec14. Source responses preserved; no service fundamentals used. Other broad industry mappings and unavailable memberships are explicit. Consolidated results and priority counts deduplicate overlaps; sector membership drilldowns retain legitimate matches.
+
+Default ₹500–50,000 Cr range leaves0 stock matches despite3 qualifying sectors. With cap disabled, BANKBARODA is1 unique Early Stage2 stock across Bank/PSU (Screener cap ₹155529 Cr). UI explains the exclusion and permits explicit cap disabling. Browser verified3P4/34audit/1unique result/banking drilldown/default reset. 635Python/56JS-TS/build passed. Historical DVMG evidence and existing screeners unchanged; prior source-vintage snapshots retained.
+
+# December 14, 2026 — Independent Top-Down Opportunity Screener
+
+Added a separate Top-Down Opportunities module using the existing app theme and the supplied reference structure. Reuses the unchanged RRG-style 10/30/9 calculation, official sector mappings, local adjusted close/volume caches and Nifty 50 TRI benchmark. Confirmed monthly/weekly priorities P1–P4 only; no provisional or short-window substitution.
+
+Implemented causal weekly base detection and separate Pre/Early/Established/Failed classifications, frozen original breakout resistance/date/volume, 52W Mansfield RS and four-week comparison, 30W SMA/slope, relative volume, base evidence, 200 DMA and available-history closing-high distances. Established advancing trends cannot restart an initial breakout clock from a new upper base. Unknown and stale observations remain explicit.
+
+UI includes priority cards, sector summary/coverage, expandable stock groups, multi-priority/sector filters, optional numerical filters, configurable cap bounds, search, sorting, sticky headers/company column, column visibility, chart/evidence drawer, cached adjusted weekly candlesticks on demand, independent DVMG evidence, consolidated Screener link, ChatGPT research handoff and existing Saved Stocks integration. Technical calculations make no provider calls; market caps use exact-symbol consolidated Screener source bytes only, with quote/knowledge dates. No fundamental fallback or paid AI dependency.
+
+Source-hashed dated signal snapshots and versioned thresholds provide reproducible source vintages without claiming point-in-time historical membership or validated backtests. Latest data covers 17 mapped sector indices and 1,374 saved stock identities. No current sector qualifies under P1–P4 against Nifty 50 TRI; the empty discovery result is intentional, and excluded classifications/setups are available in the audit panel. Details: docs/TOP_DOWN_SCREENER.md.
+
+Verification: 633 Python tests / 55 JS/TS tests passed, production type-check/build, browser existing-theme layout, real APOLLOTYRE chart/volume/Mansfield evidence, research handoff, filter reset, save/unsave with membership restored, and existing Stage 2 navigation/results. Final counts recorded in the continuation checkpoint. Existing working-tree changes preserved; DVMG historical store and active source pointer were not modified. Local dashboard http://127.0.0.1:5188/?module=top-down with API8801.
+
 # PROGRESS.md
 
 ## Completed ("Ride the Whale" — Focused 4-Tab Terminal)
@@ -315,3 +597,667 @@
 - India RRG stock rows now reuse the Stage 2 DVM cards beside their price/200-SMA mini charts, including exact shared color thresholds, provider links, retrieval dates and unavailable/stale states. Normalized NSE ticker suffixes for shared-cache lookup. Increased chart-column allocation while preserving quadrant row colors and existing TradingView/Screener links.
 - Shared cache polling is enabled only for India stock tables; index-only and World RRG tables do not poll DVM. No provider scrape or collector launch occurs on drill-down. Header tooltip explicitly distinguishes latest cached DVM from the historical RRG replay date.
 - Browser verified Realty drill-down with DLF, Phoenix Mills, Prestige and other real stock scores, missing/partial values, readable mini charts and no table horizontal overflow at the current viewport. Validation: 41 JS/TS tests, 129 Python tests and production build passed.
+
+
+## 2026-12-10 — DVMG Phase 0 platform audit
+- Started the saved DVMG brief with the existing-platform audit; four independent scores remain the requirement, with all proposed weights/thresholds unvalidated.
+- Added `research/dvmg/` with the architecture/data audit, phase progress, next-phase acceptance criteria and reproducible local inventory (`scripts/audit_dvmg_inputs.py`).
+- Identified missing point-in-time financial/version and membership stores, current-universe survivorship limitations, absent expanded unadjusted cache and mixed technical input dates. Provider DVM observations have no provider score dates.
+- Baseline checks: 129 Python tests passed (271 pandas warnings), 41 JS/TS tests passed, production build passed. Local frontend and API health succeed. In-app visual preview remained blank at localhost and 127.0.0.1; visual validation is unresolved, not reported as passed.
+- Phase 1 source feasibility, DalalOS pricing/licensing and historical coverage verification are pending phase approval under AGENTS.md. No subscription or production analytics changes.
+
+
+## 2026-12-10 — DVMG Phase 1 source feasibility
+- User approved Phase 1 and explicitly authorized free resources/open-source projects. Saved official-source findings in `research/dvmg/reports/phase-1-data-feasibility.md` and the proposed free-first ten-company pilot in `phase-2-pilot-plan.md`.
+- Verified published DalalOS plan table in the browser: Free has 50 REST credits separately from 500 MCP; Pro is ₹699/month with 20,000 REST credits. Authenticated checkout and company-data calls were not performed.
+- Identified documented July 2021 Nifty 500 membership start, ten-year plan history cap versus shorter actual statement coverage, delta-only financial versions, price coarsening and data-use restrictions. Public schema and official monthly ZIP retrieved successfully; probe metadata/hashes saved. ZIP contains seven PDFs, no Nifty 500 or Total Market file. Accessible official 2016 Nifty 500 change notice supports a free reconstruction pilot, not a completeness claim.
+- Reviewed NseIndiaApi, Arelle, india-xbrl-filings and existing yfinance as candidates; software licences and data rights treated separately. No new dependency, subscription or custom score added.
+- Validation: 129 Python tests passed (271 existing warnings), 41 JS/TS tests passed, production build passed; JSON and relative links validated. Browser confirmed vendor pricing; earlier local-app visual limitation remains.
+- Phase 2 awaits phase approval. Free exchange track can start without vendor credentials; optional DalalOS comparison needs a securely configured server-side API key.
+
+
+## 2026-12-10 — DVMG Phase 2 free-source pilot (partial acceptance)
+- User authorized the pilot. Added bounded read-only metadata/PDF collection, immutable raw hashes, explicit units and missing states, plus six collector/reconciliation tests.
+- Preserved 101 metadata records from 13 queries and 11 PDFs from 18 catalogued attempts. Curated 37 visually reviewed facts; all explicitly remain non-PIT because exact-file publication lineage is unproven.
+- Found real KEI/Yes Bank revision metadata, a signed-PDF/HTML mapping discrepancy and large DHFL legacy timestamp gaps. Documented inaccessible originals, incomplete historical membership and corporate-action/terminal outcomes. No scores/backtests or historical completeness claimed.
+- Free historical-universe projects inspected but not adopted: synthetic weights/interpolated membership and permissive identifier matching need verification. ₹0 provider payments; zero DalalOS calls.
+- Validation: 135 Python tests (271 existing warnings), 41 JS/TS tests and production build passed. Raw hashes, fact units/page bounds and selected balance identities verified; issuer PDF links confirmed in browser. No UI change; prior local preview issue remains.
+- See `research/dvmg/reports/phase-2-pilot-findings.md`. Phase 2 acceptance is partial; continue evidence validation before Phase 3 expansion.
+
+
+## 2026-12-10 — DVMG Phase 2 membership and corporate-action follow-up
+- Preserved and extracted a dated 500-member index table, retaining actual weights and exact-ISIN mappings; verified official 27 additions/27 removals against this post-change anchor. Full adjacent historical transition remains unverified.
+- Reconciled Tata Steel's 10:1 split against original NSE bhavcopies: the existing unadj cache is already split-adjusted for this event. Added an explicit price-basis audit and regression check; production series were not rewritten.
+- Later SEBI finding supports completed DHFL old-equity extinguishment. KEI current original/revised URL headlines match, but original numerical version history remains uncertified. No terminal proceeds or historical scores inferred.
+- Added two offline audit scripts and three tests. Validation: 138 Python tests, 41 JS/TS tests and build passed; browser source displays checked. ₹0 provider payments; zero DalalOS calls. Phase 2 remains partial. See `research/dvmg/reports/phase-2-evidence-followup.md`.
+
+
+## 2026-12-10 — DVMG Phase 2 financial coverage extension
+- Added 54 visually checked facts for TCS, Bajaj Finance, Tata Steel and Yes Bank. Pilot now contains 91 selected facts across nine active issuers; DHFL financials remain unavailable. Corrected the initial issuer count to five.
+- Preserved five public PDFs, with mirror provenance explicit. Added offline financial-source/units/period reconciliation and conservative observed-availability audit; thirteen identities pass. No historical publication dates inferred.
+- User's Trendlyne login verified in the browser; tables and filing links accessible, current Infosys table standalone. Separate document connector unavailable (code 1009); external linked PDF viewer blank. No credentials copied or collector sessions changed.
+- Validation: 140 Python tests, 41 JS/TS tests and production build passed. No custom scores, production UI or cache changes. ₹0 provider payments; Phase 2 acceptance remains partial. See `research/dvmg/reports/phase-2-financial-coverage-extension.md`.
+
+## 2026-12-10 — DVMG authenticated DalalOS pilot
+- MCP connection is working. Tested refresh health, two one-period consolidated financial responses and bounded KEI disclosure/document coverage; retained returned payloads without credentials.
+- Added an offline sixteen-field comparison: fifteen exact matches; Bajaj PBT differs by ₹16.46 crore. Definitions and publication/version limitations are preserved; no fact is promoted to PIT-ready.
+- KEI's known revision was not recovered by these vendor queries. No source completeness inferred from empty results. No provider payment, production data overwrite, score or Phase 3 expansion.
+- Validation: 140 Python tests, 41 JS/TS tests, production build and offline comparison passed. Existing Chrome dashboard renders; earlier separate in-app preview issue is not resolved by this observation. See `research/dvmg/reports/phase-2-dalalos-pilot.md`.
+
+## 2026-12-11 — DVMG Phase 2 DHFL historical financial evidence
+- Completed validation of eighteen visually reviewed FY2020 DHFL facts from the preserved official NSE ZIP; pilot now 109 selected facts across all ten companies. Auditor disclaimer, heading conflict and uncertified historical availability remain explicit.
+- Added exact archive-member verification, per-fact observation timestamps, seven arithmetic identities and two regression tests covering negative equity/tax credits and mismatched archive content.
+- Validation: 142 Python tests (271 existing warnings), 41 JS/TS tests, production build and twenty extension identities passed. Fresh browser check unavailable because Chrome is disconnected; no UI or production analytics changed.
+- ₹0 provider payments; no new provider requests. Phase 2 remains partially accepted. See `research/dvmg/reports/phase-2-dhfl-financial-review.md`.
+
+## 2026-12-11 — DVMG KEI numerical revision evidence
+- Preserved both official metadata-linked original/revised XML files. Each contains 150 parsed flat facts: 148 unchanged; two QIP funds-utilisation amounts and precision attributes change. Source URLs, contexts, units, hashes and retrieval times retained.
+- Added an offline context/unit-aware comparator with four regression tests and reverse parsed-fact reconstruction. Nil/empty/zero, duplicates, missing references and unsupported XML remain explicit.
+- Browser verified both original/revised HTML funds-use rows. Numerical pair now reproducible; original-publication vintage remains uncertified. No production financial fact overwrite, provider payment or Phase 3 expansion.
+- Validation: 146 Python tests (271 existing warnings), 41 JS/TS tests, production build and offline reconstruction passed; four revision tests rerun successfully after the final parser guard update.
+
+## 2026-12-11 — DVMG adjacent historical membership reconciliation
+- Retrieved complete 501-member vendor snapshots for September 29/30; exact ISIN differences match the official 27 additions/27 removals. Preserved original rebalance/HEG notices through browser export and visually reviewed relevant pages.
+- Found official temporary DUMMYHEG inclusion explaining the extra component; the earlier 500-row fund table does not include it. Historical vendor symbol resolution must not imply pre-listing tradability or proven historical ISIN continuity.
+- Quarantined a UTI 501-name table with a June heading in a November SID. Independent full pre-event primary anchor remains unverified. Added offline audit and three tests; four MCP calls, no provider payment, no production changes.
+- Validation: 149 Python tests (271 existing warnings), 41 JS/TS tests, production build, source hashes and offline transition checks passed. Browser-exported notice content verified through rendered local pages; browser viewer itself exposed a blank tree.
+
+## 2026-12-11 — DVMG DHFL terminal-event evidence and Phase 2 review
+- Preserved issuer proposal/suspension PDFs and original June 11/14, 2021 bhavcopies. Strict equity series/ISIN selection exposes eleven same-ticker debt rows after equity suspension and prevents stale or debt-price exit substitution.
+- Proposed zero equity consideration remains distinct from confirmed settlement; exact cancellation time is not inferred from delisting or merger implementation. A mismatched PEL PDF export is quarantined with original bytes retained.
+- Added offline terminal-event audit and three tests. Consolidated Phase 2 partial-acceptance review and proposed a local SQLite/as-of evidence-store increment for Phase 3 approval; no implementation/scoring expansion begun.
+- Validation: 152 Python tests (271 existing warnings), 41 JS/TS tests, production build and offline terminal checks passed. Browser export completed; accepted PDF content visually checked locally, with mismatched bytes quarantined.
+
+## 2026-12-11 — DVMG Phase 3 evidence-store foundation
+- User authorized the concrete Phase 3 increment. Added local SQLite schema, append-only evidence core and offline import/query/verify/rebuild CLI. Original-publication certification remains disallowed; actual first-observation clocks cannot be backdated from filing dates.
+- Imported 109 financial facts, 300 separate XML facts, two membership snapshots, eight events, two price observations and two evidence issues. Hashes, units/pages, XML metadata linkage, pagination and instrument identity checked; 1,002 member rows retain the dummy component.
+- Repeat imports and fresh rebuild produce identical logical contents. Current-observation query has 109 financial facts; historical/pre-import/original-vintage gates return zero. Frozen curation artifacts and later-support clocks preserve provenance through later reviews.
+- Validation: 162 Python tests (271 existing warnings), 41 JS/TS tests and production build passed; actual pilot integrity/rebuild checks passed. Existing in-app localhost preview remains blank; no frontend changes or visual-pass claim.
+- ₹0 provider payments/calls/dependency additions. First bounded Phase 3 increment complete; historical coverage/certification still incomplete. No features, custom scores or production analytics changes. See `research/dvmg/reports/phase-3-evidence-store.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 conflict-aware queries
+
+- Added read-only financial, XML revision and exact-date membership views. Different values stay conflicts until a supported relationship is known; nil/removal never falls back. Unknown accounting scope stays isolated by source.
+- Migrated to schema v2 with a new relationship knowledge clock and a preserved v1 backup. All legacy evidence rows/timestamps remain unchanged. Real KEI returns two conflicts before that clock and 150 selected revision groups afterward; all 300 raw facts remain.
+- Real pilot: 109 financial groups (72 explicit scope, 37 incomplete), two 501-component snapshots, zero certified original-vintage groups. Read-only queries, repeat import and v1/v2 rebuilds preserve logical contents.
+- Validation: 172 Python tests (271 existing warnings), 41 JS/TS tests and production build pass. In-app localhost preview still blank; no frontend code changed or visual pass claimed. ₹0 provider payments/calls; no dependencies, features, scores or backtests added.
+- Bounded query increment complete; historical coverage/certification remain Phase 3 work. See `research/dvmg/reports/phase-3-query-views.md` and `research/dvmg/reports/phase-3/query-validation.json`.
+
+
+## 2026-12-11 — DVMG Phase 3 Nifty 100 feasibility audit
+
+- Used two DalalOS tool calls for adjacent September 29/30 membership: 100 unique ISINs each, 105 in union. Five additions/removals match preserved official notice pages 3/4, visually reviewed; both sets are exact subsets of saved Nifty 500 snapshots.
+- Added offline hash-checked cohort audit and CSV/JSON coverage. All 105 agree with current local mappings, without certifying historical identity. Existing financial candidates cover five issuers/54 facts; adjusted-price candidates cover 104 identities, with VAML absent. No uniform financial windows or historical availability inferred.
+- Preserved full provider envelopes and conservative local capture manifest. Database digest and production caches unchanged. Two provider calls, ₹0 payment, measured credits unknown; no dependencies, synthetic production data or scores.
+- Validation: 175 Python tests (271 existing warnings), 41 JS/TS tests and build pass; offline cohort audit passes. Existing in-app localhost preview remains blank, with no frontend change or visual-pass claim.
+- Next within Phase 3: bound filing/identity acquisition to five inclusions and five removals; resolve validity/publication evidence before expanding breadth. Full historical certification remains incomplete. See `research/dvmg/reports/phase-3-nifty100-feasibility.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 additions/removals filing sample
+
+- Queried ten cohort ISINs for FY2026 consolidated financials using DalalOS. Seven periods returned; POWERINDIA/VAML had none on that basis, so two explicit standalone requests retrieved their periods separately. UNITDSPR connection failure is preserved as unavailable, without inferring absent filings.
+- Preserved original BSE-company NSE XML and VAML BSE HTML. Both identities/bases match. Seven context/unit-aware BSE financial comparisons match exactly, with group/owners' profit and owners'/total equity kept distinct.
+- VAML primary notes identify a pre-demerger FY2026/no-operation period and June listing; retained explicit scope flags, without splicing parent history or certifying earlier tradability. Browser verified VAML identity/basis/notes. No inline numeric ingestion or publication certification.
+- Added offline hash/identity/basis/window audit and four synthetic-fixture tests. Validation: 179 Python tests (271 existing warnings), 41 JS/TS tests and build pass; final audit and four focused tests pass. Database digest unchanged, zero admitted facts, no production changes.
+- Twelve DalalOS calls and two primary downloads; ₹0 provider payment, measured total credits unknown, no dependencies. Phase 3 remains incomplete. Next: recover failed UNITDSPR request, verify remaining primary sources and explicit identity/publication validity. See `research/dvmg/reports/phase-3-filing-sample.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 exchange-source verification
+
+- UNITDSPR's single DalalOS retry succeeded. All ten sample securities now have a FY2026 period on explicit basis (eight consolidated, two standalone); prior failed/empty responses remain unchanged.
+- Preserved eight remaining exact exchange URLs. All eight primary identities/bases match; restricted context/unit/sign/scale-aware comparisons give 53 exact pairs and three explicit unavailable pairs. Together with prior BSE check, 60 numeric pairs match; VAML remains identity/scope only.
+- Added bounded collector and offline comparator with eleven synthetic cases. Retained UNITDSPR gross/excise-versus-net-segment revenue scope notes; NBFC missing revenue field and missing owners' facts are not substituted. Original-byte historical publication/identity validity remain uncertified.
+- Validation: 190 Python tests (271 existing warnings), 41 JS/TS tests and production build pass. Final offline audit and focused tests pass; UNITDSPR original identity/basis/annual column verified in browser. No frontend changes or new local-app visual-pass claim.
+- One DalalOS call and eight public downloads; ₹0 provider payment, measured credits unknown, no dependencies. DB digest unchanged; zero admitted financial facts or scores. Next within Phase 3: reviewed admission records with source clocks, scope definitions and missing fields, followed by historical identity/publication lineage. See `research/dvmg/reports/phase-3-exchange-verification.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 reviewed financial admission
+
+- Prepared an immutable, hash-checked nine-issuer review batch from 60 exact primary/vendor values and three explicit unavailable fields. Recomputes raw-source comparisons before import; VAML remains excluded from numeric admission. Source definitions, context IDs, units, missing states and quality flags retained.
+- Added offline transactional importer, consistent pre-admission SQLite backup and current-store audit. Imported 63 financial observations: store now has 172 financial records (169 numeric, three unavailable), 100 sources and 83 artifacts. All previous rows remain unchanged; filing ISINs do not certify historical security links.
+- Query grouping now includes metric definitions, preserving UNITDSPR gross/excise and unverified revenue scopes. RECLTD retains separate NBFC model and unverified accounting regime. No original-publication certification or historical score acceptance.
+- Validation: 194 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Actual dry run, live import, null/cutoff gates, previous-row retention, fresh rebuild and idempotent replay pass; replay preserves first admission clock/report. Existing localhost preview remains blank, no frontend changes or visual-pass claim.
+- New logical digest `81692bb25acd4ad6d955320deb37485ff45fa15936b924933bd811478a108e6a`. No provider calls, payments or dependencies. Next within Phase 3: bounded identity-event records and validity/publication rules before historical breadth. See `research/dvmg/reports/phase-3-reviewed-admission.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 identity-event claims
+
+- Preserved a three-claim VAML batch (issuer demerger/listing assertions and exchange-announced BE-to-EQ transfer), plus one missing-original-source issue. Later NSE circular PDF recovered and visually reviewed; original listing-reference URL returned 404, retained without inferring absent listing.
+- Two DalalOS requests distinguish no-data EQ response from stale two-row BE response. Full price-bearing envelopes kept in ignored raw storage; candidate supporting sources only, no imported or exported executable prices. No cause inferred from requests that changed identifier, series and window together.
+- Added transactional admission and conflict-aware read-only identity view. No ISIN invented for the circular, no new security mapping, no validity interval or historical-join permission. All old rows retained; financial/price counts remain 172/two.
+- Validation: 198 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Real dry run, import, cutoff, rebuild and replay pass. Browser notice access checked; PDF content verified through local rendering because viewer text was blank. No frontend changes.
+- Current logical digest `33ee61ec3421a52fab3307f873b6babcdfdcf34a5cd76c5ca349b2337cdb5d8f`; 11 events, three evidence issues, 106 sources, 88 artifacts. Two provider calls, no payment or dependencies; measured credits unknown. Next: original listing record and actual series observations before interval certification. See `research/dvmg/reports/phase-3-identity-events.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 recovered listing and session evidence
+
+- Recovered officially linked CML74659 ZIP; listing PDF member verified byte-for-byte and all three relevant pages visually checked. Original notice prints VAML ISIN/BE series and June 15 admission. Earlier PDF-URL 404 and issue are preserved with an appended archive-recovery record.
+- Four original NSE CM UDiFF files show no VAML row June 12, BE June 15/29 and EQ June 30. Strict full-received-file date/header checks, symbol plus ISIN/instrument/series matching and duplicate rejection. No price values or executable fills imported; unsampled dates remain unavailable.
+- Added six event observations, an exact-date view and current-store audit. No interpolation/continuous interval or historical-join permission; financial/price/security counts unchanged. Original-vintage mode empty, pre-import cutoff hides all new records.
+- Validation: 202 Python tests (271 existing warnings), 41 JS/TS tests and build pass; four final focused tests pass. Real dry run/import, raw lineage, old-row preservation, cutoff, rebuild and repeat import pass. Browser discovery-to-original ZIP link checked; primary PDF rendered locally. No frontend change.
+- Current digest `676da5768499a3115bb44d9a3733fe9e7f77f1b45e7e8ce780ab43964059bcc6`; 17 events, three evidence issues, 113 sources, 95 artifacts. Five public downloads, zero new provider calls/payments/dependencies. Next: narrowly scoped session identity use and calendar-backed contiguous coverage, independently of publication and financial-scope certification. See `research/dvmg/reports/phase-3-series-sessions.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 bounded contiguous session plan
+
+- Preserved/visually reviewed original CM holiday circular; browser confirmed weekday policy. June 15–30 plan has 11 sessions, four weekend dates and June 26 holiday. Eight new original daily files plus three preserved files supply 11/11 planned observations, BE through June 29 then EQ June 30. Exceptional-session completeness remains uncertified.
+- Added calendar-aware coverage view and exact date/symbol/ISIN/series resolver for local reconciliation only. Missing files remain gaps, unexpected closed-day files produce calendar conflicts, and wrong-series/unsampled-date requests remain unresolved. Historical backtest/executable-fill permissions stay false.
+- Imported one bounded calendar event plus eight daily identity events. All prior rows retained; financial/price/security counts unchanged. Current digest `4061d173e1d3942f0bc827ae32654dfaa349fe11d2b465284efa30765df2e893`; 26 events, 123 sources, 105 artifacts.
+- Validation: 205 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Final focused tests and CLI checks pass; real dry run/import, cutoffs, old-row retention, rebuild and replay pass. No frontend changes or new localhost visual-pass claim.
+- Nine public downloads, zero new provider calls/payments/dependencies. Phase 3 remains incomplete: apply identity checks to another transition/removed issuer and investigate publication lineage independently. See `research/dvmg/reports/phase-3-session-window.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 renamed removed-cohort issuer
+
+- Preserved LODHA issuer/NSE name-change documents and four original daily files. Legal-name assertion is June 16, 2025; exchange name change is July 11. Original daily names remain MACROTECH through July 10 and LODHA on July 11, with sampled symbol/ISIN/EQ identity unchanged. No current-name backfill or invented ISIN in PDF claims.
+- DalalOS old-name lookup is ambiguous (unlisted and renamed candidates, without dated sources). Candidate response retained, no selection or name-only join. Added domain-specific claims, exact dated name view and explicit ambiguity issue.
+- Generalized session parser by explicit symbol/ISIN and optional raw name, preserving default VAML results. Imported six events and one issue; all prior rows unchanged. Current digest `45bd91e6423619eb638ccef220ffe36b8f7e93a442a30580fbb162344c7211df`; 32 events, four issues, 131 sources, 113 artifacts. Financial/price/security counts unchanged.
+- Validation: 208 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Three final focused tests and original-source audit pass after effective-date tightening; actual dry run/import, cutoffs, original names, VAML coverage, rebuild and replay pass. Browser notice access checked; primary pages rendered locally, no frontend changes.
+- One provider call/six downloads, no payment or new dependencies; credits not fully measured. Next within Phase 3: consolidate admission/audit workflows and overall gap ledger, with publication lineage separate. See `research/dvmg/reports/phase-3-renamed-issuer.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 consolidated coverage and checks
+
+- Added one offline current-store check for five reviewed admission batches: input reconstruction, all preserved pre-admission row retention, admission clocks, DB/artifact integrity, temporary rebuild and idempotent replay. Older stage reports remain unchanged; live DB digest unchanged.
+- Added cutoff-aware 105-identity ledger/CSV and acquisition-gap JSON. Current data: 18 financial issuers, 172 observations (169 numeric/three unavailable); 13 cohort candidate matches with 117 observations, five supplementary issuers with 55, and 92 cohort identities without financial observations. Selected facts/annual scope/source duplicates do not imply complete statements or certified history.
+- Candidate symbols shared across cohort ISINs are not joined; before-capture cohort visibility withheld. Three unresolved issues and one recovered-source issue are explicit. Phase 4 readiness remains false; next bounded work is KEI publication/version-lineage evidence before broad collection.
+- Validation: 212 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Four final focused tests, ledger CSV/JSON consistency and consolidated reconstruction/rebuild/replays pass. Existing localhost preview remains blank; no frontend change or visual-pass claim.
+- Zero provider calls/payments/dependencies or live DB mutations. Current digest remains `45bd91e6423619eb638ccef220ffe36b8f7e93a442a30580fbb162344c7211df`. See `research/dvmg/reports/phase-3-coverage-ledger.md` and run `python3 scripts/check_dvmg_phase3.py`.
+
+
+## 2026-12-11 — DVMG Phase 3 KEI publication-lineage probe
+
+- One-day NSE metadata and both exact XML URLs recaptured. Target metadata fields and XML hashes match earlier captures; Last-Modified claims are five seconds after metadata candidate times. Missing revision broadcast and unzoned XML/HTML filename clocks retained, without AM/PM corrections or backdating.
+- One scoped CDX query for the original-labelled URL over August 3–4 returns no index rows. No capture bytes verified; no inference about other URLs/archives or first publication. Repeated current bytes/cache headers/labels do not certify original vintages or complete revision history.
+- Imported two typed lineage events and one explicit witness/version-chain gap. No financial/price/revision overwrite or new version edges. Six reviewed batches now validated/replayed by consolidated check; acquisition queue records the bounded probe as insufficient, requiring new evidence before repeating it.
+- Fixed a report-writer scope error exposed by consolidated execution and added an end-to-end output regression. Validation: 216 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Final lineage tests, six-batch source/rebuild/replays and ledger output pass; exact metadata verified in browser. No UI change.
+- Current digest `36da2dd4c6bfcd05e3236440420048dbf957c39c12981240ba9960d4f10f8c36`; 34 events/five issues, 139 sources/116 artifacts; financial/revision/price/security counts unchanged. Four public requests, no provider calls/payments/dependencies.
+- Next within Phase 3: one bounded multi-period financial window for an existing reviewed issuer, with publication certification still withheld. See `research/dvmg/reports/phase-3-kei-publication-lineage.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 TCS financial-history acquisition
+
+- One DalalOS annual/consolidated FY2024–26 request returned three explicit periods; response reports two credits charged, no provider payment. Plan clipping, cache/filing claims and untrusted latency preserved. Full price-bearing envelope stays in ignored raw storage.
+- Preserved three exact BSE originals after a separately recorded recovery from local sandbox DNS failures. Identity/basis/units and 21 selected annual values match. Later filings lack eligible prior-year contexts: 14 comparative checks explicitly unavailable, without quarter substitution or a no-revision claim.
+- Added bounded collector/offline window audit; comparator accepts explicit annual dates and explicit allowlisted 2025 inline namespace. Consolidated check now reconstructs candidate bytes alongside six admitted batch replays. No new database observations; digest remains `36da2dd4c6bfcd05e3236440420048dbf957c39c12981240ba9960d4f10f8c36`.
+- Validation: 226 Python tests (271 existing warnings), 41 JS/TS tests and production build pass. Browser checked actual FY2025 quarter/year-to-date columns, annual financial values and reporting identity. Initial JS localhost restrictions resolved by authorized test execution; no frontend changes.
+- Next within Phase 3: bounded financial admission with period-specific definitions/clocks and reconciliation of existing TCS FY2026 observations. Historical publication, revisions and identity remain uncertified. See `research/dvmg/reports/phase-3-tcs-financial-window.md`.
+
+
+## 2026-12-11 — DVMG Phase 3 reviewed TCS financial-history admission
+
+- Admitted 16 source-checked financial observations: seven each for FY2024/FY2025 and two FY2026 balance-sheet fields. Five matching FY2026 facts receive timed BSE support/curation links without duplicate observations or changes to values, original provenance or first knowledge clocks. One event preserves scoped aliases and 14 unavailable comparative checks.
+- New balance-sheet fields are instants with no duration start. Owners' equity remains distinct from total equity; liability totals are directly reported. Aliases are local reviewed correspondences, with no global renaming or feature-series certification.
+- Added immutable batch/legacy review, hash-checked transactional importer, pre-import backup and read-only cutoff/rebuild/replay audit. Future-dated reviews fail before mutation. Actual dry run/import/CLI replay preserve all earlier rows and the first admission report. Consolidated check now replays seven batches; coverage queue records the bounded reviewed window.
+- Current store: 188 financial observations (185 numeric/three unavailable), 18 issuers, 35 events/five issues, 144 sources/121 artifacts. Cohort: 13 financial candidate matches/133 observations, 92 identities still without financial evidence; supplementary five issuers/55 observations. Digest `87ee5c86498d7815d19adb3cdd6adc843e2863e001272881407f5a00a8334585`; certified publication remains zero.
+- Validation: 231 Python tests (271 existing warnings), 41 JS/TS tests and production build pass. Seven source reconstructions/rebuild/replays and current-store admission checks pass; browser confirmed the actual FY2026 primary filing. No frontend changes, new provider calls, payments or dependencies.
+- Next within Phase 3: explicit cutoff-aware reconciliation view for reviewed metric/period correspondences, preserving legacy definitions and exposing missing coverage before further acquisition. See `research/dvmg/reports/phase-3-tcs-admission.md`. Phase 4 has not started.
+
+
+## 2026-12-11 — DVMG Phase 3 cutoff-aware TCS reconciliation view
+
+- Added read-only reviewed-window view/CLI and current/pre-admission/original-vintage exports. All 21 cells display exact reviewed period scopes, stored names/definitions and dated original/supporting evidence; two local name aliases and five unrecorded legacy definitions remain explicit. Fourteen unavailable comparative checks retained; no global alias merge, feature or score.
+- Review visibility is gated by the admitted event and hash-checked frozen curation batch. No future review details leak before admission; original-vintage mode empty. Missing support, same-scope conflict or explicit supersession withhold values rather than borrowing/replacing observations. Working batch edits cannot rewrite admitted review output.
+- Added five synthetic regression tests and consolidated view checks; seven admission batches still reconstruct/rebuild/replay. Validation: 236 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Generated HTML verified in browser through temporary localhost server, then server stopped. No RRG application UI changes.
+- Database unchanged at 188 financial observations/18 issuers; digest `87ee5c86498d7815d19adb3cdd6adc843e2863e001272881407f5a00a8334585`. No provider calls, payments, dependencies or evidence-store mutation. Original-publication/feature comparability/backtest certification remain false.
+- Next within Phase 3: source-definition review for five legacy fields before generalizing the view to another issuer. See `research/dvmg/reports/phase-3-tcs-reconciliation.md` and generated `research/dvmg/reports/phase-3/tcs-reconciliation/current.html`.
+
+
+## 2026-12-11 - DVMG Phase 3 TCS legacy source-definition review
+
+- Preserved five candidate FY2026 definition claims against exact legacy observation keys, annual-report PDF labels/pages and BSE contexts. Full PDF pages 167/168/173 rendered and visually inspected; source hashes and render hashes retained. Group profit, owners' profit, operating revenue and asset instant scope remain distinct.
+- Net operating cash flow is the after-tax endpoint. BSE subtotal 70,367 less displayed interest/dividend adjustments 3,854/35 matches PDF subtotal 66,478; after tax 14,384 both reach 52,094. This is a signed source-layout diagnostic, with no subtotal alias or new financial observation.
+- Added offline hash/row/context/decimal reconstruction script and five synthetic tests. Consolidated checker validates candidate definition review alongside seven admitted batch replays. Annual-report FY2025 comparative columns were noted; 14 previous unavailable checks remain specifically machine-readable-context gaps, not absence in every document.
+- Validation: 241 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Seven batch reconstructions/rebuild/replays and definition validation pass; actual BSE source checked in browser. No frontend change.
+- Database remains unchanged at 188 financial observations/18 issuers; digest `87ee5c86498d7815d19adb3cdd6adc843e2863e001272881407f5a00a8334585`. No additional provider calls/payments/dependencies. Candidate claims do not alter the five unrecorded stored definitions or certify historical comparability/publication.
+- Next within Phase 3: separately timed definition-claim admission and a scoped view layer beside original definitions. See `research/dvmg/reports/phase-3-tcs-definitions.md`.
+
+
+## 2026-12-11 - DVMG Phase 3 timed TCS definition-claim admission
+
+- Admitted five separate definition events from the preserved source review; all 188 financial observations remain byte-for-byte unchanged. Each claim checks exact issuer/target metric, definition/value/scope and PDF hash, with original/supporting sources and frozen review/batch curation. Atomic import, backup and future-review rejection.
+- Added cutoff-aware overlay beside legacy definitions: before claim admission 21 financial cells remain visible with no new definitions; afterward five show separately timed current-period scope descriptions while original definitions remain null. Missing evidence, incompatible scope, multiple claims or unavailable financial rows withhold annotations; no latest-claim selection/global alias merge.
+- New read-only audit exports current/before-definition views and verifies earlier-row retention, unchanged financial rows, cutoffs/rebuild/replay. Actual dry run/live import/CLI replay pass and preserve first admission report. Consolidated checker now reconstructs/replays eight batches; ledger counts five definition events separately.
+- Validation: 245 Python tests (271 existing warnings), 41 JS/TS tests and build pass; five final focused coverage-ledger tests pass. Browser verified separate definition column and claim clocks alongside unchanged stored fields; temporary local server stopped. No RRG application UI change.
+- Current store: 188 financial observations, 40 events/five issues, 148 sources/123 artifacts, 529 securities; publication certification remains zero. Digest `98674c11352c38679a2518393b7ccec976b3882ef4e08e82ae33dafc7164598d`. No new provider calls/payments/dependencies. Historical uniformity, version/publication/identity limits remain explicit.
+- Next within Phase 3: bounded financial-window and definition workflow on a second already reviewed non-financial issuer before broader acquisition. See `research/dvmg/reports/phase-3-tcs-definition-admission.md`.
+
+
+## 2026-12-11 - DVMG Phase 3 Polycab second-issuer source audit
+
+- One DalalOS annual/consolidated FY2024-FY2026 call (two reported credits) and three exact BSE downloads produced 21 exact source matches. Identity, annual/instant contexts and INR scales are explicit; full price-bearing vendor response remains ignored. All 14 later comparative-context checks unavailable, without inferring absence in other documents.
+- Existing FY2026 seven reviewed values and source bytes match. Three old balance-sheet records carry annual-duration labels despite source instant contexts; recorded as scope-review requirements without rewriting immutable observations. Fourteen earlier-period values remain candidates; older PDF observations are not merged.
+- Shared collector/auditor now takes explicit issuer identity with preserved TCS defaults. Added second-issuer audit and two synthetic identity/basis/context-isolation cases. Consolidated check reconstructs both source windows and replays eight admitted batches.
+- Validation: 247 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Both issuer source checks, existing TCS definition checks and eight batch replays pass. Browser verified actual FY2025 Polycab identity, consolidated annual columns and million-unit presentation. No frontend changes.
+- Database unchanged at 188 financial observations/18 issuers; digest `98674c11352c38679a2518393b7ccec976b3882ef4e08e82ae33dafc7164598d`. No provider payment/dependencies. Original-publication/history/comparability limits remain explicit.
+- Next within Phase 3: bounded 14-value admission plus separately timed scope-review claims for three existing FY2026 balance-sheet observations. See `research/dvmg/reports/phase-3-polycab-financial-window.md`.
+
+
+## 2026-12-11 - DVMG Phase 3 Polycab admission and timed scope claims
+
+- Admitted 14 selected FY2024/FY2025 financial observations, three FY2026 source-instant scope claims and one window event. Seven existing reviewed FY2026 rows retain values, stored scopes, original provenance and first knowledge clocks; new BSE support/curation links are separately timed. New balance-sheet facts use instant scopes.
+- Added Polycab view/CLI with 21 reviewed cells and separate stored/source-scope columns. Frozen batch, exact target/value/context/source and cutoff gates withhold missing/conflicting scope claims; no duplicate instant financial facts or rewriting of old annual labels. Older PDF observations remain outside this scoped view.
+- Reused window admission/view helpers with explicit issuer parameters and unchanged TCS defaults/source keys. Corrected earlier definition audit to compare financial rows at its own admission cutoff, allowing later legitimate financial additions while retaining all older rows. Added regression test.
+- Actual dry run/live import/CLI replay, old-row retention, support/scope cutoffs, rebuild and nine batch replays pass. Validation: 252 Python tests (271 existing warnings), 41 JS/TS tests and build; five final focused ledger tests pass. Browser verified all 21 rows and three separately timed instant scopes beside stored annual labels. Temporary server stopped; no RRG application UI changes.
+- Store: 202 financial observations (199 numeric/three unavailable), 44 events/five issues, 153 sources/127 artifacts, 529 securities. Cohort 13 financial candidate matches/147 observations, 92 identities still without financial evidence; five supplementary issuers/55 observations. Digest `a2b56d2d1ac771fb98fbb7599187852b0f869797ebf3aaefa55da8f70a7393e0`. No new provider calls/payments/dependencies; certified publication remains zero.
+- Next within Phase 3: cross-issuer scope/readiness matrix to identify remaining duration labels, definition gaps and bounded acquisition priorities before further expansion. See `research/dvmg/reports/phase-3-polycab-admission.md`.
+
+
+## 2026-12-11 - DVMG Phase 3 cross-issuer readiness matrix
+
+- Added cutoff-aware read-only HTML/CSV/JSON matrix and acquisition queues covering 19 visible pilot entities/18 financial issuers and 202 financial observations. Counts are evidence worklists, not quality scores, complete statements or investment rankings.
+- Exposes 44 observations with incomplete required scope metadata; 109 with no stored definition, five validated separate supports and 104 pending observation reviews; 27 balance-scope candidates, three validated Polycab supports and 24 pending across eight issuers. Two selected-field three-period windows; four recorded specialized model entities; no Phase 4 readiness.
+- Support counts reuse validated frozen TCS/Polycab views; raw claim events do not promote readiness. Ambiguous cohort associations remain unresolved. Stored labels/definitions are never rewritten, missing model labels explicit, banks/NBFCs separate. Concept-based conflicts are candidates requiring exact-source review.
+- Added read-only accounting/cutoff audit and nine-batch consolidated integration. Polycab boundary check shows 14 financial observations and three validated annotations arriving only at admission. Validation: 257 Python tests (271 existing warnings), 41 JS/TS tests and build pass; five final focused matrix tests pass. Browser verified all 19 rows and explicit gap/support/model labels; temporary server stopped. No RRG application UI change.
+- DB digest unchanged: `a2b56d2d1ac771fb98fbb7599187852b0f869797ebf3aaefa55da8f70a7393e0`. No provider calls/payments/dependencies/admissions. Original publication, complete financial history and historical security validity remain uncertified.
+- Next within Phase 3: exact preserved-source review of three `pilot:BSE` balance-sheet contexts; other missing-scope/definition work stays in separate bounded queues. Require a new witness before repeating exhausted publication probes. See `research/dvmg/reports/phase-3-readiness-matrix.md`.
+
+
+## 2026-12-11 - DVMG Phase 3 BSE exact-source scope claims
+
+- Verified three original NSE-hosted XML balance-sheet contexts for the BSE issuer: exact identity/consolidated basis, Symbol entity scheme, INR monetary unit and `OneI` March 31, 2026 instant. Candidate concept flags alone were not accepted as source proof.
+- Admitted three separately timed scope events with frozen old rows/source provenance and hash-checked batch curation. All 202 financial observations, old stored annual scopes, values and first knowledge clocks remain unchanged. Missing/conflicting/superseded financial evidence or ambiguous claims withhold annotations; no original-vintage acceptance.
+- Added BSE view/CLI, atomic backup/import, read-only cutoff/retention/readiness/rebuild audit and ten synthetic test cases. Matrix now has six validated instant supports and 21 pending scope reviews across seven issuers; missing-scope/definition totals unchanged. Next bounded item is derived from the remaining queue: `pilot:IDEA`.
+- Actual dry run/import/CLI replay preserve earlier rows and first admission report. Validation: 267 Python tests (271 existing warnings), 41 JS/TS tests, build and ten batch reconstructions/rebuild/replays pass. Browser verified old scopes beside exact source instants and new claim timestamps; temporary server stopped. No RRG application UI change.
+- Store: 202 financial observations, 47 events/five issues, 155 sources/128 artifacts, 529 securities; original-publication certification zero. Digest `518e1efe1edcb7e83a339b2cd26cb1f5b961a1d578c6f9cae5767e403e4b443f`. No provider calls/new downloads/payments/dependencies.
+- Next within Phase 3: exact preserved-source review of `pilot:IDEA`'s three balance-sheet contexts, retaining separate scopes/claim clocks and specialized accounting queues. See `research/dvmg/reports/phase-3-bse-scope.md`.
+
+
+## 2026-12-11 - DVMG Phase 3 IDEA exact-source scope claims
+
+- Verified three preserved BSE inline-XBRL contexts: IDEA identity/consolidated basis, exact scrip entity scheme, INR unit and March 31, 2026 instant. Numeric sign/scale preserve owners' equity of -35,758 crore; no clipping or quality inference.
+- Admitted three separately timed scope events. All 202 financial observations, stored annual labels, values, provenance and first knowledge clocks remain unchanged. Frozen batch/target checks and cutoff-aware views withhold unsupported or ambiguous claims; original-vintage view empty.
+- Explicit issuer parameters reuse BSE admission/view/audit helpers while retaining BSE defaults and replay behavior. Added ten IDEA synthetic cases. Matrix now validates nine instant supports with 18 pending reviews across six issuers; other scope/definition gaps unchanged.
+- Actual dry run/import/CLI replay, cutoff/retention audit and 11 batch reconstructions/rebuild/replays pass. Validation: 277 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Browser verified three rows, negative equity and separate claim clocks; temporary server stopped. No RRG application UI change.
+- Store: 202 financial observations, 50 events/five issues, 157 sources/129 artifacts, 529 securities; certified publication remains zero. Digest `1837d877901b8846c16c939527d928775b76c8d51ed9fa56227538fe8d6ff3bf`. No new provider calls/downloads/payments/dependencies.
+- Next within Phase 3: `pilot:INDHOTEL`'s three preserved-source balance-sheet contexts. See `research/dvmg/reports/phase-3-idea-scope.md`. Phase 4 has not started.
+
+
+## 2026-12-11 - DVMG Phase 3 INDHOTEL exact-source scope claims
+
+- Verified three preserved BSE inline-XBRL contexts: exact INDHOTEL identity/consolidated basis, scrip entity scheme, INR unit and March 31, 2026 instant. Assets 20,296.98 crore, liabilities 5,357.66 crore and owners' equity 13,052.29 crore match existing financial rows. Owners' equity remains distinct from total equity.
+- Admitted three separately timed scope events with frozen legacy targets and curation. All 202 financial observations, stored annual labels, values, provenance and first knowledge clocks remain unchanged. Cutoff/original-vintage checks withhold later review claims; no publication or feature certification.
+- Reused the inline parser with explicit issuer parameters and preserved IDEA defaults. Nine new synthetic cases cover identity/context/currency refusal, issuer isolation, unchanged rows, cutoff/replay/frozen curation, future-review rejection and atomic rollback. Matrix now validates 12 instant supports, leaving 15 pending reviews across five issuers; other metadata gaps unchanged.
+- Actual dry run/import/CLI replay and 12 batch reconstructions/rebuild/replays pass. Validation: 286 Python tests (271 existing warnings), 41 JS/TS tests and production build pass. Browser verified three amounts/scopes/claim clocks; temporary server stopped. No RRG application UI change.
+- Store: 202 financial observations, 53 events/five issues, 159 sources/130 artifacts, 529 securities; certified publication remains zero. Digest `6b6ff39f318964887c2ed2cceb99bc53bcf92edf06b341410156f852a39670c5`. No new provider call/download/payment or dependency-file change.
+- Next within Phase 3: `pilot:LODHA`'s three preserved-source balance-sheet contexts. See `research/dvmg/reports/phase-3-indhotel-scope.md`. Phase 4 has not started.
+
+
+## 2026-12-11 - DVMG automatic continuation and remaining scope queue
+
+- User authorized proceeding directly between verified steps without repeated “next.” Updated AGENTS.md and added `research/dvmg/CONTINUATION.md` with last state, current task and safe resume instructions. This saves recovery state; no automatic rate-limit restart or schedule is configured.
+- Sequentially admitted/audited 15 exact-source instant claims for LODHA, POWERINDIA, RECLTD, SHREECEM and UNITDSPR. All 202 financial observations, stored scopes, provenance and clocks remain unchanged. Explicit profiles preserve POWERINDIA standalone reporting and RECLTD's NBFC/XML ScripCode scheme.
+- Each issuer has a separate frozen batch, backup and first admission clock/report. Actual dry runs, live imports, individual cutoff/readiness/rebuild audits and CLI replays pass. All 17 batches reconstruct/rebuild/replay; 27 validated instant supports leave zero pending reviews in this bounded queue.
+- Validation: 317 Python tests (271 existing warnings), 41 JS/TS tests, build and all five browser reports pass. Temporary server stopped; no RRG application UI change. No new provider call/download/payment or dependency-file change.
+- Store: 202 financial observations, 68 events/five issues, 169 sources/135 artifacts, 529 securities. Digest `ac3dd42005151f33b3731d1792d397792e78f6ceaa3e3fc7a410347708abaf79`; original-publication certification remains zero.
+- Continuing within Phase 3: preserved-source inventory for 44 incomplete metadata observations, beginning with APARINDS; 104 pending definition reviews remain. See `research/dvmg/reports/phase-3-remaining-scope.md`. Phase 4 has not started.
+
+
+## 2026-12-11 - DVMG incomplete metadata source inventory
+
+- Continued automatically into the next Phase 3 queue. Read-only worklist binds 44 incomplete financial observations across six issuers to exact original sources and page/context review routes: 37 PDF rows and seven machine-readable rows. Verified 11 unique visible original artifacts; preserved bytes alone do not support a metadata claim.
+- Explicit missing fields: accounting model 37, regime 44, period kind 37. Existing model labels remain unchanged, including unrecorded HDFCBANK rows and recorded NBFC RECLTD rows. Wrong source hashes and later evidence cannot supply an earlier exact-source route. No new financial/metadata observations or readiness promotions.
+- Added three cutoff/binding/tamper regression cases. Full Python suite 320 passed (271 existing warnings); earlier 41 JS/TS and build passes remain applicable. Seventeen batches reconstruct/rebuild/replay; consolidated checker matches inventory and matrix counts. Browser verified 44-row worklist; temporary server stopped. No RRG UI change.
+- Began APARINDS annual metadata source review: full PDF pages 185/186/187 rendered and inspected; six frozen annual observation targets, source/render descriptors and proposed field notes saved under `phase-3/apar-metadata/review-notes.json`. These notes await offline reconstruction/admission; five quarterly APARINDS rows remain outside this group. Stored gaps remain 44, definitions pending 104.
+- DB unchanged: `ac3dd42005151f33b3731d1792d397792e78f6ceaa3e3fc7a410347708abaf79`. No new provider calls/downloads/payments/dependency-file changes. Next autonomous action: exact-source reconstruction and separately timed metadata-claim workflow for the six APARINDS annual targets. See `research/dvmg/reports/phase-3-metadata-inventory.md` and `research/dvmg/CONTINUATION.md`.
+
+
+## 2026-12-11 - DVMG APARINDS annual metadata admission
+
+- Reconstructed six annual PDF observations against exact original source/pages, values and frozen old rows; Ind AS and period headings are source-reported, non-financial model is an explicitly labelled research classification from operations.
+- Admitted six separately timed metadata events with frozen curation and exact original-source binding. All 202 financial rows, missing stored fields and clocks unchanged. Cutoff-aware layer withholds missing/conflicting/superseded evidence; original-vintage empty. Source inventory/matrix retain 44 stored gaps, six validated separate supports and 38 pending reviews.
+- Actual dry run/import/CLI replay and 18 batch reconstruction/rebuild/replays pass. Validation: 330 Python tests (271 existing warnings), 41 JS/TS tests and build pass. Browser verified six stored/reviewed rows; no RRG UI change. Report: `research/dvmg/reports/phase-3-apar-annual-metadata.md`.
+- Store: 202 financial observations, 74 events/five issues, 176 sources/141 artifacts, 529 securities. Digest `fcee695466b144da4524835bed4f0647926585359a63d3bf9ec1acca66c51118`. No new provider call/download/payment/dependency-file change. Continuing automatically to APARINDS quarterly metadata; Phase 4 has not started.
+
+
+## 2026-12-11 - DVMG APARINDS quarterly metadata admission
+
+- Verified five preexisting quarter observations against exact first consolidated columns, date order, original source values and full source renders. Q1 page 8 / Q2 page 10 consolidated auditor evidence is separate from standalone reports; Ind AS source notes and explicitly labelled model research classification remain distinct.
+- Admitted five metadata events without changing any of the 202 financial observations, missing stored fields, provenance or clocks. The separate view preserves annual six and quarterly five target sets; quarter/half-year/standalone fields are not merged. Definitions remain separately pending.
+- Actual dry run/import/CLI replay, cutoffs/readiness/retention audits and all 19 batch reconstructions/rebuild/replays pass. Validation: 340 Python tests (271 existing warnings), 41 JS/TS tests and build passed. Browser verified both metadata reports; temporary server stopped. No RRG UI change.
+- Stored metadata gaps remain 44; 11 validated supports leave 33 pending. Definition reviews pending 104; 27 selected balance contexts still separately supported. No original-publication/feature/Phase 4 certification.
+- Store: 202 financial observations, 79 events/five issues, 186 sources/149 artifacts, 529 securities. Digest `f076cf0cdfc5fd5cb3bad0e38fb8312cac65b29970524d98dcee92ca4c1ad4e4`. No new provider call/download/payment/dependency-file change. Continuing automatically to HDFCBANK accounting evidence. Report: `research/dvmg/reports/phase-3-apar-quarterly-metadata.md`.
+
+
+## 2026-12-11 - DVMG HDFCBANK banking metadata admission
+
+- Reviewed/rendered original PDF pages 8/11 and reconstructed two consolidated quarter observations with exact six-column dates, amounts and after-minority endpoint diagnostic. Banking-specific Accounting Standards / Banking Regulation Act / RBI framework retains applicable IRDAI caveat; no Ind AS substitution or non-financial model inference.
+- Admitted two separate metadata events. All 202 financial rows, old missing fields, provenance and clocks unchanged. Readiness now exposes recorded versus separately supported model tags; HDFCBANK remains recorded Unrecorded beside supported bank. Specialized-accounting evidence count is five entities.
+- Actual dry run/import/CLI replay, cutoffs/retention/readiness audit and all 20 batch reconstruction/rebuild/replays pass. Full Python suite 349 passed (271 existing warnings); 41 JS/TS and build passed during this metadata increment. Browser verified bank report and separate model cells; temporary server stopped. No RRG UI change.
+- Store: 202 financial observations, 81 events/five issues, 191 sources/153 artifacts, 529 securities. Digest `cd25a4cef7ad497a924612f52aa0845c0166c525002a4be517392c95a27f8bc3`. Stored metadata gaps 44, supported 13, pending 31; definitions pending 104. No original-publication/Phase 4 certification.
+- No new provider call/download/payment/dependency-file change. Continuing automatically to KEI's 11 preserved-source metadata observations. Report: `research/dvmg/reports/phase-3-hdfc-metadata.md`.
+
+
+## 2026-12-11 - DVMG KEI metadata and OCR reconstruction
+
+- Reviewed eight full original PDF pages and reconstructed 11 exact-source metadata claims. INR-million amounts divide by ten; annual P&L uses fourth column, quarterly values first column. Instants, annual periods and quarters remain distinct. Ind AS notes and source Cables/Wires/EPC research classification explicitly supported.
+- Corrupted revised-Q1 text was not trusted or patched by guess. Fresh 5000-pixel render/Tesseract PSM 4 recovered the values and visually checked source agrees; independent PSM 3 agrees on selected cells. Source/render/OCR hashes, version and recipes preserved and reproduced offline; changed outputs fail closed.
+- Admitted 11 separately timed events without changing any of 202 financial rows, stored missing fields, provenance or clocks. Actual dry run/import/audit/CLI replay and all 21 batch reconstruction/rebuild/replays pass. 357 Python tests (271 existing warnings); 41 JS/TS and build passed during metadata implementation. Browser verified 11 rows; server stopped. No RRG UI change.
+- Store: 202 financial observations, 92 events/five issues, 207 sources/166 artifacts, 529 securities. Digest `5d53a45f1c62d1e1cc8098ce92891057ba22db3b1f1f0c813e726a30902d7686`. Stored metadata gaps 44, validated supports 24, pending 20. Definitions pending 104; original-publication and Phase 4 uncertified.
+- No new provider call/download/payment/dependency-file change. Continuing automatically to POLYCAB 8, RECLTD 7 and SUZLON 5 metadata observations. Report: `research/dvmg/reports/phase-3-kei-metadata.md`.
+
+
+## 2026-12-11 - DVMG POLYCAB legacy PDF metadata
+
+- Eight separately timed metadata claims admitted after exact source reconstruction and full-page review. Parent/group profit and equity/NCI diagnostics pass; original PDF observations remain separate from the BSE window. All 202 financial rows, old missing fields, provenance and clocks unchanged.
+- Actual dry run/import/audit/CLI replay and 22 batch rebuild/replays pass. 364 Python tests (271 existing warnings); 41 JS/TS and build passed during metadata implementation. Browser verified eight rows; server stopped.
+- Store: 100 events, five issues, 216 sources/174 artifacts, 529 securities. Digest `23ce76b3dba71dd6612531e73af58d83b42db0a053c1fe6f28cce374616eb8d2`. Stored gaps 44, validated supports 32, pending 12; definitions pending 104. Phase 4 remains unavailable.
+- Report: `research/dvmg/reports/phase-3-polycab-metadata.md`. Continuing automatically to RECLTD/SUZLON framework evidence.
+
+
+## 2026-12-11 - DVMG RECLTD regime-only metadata
+
+- Seven Ind AS regime annotations admitted from original XBRL plus complete consolidated BSE notes. Field-specific claims preserve recorded NBFC model, old annual labels, prior instant claims and unavailable revenue. All 202 financial rows and clocks unchanged.
+- New partial-field/missing-value regression cases pass; 375 Python tests (271 warnings). Actual dry run/import/audit/CLI replay, all 23 batch rebuild/replays and browser checks pass. Server stopped.
+- Store 107 events, five issues, 224 sources/181 artifacts, 529 securities; digest `175f3f0a2a5477e127b13ef664d67c97be0532bfee6de13ade7592302411e62e`. Stored gaps 44, validated supports 39, pending 5; definitions pending 104.
+- DalalOS discovery located complete REC/Suzlon filings; four calls/two existing credits, three public PDF downloads, no payment. Report `research/dvmg/reports/phase-3-rec-metadata.md`. Continuing automatically to five Suzlon metadata targets; Phase 4 remains unavailable.
+
+
+## 2026-12-11 - DVMG SUZLON metadata and definition worklist
+
+- Admitted five exact-source Suzlon metadata claims, matching old source tables to full BSE consolidated audit/review attachments. Annual fourth-column P&L, third-column consolidated cash flow and first-column Q2 checks pass. All 202 financial rows and original clocks/fields unchanged.
+- All 24 admitted batches reconstruct/rebuild/replay; actual CLI replay preserves first report/clock. 384 Python tests at admission; 387 after definition inventory (271 existing warnings). Earlier 41 JS/TS/build remain applicable with no frontend changes. Browser verified all 44 metadata supports and 109-row definition inventory; server stopped.
+- Store 112 events, five issues, 237 sources/192 artifacts, 529 securities. Digest `85b14bc2d1656ef9bb71fc6d3d6d6e479bfe9c155c4d301860cc5e69d267a8a9`. Stored metadata gaps 44, separate supports 44, pending zero. No financial fill or Phase 4 certification.
+- Continued automatically to a read-only exact-source definition inventory: 109 missing stored definitions, five supported, 104 pending across ten issuers; 15 visible originals hash checked. Three new cutoff/binding/tamper tests pass. Next APARINDS annual six then quarterly five source definitions. Reports `research/dvmg/reports/phase-3-suzlon-metadata.md` and `research/dvmg/reports/phase-3-definition-inventory.md`.
+
+
+## 2026-12-12 - APARINDS annual source definitions
+
+- Six separate source-definition events admitted after exact original PDF row/scope reconstruction and full-page visual review. Balance, tax and signed CFO diagnostics reconcile; printed profit-plus-OCI versus comprehensive-income difference of INR 0.01 crore is preserved without correction or inferred cause. All 202 financial rows, stored definitions and clocks unchanged.
+- Explicit issuer-scoped frozen definition view, cutoff/conflict/provenance/supersession/rollback tests, actual dry run/import/audit/CLI replay and all 25 batch rebuild/replays pass. 405 Python tests (271 warnings), 41 JS/TS and build pass. Browser verified six rows; server stopped.
+- Store 118 events, five issues, 245 sources/194 artifacts, 529 securities; digest `7f53ca329c31d459f8ade6c2627ed9e2ae487132a0ac9dbb3f1c3f897ff7c319`. Definitions 109 stored gaps, 11 supports, 98 pending; metadata supports 44 and balance contexts 27 retained. Phase 4 unavailable.
+- Report `research/dvmg/reports/phase-3-apar-annual-definitions.md`. No provider call/download/payment. Continuing automatically to five APAR quarterly definition targets.
+
+
+## 2026-12-12 - APAR quarterly definitions and NBFC source review
+
+- Admitted five source-specific quarterly definitions, retaining group versus owners profit and quarter/half-year/standalone distinctions. Current endpoint diagnostics pass. Original/later June OCI difference remains unreconciled; native Q2 comparative sales text stays unrepaired. No missing marker becomes a stored zero. All 202 financial rows/definitions/clocks unchanged.
+- All 26 batches reconstruct/rebuild/replay; actual CLI replay first report/clock preserved. Full Python 412 passed (271 warnings); 41 JS/TS and build passed during definition implementation. Browser verified five quarterly rows and 109-row definition inventory (16 supported / 93 pending); server stopped.
+- Store: 123 events, five issues, 256 sources/196 artifacts, 529 securities; digest `e4c0226efbd198545e70e2f764667d01870a447b340f15314339ace5ed78ff32`. Metadata supports 44 and selected balance contexts 27 retained. Phase 4 unavailable.
+- Continued automatically to BAJFINANCE: 16 exact original targets and source keys frozen in a source-review plan after five full PDF pages were inspected. NBFC liabilities, total equity/NCI, signed exceptional item and lending cash-flow endpoints need independent reconstruction before definition admission. No Bajaj claims admitted; DB unchanged by plan. Report `research/dvmg/reports/phase-3-apar-quarterly-definitions.md`. No provider calls/downloads/payments.
+
+
+## December 12, 2026 — Current-data DVMG pilot verified
+
+Latest complete brief replaces historical-first sequencing; user defers backtesting and permits Screener MCP/yfinance/free sources. Implemented configurable independent D/V/M/G engine, fixed eligibility, source-specific adapters, coverage/risks, five OR routes, borderline/insufficient queues, dated snapshots, API and dashboard score explanations. Real complete Nifty50 pilot: 50 eligible, standard D37/V13/M50/G32; 1 primary, 4 borderline, 38 insufficient, 7 not shortlisted. Combined retained 43. No all-India/recall claim. Python456, JS/TS41, build and browser pass; historical DB unchanged. See `research/dvmg/reports/current-data-implementation.md`. Continuing to broader current-data coverage, not backtesting.
+
+
+## December12,2026 — Current Nifty500 release verified
+
+Activated current-0.3 over500 records:495 eligible,4 ineligible,1 pending (IGIL15-month period). Provisional confirmed-eligible reference policy is explicit. Published D362/V292/M389/G328; primary15/borderline19/insufficient253/not-shortlisted209/ineligible4. Full five-kind Screener acquisition, ten standalone recoveries,85 financial income definitions, matched official TRI/yfinance dates and raw denominator/source-quality safeguards. Python470,JS/TS41,build/browser pass. Historical DB unchanged. See `research/dvmg/reports/current-nifty500-implementation.md`. Continuing automatically to source-supported recovery/improvement OR routes; no backtesting.
+
+
+## Current-0.4: source-backed OR discovery routes — December 12, 2026
+
+Added four provisional discovery routes without changing factor definitions or score weights:
+
+- Financial turnaround: adjacent comparable annual PAT changes from negative to positive, CFO increases, ROCE and operating EBIT margin increase, and raw debt/equity declines or explicit equity is restored. Nonfinancial models only. No D/V/M/G threshold or conventional CAGR requirement. Improved CFO need not yet be positive; original warnings remain visible.
+- Emerging quality: D≥50, G≥85 and improving ROCE. Cash conversion remains a separate observation rather than an unsupported universal gate.
+- Exceptional individual strength: twelve-month market-RS feature percentile≥85, positive raw market and industry RS, plus improving ROCE or positive quarterly revenue acceleration. No sector RRG gate; financial models remain unavailable for the fundamental-improvement predicate.
+- Stage2 growth: D≥60, G≥65, M≥75 and independently fresh Stage2 evidence. Saved December4 Stage2 data is stale on December12, so this route has no current confirmed matches.
+
+500 records:495 eligible /4 not eligible /1 pending. Queues:59 primary,15 borderline,232 insufficient,190 not shortlisted,4 not eligible. Pattern memberships overlap:48 exceptional strength,15 earnings acceleration and5 turnaround (ITI,PFOCUS,PVRINOX,STLTECH,WOCKPHARMA); emerging quality and fresh Stage2 have zero matches. Total retained research candidates306 including insufficient-data records; do not describe59 as the complete retained research universe.
+
+Every published and partial D/V/M/G value, coverage and feature percentile is unchanged versus the frozen0.3 release. Family-contribution floating-point summation can differ at machine precision across interpreter runs. Unscored adjacent-period observations preserve both raw values, dates and statement scope; the dashboard displays the evidence and met/not-met/unavailable signals. Config is embedded in the snapshot and separately archived. Default builder derives its bounded-universe label from record count rather than incorrectly using the old50-name pilot label.
+
+Checks:478 Python passed (271 existing warnings),41 JS/TS passed; build/browser acceptance recorded in the continuation checkpoint. Historical evidence database SHA256 remains70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603. No new provider requests, historical backtests, paid services or public deployment.
+
+Next: specialized current financial model input coverage review and source-supported bank/NBFC features. External transformation/reinvestment/cyclical demand routes stay deferred. These current screening rules have no measured recall or predictive certification.
+
+
+## Current-0.5: accounting-appropriate lender inputs — December12,2026
+
+64 source sets preserved under ignored `data/dvmg/current/nifty500/lenders/`:57 have3 annual endpoints,2 have2,5 have1. Free history clipping is respected; no paid upgrade or inferred fourth endpoint. Sixty additional connector calls completed at10-second pacing, with four seed sets (one fresh HDFC probe and three previously saved full responses). The initial field-validation probe was rejected for an unsupported field and was corrected; no source figure was guessed.
+
+Exact current ISIN/symbol, INR, annual12-month duration, contiguous dates, reporting scope, balance as-of, filing/evaluation dates and positive average-balance denominators are checked. Owners ROE is withheld when consolidated owners attribution/equity is ambiguous. Explicit NPA ratios retain percent-to-fraction units; Stage3 values do not become NPA by alias. Provider-stale inputs are withheld. No industrial CFO/ROCE/leverage substitute enters lender scores.
+
+Five source-supported model corrections:ABCAPITAL/CHOLAHLDNG investment companies and JMFINANCIL holding company →other_financial; ANGELONE/MOTILALOFS stockbroking →broker. Result26banks/33lendingNBFCs. D partial values available26/29; G partial values25/29 respectively. No bank/NBFC D or G is published: capital/liquidity disclosure and/or NPA/attribution remain incomplete; four annual endpoints needed for mandatory three-year NII growth are unavailable. Coverage thresholds are unchanged. Recent G uses annual NII/PAT YoY and annual acceleration, explicitly not quarterly; operating-efficiency improvement stays missing rather than calling NII/income NIM.
+
+Momentum industry return peers now use all eligible same-industry/same-return-date companies across accounting models. This fixes unintended dependence on fundamental classification. M values change with this corrected peer reference; raw prices and market-RS anchors do not change. Two formerly published V values disappear after broker reclassification; nonfinancial D/V/G numeric values remain identical.
+
+Current published counts:D362/V290/M400/G328.500records/495eligible/4ineligible/1pending. Queues59primary/15borderline/232insufficient/190not-shortlisted/4ineligible; total retained306. No combined score or measured recall claim.
+
+502Python tests,41JS/TS tests and production build passed. Browser verified0.5, HDFC D55%/G55% partial explanations, exact three-endpoint/free-history warning, source statement basis, Bajaj Finance D25% with no Stage3 alias, corrected broker rows, restored full500 view and no consoleerrors. Active pointer/source manifests verified. Historical DB remainsSHA70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603. Raw input coverage and missing reasons are recorded in `research/dvmg/reports/current-lender-input-coverage.json`.
+
+Next: primary free bank regulatory capital/liquidity disclosures and scope-bound inputs; issuer filings are needed beyond the current connector schema. Specialized insurance/AMC/broker/holding models and fourth comparable annual endpoints remain unfinished. Backtesting remains deferred.
+
+
+## Current-0.6: reviewed primary bank capital/liquidity disclosures
+
+Advanced automatically after the current-0.5 acceptance gate. Ten primary regulatory cells across HDFCBANK,ICICIBANK,AXISBANK,IDFCFIRSTB,INDUSINDBK were visually reviewed on complete table pages, plus two scope pages. Source dates are September30,2026. Official PDFs, native text and reviewed PNGs are frozen under ignored `data/dvmg/current/nifty500/primary/`; exact claims are pinned by SHA256 in versioned methodology config. No search snippet became a factor input.
+
+The offline adapter reconstructs native PDF text; verifies PDF/text/render hashes, exact current identity, reviewed row, percentage-column count/index, source date anchor, percent-to-fraction units, measurement basis and fresh reporting date. Changed inputs, duplicate/mismatched claims or unexpected rows/columns stop reconstruction. Capital uses disclosed total CAR/CRAR, not Tier1/CET1 or a minimum requirement; LCR uses the explicitly disclosed quarter daily average, not an instant observation. Regulatory standalone, consolidated and explicitly dual-scope declarations remain visible. Regulatory scope is not aliased to financial accounting consolidation and no arithmetic combines different perimeters.
+
+This is a selected disclosure sample:CAR/LCR reference5of26banks. Applicable percentiles use the existing minimum5valid rule and display the subset warning; coverage threshold80% and feature weights are unchanged. Five banks now have research D at85%coverage; the missing owners-ROE feature remains missing. These are provisional relative scores, not complete bank-risk rankings or compliance/governance certification. No new financial G score is published without the required fourth annual endpoint. NBFC capital/NPA/liquidity gaps remain.
+
+Published counts:D367/V290/M400/G328;500records/495eligible/4noteligible/1pending. Primary59/borderline15/insufficient232/not-shortlisted190/ineligible4, totalretained306. Relative to0.5 all500V/M/G numeric values are identical and only the five bank D publications change. Historical evidence database SHA70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603 remains unchanged.
+
+Acceptance:521Python tests (271 existing warnings),41JS/TS tests, production build, actual ten-cell offline reconstruction and browser verification pass. Browser shows current0.6,HDFC D85%coverage, 5/26reference warning, Sept regulatory dates/primary links, IDFC standalone CAR versus explicitly dual-scope LCR, and full500view restored with no console errors. Active snapshot and source manifests verified. Source checks: `research/dvmg/reports/current-primary-regulatory-checks.json`; lender coverage report updated with archived0.5copy.
+
+Access issues preserved:Kotak official LCR download HTTP403; SBI indexed LCR and corporate-governance index HTTP404. No blocked source bytes or search-cache text admitted, no challenge bypass. Bank of Baroda index did not yield a resolved current PDF link in this read; no data absence inferred. DalalOS free-account notice436/500used; no upgrade/purchase. Future expansion should use free issuer documents and preserve source limits.
+
+Remaining:broader26-bank regulatory coverage, NBFC source-defined NPA/capital/liquidity, fourth comparable annual endpoints and recent quarterly lender inputs; insurer/AMC/broker/holding models and external business signals. Current methodology remains provisional, with no backtesting or recall certification.
+
+
+## December 12, 2026 — current-0.7 bank disclosure expansion
+
+Activated 21 reviewed regulatory cells across 11 banks: capital adequacy10/26 and liquidity11/26. Added RBL, PNB, Indian Bank, Canara and Union Bank capital/LCR pairs, plus Federal Bank LCR. Ten bank D scores now publish at85% coverage; total D372/V290/M400/G328. Universe500/495eligible/4ineligible/1pending; queues59primary/15borderline/232insufficient/190not-shortlisted/4ineligible unchanged.
+
+Exact PDF/native-text/render hashes and reviewed row, column, scope and reporting-date bindings reconstruct all21 cells offline. New extraction checks handle explicit bare-percent labels, repeated scope blocks, numeric dates and pinned OCR of visually reviewed scanned pages. Indian Bank LCR date/value pages reproduce with pinned Tesseract/Poppler/English data; dashboard labels scanned-source OCR. Canara currentQ2 is fourth percentage cell115.96, distinct from priorQ1115.25. RBL June2026 capital infusion carries a comparability note. Regulatory bank/group perimeters remain independent from accounting scopes.
+
+529Python tests,41JS/TS tests and production build pass. Offline release audit confirms all V/M/G and nonbankD inputs/scores/percentiles unchanged; family sums agree at12 decimals (floating summation order), display-universe label changed only. Historical evidence.sqlite SHA70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603 unchanged. Browser checked0.7, Indian Bank85%/OCR/scope/10-11of26 warning, Federal70%withheldD, full500viewrestored with market-cap descending and no consoleerrors. Sources/config pinned and activation manifest passed. No backtests, payments or historical admissions.
+
+Report: `research/dvmg/reports/current-primary-regulatory-checks.json`; repeat with `python3 scripts/audit_dvmg_current_regulatory.py --directory data/dvmg/current/nifty500 --previous data/dvmg/current/nifty500/releases/current-0.6/snapshot.json`.
+
+
+## December12,2026 — saved lender history feasibility reviewed
+
+Read-only59-lender/118-source audit completed; all59 have4+Screener annual labels but no certified four-endpoint NII/PAT series.20NII-overlap agreements/31PAT agreements/5both within₹1cr across3overlaps; allfivebanks,zeroNBFCNIIproxyagreements. No providerhistorysplicing or Ggatechanges. Active0.7SHA and historicalDB unchanged; all118sourcehashes verified. Detailedreport reports/current-lender-history-feasibility.md/.json; script scripts/audit_dvmg_lender_history.py. Next primary annual lender NII/PAT definition/period/scope reconciliation.
+
+
+## December 12, 2026 — current-0.8 comparability protection
+
+CUB primary annual history pilot reconstructed18 raw cells across three annual reports and four reported FY2023–FY2026 endpoints with exact FY2024/FY2025 overlaps. A full-page review of FY2025 annual report PDF page177 (printed169), note15, found an explicit investment-accounting change effective April1,2024 and disclosure that FY2024 is not comparable. Four reported endpoints therefore do not establish a homogeneous three-year growth series. No primary observations were spliced into the secondary history.
+
+The hash-pinned current-only exclusion removes CUB NII/PAT acceleration and NII consistency from scoring for windows crossing that boundary. Preserves the previous derived values visibly as withheld, all raw annual observations and latest FY2026/FY2025 YoY. The exclusion cannot create available features or infer adjusted accounts. Source PDF/native text/render hashes, date anchor, identity, accounting basis and current observation date are verified offline. The dashboard links the issuer comparability disclosure. CUB Gcoverage falls55%→30%; partial89.58 remains unpublished. Relative partial points changed because the available feature mix and bank peer reference changed; this is not evidence of stronger growth.
+
+All500D/V/M and all nonbankG scores/inputs remain unchanged; bankG partial percentiles adjust after CUB is removed from three references. Eligibility500/495eligible/4ineligible/1pending and queues/counts unchanged: D372/V290/M400/G328; primary59/borderline15/insufficient232/notshortlisted190/ineligible4. Publication gates and weights unchanged.
+
+Acceptance:554Python tests (271 existing warnings),41JS/TS tests and production build pass. Two dev-server tests needed local port/watch permissions and passed when rerun. Release audit independently reconstructs exclusion and verifies prior source bytes, current manifest/config and unchanged historical DB SHA70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603. Frozen0.7 snapshot/config preserved under releases/current-0.7; active0.8 snapshotSHA884b18d26b85747bf2aa073bd7a6459917058eeaa9dda6ffa43e75fd3eb531a9. Browser current0.8/CUB30%/three withheld rows/issuer links/latestYoY checked, no console errors; full500view restored, marketcapdescending, deliverabletab4. No backtests/payments/historical admissions.
+
+Repeat audit: `python3 scripts/audit_dvmg_current_comparability.py`. Report: `research/dvmg/reports/current-comparability-checks.json`. Continue official lender histories with explicit policy-break and perimeter reviews before any long-term feature admission.
+
+
+## December 12, 2026 — current-0.8 accounting comparability protection
+
+Verified the reconciled active release against frozen0.7. CUB's FY2025 annual report note15 explicitly identifies an April1,2024 investment-accounting change and says FY2024 is not comparable. The hash-pinned primary review now withholds three cross-boundary Growth inputs (NII/PAT acceleration and NII consistency), retaining their reported values, source link and review date. Latest FY2026/FY2025 YoY remains available. CUBG stays unpublished with30%coverage; other bankG partial percentiles adjust to the valid reference. All500DVM/nonbankG and allpublishedG scores, eligibility and research queues stay unchanged. Four reconstructed primary endpoints are not certified as homogeneous growth history.
+
+Acceptance:554Python/41JS-TS tests, production build, actualsource/config/manifest/activeSHA checks, currentcomparabilityaudit and browser passed. Browser checked CUB's three exclusions, preservedYoY and issuerPDFpage177link; full500viewrestoredmarketcapdescending, noerrors. D372/V290/M400/G328;59primarycandidates. HistoricalDBSHA70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603unchanged. No backtests, payments or historical admissions.
+
+Evidence: `research/dvmg/reports/current-comparability-checks.json`, `current-primary-cub-history.json`; repeat with `python3 scripts/audit_dvmg_current_comparability.py`. Next bounded review checks other banks' own accounting-policy disclosures without generalizing CUB's finding.
+
+
+## December12 — next primary bank review staged
+
+CUB primary audit completed with explicit homogeneous-history rejection and source inventory. YESBANK FY2025 issuer-published NSE annual report frozen (SHA08650339c5fd828122ebd2818299d80aaac4df4d8148108fad428dc8a09b8b3f), native text regenerated; full PDFpages384/476 visually inspected and hashed. Standalone non-comparability disclosure and consolidated reserve transition are separately labelled. Saved production lender source is consolidated, so standalone evidence is not overlaid on group features. Current0.8 remains unchanged and manifest/active pointer reverified. Report current-primary-yesbank-scope-review.json records precise next official consolidated-results note source. No source snippet became a factor and no historical evidence was changed.
+
+
+## December 12, 2026 — current-0.9 consolidated comparability protection
+
+Reviewed the complete YES BANK official NSE filing page20, notes3–5. It explicitly binds the investment-accounting change and previous-year non-comparability warning to the consolidated Group, matching the saved annual inputs. Added a pinned consolidated claim with an explicit source scope anchor; standalone claims cannot exclude consolidated inputs or vice versa. CUB's reviewed claim and all prior observation bytes are preserved.
+
+Only YESBANK's NII acceleration, PAT acceleration and NII consistency are newly withheld. Original calculated values and observation periods remain visible with a source link and review date; latest FY2026/FY2025 YoY stays available. YESBANK Growth remains unpublished at30% coverage. Bank partial Growth percentiles rerank; all500 D/V/M, nonbankG, every publishedG score, eligibility and queues are unchanged. Counts remain D372/V290/M400/G328 and59 primary research candidates.
+
+Acceptance:555 Python tests,41 JS/TS tests, production build, offline source reconstruction/release comparison, frozen config and activation manifest, and browser checks passed. Browser verified0.9, YESBANK's three exclusions, consolidated basis,30% withheld score, preserved recent YoY and official page20 link. Full universe view restored; no console errors. Historical evidence.sqlite SHA remains70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603. No backtests, payments or historical admissions.
+
+Repeat the release check with `python3 scripts/audit_dvmg_current_comparability.py --previous-version current-0.8 --changed-symbol YESBANK`. The0.8 snapshot/claim inventory and report are archived. Config SHA37ae6e4391473964f2140ce097cad6bdf121d00aef28c1e9b219493640b98e07. Future banks require their own matching-scope primary evidence; this finding is not automatically generalized.
+
+
+## December12,2026 — current-0.9 YESBANK consolidated comparability
+
+The exact NSE FY2025 results source was frozen (20,234,954bytes, PDF SHAcd461082c8307b1add7ff10a1451ccf3346b6fea3fae261226893a22579db87f). FullPDFpage20 visually reviewed: notes3–5 bind the consolidated bank/subsidiary group, April1,2024 policy change and explicit previous-financial-year non-comparability. This separately reviewed consolidated disclosure resolves the earlier standalone-scope gap. The source URL is bound to the preserved retrieval metadata (NSE filename timestamp131520); no alternate URL inferred from identical names.
+
+Current0.9 adds the YESBANK cross-policy exclusion for NII/PAT acceleration and NII consistency. Previous calculated values remain visible as withheld; no accounting restatement or source history splice. Latest FY2026/FY2025 growth remains available. Gcoverage55%→30%, standardGstillunavailable; partial83.68 reflects remaining feature mix and is not improving business evidence. CUB exclusion unchanged. All500DVM/nonbankG/priorobservations/priorclaims/DB unchanged. BankGpartialpercentilesrerankonly. PublishedD372/V290/M400/G328;500records/495eligible/4ineligible/1pending;queues59/15/232/190/4 unchanged.
+
+Acceptance555Python/41JS-TS/build/offlineaudit/browserpassed. Consolidated tests require explicit page perimeter and reject mismatched feature accounting scope; no backdating or inferred original availability. Browser current0.9,YESBANK30%,threewithheldrows/latestYoY/exactsourcepage20 verified;full500viewmarketcapdescendingrestored,noerrors. Frozen0.8snapshot/claims/config preserved. Source report current-primary-yesbank-consolidated-review.json; repeat release audit with `python3 scripts/audit_dvmg_current_comparability.py --previous-version current-0.8 --changed-symbol YESBANK`. No backtesting/payments/historical admission.
+
+
+## December 12, 2026 — current-0.10 HDFC and ICICI comparability protection
+
+Added two independently reviewed consolidated claims from official NSE FY2025 filings (PDFpage14 in each). HDFC discloses non-comparable investment income/profit under the April2024 framework, with group/insurance scope qualifications. ICICI's consolidated note3 explicitly states previous periods are not comparable, with insurance subsidiary exceptions. Six cross-boundary Growth observations are conservatively withheld, retaining calculated values, dates, issuer links and review dates; latest FY2026/FY2025 YoY remains available. Existing CUB/YESBANK claims and prior source bytes are preserved exactly. HDFC and ICICI G remain unpublished at30% coverage; all500DVM, nonbankG, every publishedG score and research queue membership are unchanged. Counts D372/V290/M400/G328;59primary/15borderline/232insufficient/190not-shortlisted/4ineligible.
+
+555Python/41JS-TS tests, production build, offline release audit, frozen config/source manifests/activation and browser pass. Browser verified0.10, both30%-coverage explanations, three exclusions each, preserved raw values, available recentYoY and officialpage14links; full500universe/marketcapdescending restored, noerrors. HistoricalDBSHA70c94db900f43de8db9fd20a54c5cafb8225b1d9f1499412e2cae6df2deca603 unchanged. No backtests/payments/historyadmissions.
+
+Repeat: `python3 scripts/audit_dvmg_current_comparability.py --previous-version current-0.9 --changed-symbol HDFCBANK --changed-symbol ICICIBANK`. ConfigSHA64a3eb2788a976ee9bfcbaa4a373458b05bc6f815e6f8c32e27f4afa22775421. Bank review inventory generated for all26banks: four reviewed policy breaks,22unreviewed; unreviewed is not evidence of a break. Next primary source reviews are prioritized by market cap in `current-bank-comparability-inventory.json`.
+
+
+## December12,2026 — current-0.11 explicit annual comparison exclusions
+
+Reviewed the existing staged FY2025 ICICI/HDFC consolidated note pages and the HDFC merger continuation. Independently verified actual active0.10 against frozen0.9 before advancing;0.10 already contained their three cross-policy Growth exclusions. New official FY2026 ICICI results were frozen and fullPDFpage16 visually reviewed. Note6 explicitly makes FY2026 consolidated results non-comparable with previous periods. A separate source-bound annual comparison exclusion now applies to FY2025/FY2026; no April1 policy-date assumption is used to represent this later issuer finding.
+
+The adapter accepts two distinct reviewed annual endpoints with exact source-page date anchors, group-scope anchor, note guards and PDF/native-text/render hashes. Wrong/reversed/gapped/future dates, mismatched scope, missing anchors and duplicate effect reviews fail. Previous claims stay unchanged. Latest comparison provenance supersedes the earlier claim's latest-YoY preservation note in current explanations, retaining the previous calculated values where present.
+
+Two latest ICICI YoY features are newly withheld; three previously blocked features point to the FY2026 disclosure. Derived industry NII is unavailable for ICICI and recomputed for21bankrows after excluding its base growth from peer calculations. Browser caught a downstream inherited base-value label and generic peer-gap reason; fixed with a regression test. The industry-relative feature now carries the correct non-comparability reason and omits an uncomputed reported value. ICICI Gcoverage0%, no standard or partialG. This does not remove the stock from its insufficient-data research queue.
+
+All500DVM/nonbankG/allpublishedG/queues unchanged versus0.10. D372/V290/M400/G328;500/495eligible/4ineligible/1pending;59primary/15borderline/232insufficient/190notshortlisted/4ineligible. Current raw annual source values, weights, publication gates, previous claims and historical evidence database unchanged.
+
+Finalacceptance565Python (271 existingwarnings),41JS/TS,productionbuild,independentreleaseaudit andbrowserpass. Browsercurrent0.11/ICICI0%/5withheld/sourceFY2026p16/correctindustryreason/noinheritedvalue;full500marketcapdescendingrestored,noerrors. Current config explicitly tags downstream missing-input policy, changing the frozen input identity for the corrected artifact. Frozen0.10snapshot/config/claims/report preserved. No backtesting/payments/historicaladmissions. Repeat `python3 scripts/audit_dvmg_current_annual_comparison.py`; report current-annual-comparison-checks.json.
+
+
+## December12 — current lender review ledger
+
+Read-only ledger covers all59lenders (26banks/33NBFCs), verifying every saved annual file against the active0.11manifest. Four banks have policy exclusions; one has an explicit latest-annual exclusion;58latest comparisons remain unreviewed and none is certified comparable. No lender Gscore is published. Coverage distribution is preserved separately from primary review status. This prevents source availability or partial scores being mistaken for homogeneous growth evidence. Reports current-lender-review-ledger.md/.json; reproduce `python3 scripts/audit_dvmg_current_lender_review.py`. No newinputs,scores,providerrequests or historical admissions. Finalactivepointer/wholemanifest/DBintegrityreverified.
+
+
+## December 12, 2026 — staged SBI/Kotak/Axis source review
+
+Reviewed six complete PDF pages across three official FY2025 filings, with exact matching consolidated scope. Source bytes, native extraction, rendered pages and retrieval provenance are hashed in next-bank-review/review.json; the isolated audit confirms current identities, prospective cross-policy feature windows and no changes to any active input or historical database. Kotak standalone page33 is explicitly rejected; consolidated page22 has native date artifacts requiring clean evidence or separately pinned OCR. All three latest FY2026 comparison/perimeter reviews remain pending. No new scoring claims admitted. See research/dvmg/reports/current-next-bank-source-review.md/.json; repeat python3 scripts/audit_dvmg_bank_review_staging.py.
+
+565Python/41JS-TS/build/source reconstruction/browser checks passed. Browser refreshed current0.11 and verified ICICI0%Growth, five annual exclusions and sourcepage16 provenance; restored full500marketcap-descending view, no consoleerrors. No backtests/payments/historyadmissions.
+
+
+## 2026-12-12 — Refresh All stuck-lock recovery and bounded provider jobs
+- Diagnosed the live API repeatedly returning HTTP 409 since December 9 because an earlier unbounded refresh retained the global lock. Restarted only this checkout's API, preserving unrelated collectors/research jobs.
+- Each of the six refresh steps now runs in its own owned process group with a finite deadline, so stalled downloader work is killed/reaped and later steps continue. Most steps allow 90 seconds; Macro/Breadth includes multiple independent release histories and allows 300 seconds. The global lock remains in a finally block. Per-step logs live in .runtime/refresh-*.log.
+- Added lightweight progress status and polling during the active refresh. The banner reports dataset, completed count and elapsed seconds. Failed steps expose their actual error; successful payloads are applied. The success message no longer implies every dataset shares the India RRG observation date.
+- Generated frontend JSON snapshots now join runtime/cache files in Vite's watcher exclusions, preventing a refresh from reloading its own page. Source code remains watched.
+- Initial real browser retry completed 5/6 (Macro/Breadth reached the original 90-second cap), released the lock and allowed another run. Expanded only that larger step's budget to 300 seconds; final live verification is in progress. Browser already confirms active per-dataset progress and that the page stays usable. Tests/build: 568 Python tests and 41 JS/TS tests pass; final production build checked separately.
+
+- Final live verification: the second real Refresh All completed all 6/6 datasets successfully with the larger Macro/Breadth budget. Browser confirmed the success banner and enabled Refresh All button afterward; no mid-job page reload occurred. Source dates remain independent (stock-price caches retain the limitations above). All 568 Python and 41 JS/TS tests passed, production build passed, and whitespace checks for the changed refresh code passed.
+
+
+## December 12, 2026 — completed source-only downside-first DVMG app (current-1.0.2)
+
+Activated a separately versioned current-data product using only preserved Screener.in MCP responses and yfinance analytics. The frozen local identity list contains501 records; it is not claimed as certified current Nifty500 membership or a complete all-India universe. Eligibility:475confirmed/22pending/4ineligible. Published independent scores D353/V286/M471/G325. Risk decisions:150retained for research,339needs review,12excluded by rules;69of the retained match an upside route. Four scores remain independent and are never combined.
+
+The supplied attribution files informed cash-flow yield, interest-cover improvement, leverage improvement and ROCE improvement without importing SHAP weights, vendor predictions or models. Growth remains independent with3/5year revenue/EPS growth, recent YoY, acceleration, consistency and margin improvement. Valuation includes3/5year fiscal-year-end historical PE/PB where appropriate. Fundamental opportunity routes can qualify without strong M. Severe financial-risk combinations cannot be overridden by growth or a route match. Explicit Screener pledge/holding-change flags require review; missing flags never mean zero. Source-defined REIT security types are excluded even where the name omits REIT. Financial/holding models do not receive industrial substitutes.
+
+Dashboard:decision cards/filters, source-backed factor and risk explanations, sorting/pagination, reset, filtered CSV export, source dates, coverage, methodology/risk rules and explicit missing evidence. On-demand npm run dvmg:refresh uses only the permitted providers in a new isolated vintage and audits before activation. No backtesting, payments, historical evidence admission or original-clock mutation.
+
+Acceptance:592Python/43JS-TS tests, production build,3023-entry source-manifest validation, independent numerical reconstruction of valuation medians/cash yields/improvement metrics/price RS/industry comparisons, historicalDBdigest and browser checks pass. Browser verified current1.0.2,69candidates/12excluded, independentGrowth,3/5yearPE, bankGwithheld, financial-risk reasons, CSVdownload12rows, reset501view, no consoleerrors. Live app http://127.0.0.1:5184/?module=dvmg (tab4deliverable); original services retained. Prior0.11and1.0/1.0.1sources/snapshots remain saved. Guide research/dvmg/CURRENT_APP_GUIDE.md; audit research/dvmg/reports/source-only-release-checks.json.
+
+
+## 2026-12-12 — Monthly ATH: one stock per page and ten-year chart
+- Applied only to Monthly ATH Breakout per the user's explicit clarification. Replaced the multi-row mini-chart table with a single stock detail view, retaining all filters, CSV export, save action, monthly/weekly quadrant badges and direct TradingView/Screener links. Previous/Next advances one matching stock at a time.
+- Expanded ATH price history to a trailing ten-year window of observed monthly closes, including the latest observed session. Regenerated athBreakouts.json from the existing unadjusted price cache; no stock history was invented or refreshed-date advanced. Short listings show their actual available date range; earlier ATHs outside the window retain the reference line and an explicit outside-window label.
+- New responsive chart fills remaining screen height, keeps violet price/teal ATH colors, adds dated axes, base bracket, price/date hover and keyboard left/right inspection. Missing history remains unavailable.
+- Browser verified Angel One's actual 2020–2026 history and BEML's 2016–2026 ten-year history, one stock per page, navigation, tooltip values, both themes, and no page overflow at 829×805 (document dimensions match viewport). Returned to first stock/light theme. Validation: 593 Python tests, 43 JS/TS tests and production build passed. Snapshot tests validate known peak markers, out-of-window prior peaks, ten-year coverage, shorter listings and no future observations.
+
+
+## 2026-12-12 — Stage 2 five-year prices, one-year volume spikes
+- Stage 2 chart generation now explicitly requests five years of observed price/200-day-SMA history. The shared chart builder defaults to one year for India RRG, preserving its existing window. SMA is calculated from daily observations before display slicing and weekly endpoint sampling. Legacy trend1y field is retained for cache/API compatibility, with explicit years metadata used by the chart label and tooltip.
+- Per the user's correction, volume-signal calculation remains unchanged at the trailing one-year window. Bars keep their true dates on the five-year timeline; no older spikes are introduced. Existing DVM cards and chart links remain. Custom uncached imports request ten years of source history to supply five years plus the daily-SMA warmup; short listings show only real available observations.
+- Regenerated Stage 2 payload from observed price caches; its December 4 source date is unchanged. Browser verified FORCEMOT price coverage 2021-12-10 to 2026-12-04, five-year label, and only recent-year spikes (earliest displayed 2025-12-19). Cleared the temporary search and left Stage 2 open. Production build and 43 JS/TS tests passed; Python regression includes daily-SMA-before-slicing, one-year default preservation, snapshot dates and long-history volume cutoff.
+
+
+## 2026-12-13 — Refresh All downloads actual stock observations and reports freshness
+- Fixed the confirmed cache-only refresh gap: the Stage 2 job now incrementally downloads observed Yahoo adjusted close, close and volume for existing expanded/Nifty 500 cache universes before classification. Existing histories are preserved on provider failure. Overlapping source revisions trigger full provider-history retrieval; no inferred split/dividend multipliers are synthesized. Writes are atomic. Macro/Breadth now runs after stock-price refresh; ATH uses the refreshed unadjusted cache. Stage 2's owned worker allowance is 600 seconds for the full universe, retaining the global bounded-job behavior.
+- Stopped forward-filling prices in Stage 2 and ATH source calculations so absent quotes cannot advance individual observation dates. Added visible older-quote labels where individual quote dates lag the dataset. Kept the five-year Stage 2 price chart, one-year volume spikes, and ten-year ATH chart.
+- Added /api/data-freshness and a shared Data status control beside Refresh All, with actual observation dates, Current/Release lag/Stale/Unavailable/Partial labels, source pagination and a conservative weekday-target calendar disclosure. Generation timestamps are not used as observations. Refresh banners now warn on stale/partial source data rather than reporting unconditional success. DVM/DVMG collection dates remain separate and the panel discloses this scope.
+- Live Refresh All completed all six jobs. Latest verified session is December 11: India RRG, World RRG, Risk Regime, Stage 2, ATH, Nifty 500 price/phase, stock breadth and daily FII/DII all reach that session. Stock retrieval requested 1,374 cached tickers and verified/reloaded 491 revised histories. Seven histories could not be verified and one quote remained unavailable; original data is preserved and all eight symbols appear explicitly as partial. Two old Indian macro series remain explicitly stale.
+- CGCL now uses observed December 11 price ₹247.25, daily 200-SMA ₹217.76, Stage 2 for two sessions and above 200-SMA for four sessions. Browser confirmed CGCL appears under the Stage 2 filter, the source date advances to December 11, refresh warnings remain visible, and the Data status panel shows core source dates. Final live API check confirms ten remaining issues (eight provider exceptions and two stale macro series). Browser connection was unavailable for the last reconnection after activation; earlier core UI verification and final API/build checks completed.
+- Validation: 601 Python tests, 43 JS/TS tests and production build passed. Tests cover preservation on failed download, actual-observation merging, full provider-history replacement on revisions, weekday cutoff, observation-vs-generation dates, release lag, per-symbol exception reporting, download-before-classification/breadth order and bounded refresh continuation.
+
+## 2026-12-13 — CGCL business changes: one-stock pilot
+- Added a compact panel beside CGCL's DVM cards in Stage 2 only. Uses actual consolidated quarterly results retrieved through the connected Screener tool on December 13, with source link and dated snapshot disclosure. Shows revenue growth acceleration (44.7% → 57.0% → 59.2% YoY), financing margin expansion (30% → 33% YoY), cooling reported profit growth (101.7% → 77.1% YoY) and rising gross NPA (1.10% → 1.20% QoQ). Comparison periods, original figures and metric limitations are available on hover.
+- No causal claim about price/Stage 2 entry, combined score, new filter, or rollout to other stocks. Market Refresh All does not recollect this financial snapshot. Missing/non-positive comparison bases remain unavailable. Existing five-year chart and recent-year volume spikes are preserved.
+- Validation: 601 Python tests, 45 JS/TS tests and production build passed. Browser verified CGCL under Stage 2, all four comparisons, source/date, chart/DVM placement and no horizontal overflow at 1280×720.
+
+## 2026-12-13 — CGCL positive-only TTM revision
+- Per user correction, supersedes the pilot’s quarterly growth/warning presentation: show only positive business changes for shortlisting. Latest four reported quarters (December 2025–September 2026) compare with the preceding four (December 2024–September 2025): revenue ₹5,970/₹3,904 Cr (+52.9%), reported net profit ₹1,309/₹717 Cr (+82.6%). Financing margin uses summed financing profit divided by summed revenue for each TTM: 26.9% → 30.9%, +4.1 percentage points from unrounded ratios. No acceleration claim is made from positive growth alone.
+- Removed negative/neutral highlights; no filler metrics. Eight consecutive quarters, complete observations and positive growth bases are required. The one-stock scope, source snapshot date and separate financial-refresh limitation remain unchanged.
+- Verified browser CGCL cards, TTM end-date, source link and screen fit; 601 Python tests, 45 JS/TS tests and production build passed.
+
+## 2026-12-13 — One manufacturing positive-TTM example: Force Motors
+- Added FORCEMOT only beside the existing CGCL pilot. Verified consolidated eight-quarter observations using the connected Screener tool; saved source snapshot retrieved December 13. TTM December 2025–September 2026 vs preceding four quarters: sales ₹10,044/₹8,623 Cr (+16.5%), reported net profit ₹1,196/₹1,077 Cr (+11.0%), operating profit ₹1,550/₹1,247 Cr. Weighted operating margin is 14.5% → 15.4% (+1.0 pp using unrounded ratios).
+- Shared deterministic TTM calculation with explicit lending/manufacturing profiles; no AI-generated evidence. Manufacturing uses Sales and Operating Profit, CGCL retains Revenue and Financing Profit. Only positive results appear; no unsupported debt/ROCE assertions or rollout to the universe. Source/periods and reported-profit normalization limitation remain visible or on hover. Market Refresh All still does not recollect these pilot snapshots.
+- Browser verified Stage 2 → FORCEMOT, three cards, chart/DVM preservation and responsive wrapping. Validation: 601 Python tests, 46 JS/TS tests and production build passed.
+
+## 2026-12-13 — Screener-only fundamentals policy and pilot ratios
+- Recorded the user’s source restriction in AGENTS.md and FUNDAMENTALS_DATA_POLICY.md: company fundamentals must originate from Screener.in; use source-reported growth ratios, source precision, basis and periods, with no alternate-provider/AI fallback. This does not silently migrate separate DVMG historical evidence or market technical/DVM products.
+- Replaced the two pilot panels’ reconstructed growth/margin calculations with source-reported highlights in screenerBusinessHighlights.json. Force Motors uses the user’s Screener screenshot Sales growth 16.4%, Profit growth 27.2%, plus public consolidated Ratios ROCE 30% → 36% (FY25 → FY26). CGCL uses public Screener TTM growth 53%/83% and quarterly financing margin 30% → 33% (Sep25 → Sep26). Original quarter snapshots preserved. Each highlight records evidence; periods and financial basis are explicit.
+- No inferred explanation for the provider’s adjusted growth methodology. No calculated 11% PAT growth presented as equivalent. Fixed source snapshots remain separate from Refresh All. Browser verified Force Motors source values, annual ROCE label, source/date and responsive layout. Validation: 601 Python tests, 46 JS/TS tests and production build passed.
+
+## 2026-12-13 — All-stock Stage 2 Screener-only positive fundamentals
+- Replaced the two-stock-only panel with API-backed coverage for every row in the shared Stage 2 results table, including imported/custom and saved stocks. The background queue prioritizes current Stage 2 matches and requested visible symbols; source snapshots update through local API polling without dashboard reloads or another refresh button. Refresh All starts/resumes eligible collection and explicitly reports a paused/unavailable collector. Data status includes aggregate Stage 2 fundamental coverage.
+- Only verified source positives are selected (maximum four): Screener-reported TTM revenue/sales and profit growth, source quarterly YoY operating/financing margin expansion, annual ROCE improvement for non-lenders, lower source borrowings for non-lenders, or lower YoY gross NPA for lenders. Annual/quarterly periods are distinct from TTM. No recomputed profit-growth substitutes, no AI/generated numbers, no provider fallback. Exact NSE identity and actual standalone/consolidated basis are checked; mixed statement periods are withheld. Public raw pages are hashed and preserved locally.
+- Initial collection completed 87 attempts before a provider 429: 84 usable source snapshots (81 recent-result, 3 older-result) and 3 unavailable among the 477 Stage 2 matches. Collection is paused, not complete. The next eligible retry is 15:04 IST on December 13, via Refresh All; no bypass or further requests were made after the rate response. All UI rows support the feature, but the remaining source coverage is a concrete provider blocker.
+- User clarified never to scrape fast. Enforced a persistent 10-request rolling-minute quota, six-second minimum between starts, one locked worker, paced redirects and standalone fallbacks, and at least one-hour cooldown on 401/403/429 (honoring longer numeric/date Retry-After). Cache polling does not contact Screener; pending queues are serialized. Updated AGENTS.md and FUNDAMENTALS_DATA_POLICY.md.
+- Verification: 608 full Python regressions and 46 JS/TS checks passed; final focused quota/parser suite 9 tests passed after adding redirect-persistence and Retry-After coverage. Production build and diff whitespace checks passed. Live API returns 84/477 coverage and blocked status. Browser verified Time Technoplast's TTM positives, CGCL lending-specific positives, unavailable Thomas Scott source, source dates and retry time. Final layout fits 770×805 with document dimensions equal to viewport; mini charts/links/DVM remain present. Existing running market Refresh All was allowed to finish before API activation.
+
+## 2026-12-13 — Saved Stocks: ChatGPT + connected Screener MCP analysis handoff
+- Added Analyze with ChatGPT on each Saved Stocks row. User explicitly chose their existing ChatGPT account and confirmed Screener.in MCP is connected. The dialog prepares an editable per-stock prompt, provides Copy prompt/Open ChatGPT, and explains paste/send. No API account, paid inference connection, automatic message submission or generated verdict is configured.
+- Includes the selected stock’s actual current Stage, source dates, daily SMA observation, observed volume signal, both weekly/monthly sector and stock RRG-style series with actual benchmarks and partial/short-history statuses, dated Screener shortlist positives and separately attributed DVM freshness. Unrelated saved stocks/sector records are excluded. Template requests Screener MCP full evidence, reported TTM growth, P/E, business-specific returns/debt/cash conversion, exceptional income/tax effects, FII/DII/promoter ownership and red flags, followed by a short research-triage verdict with risks and missing facts rather than guaranteed returns.
+- Browser verified a real saved DOMS example: Stage 3, lagging sector/stock context, missing fundamental snapshot, stale DVM; prompt preserved these states and requested MCP verification. Dialog, editable preview, copy-success message and official ChatGPT destination verified. No prompt was submitted to ChatGPT. Existing fundamental collection continues unchanged at its enforced slow quota.
+- Validation: 610 Python regressions, 48 JS/TS checks and production build passed. Added tests for selected-stock context isolation, current Stage 3 instead of a stale Stage 2 assumption, actual relative benchmarks/partial points, MCP/Screener-only/reported-TTM requirements and missing-data handling. Guide: SAVED_STOCK_ANALYSIS.md.
+
+## 2026-12-13 — Recent observed Stage 1 → Stage 2 screen
+- Added Screen → “Stage 1 → 2 · last 5 sessions” inside Stage 2, combining with the existing sector, rotation, market-cap, volume and search filters. Only current Stage 2 stocks with a verified immediately preceding Stage 1 classification and entry within the last five observed market sessions qualify. Stage 3/4 re-entries, unknown left-boundary origins and older quotes are excluded. No general days-in-stage filter was introduced.
+- Added entry date, previous stage, known-history flag, source as-of and market sessions since entry to default and custom-stock generation, plus transition fields in CSV and Saved Stocks analysis context. Tooltip on Days in Stage 2 shows entry evidence. The common observed market calendar prevents illiquid/sparse stock quotes from making an old entry look recent; no synthetic weekday calendar or inferred previous Stage 1 is used.
+- Regenerated all 1,362 cached rows offline via --cached-only, preserving existing classification, days-in-stage, price and December 11 source date. Verified 9 matching Stage 1 entries; 12 other recent Stage 2 entries originated in Stage 3 and are deliberately excluded.
+- Validation: 613 Python regressions, 49 JS/TS tests and production build passed, including run-origin reset, unknown boundary, sparse quotes and five-session cutoff. Browser verified 9 results, Time Technoplast’s December 11 Stage 1 entry tooltip, CGCL exclusion (Stage 3 origin), and no overflow at 770×805. Reloaded local services/launcher mapping to activate the new data and custom generator; separate Screener collector remained alive at its existing quota.
+
+## 2026-12-13 — Live Refresh All audit and response-lock fix
+- Fixed Refresh All holding its shared lock while serializing/delivering the large response. Provider jobs now finalize progress and release their lock before response delivery, so a slow/disconnected client cannot leave completed work marked running or block a later refresh. Completion duration freezes; a new run clears old completion timestamps.
+- One real end-to-end refresh completed all six jobs in 285 seconds: India RRG, World RRG, Risk Regime, Stage 2/Saved Stocks, Macro/Breadth/Phase and ATH. Concurrent POST correctly returned 409 without duplicate work. Final status: completed 6/6, running false, four data warnings. Core exchange observations remain December 11, the latest weekday session; macro build date December 13 is not substituted for underlying observation dates.
+- Source exceptions remain explicit: BAGMANE quote unavailable; seven unverified revised stock histories retain original observations; India credit growth (April 2026) and OECD/FRED India CPI (March 2025) are stale. Final freshness report shows 11 issues including partial Screener coverage, not a false all-current result. Background collector continued independently (351/477 source coverage at final audit), with the persisted 10-request rolling-minute quota and six-second spacing unchanged.
+- Validation: 616 Python tests, 49 JS/TS tests, production build and diff whitespace check passed. Added stalled-response, broken-pipe, later-lock-owner and frozen-duration tests; mocked refresh tests now stub fundamental collection to avoid production provider calls. Browser verified enabled Refresh All, actual source dates/current rows and partial-coverage status.
+
+## 2026-12-13 — Stage 2: one stock per page
+- Stage 2 now always displays one matching stock per page, including custom/imported lists and each Screen selection. Removed viewport-driven row-count changes for this feature; Saved Stocks retains its existing adaptive pagination. Filters, sorting, chart links, five-year history/recent-one-year volume spikes, DVM and source positives remain available.
+- Verified in the live browser: exactly one result row, Next advances to stock 2, Previous returns to stock 1, and result totals retain all matches. Production TypeScript/build passed.
+
+## 2026-12-13 — Expanded Stage 2 single-stock workspace
+- Reflowed the single Stage 2 result into a compact metadata row above a large five-year price/200-day SMA chart, with DVM scores and source-positive fundamentals in a dedicated right rail. Chart uses a larger drawing canvas, light price guides and start/mid/end dates; only the latest one-year observed volume spikes remain below the price plot. Existing exact theme chart tokens, save action and TradingView/Screener links retained. Shared mini charts outside Stage 2/Saved Stocks are unchanged; Saved Stocks retains its original layout.
+- Verified actual chart enlargement (about 470×189 versus the original 220×74 cap) and full chart/detail/pagination visibility at 770×805, with document height equal to viewport. Next/Previous preserve one-stock layout without scrolling. Build and JS/TS regression checks run for this UI change; no provider refresh or added collection requests beyond the existing paced queue.
+
+## 2026-12-13 — Consolidated-only company fundamentals
+- User explicitly requires consolidated numbers. Screener collector now rejects pages without a verified consolidated statement flag and no longer requests standalone on a consolidated 404. API withholds non-consolidated cached highlights/coverage without overwriting raw evidence; failed refresh retention is limited to prior consolidated snapshots. Frontend independently withholds standalone/non-consolidated source highlights.
+- Shared stock links now open Screener consolidated pages; Saved Stocks ChatGPT prompts explicitly require consolidated MCP calls and unavailable rather than standalone fallback. Policy recorded in FUNDAMENTALS_DATA_POLICY.md and AGENTS.md. No extra crawl, provider pacing unchanged. Existing usable cache contains only consolidated snapshots.
+- Live API verified zero non-consolidated highlights. Browser verified 360ONE consolidated September 2026 TTM growth (sales 29%, profit 11%) and consolidated source links. Activated API/desktop PID mapping after checking Refresh All idle. Validation: 617 Python tests, 50 JS/TS tests, production build and diff whitespace checks passed.
+
+## 2026-12-13 — Complete Stage 2 consolidated TTM growth audit
+- Audited all 477 currently classified Stage 2 stocks. Independent table-reader audit verifies source SHA-256, exact NSE identity, consolidated flag/source URL, financial period and the explicit TTM rows of Screener's compounded sales/profit growth tables. It checks displayed positives against those fields, detects missing/extra/incorrect positive highlights and distinguishes non-positive from absent ratios. It does not derive growth from rounded financial statements or make provider requests.
+- 429 source snapshots, all retrieved December 13, verified with zero stock/value mismatches: 754 exact public-table values plus two documented same-period Force Motors screenshot-precision values. 96 non-positive source ratios are correctly omitted, and six absent source ratios are not filled. 48 stocks remain unavailable: 47 mixed/standalone recent-quarter bases and one missing reported quarter. These are not counted as verified. Existing slow collector retries preserve the 10/minute ceiling; no duplicate collection started for this audit.
+- Reusable command: scripts/audit_business_growth.py. Full per-stock evidence/status: data/business-fundamentals/growth-audit.json and growth-audit.csv. Original source archives remain unchanged. Browser verified 360ONE 29%/11%, consolidated source link and dated period. Validation: 621 Python tests, 50 JS/TS tests and production build, including independent audit tests for wrong values, non-TTM windows, missing/negative ratios, identity/basis/period mismatches.
+- The existing paced retry queue then completed 49 attempts (48 unavailable, one successful non-missing source refresh). Consolidated-only source limitations remain explicit; no rate-limit bypass or duplicate worker was used.
+
+## 2026-12-13 — One-stock free TradingView hosted-chart trial
+- Added a reversible TradingView/local chart switch for 360ONE only in Stage 2. DVM, verified consolidated fundamentals, NSE screening and other stock charts are unchanged. Uses TradingView's public hosted widget with retained attribution, no account credentials/API subscription, cleanup on unmount and theme updates.
+- Actual browser test: NSE:360ONE embeds are blocked with “This symbol is only available on TradingView.” Verified TradingView's BSE:360ONE listing and tested it successfully; widget resolves to BSE_EOD:360ONE with End-of-day data and five-year weekly candles. Pilot and external chart attribution explicitly label BSE, while screener price/criteria remain NSE observations.
+- 200-day SMA input configuration did not take effect in this hosted widget; removed the ineffective setting rather than labelling an absent/weekly average as a daily 200-SMA. Visible note explains five-year weekly candles, standard volume, and local-chart option for actual daily 200-SMA/spike-only volume. Custom Pine is unsupported by this embed.
+- Browser verified actual chart data, 5Y range, DVM/positives beside it, reversible working local chart and document height equal to viewport (770×805). Frontend regression suite and production build passed. This is a one-stock trial, not a rollout or claim that NSE embeds or custom indicators work.
+
+## 2026-12-13 — Restored local charts only
+- User rejected the TradingView embed trial. Removed the single-stock widget component, loading script, toggle and trial-only CSS. Stage 2 again uses the expanded local five-year price/daily 200-SMA chart with recent-one-year volume spikes for every stock, including 360ONE. Existing external TradingView links remain available.
+- Browser verified 360ONE local chart visible and zero embedded iframes. Production build passed.
+
+## 2026-12-13 — Reclaimed screen height for the Stage 2 local chart
+- Combined the six stock filters and two independent rotation timeframes into one compact responsive panel. Shortened the collection-status presentation into one shared row while preserving full provider messages in tooltips and leaving failures, sign-in state, cooldown time and source coverage explicit. Tightened heading/actions and stock-metadata spacing; no filters or source figures were removed.
+- Expanded local SVG now measures its actual rendered dimensions with ResizeObserver, so the price plot uses the full available height and axis/date labels retain crisp proportions instead of stretching the fixed 900×340 drawing. Daily 200-SMA, five-year price history, recent-one-year spikes and existing theme tokens remain unchanged. DVM and positives remain in the adjacent rail.
+- Browser measured 484×319 chart at 770×805 (about 69% taller than the earlier ~189px chart); 1154×472 at 1440×850. Document dimensions equal the viewport at both sizes. Verified Stage 2 filter, one-result navigation and a second stock (350px chart height) without scrolling; reset test viewport afterward. 50 frontend regressions and production build passed.
+
+## 2026-12-13 — Stable layout when selecting Recent Stage 1 → 2
+- Removed the recent-entry explanation from inside the filter grid and retained its meaning in the Screen label tooltip. It had forced a full-width row before the two timeframe selectors. Replaced variable screen-specific page headings with the fixed “Stock screener”; selected criteria remain visible in the dropdown. This also prevents longer heading text wrapping and consuming an extra row.
+- Browser compared TIMETECHNO under Stage 2 and Recent Stage 1 → 2: identical 102px control panel, chart top 391px, chart height 350.5px and document height 805px. No scroll or chart shrink when switching. Build passed; no criteria/data changes.

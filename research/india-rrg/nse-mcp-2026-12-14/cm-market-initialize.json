@@ -1,0 +1,30 @@
+{
+  "meta": null,
+  "protocol_version": "2025-11-25",
+  "capabilities": {
+    "experimental": null,
+    "logging": null,
+    "prompts": {
+      "list_changed": false
+    },
+    "resources": {
+      "subscribe": false,
+      "list_changed": false
+    },
+    "tools": {
+      "list_changed": false
+    },
+    "completions": {},
+    "extensions": null,
+    "tasks": null
+  },
+  "server_info": {
+    "name": "cm-market-mcp",
+    "title": null,
+    "version": "1.0.0",
+    "description": null,
+    "website_url": null,
+    "icons": null
+  },
+  "instructions": "Connected to NSE Capital Market Live Data MCP server. Serves live NSE cash-market data: top gainers/losers (refreshed every 5 minutes), all-stocks price watch and live index values (refreshed every 1 minute). Gainers/losers tools: cm_get_live_gainers, cm_get_live_losers, cm_get_live_market_data, nse_get_gainers, nse_get_losers, nse_get_market_movers, cm_get_data_status. Stock tools: cm_get_stock_quote, cm_get_equity_stocks, cm_get_sme_stocks, cm_get_bond_stocks, cm_get_call_auction_stocks, cm_get_allstocks_status. Index tools: cm_get_live_indices (all indices or one group: derivatives, broad, sectoral, strategy, thematic, fixed_income), cm_get_index_quote (one index, exact name as listed by cm_get_live_indices, e.g. NIFTY 50, NIFTY BANK, INDIA VIX). Market wrap: cm_get_market_wrap (benchmark, key benchmarks, sectoral leaders, stock breadth, Nifty 50 top gainers / losers, most active stocks by value and by shares, new 52-week highs / lows, India VIX, all computed); prompt market_wrap gives the spoken script (about two minutes). Data reflects NSE market hours (09:15–15:30 IST, Mon–Fri). Stale outside market hours. SEBI Disclaimer: For educational and research purposes only. Not investment advice. Consult a SEBI-registered advisor before investing.\n"
+}

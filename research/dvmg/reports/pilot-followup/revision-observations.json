@@ -1,0 +1,31 @@
+{
+  "scope": "Current display observations; not preserved original filing bytes or a numerical revision chain",
+  "observed_date_india": "2026-12-10",
+  "symbol": "KEI",
+  "basis": "Standalone",
+  "period_end": "2026-06-30",
+  "reported_unit": "INR lakh",
+  "observations": [
+    {
+      "sequence_id": "181927",
+      "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_181927_03082026204835_iXBRL_WEB.html",
+      "revenue_from_operations": "318534.20",
+      "profit_for_period": "27414.00",
+      "access": "Web reader and browser display; local raw download timed out",
+      "source_sha256": null
+    },
+    {
+      "sequence_id": "181957",
+      "url": "https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_181957_03082026222025_iXBRL_WEB.html",
+      "revenue_from_operations": "318534.20",
+      "profit_for_period": "27414.00",
+      "access": "Web reader and browser display; local raw download timed out",
+      "source_sha256": null
+    }
+  ],
+  "headline_fields_currently_equal": true,
+  "all_fields_compared": false,
+  "original_vintage_certified": false,
+  "point_in_time_ready": false,
+  "interpretation": "Matching headline figures do not disprove the revision remark, identify corrected fields, or establish that current HTML retains its first-publication content"
+}

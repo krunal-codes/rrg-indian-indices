@@ -1,0 +1,49 @@
+{
+  "status": "success",
+  "data": {
+    "index": "NIFTY 500",
+    "index_id": "nse:nifty_500",
+    "as_of": "2026-09-30",
+    "history_start": "2021-07-01",
+    "count": 1,
+    "total_members": 501,
+    "offset": 500,
+    "has_more": false,
+    "next_offset": null,
+    "constituents": [
+      {
+        "isin": "INE738I01010",
+        "nse_symbol": "ECLERX"
+      }
+    ],
+    "note": "Membership on 2026-09-30, from the index membership record, which is complete from 2021-07-01. Market cap is not shown for a past date.",
+    "total_rows": 501,
+    "returned_rows": 1,
+    "truncated": true,
+    "next_cursor": null,
+    "page": {
+      "number": 2,
+      "rows_before": 500,
+      "rows_after": 0,
+      "walk": "next",
+      "first_key": [
+        "INE738I01010"
+      ],
+      "last_key": [
+        "INE738I01010"
+      ],
+      "cut_by": null,
+      "next_charged": false
+    },
+    "fields": [
+      "isin",
+      "nse_symbol"
+    ],
+    "response_note": "Showing 1 of 501 members (INE738I01010 to INE738I01010). This is the last page; earlier pages held the rest."
+  },
+  "cached_at": null,
+  "source": "index-membership",
+  "stale": false,
+  "error": null,
+  "reason_code": null
+}

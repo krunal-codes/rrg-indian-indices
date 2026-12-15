@@ -1,0 +1,435 @@
+{
+  "as_of": "2026-12-12",
+  "model_version": "current-0.10",
+  "scope": "Current bank policy-break source-review inventory, not a conclusion that every unreviewed bank has a break",
+  "counts": {
+    "banks": 26,
+    "reviewed_breaks": 4,
+    "not_reviewed": 22,
+    "unreviewed_with_available_cross_boundary_features": 21
+  },
+  "next_by_market_cap": [
+    "SBIN",
+    "KOTAKBANK",
+    "AXISBANK",
+    "PNB",
+    "UNIONBANK"
+  ],
+  "banks": [
+    {
+      "symbol": "HDFCBANK",
+      "isin": "INE040A01034",
+      "market_cap_cr": 1337629.99008,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "reviewed_break",
+      "source_url": "https://nsearchives.nseindia.com/corporate/HDFCBANK_19042025150107_SERsultMRF31032025.pdf#page=14",
+      "available_cross_boundary_features": [],
+      "withheld_noncomparable_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "G_coverage": 0.3,
+      "G_published": false
+    },
+    {
+      "symbol": "ICICIBANK",
+      "isin": "INE090A01021",
+      "market_cap_cr": 1201674.47033,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "reviewed_break",
+      "source_url": "https://nsearchives.nseindia.com/corporate/ICICI2022_19042025154957_NSEBSE.pdf#page=14",
+      "available_cross_boundary_features": [],
+      "withheld_noncomparable_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "G_coverage": 0.3,
+      "G_published": false
+    },
+    {
+      "symbol": "SBIN",
+      "isin": "INE062A01020",
+      "market_cap_cr": 1053230.49028,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "isin": "INE237A01036",
+      "market_cap_cr": 517775.496257,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "AXISBANK",
+      "isin": "INE238A01034",
+      "market_cap_cr": 456916.933724,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "PNB",
+      "isin": "INE160A01022",
+      "market_cap_cr": 173485.97863,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "UNIONBANK",
+      "isin": "INE692A01016",
+      "market_cap_cr": 162855.34202,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "BANKBARODA",
+      "isin": "INE028A01039",
+      "market_cap_cr": 155528.717533,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "INDIANB",
+      "isin": "INE562A01011",
+      "market_cap_cr": 125045.401176,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "CANBK",
+      "isin": "INE476A01022",
+      "market_cap_cr": 123360.857136,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "isin": "INE171A01029",
+      "market_cap_cr": 85561.0596302,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "MAHABANK",
+      "isin": "INE457A01014",
+      "market_cap_cr": 82422.7028442,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "BANKINDIA",
+      "isin": "INE084A01016",
+      "market_cap_cr": 81538.2814801,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "IDBI",
+      "isin": "INE008A01015",
+      "market_cap_cr": 81320.4176495,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "isin": "INE095A01012",
+      "market_cap_cr": 75946.7253062,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "IDFCFIRSTB",
+      "isin": "INE092T01019",
+      "market_cap_cr": 72279.8710464,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "AUBANK",
+      "isin": "INE949L01017",
+      "market_cap_cr": 71727.0324552,
+      "statement_basis": "standalone",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "RBLBANK",
+      "isin": "INE976G01028",
+      "market_cap_cr": 64548.3272096,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "IOB",
+      "isin": "INE565A01014",
+      "market_cap_cr": 59926.507442,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "YESBANK",
+      "isin": "INE528G01035",
+      "market_cap_cr": 56687.5333514,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "reviewed_break",
+      "source_url": "https://nsearchives.nseindia.com/corporate/YESBANK_19042025131520_YBL_SE_Intimation_Outcome_BM_April_2025_signed.pdf#page=20",
+      "available_cross_boundary_features": [],
+      "withheld_noncomparable_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "G_coverage": 0.3,
+      "G_published": false
+    },
+    {
+      "symbol": "CENTRALBK",
+      "isin": "INE483A01010",
+      "market_cap_cr": 32222.9885354,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "isin": "INE036D01028",
+      "market_cap_cr": 31485.7307317,
+      "statement_basis": "standalone",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.0,
+      "G_published": false
+    },
+    {
+      "symbol": "UCOBANK",
+      "isin": "INE691A01018",
+      "market_cap_cr": 30558.9052318,
+      "statement_basis": "standalone",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "isin": "INE545U01014",
+      "market_cap_cr": 25377.1818784,
+      "statement_basis": "standalone",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    },
+    {
+      "symbol": "CUB",
+      "isin": "INE491A01021",
+      "market_cap_cr": 20330.9541238,
+      "statement_basis": "standalone",
+      "primary_policy_review": "reviewed_break",
+      "source_url": "https://www.cityunionbank.com/filemanager/Jul25/CUB_AR_INNER_2024-2025_FINAL.pdf#page=177",
+      "available_cross_boundary_features": [],
+      "withheld_noncomparable_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "G_coverage": 0.3,
+      "G_published": false
+    },
+    {
+      "symbol": "J&KBANK",
+      "isin": "INE168A01041",
+      "market_cap_cr": 15844.9144601,
+      "statement_basis": "consolidated",
+      "primary_policy_review": "not_reviewed",
+      "source_url": null,
+      "available_cross_boundary_features": [
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency"
+      ],
+      "withheld_noncomparable_features": [],
+      "G_coverage": 0.55,
+      "G_published": false
+    }
+  ],
+  "snapshot_sha256": "051d5fa2266e84e11e25fa1647cdc41f2f256dd57de855b6bd05dab4625a9abf",
+  "claims_sha256": "aeb3fadd9fce80e3cf43aada75f5e1c05f203e6bc990b39f7d966567edc30e7e",
+  "policy": "Inspect issuer own matching-scope disclosure before exclusion; no blanket accounting-boundary inference, replacement series, backtest or historical admission"
+}

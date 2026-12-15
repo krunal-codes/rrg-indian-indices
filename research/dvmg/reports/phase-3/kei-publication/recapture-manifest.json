@@ -1,0 +1,59 @@
+{
+  "scope": "One-day exchange metadata plus two exact preserved XML URLs; current recapture only",
+  "attempts": [
+    {
+      "id": "exchange-metadata",
+      "url": "https://www.nseindia.com/api/integrated-filing-results?index=equities&symbol=KEI&from_date=03-08-2026&to_date=03-08-2026&type=Integrated+Filing-+Financials&page=1&size=20&period_ended=all",
+      "retrieved_at": "2026-12-11T07:46:10.368553+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.nseindia.in/api/integrated-filing-results?index=equities&symbol=KEI&from_date=03-08-2026&to_date=03-08-2026&type=Integrated+Filing-+Financials&page=1&size=20&period_ended=all",
+      "response_headers": {
+        "Date": "Fri, 11 Dec 2026 07:46:10 GMT",
+        "Last-Modified": null,
+        "ETag": null,
+        "Content-Type": "application/json; charset=utf-8",
+        "Content-Length": "2384"
+      },
+      "sha256": "481f657e923cc9204cfbb7ae03cd1faefd94924fcc3441371544cce5d611bed0",
+      "bytes": 2384,
+      "local_path": "data/dvmg/raw/481f657e923cc9204cfbb7ae03cd1faefd94924fcc3441371544cce5d611bed0.json"
+    },
+    {
+      "id": "181927",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+      "retrieved_at": "2026-12-11T07:46:10.636299+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707263_03082026084835_WEB.xml",
+      "response_headers": {
+        "Date": "Fri, 11 Dec 2026 07:46:10 GMT",
+        "Last-Modified": "Mon, 03 Aug 2026 15:18:40 GMT",
+        "ETag": "W/\"40759-1785770320955\"",
+        "Content-Type": "application/xml",
+        "Content-Length": "40759"
+      },
+      "sha256": "976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d",
+      "bytes": 40759,
+      "local_path": "data/dvmg/raw/976a4489883cdc9846b188e0be0316f6ee92ece58b87ff59d346a832e935d85d.xml"
+    },
+    {
+      "id": "181957",
+      "url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+      "retrieved_at": "2026-12-11T07:46:10.849321+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707294_03082026102024_WEB.xml",
+      "response_headers": {
+        "Date": "Fri, 11 Dec 2026 07:46:11 GMT",
+        "Last-Modified": "Mon, 03 Aug 2026 16:50:30 GMT",
+        "ETag": "W/\"40777-1785775830725\"",
+        "Content-Type": "application/xml",
+        "Content-Length": "40777"
+      },
+      "sha256": "d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4",
+      "bytes": 40777,
+      "local_path": "data/dvmg/raw/d87d84e3d93f06f10efce1982cc7dda5851bf060470db123fddf868c787683c4.xml"
+    }
+  ]
+}

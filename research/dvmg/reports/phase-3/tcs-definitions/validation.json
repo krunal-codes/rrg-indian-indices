@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-11T08:49:41.393863Z",
+  "claims": 5,
+  "database_logical_sha256": "87ee5c86498d7815d19adb3cdd6adc843e2863e001272881407f5a00a8334585",
+  "database_unchanged": true,
+  "admitted_observations": 0,
+  "cash_flow_layout_bridge_passed": true,
+  "provider_calls": 0,
+  "provider_payments_inr": 0
+}

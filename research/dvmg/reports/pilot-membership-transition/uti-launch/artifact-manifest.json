@@ -1,0 +1,13 @@
+{
+  "retrieved_at": "2026-12-11T02:41:24.438340+00:00",
+  "artifacts": [
+    {
+      "id": "uti-nifty500-launch-sid",
+      "document_kind": "launch-scheme-information-document",
+      "url": "https://d3ce1o48hc5oli.cloudfront.net/utimf-job/sid/UTI%2BNifty%2B500%2BIndex%2BFund%2BSID-791.pdf",
+      "retrieved_at": "2026-12-11T02:41:24.438482+00:00",
+      "status": "unavailable",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ]
+}

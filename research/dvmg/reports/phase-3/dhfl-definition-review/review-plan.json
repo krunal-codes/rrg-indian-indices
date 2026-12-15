@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-11T19:43:03.901026Z",
+  "entity_ref": "pilot:DHFL",
+  "status": "source_review_plan_only_not_admitted",
+  "source": {
+    "local_path": "data/dvmg/raw/1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16.pdf",
+    "sha256": "1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16",
+    "bytes": 1739412,
+    "archive_url": "https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip",
+    "source_kind": "Preserved historical PDF extracted from original NSE annual-report ZIP; URL points to archive, not directly to PDF"
+  },
+  "targets": [
+    {
+      "observation": {
+        "observation_key": "5921bcaa25f1fd24f44c0aa3bd6ada76b4667647ceb2c4c074b846f2d00d0293",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:cash_flow_from_operations",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:cash_flow_from_operations\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"cash_flow_from_operations\",\"pdf_page_1_based\":210,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":false,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"1257623\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"12576.23\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Net Cash (used in) Operating Activities [A]",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "dc0df889e60f0abf88f3528c3d14ba36a3da2180768d088834bc1693c681f4ec",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:cash_flow_from_operations_before_loan_movements",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:cash_flow_from_operations_before_loan_movements\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"cash_flow_from_operations_before_loan_movements\",\"pdf_page_1_based\":210,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":false,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"452547\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"4525.47\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Net cash flow generated from operations before movement in housing and other loans",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "2b620a7da26a6ca53ff35df63ffcbb6c8e2590cd77c870a8731438a2680ed9a4",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:interest_income",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:interest_income\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"interest_income\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"923216\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"9232.16\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Interest Income",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "780222e04df728d015c059cf5d4cc4c4b473727b3348484760ee2b0d236bb17e",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:net_housing_and_other_property_loan_movements",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:net_housing_and_other_property_loan_movements\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"net_housing_and_other_property_loan_movements\",\"pdf_page_1_based\":210,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":false,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"805076\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"8050.76\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Housing and Other Property Loans Disbursed (Net)",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "d59f29f9df9cfa5c54167d4344cdff71261de7e54049a2c57f0298a14b572668",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:other_comprehensive_income",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:other_comprehensive_income\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"other_comprehensive_income\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"3717\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"37.17\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Other Comprehensive Income (A + B) (Fully attributable to owners of the Parent)",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "a909e99e8ac79a7caa40d28cb6e235be7f8f328be6b19f5781a3f7232f0f89b2",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:other_income",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:other_income\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"other_income\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"2089\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"20.89\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Other Income",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "d46e4d6eb26d701544c5af44dd3d14711743bad2e657508aeb89213bf7a632a3",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:profit_after_tax",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:profit_after_tax\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"-1345581\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"-13455.81\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Net (Loss) / Profit After Tax (Fully attributable to owners of the Parent)",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "40a7921559a2a393d35554245cecb038c669a0eb503cecb7b35ace92a46fd320",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:profit_after_tax_before_associates",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:profit_after_tax_before_associates\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"profit_after_tax_before_associates\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"-1342685\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"-13426.85\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Net (Loss) / Profit After Tax before Share of net profits of associates and joint ventures",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "09e61422ec9779462a886a652c934b5ee8862614000d23adbcb0adbe698f120c",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:profit_before_tax",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:profit_before_tax\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"profit_before_tax\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"-1806252\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"-18062.52\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "(Loss)/Profit before Tax",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "20006fb91531241f35f103b71855ef08bde27d86af64ee6251f0f82caefbf7de",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:revenue_from_operations",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:revenue_from_operations\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"955796\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"9557.96\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Total Revenue from Operations",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "7d123c68a7bfada0d8811e534548331e276c8b409c259a24d15551457c277c82",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:share_of_profit_of_associates_and_joint_ventures",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:share_of_profit_of_associates_and_joint_ventures\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"share_of_profit_of_associates_and_joint_ventures\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"-2896\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"-28.96\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Share of net profits of associates and joint ventures",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "0aa4570d940bd860fbf779f7159d88636a8a416b092e9dacac9dab487b084a40",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:tax_expense",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:tax_expense\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"tax_expense\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"-463567\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"-4635.67\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Total Tax Expense",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "1539ca80c539c2db9524350f84e32500bed29a5a086ed80cc47dde12d42c9d69",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:total_comprehensive_income",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:total_comprehensive_income\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"total_comprehensive_income\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"-1341864\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"-13418.64\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Total Comprehensive Income (Fully attributable to owners of the Parent)",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "8336a0f262ac8d4f01e253b435c80996993ea6b8f24100062a99130175251489",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:total_expenses",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:total_expenses\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"total_expenses\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"2764137\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"27641.37\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Total Expenses",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "db0ffe23cdc189bb80f17dc543e9cd10f99b95c1f51551681cc201187c1c9853",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:annual:2020-03-31:total_income",
+        "period_start": "2019-04-01",
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"period_heading_conflict\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:annual:2020-03-31:total_income\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"total_income\",\"pdf_page_1_based\":209,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":true,\"period_kind\":\"annual\",\"period_start\":\"2019-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"957885\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"9578.85\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Total Income",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "75a4b8330a9342aa0f2baddfa4c9eb75ad5ef31c95593534639b954b70b1b04a",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:instant:2020-03-31:total_assets",
+        "period_start": null,
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:instant:2020-03-31:total_assets\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"total_assets\",\"pdf_page_1_based\":208,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":false,\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"8582967\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"85829.67\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Total Assets",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "3370872b46fa041854abf6422ef861d906b3560273184a8d83d977792c11de51",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:instant:2020-03-31:total_equity",
+        "period_start": null,
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:instant:2020-03-31:total_equity\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"total_equity\",\"pdf_page_1_based\":208,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":false,\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"-554614\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"-5546.14\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Total Equity",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    },
+    {
+      "observation": {
+        "observation_key": "31fbda107bceb80643ef95404cc7bdabb2f82b4a4d81c9c584e7ba7d7019389e",
+        "kind": "financial",
+        "entity_ref": "pilot:DHFL",
+        "security_key": "INE202B01012:EQ:equity",
+        "natural_key": "DHFL:instant:2020-03-31:total_liabilities",
+        "period_start": null,
+        "period_end": "2020-03-31",
+        "first_observed_at": "2026-12-11T03:59:17.649306Z",
+        "available_observed_at": "2026-12-11T03:59:17.649306Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"audit_disclaimer\",\"selected_periods_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"nbfc\",\"accounting_regime\":\"Ind AS\",\"audit_evidence_pdf_pages_1_based\":[199,203],\"audit_opinion\":\"disclaimer_of_opinion\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"DHFL:instant:2020-03-31:total_liabilities\",\"financial_reliability\":\"not_certified\",\"historical_bse_code\":\"511072\",\"historical_isin\":\"INE202B01012\",\"metric\":\"total_liabilities\",\"pdf_page_1_based\":208,\"period_assignment_basis\":\"FY2019-20 report, explicit March 31 2020 current column and auditor period; P&L subtitle says 2019\",\"period_end\":\"2020-03-31\",\"period_heading_conflict\":false,\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR lakh\",\"reported_value\":\"9137581\",\"review\":\"Selected PDF page rendered and visually checked; source quality remains subject to disclaimer\",\"reviewed_at\":\"2026-12-10T17:55:51.677169+00:00\",\"source_id\":\"dhfl-fy2020\",\"source_sha256\":\"1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16\",\"source_url\":\"https://archives.nseindia.com/annual_reports/AR_18041_DHFL_2019_2020_07012021174942_07012021180006.zip\",\"statement_basis\":\"consolidated\",\"symbol\":\"DHFL\",\"value_inr_crore\":\"91375.81\"}"
+      },
+      "original_sources": [
+        "33ef4b25510a7b18301c3523fb83801c019208ddc6eb06d131e2cb8026491538"
+      ],
+      "proposed_source_label": "Total Liabilities",
+      "status": "awaiting_exact_row_and_semantic_reconstruction"
+    }
+  ],
+  "visual_renders": [
+    {
+      "sha256": "9f0a98d103d555d6d6e3d78b239832bc21ccda0ea5646c2933389103641edf2a",
+      "bytes": 726863,
+      "local_path": "data/dvmg/raw/9f0a98d103d555d6d6e3d78b239832bc21ccda0ea5646c2933389103641edf2a.png",
+      "pdf_page_1_based": 199,
+      "printed_page": 197,
+      "source_sha256": "1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16",
+      "review": "Entire source page visually inspected; no definition claim admitted"
+    },
+    {
+      "sha256": "d3c055bc72b6ed5e3f8055244dd9f32a660a0c001c9629cf2a94c9e60a0a08d3",
+      "bytes": 878309,
+      "local_path": "data/dvmg/raw/d3c055bc72b6ed5e3f8055244dd9f32a660a0c001c9629cf2a94c9e60a0a08d3.png",
+      "pdf_page_1_based": 203,
+      "printed_page": 201,
+      "source_sha256": "1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16",
+      "review": "Entire source page visually inspected; no definition claim admitted"
+    },
+    {
+      "sha256": "51b1a56fa95210b40bfb0cb6eddd70140a0f7a1d683299d6710cc9289639a536",
+      "bytes": 544818,
+      "local_path": "data/dvmg/raw/51b1a56fa95210b40bfb0cb6eddd70140a0f7a1d683299d6710cc9289639a536.png",
+      "pdf_page_1_based": 208,
+      "printed_page": 206,
+      "source_sha256": "1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16",
+      "review": "Entire source page visually inspected; no definition claim admitted"
+    },
+    {
+      "sha256": "0f340c8f1ac8eb033694b9c2695b18de88095b70e8508e57c55083a1ed492609",
+      "bytes": 588459,
+      "local_path": "data/dvmg/raw/0f340c8f1ac8eb033694b9c2695b18de88095b70e8508e57c55083a1ed492609.png",
+      "pdf_page_1_based": 209,
+      "printed_page": 207,
+      "source_sha256": "1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16",
+      "review": "Entire source page visually inspected; no definition claim admitted"
+    },
+    {
+      "sha256": "f1a8e9f3812ef6e683fe9e1beafff4aee5b48fd8f5bac4d30728f790c24e967d",
+      "bytes": 422015,
+      "local_path": "data/dvmg/raw/f1a8e9f3812ef6e683fe9e1beafff4aee5b48fd8f5bac4d30728f790c24e967d.png",
+      "pdf_page_1_based": 210,
+      "printed_page": 208,
+      "source_sha256": "1d5205cec3848c0ffe5ba6cced90c6dcf0ded50d465a067fcb2b11d9a7cbee16",
+      "review": "Entire source page visually inspected; no definition claim admitted"
+    }
+  ],
+  "mandatory_source_warnings": [
+    "audit_disclaimer",
+    "material_uncertainty_going_concern",
+    "P_and_L_heading_conflicts_with_2020_current_column",
+    "manual_FY2020_period_assignment_retained",
+    "uncertified_publication",
+    "no_successor_identity_join"
+  ],
+  "units": "Reported INR lakh; monetary conversion to crore divides by 100; do not scale EPS.",
+  "review_requirements": [
+    "Preserve source audit-disclaimer/going-concern warnings in every future definition claim and view.",
+    "Require exact current/comparative columns, adjacent balance/cash-flow dates and auditor period for the existing manual FY2020 assignment; never rewrite the conflicting subtitle.",
+    "Separate tax-credit effects, loss before/after associates, fully parent-attributable profit and OCI/comprehensive income.",
+    "Separate cash before loan movements, signed loan movements and final operating cash; no industrial quality interpretation.",
+    "Definitions only; no financial reliability, original publication, liquidation proceeds or successor continuity certification."
+  ],
+  "new_definition_claims": 0,
+  "store_logical_sha256": "38c37bb3339e7984465fd7c1759ec87921983b00bb7bbadd223423ed768b71d4"
+}

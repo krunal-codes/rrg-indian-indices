@@ -1,0 +1,30 @@
+{
+  "captured_no_later_than": "2026-12-11T04:32:27.715164+00:00",
+  "clock_basis": "Conservative local manifest creation after both tool responses; not historical first publication",
+  "tool": "DalalOS list_index_constituents",
+  "arguments_shared": {
+    "index": "NIFTY 100",
+    "limit": 500,
+    "fields": [
+      "isin",
+      "nse_symbol"
+    ]
+  },
+  "provider_calls": 2,
+  "provider_payments_inr": 0,
+  "measured_credit_consumption": null,
+  "artifacts": [
+    {
+      "local_path": "research/dvmg/reports/phase-3/nifty100/pre-20260929-response.json",
+      "sha256": "6e5e71083348f5933c96938ba94baa8902b6f985936e6e1d7b48cdf72565ccfb",
+      "bytes": 6436,
+      "claimed_date": "2026-09-29"
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/nifty100/post-20260930-response.json",
+      "sha256": "07f281e1ff16546e9377b6970c4de8e4e805b5ae46c964e8ad9580d6eea6be57",
+      "bytes": 6429,
+      "claimed_date": "2026-09-30"
+    }
+  ]
+}

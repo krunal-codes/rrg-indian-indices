@@ -1,0 +1,18 @@
+{
+  "scope": "Evidence integrity and small-sample arithmetic only; not PIT or completeness certification",
+  "hashed_originals_verified": 24,
+  "metadata_records": 101,
+  "preserved_pdfs": 11,
+  "curated_facts_unit_hash_page_and_unavailable_flags_verified": 37,
+  "balance_sheet_residuals_reported_units": {
+    "APARINDS": "0.00",
+    "KEI": "0.00",
+    "POLYCAB": "0.00"
+  },
+  "balance_sheet_units": {
+    "APARINDS": "INR crore",
+    "KEI": "INR million",
+    "POLYCAB": "INR million"
+  },
+  "point_in_time_ready_facts": 0
+}

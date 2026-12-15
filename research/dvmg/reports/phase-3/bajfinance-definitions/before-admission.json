@@ -1,0 +1,11 @@
+{
+  "view": "separate_financial_definition",
+  "entity_ref": "pilot:BAJFINANCE",
+  "as_of": "2026-12-11T19:40:02.826356Z",
+  "mode": "observed",
+  "rows": [],
+  "supported_definition_count": 0,
+  "stored_definitions_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

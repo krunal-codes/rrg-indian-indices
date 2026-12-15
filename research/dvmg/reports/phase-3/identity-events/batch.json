@@ -1,0 +1,138 @@
+{
+  "reviewed_at": "2026-12-11T05:03:53.069683Z",
+  "claims": [
+    {
+      "source_id": "issuer",
+      "claim": {
+        "claim_type": "issuer_demerger_effective",
+        "claimed_effective_date": "2026-05-01",
+        "assertion_level": "issuer_statement",
+        "symbol": "VAML",
+        "claimed_isin": "INE1CDF01017",
+        "series_before": null,
+        "series_after": null,
+        "source_note": "The Scheme of Demerger involving the Company became effective on 01 May 2026, pursuant to the requisite approvals from regulatory authorities and the Hon'ble National Company Law Tribunal. Further, the equity shares of the Company were listed on the Stock Exchanges on 15 June 2026, thus pursuant to the advice received from BSE Limited to submit the Audited Financial Statements, please find enclosed herewith the Audited Financial Statements of the Company for the year ended March 31, 2026.",
+        "identity_basis": "same preserved filing prints ISIN and symbol; not an exchange validity interval"
+      }
+    },
+    {
+      "source_id": "issuer",
+      "claim": {
+        "claim_type": "issuer_listing_date",
+        "claimed_effective_date": "2026-06-15",
+        "assertion_level": "issuer_statement",
+        "symbol": "VAML",
+        "claimed_isin": "INE1CDF01017",
+        "series_before": null,
+        "series_after": null,
+        "source_note": "The Scheme of Demerger involving the Company became effective on 01 May 2026, pursuant to the requisite approvals from regulatory authorities and the Hon'ble National Company Law Tribunal. Further, the equity shares of the Company were listed on the Stock Exchanges on 15 June 2026, thus pursuant to the advice received from BSE Limited to submit the Audited Financial Statements, please find enclosed herewith the Audited Financial Statements of the Company for the year ended March 31, 2026.",
+        "identity_basis": "same preserved filing prints ISIN and symbol; not an exchange validity interval"
+      }
+    },
+    {
+      "source_id": "transfer",
+      "claim": {
+        "claim_type": "announced_series_transfer",
+        "claimed_effective_date": "2026-06-30",
+        "assertion_level": "exchange_announcement",
+        "symbol": "VAML",
+        "claimed_isin": null,
+        "series_before": "BE",
+        "series_after": "EQ",
+        "source_printed_date": "2026-06-15",
+        "identity_basis": "symbol_and_company_name_only; ISIN not printed in circular"
+      }
+    }
+  ],
+  "sources": {
+    "issuer": {
+      "symbol": "VAML",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_544780_1662026154041_IFIndAs.html",
+      "retrieved_at": "2026-12-11T04:43:16.611001+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_544780_1662026154041_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "1c685be59a631b4dc9368f133a4a8ce6908aa59552f12425b8f0158278aeb8d5",
+      "bytes": 249911,
+      "local_path": "data/dvmg/raw/1c685be59a631b4dc9368f133a4a8ce6908aa59552f12425b8f0158278aeb8d5.html"
+    },
+    "transfer": {
+      "id": "NSE-CML-74703",
+      "url": "https://nsearchives.nseindia.com/content/circulars/CML74703.pdf",
+      "retrieved_at": "2026-12-11T05:02:21.220335+00:00",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://nsearchives.nseindia.com/content/circulars/CML74703.pdf",
+      "sha256": "7c72fede1217f4ce91a585009efd5c85198847a216a6680b80d1040ada3b67a5",
+      "bytes": 225631,
+      "local_path": "data/dvmg/raw/7c72fede1217f4ce91a585009efd5c85198847a216a6680b80d1040ada3b67a5.pdf"
+    }
+  },
+  "captures": {
+    "captured_no_later_than": "2026-12-11T05:02:45.204331+00:00",
+    "clock_basis": "Conservative local capture after two tool responses, not historical publication",
+    "provider_calls": 2,
+    "provider_payments_inr": 0,
+    "measured_total_credits": null,
+    "raw_responses_location": "ignored local data; stale exchange-price payload is not a report export",
+    "artifacts": [
+      {
+        "response_label": "vaml-security-history-response.json",
+        "sha256": "10d0435c670332501ee2a7f57594af71c7f0b974bbe620b03b31cc07e0e0952a",
+        "bytes": 1496,
+        "local_path": "data/dvmg/raw/10d0435c670332501ee2a7f57594af71c7f0b974bbe620b03b31cc07e0e0952a.json"
+      },
+      {
+        "response_label": "vaml-be-history-response.json",
+        "sha256": "1d0fe6e273d92d782f31b3cd86257d403ca7f3368be462125bbe5a6421b6f1b7",
+        "bytes": 1929,
+        "local_path": "data/dvmg/raw/1d0fe6e273d92d782f31b3cd86257d403ca7f3368be462125bbe5a6421b6f1b7.json"
+      }
+    ]
+  },
+  "missing_listing_circular": {
+    "id": "NSE-CML-74659",
+    "url": "https://nsearchives.nseindia.com/content/circulars/CML74659.pdf",
+    "retrieved_at": "2026-12-11T05:02:21.052724+00:00",
+    "status": "unavailable",
+    "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  "inputs": [
+    {
+      "local_path": "data/dvmg/raw/10d0435c670332501ee2a7f57594af71c7f0b974bbe620b03b31cc07e0e0952a.json",
+      "sha256": "10d0435c670332501ee2a7f57594af71c7f0b974bbe620b03b31cc07e0e0952a",
+      "bytes": 1496
+    },
+    {
+      "local_path": "data/dvmg/raw/1c685be59a631b4dc9368f133a4a8ce6908aa59552f12425b8f0158278aeb8d5.html",
+      "sha256": "1c685be59a631b4dc9368f133a4a8ce6908aa59552f12425b8f0158278aeb8d5",
+      "bytes": 249911
+    },
+    {
+      "local_path": "data/dvmg/raw/1d0fe6e273d92d782f31b3cd86257d403ca7f3368be462125bbe5a6421b6f1b7.json",
+      "sha256": "1d0fe6e273d92d782f31b3cd86257d403ca7f3368be462125bbe5a6421b6f1b7",
+      "bytes": 1929
+    },
+    {
+      "local_path": "data/dvmg/raw/7c72fede1217f4ce91a585009efd5c85198847a216a6680b80d1040ada3b67a5.pdf",
+      "sha256": "7c72fede1217f4ce91a585009efd5c85198847a216a6680b80d1040ada3b67a5",
+      "bytes": 225631
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/primary-retrieval.json",
+      "sha256": "2bfdc4de23a4772630440bf3ca2fd5643abf81bc3db88240d32311057ac0e54a",
+      "bytes": 1390
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/identity-events/capture-manifest.json",
+      "sha256": "db3c7da076f9b4d2c1810e0a359768b324e4d0043a5e1b0bbd0ca278aded5367",
+      "bytes": 946
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/identity-events/primary-retrieval.json",
+      "sha256": "63db2ffe798edbdd95a40321ffc3e4e2f50cf65e2caf817f9ab024c12274d796",
+      "bytes": 899
+    }
+  ]
+}

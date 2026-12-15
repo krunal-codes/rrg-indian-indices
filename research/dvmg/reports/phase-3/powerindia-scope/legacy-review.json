@@ -1,0 +1,62 @@
+{
+  "reviewed_at": "2026-12-11T12:48:08.381894Z",
+  "rows": [
+    {
+      "observation": {
+        "observation_key": "3a274eb9ae2775b65deddead68ce224975fe18554c7d6877b99e24246c19ad47",
+        "kind": "financial",
+        "entity_ref": "pilot:POWERINDIA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Liabilities",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE07Y701011\",\"metric\":\"total_liabilities\",\"metric_definition\":\"total_liabilities\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"68677600000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Liabilities\",\"source_context_id\":\"OneI\",\"source_sha256\":\"5894fffa75b4aa22ac956472544e0299d95d9961651e0522f6393d55d481ddd1\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543187_25052026102011_IFIndAs.html\",\"statement_basis\":\"standalone\",\"symbol\":\"POWERINDIA\",\"value_inr_crore\":\"6867.76\"}"
+      },
+      "original_sources": [
+        "05ad8f0f7d2e680182479bcc149b475c3be6b253d073c3639241c1e37e848b74"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "4758658db715f47a7d7f7627ad9a501b48c8092baeed573df514e334b187f1f9",
+        "kind": "financial",
+        "entity_ref": "pilot:POWERINDIA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:Assets",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE07Y701011\",\"metric\":\"total_assets\",\"metric_definition\":\"total_assets\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"120437200000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"Assets\",\"source_context_id\":\"OneI\",\"source_sha256\":\"5894fffa75b4aa22ac956472544e0299d95d9961651e0522f6393d55d481ddd1\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543187_25052026102011_IFIndAs.html\",\"statement_basis\":\"standalone\",\"symbol\":\"POWERINDIA\",\"value_inr_crore\":\"12043.72\"}"
+      },
+      "original_sources": [
+        "05ad8f0f7d2e680182479bcc149b475c3be6b253d073c3639241c1e37e848b74"
+      ]
+    },
+    {
+      "observation": {
+        "observation_key": "59597905ca4a2e1537af6034313397df6dad549f19644b1b89c7d4631cefa4fd",
+        "kind": "financial",
+        "entity_ref": "pilot:POWERINDIA",
+        "security_key": null,
+        "natural_key": "reviewed-FY2026:EquityAttributableToOwnersOfParent",
+        "period_start": "2025-04-01",
+        "period_end": "2026-03-31",
+        "first_observed_at": "2026-12-11T04:58:01.095518Z",
+        "available_observed_at": "2026-12-11T04:58:01.095518Z",
+        "certified_public_available_at": null,
+        "quality_json": "[\"historical_security_mapping_unverified\",\"selected_fields_only\",\"uncertified_publication\"]",
+        "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"availability\":\"reported_value_cross_checked\",\"filing_isin\":\"INE07Y701011\",\"metric\":\"equity_attributable_to_parent\",\"metric_definition\":\"equity_attributable_to_parent\",\"missing_detail\":null,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR\",\"reported_value\":\"51759600000.00\",\"scope_note\":\"Selected source-checked observation, not a complete statement or certified financial quality.\",\"source_concept\":\"EquityAttributableToOwnersOfParent\",\"source_context_id\":\"OneI\",\"source_sha256\":\"5894fffa75b4aa22ac956472544e0299d95d9961651e0522f6393d55d481ddd1\",\"source_url\":\"https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_543187_25052026102011_IFIndAs.html\",\"statement_basis\":\"standalone\",\"symbol\":\"POWERINDIA\",\"value_inr_crore\":\"5175.96\"}"
+      },
+      "original_sources": [
+        "05ad8f0f7d2e680182479bcc149b475c3be6b253d073c3639241c1e37e848b74"
+      ]
+    }
+  ]
+}

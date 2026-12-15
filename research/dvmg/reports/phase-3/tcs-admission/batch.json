@@ -1,0 +1,942 @@
+{
+  "schema_version": 1,
+  "scope": "TCS-consolidated-FY2024-FY2026-reviewed-window",
+  "reviewed_at": "2026-12-11T08:08:39.550515Z",
+  "inputs": [
+    {
+      "local_path": "research/dvmg/reports/phase-3/tcs-window/network-recovery.json",
+      "sha256": "573dcb46abbbff1d6405e962309ed8c0cb4fcb089a4ce47d2cd925fdec263f20",
+      "bytes": 2737
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/tcs-admission/legacy-review.json",
+      "sha256": "865761147d1a39a70adfad5389e8e91361659ef59f9aa7a8bff17a68db70de1c",
+      "bytes": 8408
+    },
+    {
+      "sha256": "91d737396ed126b83dea29ee0878e493129e9ccce03430b03b0d43d3a2f6294a",
+      "bytes": 33675,
+      "local_path": "data/dvmg/raw/91d737396ed126b83dea29ee0878e493129e9ccce03430b03b0d43d3a2f6294a.json"
+    },
+    {
+      "period_end": "2024-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+      "retrieval_started_at": "2026-12-11T08:01:06.558871Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+      "content_type": "text/xml",
+      "sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+      "bytes": 93827,
+      "local_path": "data/dvmg/raw/f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c.xml",
+      "retrieved_at": "2026-12-11T08:01:06.656260Z"
+    },
+    {
+      "period_end": "2025-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:01:06.390478Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+      "bytes": 305653,
+      "local_path": "data/dvmg/raw/1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4.html",
+      "retrieved_at": "2026-12-11T08:01:06.558297Z"
+    },
+    {
+      "period_end": "2026-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:01:06.241315Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+      "bytes": 336047,
+      "local_path": "data/dvmg/raw/0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f.html",
+      "retrieved_at": "2026-12-11T08:01:06.390107Z"
+    }
+  ],
+  "sources": [
+    {
+      "period_end": "2024-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+      "retrieval_started_at": "2026-12-11T08:01:06.558871Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+      "content_type": "text/xml",
+      "sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+      "bytes": 93827,
+      "local_path": "data/dvmg/raw/f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c.xml",
+      "retrieved_at": "2026-12-11T08:01:06.656260Z"
+    },
+    {
+      "period_end": "2025-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:01:06.390478Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+      "bytes": 305653,
+      "local_path": "data/dvmg/raw/1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4.html",
+      "retrieved_at": "2026-12-11T08:01:06.558297Z"
+    },
+    {
+      "period_end": "2026-03-31",
+      "url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+      "retrieval_started_at": "2026-12-11T08:01:06.241315Z",
+      "status": "bytes_preserved_unreviewed",
+      "http_status": 200,
+      "final_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+      "content_type": "text/html",
+      "sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+      "bytes": 336047,
+      "local_path": "data/dvmg/raw/0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f.html",
+      "retrieved_at": "2026-12-11T08:01:06.390107Z"
+    }
+  ],
+  "provider": {
+    "sha256": "91d737396ed126b83dea29ee0878e493129e9ccce03430b03b0d43d3a2f6294a",
+    "bytes": 33675,
+    "local_path": "data/dvmg/raw/91d737396ed126b83dea29ee0878e493129e9ccce03430b03b0d43d3a2f6294a.json",
+    "retrieved_at": "2026-12-11T08:01:06.240954Z"
+  },
+  "records": [
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2024-03-31:RevenueFromOperations",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "revenue_from_operations",
+        "metric_definition": "reported_revenue_scope_unverified",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": "2023-04-01",
+        "period_end": "2024-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "2408930000000",
+        "value_inr_crore": "240893",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "RevenueFromOperations",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "source_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+        "filed_at_vendor_claim": "2024-04-15T15:15:27+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "revenue_comparability_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2024-03-31:ProfitLossForPeriod",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "profit_after_tax_including_nci",
+        "metric_definition": "profit_after_tax_including_nci",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": "2023-04-01",
+        "period_end": "2024-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "460990000000",
+        "value_inr_crore": "46099",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "ProfitLossForPeriod",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "source_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+        "filed_at_vendor_claim": "2024-04-15T15:15:27+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2024-03-31:ProfitOrLossAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "profit_attributable_to_parent",
+        "metric_definition": "profit_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": "2023-04-01",
+        "period_end": "2024-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "459080000000",
+        "value_inr_crore": "45908",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "ProfitOrLossAttributableToOwnersOfParent",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "source_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+        "filed_at_vendor_claim": "2024-04-15T15:15:27+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2024-03-31:Assets",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "total_assets",
+        "metric_definition": "total_assets",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": null,
+        "period_end": "2024-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "1464490000000",
+        "value_inr_crore": "146449",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Assets",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "source_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+        "filed_at_vendor_claim": "2024-04-15T15:15:27+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2024-03-31:Liabilities",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "total_liabilities",
+        "metric_definition": "total_liabilities",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": null,
+        "period_end": "2024-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "551300000000",
+        "value_inr_crore": "55130",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Liabilities",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "source_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+        "filed_at_vendor_claim": "2024-04-15T15:15:27+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2024-03-31:EquityAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "equity_attributable_to_parent",
+        "metric_definition": "equity_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": null,
+        "period_end": "2024-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "904890000000",
+        "value_inr_crore": "90489",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "EquityAttributableToOwnersOfParent",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "source_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+        "filed_at_vendor_claim": "2024-04-15T15:15:27+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2024-03-31:CashFlowsFromUsedInOperatingActivities",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "net_operating_cash_flow",
+        "metric_definition": "net_operating_cash_flow",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": "2023-04-01",
+        "period_end": "2024-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "443380000000",
+        "value_inr_crore": "44338",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "CashFlowsFromUsedInOperatingActivities",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/FourOneUploadDocument/Main_Ind_As_532540_1242024205945.xml",
+        "source_sha256": "f7d4131d34a80a6c9b37de5ade3493b6ee2ad2b3fe33d65c9efd63ab9d91790c",
+        "filed_at_vendor_claim": "2024-04-15T15:15:27+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2025-03-31:RevenueFromOperations",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "revenue_from_operations",
+        "metric_definition": "reported_revenue_scope_unverified",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "2553240000000.00",
+        "value_inr_crore": "255324.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "RevenueFromOperations",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "source_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+        "filed_at_vendor_claim": "2025-06-10T19:16:48+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "revenue_comparability_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2025-03-31:ProfitLossForPeriod",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "profit_after_tax_including_nci",
+        "metric_definition": "profit_after_tax_including_nci",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "487970000000.00",
+        "value_inr_crore": "48797.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "ProfitLossForPeriod",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "source_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+        "filed_at_vendor_claim": "2025-06-10T19:16:48+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2025-03-31:ProfitOrLossAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "profit_attributable_to_parent",
+        "metric_definition": "profit_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "485530000000.00",
+        "value_inr_crore": "48553.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "ProfitOrLossAttributableToOwnersOfParent",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "source_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+        "filed_at_vendor_claim": "2025-06-10T19:16:48+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2025-03-31:Assets",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "total_assets",
+        "metric_definition": "total_assets",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": null,
+        "period_end": "2025-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "1596290000000.00",
+        "value_inr_crore": "159629.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Assets",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "source_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+        "filed_at_vendor_claim": "2025-06-10T19:16:48+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2025-03-31:Liabilities",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "total_liabilities",
+        "metric_definition": "total_liabilities",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": null,
+        "period_end": "2025-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "638580000000.00",
+        "value_inr_crore": "63858.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Liabilities",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "source_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+        "filed_at_vendor_claim": "2025-06-10T19:16:48+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2025-03-31:EquityAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "equity_attributable_to_parent",
+        "metric_definition": "equity_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": null,
+        "period_end": "2025-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "947560000000.00",
+        "value_inr_crore": "94756.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "EquityAttributableToOwnersOfParent",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "source_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+        "filed_at_vendor_claim": "2025-06-10T19:16:48+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2025-03-31:CashFlowsFromUsedInOperatingActivities",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "net_operating_cash_flow",
+        "metric_definition": "net_operating_cash_flow",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": "2024-04-01",
+        "period_end": "2025-03-31",
+        "period_kind": "annual",
+        "reported_unit": "INR",
+        "reported_value": "489080000000.00",
+        "value_inr_crore": "48908.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "CashFlowsFromUsedInOperatingActivities",
+        "source_context_id": "FourD",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_1062025191644_IFIndAs.html",
+        "source_sha256": "1c57c858292170ccf285c716f32e35d3e816d53e5e21acc2621caa81683583d4",
+        "filed_at_vendor_claim": "2025-06-10T19:16:48+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2026-03-31:Liabilities",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "total_liabilities",
+        "metric_definition": "total_liabilities",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "738940000000.00",
+        "value_inr_crore": "73894.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "Liabilities",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+        "source_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+        "filed_at_vendor_claim": "2026-04-09T23:40:50+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:TCS",
+      "natural_key": "reviewed-window:2026-03-31:EquityAttributableToOwnersOfParent",
+      "payload": {
+        "symbol": "TCS",
+        "filing_isin": "INE467B01029",
+        "metric": "equity_attributable_to_parent",
+        "metric_definition": "equity_attributable_to_parent",
+        "statement_basis": "consolidated",
+        "accounting_regime": "Ind AS",
+        "accounting_model": "non_financial",
+        "period_start": null,
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "reported_unit": "INR",
+        "reported_value": "1072400000000.00",
+        "value_inr_crore": "107240.00",
+        "availability": "reported_value_cross_checked",
+        "source_concept": "EquityAttributableToOwnersOfParent",
+        "source_context_id": "OneI",
+        "source_url": "https://www.bseindia.com/XBRLFILES/IFIndasDuplicateUploadDocument/Integrated_Finance_Ind_As_532540_942026234049_IFIndAs.html",
+        "source_sha256": "0a8811cf7f373055f97eed29e139d64e7fe70dacb6c03f91695ba654950e6c0f",
+        "filed_at_vendor_claim": "2026-04-09T23:40:50+05:30",
+        "public_available_at": null,
+        "point_in_time_ready": false,
+        "scope_note": "Selected reported observation; incomplete statement and uncertified publication/version history."
+      },
+      "quality": [
+        "comparative_history_unverified",
+        "historical_security_mapping_unverified",
+        "selected_fields_only",
+        "uncertified_publication"
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "concept": "RevenueFromOperations",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "267021.00",
+      "legacy": {
+        "observation": {
+          "observation_key": "121310060d2106ae2b38c3de1eae0be0a35c1a5c21348de21ce0217410449b98",
+          "kind": "financial",
+          "entity_ref": "pilot:TCS",
+          "security_key": null,
+          "natural_key": "TCS:annual:2026-03-31:revenue_from_operations",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:annual:2026-03-31:revenue_from_operations\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":168,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"267021\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"267021\"}"
+        },
+        "original_sources": [
+          "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+        ]
+      },
+      "interpretation": "Exact value on explicitly reviewed local scope; no global alias or publication certification"
+    },
+    {
+      "concept": "ProfitLossForPeriod",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "49454.00",
+      "legacy": {
+        "observation": {
+          "observation_key": "f8569cb72cf6d1d32d4ca11da498053efcb9ff89ae2b79458db162518a98f3af",
+          "kind": "financial",
+          "entity_ref": "pilot:TCS",
+          "security_key": null,
+          "natural_key": "TCS:annual:2026-03-31:profit_after_tax",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:annual:2026-03-31:profit_after_tax\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":168,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"49454\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"49454\"}"
+        },
+        "original_sources": [
+          "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+        ]
+      },
+      "interpretation": "Exact value on explicitly reviewed local scope; no global alias or publication certification"
+    },
+    {
+      "concept": "ProfitOrLossAttributableToOwnersOfParent",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "49210.00",
+      "legacy": {
+        "observation": {
+          "observation_key": "e899a873c0228d16758670117580911ebe135f8bcab7c5d09ed87c53c33413a0",
+          "kind": "financial",
+          "entity_ref": "pilot:TCS",
+          "security_key": null,
+          "natural_key": "TCS:annual:2026-03-31:profit_attributable_to_parent",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:annual:2026-03-31:profit_attributable_to_parent\",\"metric\":\"profit_attributable_to_parent\",\"pdf_page_1_based\":168,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"49210\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"49210\"}"
+        },
+        "original_sources": [
+          "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+        ]
+      },
+      "interpretation": "Exact value on explicitly reviewed local scope; no global alias or publication certification"
+    },
+    {
+      "concept": "Assets",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "182372.00",
+      "legacy": {
+        "observation": {
+          "observation_key": "8555326f055b7a7741077b438676ecc0114afdb12c30bc0136a2d20bb3b56bdc",
+          "kind": "financial",
+          "entity_ref": "pilot:TCS",
+          "security_key": null,
+          "natural_key": "TCS:instant:2026-03-31:total_assets",
+          "period_start": null,
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:instant:2026-03-31:total_assets\",\"metric\":\"total_assets\",\"pdf_page_1_based\":167,\"period_end\":\"2026-03-31\",\"period_kind\":\"instant\",\"period_start\":null,\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"182372\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"182372\"}"
+        },
+        "original_sources": [
+          "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+        ]
+      },
+      "interpretation": "Exact value on explicitly reviewed local scope; no global alias or publication certification"
+    },
+    {
+      "concept": "CashFlowsFromUsedInOperatingActivities",
+      "period_end": "2026-03-31",
+      "value_inr_crore": "52094.00",
+      "legacy": {
+        "observation": {
+          "observation_key": "26c521f10b5041f98a32108749afc7333d3c16bae0f6e44c8380eda746113b9e",
+          "kind": "financial",
+          "entity_ref": "pilot:TCS",
+          "security_key": null,
+          "natural_key": "TCS:annual:2026-03-31:cash_flow_from_operations",
+          "period_start": "2025-04-01",
+          "period_end": "2026-03-31",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"accounting_model\":\"non_financial\",\"accounting_regime\":\"Ind AS\",\"evidence_kind\":\"reported_current_period\",\"fact_id\":\"TCS:annual:2026-03-31:cash_flow_from_operations\",\"metric\":\"cash_flow_from_operations\",\"pdf_page_1_based\":173,\"period_end\":\"2026-03-31\",\"period_kind\":\"annual\",\"period_start\":\"2025-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"52094\",\"review\":\"Selected PDF page rendered and visually checked\",\"source_id\":\"tcs-annual-mirror\",\"source_sha256\":\"d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8\",\"source_url\":\"https://cdn.financialreports.eu/financialreports/media/filings/61417/2026/RNS/61417_rns_2026-05-15_30bc2e86-1406-43d2-946d-3e8e33667f9c.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"TCS\",\"value_inr_crore\":\"52094\"}"
+        },
+        "original_sources": [
+          "7966e07137ff9d283af192927967116b4724f32d674346722508de2cef322aaf"
+        ]
+      },
+      "interpretation": "Exact value on explicitly reviewed local scope; no global alias or publication certification"
+    }
+  ],
+  "review_event": {
+    "record_type": "financial_window_reconciliation",
+    "symbol": "TCS",
+    "statement_basis": "consolidated",
+    "financial_period_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+    ],
+    "new_financial_observations": 16,
+    "existing_observations_supported": 5,
+    "existing_observation_keys": [
+      "121310060d2106ae2b38c3de1eae0be0a35c1a5c21348de21ce0217410449b98",
+      "f8569cb72cf6d1d32d4ca11da498053efcb9ff89ae2b79458db162518a98f3af",
+      "e899a873c0228d16758670117580911ebe135f8bcab7c5d09ed87c53c33413a0",
+      "8555326f055b7a7741077b438676ecc0114afdb12c30bc0136a2d20bb3b56bdc",
+      "26c521f10b5041f98a32108749afc7333d3c16bae0f6e44c8380eda746113b9e"
+    ],
+    "reviewed_aliases": {
+      "RevenueFromOperations": "revenue_from_operations",
+      "ProfitLossForPeriod": "profit_after_tax",
+      "ProfitOrLossAttributableToOwnersOfParent": "profit_attributable_to_parent",
+      "CashFlowsFromUsedInOperatingActivities": "cash_flow_from_operations",
+      "Assets": "total_assets"
+    },
+    "global_alias_merge_allowed": false,
+    "comparative_presentations": [
+      {
+        "period_end": "2024-03-31",
+        "presented_in_filing_year": "2025-03-31",
+        "comparisons_against_prior_source_checked_vendor": [
+          {
+            "concept": "RevenueFromOperations",
+            "provider_field": "income.revenue_from_operations",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "ProfitLossForPeriod",
+            "provider_field": "income.net_income",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "ProfitOrLossAttributableToOwnersOfParent",
+            "provider_field": "income.net_income_owners",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "Assets",
+            "provider_field": "balance_sheet.total_assets",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "Liabilities",
+            "provider_field": "balance_sheet.total_liabilities",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "EquityAttributableToOwnersOfParent",
+            "provider_field": "balance_sheet.stockholders_equity",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "CashFlowsFromUsedInOperatingActivities",
+            "provider_field": "cash_flow.operating_cash_flow",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          }
+        ],
+        "vintage_selection_allowed": false,
+        "note": "Later comparative presentation is separate evidence; never backfill the earlier vintage."
+      },
+      {
+        "period_end": "2025-03-31",
+        "presented_in_filing_year": "2026-03-31",
+        "comparisons_against_prior_source_checked_vendor": [
+          {
+            "concept": "RevenueFromOperations",
+            "provider_field": "income.revenue_from_operations",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "ProfitLossForPeriod",
+            "provider_field": "income.net_income",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "ProfitOrLossAttributableToOwnersOfParent",
+            "provider_field": "income.net_income_owners",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "Assets",
+            "provider_field": "balance_sheet.total_assets",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "Liabilities",
+            "provider_field": "balance_sheet.total_liabilities",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "EquityAttributableToOwnersOfParent",
+            "provider_field": "balance_sheet.stockholders_equity",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          },
+          {
+            "concept": "CashFlowsFromUsedInOperatingActivities",
+            "provider_field": "cash_flow.operating_cash_flow",
+            "status": "unavailable",
+            "primary_present": false,
+            "provider_present": true
+          }
+        ],
+        "vintage_selection_allowed": false,
+        "note": "Later comparative presentation is separate evidence; never backfill the earlier vintage."
+      }
+    ],
+    "provider_history_limits": {
+      "requested_from": "2023-04-01",
+      "requested_to": "2026-03-31",
+      "effective_from": "2023-12-11",
+      "effective_to": "2026-03-31",
+      "earliest_available": "2019-03-31",
+      "latest_available": "2026-03-31",
+      "plan_max_history_years": 3,
+      "clipped_by_plan": true,
+      "note": "Your plan includes 3 years of history; Plus includes 5 and Pro 10."
+    },
+    "complete_statement_verified": false,
+    "public_available_at": null,
+    "point_in_time_ready": false,
+    "historical_backtest_allowed": false,
+    "note": "No duplicate FY2026 financial facts; late support remains cutoff-aware."
+  }
+}

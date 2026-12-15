@@ -1,0 +1,204 @@
+{
+  "view": "separate_financial_definition",
+  "entity_ref": "pilot:APARINDS",
+  "as_of": "2026-12-11T19:06:23.261762Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "206bd02fc6aacf14433b0d2204841311c139497a67d50b532b555c1cf02facfa",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated annual revenue from operations, excluding the separately presented other income line; not total income.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "22902.12",
+      "stored_definition": null,
+      "source_label": "Revenue from operations",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:06:21.260150Z",
+      "claim_observation_key": "cdb806c6cffb7fa964ff95a6b74757417bab6e2ac89b4b9dbe55b10f07a9c03a"
+    },
+    {
+      "observation_key": "44af853300c84edf95e41bafae0521be075439c06424dae5c18d9f08326fa940",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated total equity comprising equity share capital and other equity. This statement does not separately present an NCI equity attribution; no owners-only alias is certified.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_equity",
+      "value_inr_crore": "5393.38",
+      "stored_definition": null,
+      "source_label": "Total Equity",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:06:21.260150Z",
+      "claim_observation_key": "4b5c751ffdd99b7d7ba09ce07743c194771840064474787fbdefb21b3da299a8"
+    },
+    {
+      "observation_key": "6998efd068c70f9df616b8d25b393bb1b4f4c35a078e596fa6111a37267060cd",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported annual consolidated net operating cash flow under the indirect method, after working-capital changes and tax paid. Interest paid is presented in financing and investment interest received in investing; those lines are not operating-cash-flow aliases.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "net_operating_cash_flow",
+      "value_inr_crore": "967.58",
+      "stored_definition": null,
+      "source_label": "Net cash generated from/(used in) operating activities",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 186,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:06:21.260150Z",
+      "claim_observation_key": "f23f21f6dbd3df4b0b0ef363e0c0f7f6c8bf96840be1da29f11ec1b7a20f1adb"
+    },
+    {
+      "observation_key": "6ce133bc4af1aad981a5900a672d710506108df16e616ad0491005966ca7ab1c",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated current plus non-current liabilities, excluding equity. This is not total debt or total equity and liabilities.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_liabilities",
+      "value_inr_crore": "8317.91",
+      "stored_definition": null,
+      "source_label": "Total liabilities",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:06:21.260150Z",
+      "claim_observation_key": "da3216f6bc12530331f4edcd14c82d9f017cc03fef30f6ddab3e5c40ae24c0d9"
+    },
+    {
+      "observation_key": "83278104803d4febfbe3a0dbe321a031f536bef79cbd4469eed0c1d002393b9f",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated total assets at the balance-sheet date, comprising the presented current and non-current asset totals.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "total_assets",
+      "value_inr_crore": "13711.29",
+      "stored_definition": null,
+      "source_label": "TOTAL ASSETS",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "instant",
+        "period_start": null,
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:06:21.260150Z",
+      "claim_observation_key": "64ad24d9708b74a025b22e0daa82c4e3d36321ac97bbee296401751e56b069cd"
+    },
+    {
+      "observation_key": "a82b014da487c3c3c99f3ccbc2964f5f0fed6a989a985d934d4f4a93f75534c5",
+      "status": "current_period_definition_supported",
+      "reviewed_definition": "Reported consolidated annual profit after total tax expense and the presented share of associates, before other comprehensive income. No separately presented owners-only profit attribution is certified by this statement.",
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "value_inr_crore": "976.93",
+      "stored_definition": null,
+      "source_label": "Profit for the year",
+      "stored_scope": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-03-31",
+        "period_kind": null,
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "reviewed_scope": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-03-31",
+        "period_kind": "annual",
+        "period_start": "2025-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "pdf_page_1_based": 185,
+      "definition_source_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "financial_status": "selected",
+      "claim_available_observed_at": "2026-12-11T19:06:21.260150Z",
+      "claim_observation_key": "97f889452bf47b9254ba5acd5026668b5d2810edbcbb0094e691f4e709fe1782"
+    }
+  ],
+  "supported_definition_count": 6,
+  "stored_definitions_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

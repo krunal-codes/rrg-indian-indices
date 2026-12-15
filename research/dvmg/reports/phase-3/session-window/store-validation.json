@@ -1,0 +1,164 @@
+{
+  "validated_at": "2026-12-11T05:20:30.285851Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 26,
+      "evidence_issue": 3,
+      "financial": 172,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 123,
+    "artifacts": 105,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "4061d173e1d3942f0bc827ae32654dfaa349fe11d2b465284efa30765df2e893"
+  },
+  "previous_rows_retained_unchanged": {
+    "store_meta": true,
+    "artifacts": true,
+    "sources": true,
+    "securities": true,
+    "observations": true,
+    "evidence_links": true,
+    "membership_members": true,
+    "version_links": true,
+    "version_link_observations": true
+  },
+  "before_import_cutoff": "2026-12-11T05:19:47.682138Z",
+  "window": {
+    "status": "covered_reviewed_plan",
+    "as_of": "2026-12-11T05:20:29.824050Z",
+    "dates": [
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-15",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-16",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-17",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-18",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-19",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "weekend",
+        "date": "2026-06-20",
+        "evidence_status": "not_required_by_reviewed_plan",
+        "security_presence": null,
+        "observed_series": null
+      },
+      {
+        "calendar_status": "weekend",
+        "date": "2026-06-21",
+        "evidence_status": "not_required_by_reviewed_plan",
+        "security_presence": null,
+        "observed_series": null
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-22",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-23",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-24",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-25",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "declared_holiday",
+        "date": "2026-06-26",
+        "evidence_status": "not_required_by_reviewed_plan",
+        "security_presence": null,
+        "observed_series": null
+      },
+      {
+        "calendar_status": "weekend",
+        "date": "2026-06-27",
+        "evidence_status": "not_required_by_reviewed_plan",
+        "security_presence": null,
+        "observed_series": null
+      },
+      {
+        "calendar_status": "weekend",
+        "date": "2026-06-28",
+        "evidence_status": "not_required_by_reviewed_plan",
+        "security_presence": null,
+        "observed_series": null
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-29",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "BE"
+      },
+      {
+        "calendar_status": "planned_open",
+        "date": "2026-06-30",
+        "evidence_status": "observed",
+        "security_presence": "observed",
+        "observed_series": "EQ"
+      }
+    ],
+    "planned_sessions": 11,
+    "observed_sessions": 11,
+    "complete_for_reviewed_plan": true,
+    "continuous_validity_certified": false,
+    "historical_backtest_allowed": false,
+    "limitation": "Coverage of an explicit reviewed calendar plan only; no first-publication, exceptional-session or business-continuity certification."
+  },
+  "new_event_records": 9,
+  "calendar_and_new_sessions_hidden_before_import": true,
+  "holiday_weekend_dates_not_missing_files": true,
+  "wrong_series_and_unsampled_dates_rejected": true,
+  "financial_price_security_counts_unchanged": true,
+  "rebuild_repeat_import_same_digest": true,
+  "queries_preserve_digest": true,
+  "historical_backtests_allowed": false
+}

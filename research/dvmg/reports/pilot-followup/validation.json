@@ -1,0 +1,11 @@
+{
+  "json_reports_validated": 18,
+  "unique_manifest_referenced_raw_files_verified": 29,
+  "relative_markdown_links_valid": true,
+  "python_tests_passed": 138,
+  "js_ts_tests_passed": 41,
+  "production_build": "passed",
+  "phase_2_acceptance": "partial",
+  "paid_provider_cost_inr": 0,
+  "dalalos_calls": 0
+}

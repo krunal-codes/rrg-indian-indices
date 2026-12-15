@@ -1,11 +1,12 @@
-import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, Download, ExternalLink, Search } from 'lucide-react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { Download, ExternalLink, Search } from 'lucide-react';
 import { useAppDatasets } from '../data/liveData';
 import { SaveStockButton } from './SaveStockButton';
 import { useSavedStocks } from '../data/savedStocks';
 import { stockLinks } from '../data/stockLinks';
 import type { Quadrant } from '../types/rrg';
 import type { AthBreakoutStockRow } from '../types/terminal';
+import { AthHistoryChart } from './AthHistoryChart';
 
 
 type BucketTab = 'latest_breakout' | 'all_3m' | 'near_ath_coil';
@@ -22,36 +23,6 @@ const QUAD_BADGE_CLASS: Record<Quadrant, string> = {
 const baseYears = (months: number) => `${Number((months / 12).toFixed(1))} years`;
 const monthLabel = (month: string) => new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-const MonthlyAthSparkline: React.FC<{ stock: AthBreakoutStockRow }> = ({ stock }) => {
-  const points = stock.athTrend?.points ?? [];
-  if (points.length < 2) return <span className="terminal-subtitle">Chart history unavailable</span>;
-  const w = 360, h = 98, left = 6, right = 350, top = 27, bottom = 73;
-  const last = points.at(-1)!;
-  const firstTime = Date.parse(points[0].date), spanTime = Math.max(1, Date.parse(last.date) - firstTime);
-  const x = (date: string) => left + (Date.parse(date) - firstTime) / spanTime * (right - left);
-  const values = [...points.map(p => p.close), stock.priorAth];
-  const low = Math.min(...values), span = Math.max(.01, Math.max(...values) - low);
-  const y = (value: number) => bottom - (value - low) / span * (bottom - top);
-  const peak = points.find(point => point.date.startsWith(stock.priorAthMonth));
-  const baseEnd = stock.breakoutMonth ? points.find(point => point.date.startsWith(stock.breakoutMonth!)) : last;
-  const pct = `${stock.pctAbovePriorAth >= 0 ? '+' : ''}${stock.pctAbovePriorAth.toFixed(1)}%`;
-  const money = (value: number) => `₹${value.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
-  return <svg className="ath-visual-chart" viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${stock.symbol}: prior ATH, current price and ${baseYears(stock.consolidationMonths)} base`}>
-    <title>{`${stock.symbol} · Prior monthly ATH ${money(stock.priorAth)} (${monthLabel(stock.priorAthMonth)}) · Current ${money(stock.currentPrice)} (${pct}) · Base ${baseYears(stock.consolidationMonths)} · ${points[0].date} to ${last.date}`}</title>
-    <text x={left} y="12" fontSize="10" fill="var(--text-secondary)">ATH {money(stock.priorAth)} · {monthLabel(stock.priorAthMonth)}</text>
-    <text x={right} y="12" textAnchor="end" fontSize="10" fill="var(--text-primary)">Now {money(stock.currentPrice)} · {pct}</text>
-    <line x1={left} x2={right} y1={y(stock.priorAth)} y2={y(stock.priorAth)} stroke="var(--mini-reference)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-    <polyline points={points.map(point => `${x(point.date)},${y(point.close)}`).join(' ')} fill="none" stroke="var(--mini-price)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" strokeLinecap="round" />
-    {peak && <circle cx={x(peak.date)} cy={y(stock.priorAth)} r="2.7" fill="var(--mini-reference)" />}
-    <circle cx={x(last.date)} cy={y(last.close)} r="3" fill="var(--mini-price)" />
-    {peak && baseEnd && <>
-      <path d={`M${x(peak.date)},82 v4 H${x(baseEnd.date)} v-4`} stroke="var(--chart-axis)" fill="none" />
-      <text x={(x(peak.date) + x(baseEnd.date)) / 2} y="97" textAnchor="middle" fontSize="10" fill="var(--text-secondary)">{baseYears(stock.consolidationMonths)} base</text>
-    </>}
-    {!peak && <text x={left} y="96" fontSize="10" fill="var(--text-secondary)">{baseYears(stock.consolidationMonths)} base · earlier peak outside chart history</text>}
-  </svg>;
-};
-
 export const AthBreakoutView: React.FC = () => {
   const savedStocks = useSavedStocks();
   const { athBreakouts: payload } = useAppDatasets();
@@ -62,11 +33,10 @@ export const AthBreakoutView: React.FC = () => {
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
   const [search, setSearch] = useState<string>('');
   const deferredSearch = useDeferredValue(search);
-  const [sortKey, setSortKey] = useState<SortKey>('consolidationMonths');
-  const [sortAsc, setSortAsc] = useState<boolean>(false);
-  const tableRef = useRef<HTMLDivElement>(null);
+  const [sortKey] = useState<SortKey>('consolidationMonths');
+  const [sortAsc] = useState<boolean>(false);
   const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(5);
+  const pageSize = 1;
 
   const sectors = useMemo(() => {
     const set = new Set<string>();
@@ -115,34 +85,6 @@ export const AthBreakoutView: React.FC = () => {
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pageCount - 1);
   const visibleRows = filtered.slice(currentPage * pageSize, (currentPage + 1) * pageSize);
-
-  useEffect(() => {
-    const table = tableRef.current;
-    if (!table) return;
-    const update = () => {
-      const head = table.querySelector('thead')?.getBoundingClientRect().height ?? 48;
-      const rowHeight = Math.max(106, ...Array.from(table.querySelectorAll('tbody tr')).map(row => row.getBoundingClientRect().height));
-      setPageSize(Math.max(1, Math.floor((table.clientHeight - head - 2) / rowHeight)));
-    };
-    const observer = new ResizeObserver(update);
-    observer.observe(table);
-    table.querySelectorAll('thead, tbody').forEach(node => observer.observe(node));
-    update();
-    return () => observer.disconnect();
-  }, [filtered, currentPage, pageSize]);
-
-  const toggleSort = (key: SortKey) => {
-    if (sortKey === key) setSortAsc((v) => !v);
-    else {
-      setSortKey(key);
-      setSortAsc(false);
-    }
-  };
-
-  const renderSortIcon = (key: SortKey) => {
-    if (sortKey !== key) return <ArrowUpDown size={12} />;
-    return sortAsc ? <ArrowUp size={12} /> : <ArrowDown size={12} />;
-  };
 
   const handleExportCsv = () => {
     const header = 'Symbol,Name,Sector,SubIndustry,Bucket,BreakoutMonth,PriorATH,PriorATHMonth,ConsolidationMonths,CurrentPrice,PctVsPriorATH,MonthlyRRG,WeeklyRRG\n';
@@ -235,25 +177,29 @@ export const AthBreakoutView: React.FC = () => {
           </label>
         </div>
 
-        {/* Table */}
-        <div ref={tableRef} className="ath-table-area">
+        <div className="ath-detail-area">
           {savedStocks.error && <p className="neg-text" role="alert">{savedStocks.error}</p>}
-          <table className="rrg-table rotation-table ath-table ath-visual-table">
-            <colgroup>{[20, 18, 18, 44].map((width, i) => <col key={i} style={{ width: `${width}%` }} />)}</colgroup>
-            <thead><tr>
-              <th>Stock</th><th>Sector / Sub-industry</th><th>Monthly / Weekly RRG</th>
-              <th><button type="button" className="sort-btn" onClick={() => toggleSort('consolidationMonths')}>Prior ATH → now {renderSortIcon('consolidationMonths')}</button></th>
-            </tr></thead>
-            <tbody>{filtered.length === 0 ? <tr><td colSpan={4}>No stocks match these filters.</td></tr> : visibleRows.map(stock => <tr key={stock.symbol}>
-              <td data-label="Stock"><div className="stage-stock-save"><SaveStockButton symbol={stock.symbol}/><strong>{stock.symbol}</strong></div><div className="terminal-subtitle">{stock.name}</div></td>
-              <td data-label="Sector"><div>{stock.sector}</div><div className="terminal-subtitle">{stock.subIndustry}</div></td>
-              <td data-label="Monthly / Weekly RRG"><div className="ath-rotation-badges">
+          {visibleRows.map(stock => <article className="ath-stock-detail" key={stock.symbol} aria-label={`${stock.symbol} 10-year history`}>
+            <header className="ath-stock-summary">
+              <div><div className="stage-stock-save"><SaveStockButton symbol={stock.symbol}/><h2>{stock.symbol}</h2></div>
+                <p className="terminal-subtitle">{stock.name} · {stock.sector} · {stock.subIndustry}</p></div>
+              <div className="ath-rotation-badges">
                 <span className={`quadrant-badge ${QUAD_BADGE_CLASS[stock.monthlyRrgQuadrant]}`}>M: {stock.monthlyRrgQuadrant}</span>
                 <span className={`quadrant-badge ${QUAD_BADGE_CLASS[stock.weeklyRrgQuadrant]}`}>W: {stock.weeklyRrgQuadrant}</span>
-              </div></td>
-              <td data-label="Prior ATH → now"><div className="stage-chart-cell"><a className="ath-chart-link" href={stockLinks(stock.symbol).tradingView} target="_blank" rel="noopener noreferrer" title={`Open ${stock.name} chart on TradingView`} aria-label={`Open ${stock.name} chart on TradingView`}><MonthlyAthSparkline stock={stock} /></a><a className="stage-screener-link" href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer" title={`View ${stock.name} on Screener.in`} aria-label={`View ${stock.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a></div></td>
-            </tr>)}</tbody>
-          </table>
+              </div>
+              <div className="ath-stock-links"><a href={stockLinks(stock.symbol).tradingView} target="_blank" rel="noopener noreferrer">TradingView <ExternalLink size={12}/></a>
+                <a href={stockLinks(stock.symbol).screener} target="_blank" rel="noopener noreferrer">Screener <ExternalLink size={12}/></a></div>
+            </header>
+            <div className="ath-history-caption">
+              <span><i className="ath-price-key"/>Monthly close · 10Y</span>
+              <span><i className="ath-reference-key"/>Prior ATH ₹{stock.priorAth.toLocaleString('en-IN')} · {monthLabel(stock.priorAthMonth)}</span>
+              <strong>Now ₹{stock.currentPrice.toLocaleString('en-IN')} · {stock.pctAbovePriorAth>=0?'+':''}{stock.pctAbovePriorAth.toFixed(1)}%</strong>
+            </div>
+            {stock.athTrend?.points.at(-1)?.date && stock.athTrend.points.at(-1)!.date < payload.asOfDate && <span className="neg-text" style={{fontSize:11}}>Older quote · {stock.athTrend.points.at(-1)!.date}</span>}
+            <AthHistoryChart stock={stock}/>
+            <p className="ath-history-coverage">{stock.athTrend?.points.length ? `Available: ${stock.athTrend.points[0].date} – ${stock.athTrend.points.at(-1)!.date}` : 'History unavailable'} · Source: Yahoo Finance · Monthly closes, latest observed session included</p>
+          </article>)}
+          {!filtered.length && <p className="terminal-subtitle">No stocks match these filters.</p>}
         </div>
         <nav className="ath-pagination" aria-label="ATH results pages">
           <span role="status">{filtered.length ? `${currentPage * pageSize + 1}–${Math.min((currentPage + 1) * pageSize, filtered.length)} of ${filtered.length} stocks` : '0 stocks'}</span>

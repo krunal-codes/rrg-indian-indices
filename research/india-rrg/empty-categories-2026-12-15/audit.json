@@ -1,0 +1,248 @@
+{
+  "checkedOn": "2026-12-15",
+  "scope": "India RRG only; NSE main-board/SME equities and REIT/InvIT units",
+  "classificationSource": "data/india-rrg/classification/nse-universe-2026-12-14.json",
+  "classificationSha256": "253898ae7d3daa791ed0587cfece0937fed847a8b843ac36775dfc5575047694",
+  "allSavedSourceHashesMatch": true,
+  "savedEvidenceFiles": 3302,
+  "savedMappedStocks": 3273,
+  "emptyCategories": [
+    {
+      "level": "industry",
+      "code": "IN090105",
+      "name": "Public Services",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN020602003",
+      "name": "Food Storage Facilities",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN050101008",
+      "name": "Securitisation",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN050104003",
+      "name": "Other Insurance Companies",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN090102003",
+      "name": "Railways",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN090105001",
+      "name": "Urban Local Bodies",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN090105002",
+      "name": "Development Authority",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN110201003",
+      "name": "Emergency Services",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN110201004",
+      "name": "Multi Utilities",
+      "verifiedSavedMembers": 0
+    },
+    {
+      "level": "basic",
+      "code": "IN110201005",
+      "name": "Other Utilities",
+      "verifiedSavedMembers": 0
+    }
+  ],
+  "masters": [
+    {
+      "segment": "Main board",
+      "path": "research/india-rrg/empty-categories-2026-12-15/EQUITY_L.csv",
+      "sha256": "c1250ce8cbb719263ce961670e3201ff70e848e673b73b918084ca3da6d9b310",
+      "observedOn": "2026-12-15",
+      "freshFetch": true,
+      "securities": 2651,
+      "missingFromSavedUniverse": [
+        {
+          "symbol": "MEHTAHITEC",
+          "name": "Mehta Hitech Industries Limited",
+          "isin": "INE1FZX01016",
+          "listingDate": "15-DEC-2026"
+        },
+        {
+          "symbol": "MILEGEARS",
+          "name": "Milestone Gears Limited",
+          "isin": "INE1V5E01021",
+          "listingDate": "15-DEC-2026"
+        }
+      ]
+    },
+    {
+      "segment": "SME",
+      "path": "data/india-rrg/sources/2026-12-14/SME_EQUITY_L.csv",
+      "sha256": "7128cab8762be2f765291aafc3717fcdfea833a1db972dcdca9d98061025d745",
+      "observedOn": "2026-12-14",
+      "freshFetch": false,
+      "securities": 587,
+      "missingFromSavedUniverse": []
+    },
+    {
+      "segment": "InvIT",
+      "path": "data/india-rrg/sources/2026-12-14/INVITS_L.csv",
+      "sha256": "22f1e18c38d9892ac76a34d0ce0a330a6a29421e03c5ff6221416847f9af04db",
+      "observedOn": "2026-12-14",
+      "freshFetch": false,
+      "securities": 5,
+      "missingFromSavedUniverse": []
+    },
+    {
+      "segment": "REIT",
+      "path": "data/india-rrg/sources/2026-12-14/REITS_L.csv",
+      "sha256": "3bffef48718ebb805033f96f057433770be72baab7f653f1cd8297c40d4d0ca8",
+      "observedOn": "2026-12-14",
+      "freshFetch": false,
+      "securities": 3,
+      "missingFromSavedUniverse": []
+    }
+  ],
+  "candidateAssignments": [
+    {
+      "exchangeSymbol": "IRCTC",
+      "isin": "INE335Y01020",
+      "sector": "Consumer Services",
+      "nseIndustry": "Leisure Services",
+      "industry": "Tour Travel Related Services",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=IRCTC"
+    },
+    {
+      "exchangeSymbol": "IRFC",
+      "isin": "INE053F01010",
+      "sector": "Financial Services",
+      "nseIndustry": "Finance",
+      "industry": "Financial Institution",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=IRFC"
+    },
+    {
+      "exchangeSymbol": "CONCOR",
+      "isin": "INE111A01025",
+      "sector": "Services",
+      "nseIndustry": "Transport Services",
+      "industry": "Logistics Solution Provider",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=CONCOR"
+    },
+    {
+      "exchangeSymbol": "RVNL",
+      "isin": "INE415G01027",
+      "sector": "Construction",
+      "nseIndustry": "Construction",
+      "industry": "Civil Construction",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=RVNL"
+    },
+    {
+      "exchangeSymbol": "RITES",
+      "isin": "INE320J01015",
+      "sector": "Construction",
+      "nseIndustry": "Construction",
+      "industry": "Civil Construction",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=RITES"
+    },
+    {
+      "exchangeSymbol": "RAILTEL",
+      "isin": "INE0DD101019",
+      "sector": "Telecommunication",
+      "nseIndustry": "Telecom - Services",
+      "industry": "Other Telecom Services",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=RAILTEL"
+    },
+    {
+      "exchangeSymbol": "GICRE",
+      "isin": "INE481Y01014",
+      "sector": "Financial Services",
+      "nseIndustry": "Insurance",
+      "industry": "General Insurance",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=GICRE"
+    },
+    {
+      "exchangeSymbol": "NIACL",
+      "isin": "INE470Y01017",
+      "sector": "Financial Services",
+      "nseIndustry": "Insurance",
+      "industry": "General Insurance",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=NIACL"
+    },
+    {
+      "exchangeSymbol": "HDFCLIFE",
+      "isin": "INE795G01014",
+      "sector": "Financial Services",
+      "nseIndustry": "Insurance",
+      "industry": "Life Insurance",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=HDFCLIFE"
+    },
+    {
+      "exchangeSymbol": "STARHEALTH",
+      "isin": "INE575P01011",
+      "sector": "Financial Services",
+      "nseIndustry": "Insurance",
+      "industry": "General Insurance",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=STARHEALTH"
+    },
+    {
+      "exchangeSymbol": "ICICIGI",
+      "isin": "INE765G01017",
+      "sector": "Financial Services",
+      "nseIndustry": "Insurance",
+      "industry": "General Insurance",
+      "classificationProvider": "NSE",
+      "sourceUrl": "https://www.nseindia.com/api/NextApi/apiClient/GetQuoteApi?functionName=getSymbolData&marketType=N&series=EQ&symbol=ICICIGI"
+    }
+  ],
+  "liveQuoteRechecks": [
+    {
+      "symbol": "IRCTC",
+      "url": "https://www.nseindia.in/get-quote/equity/IRCTC/Indian-Railway-Catering-And-Tourism-Corporation-Limited",
+      "sector": "Consumer Services",
+      "industry": "Leisure Services",
+      "basicIndustry": "Tour Travel Related Services",
+      "matchesSaved": true
+    },
+    {
+      "symbol": "GICRE",
+      "url": "https://www.nseindia.in/get-quote/equity/GICRE/General-Insurance-Corporation-of-India",
+      "sector": "Financial Services",
+      "industry": "Insurance",
+      "basicIndustry": "General Insurance",
+      "matchesSaved": true
+    }
+  ],
+  "addedStocks": [],
+  "changedAssignments": [],
+  "limitations": [
+    "Fresh SME, REIT and InvIT downloads timed out; their December 14 official saved masters were checked instead. These are not represented as newly downloaded December 15 evidence.",
+    "Two newly listed December 15 main-board identities (MEHTAHITEC, MILEGEARS) are absent from saved universe. Their official category assignments were not admitted or inferred from company names; they do not establish membership of the empty categories.",
+    "Zero saved mapped members does not prove a category has no issuers in every security type or on BSE. Taxonomy definitions cover entities outside the stock/REIT/InvIT universe."
+  ]
+}

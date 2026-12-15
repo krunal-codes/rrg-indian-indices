@@ -1,0 +1,1525 @@
+{
+  "asOf": "2026-12-14",
+  "confirmedMonthly": "2026-11-30",
+  "confirmedWeekly": "2026-12-11",
+  "sectorCount": 34,
+  "comparisonsPerCheck": 68,
+  "checks": [
+    "independent arithmetic",
+    "same-input dashboard generator",
+    "original dashboard Nifty 50 PR snapshot",
+    "stored screener snapshot"
+  ],
+  "previousOmittedIndices": 17,
+  "qualifying": [
+    {
+      "name": "Nifty Bank",
+      "index": "NIFTY_BANK",
+      "priority": "P4"
+    },
+    {
+      "name": "Nifty Private Bank",
+      "index": "NIFTY_PRIVATE_BANK",
+      "priority": "P4"
+    },
+    {
+      "name": "Nifty PSU Bank",
+      "index": "NIFTY_PSU_BANK",
+      "priority": "P4"
+    }
+  ],
+  "benchmarkQuadrantDifferences": [
+    {
+      "index": "NIFTY_BANK",
+      "timeframe": "weekly",
+      "TRI": "Leading",
+      "PR": "Weakening"
+    }
+  ],
+  "sources": [
+    {
+      "path": "rrg-indian-indices/data/processed/official_daily_prices.csv.gz",
+      "sha256": "ba820f48bd73aa9c2b620c0ff034a9039de3726fc2706e60f1245ed438fc7226"
+    },
+    {
+      "path": "rrg-indian-indices/data/processed/risk_regime_tri_daily.csv.gz",
+      "sha256": "8ba9119f543e161c6fc3d2acf86297c916876d8dbe276db14eb5ea074e117504"
+    },
+    {
+      "path": "rrg-indian-indices/config/markets.yaml",
+      "sha256": "be1168f8d0071ac51649aaa82f3fc21c271364cde6a165868cfa81cef5962517"
+    },
+    {
+      "path": "src/data/indianIndicesBootstrap.json",
+      "sha256": "7daebd52a89481cb7014ac2930ff5729b89cadeffd28abb9536514c5d592096a"
+    },
+    {
+      "path": "src/data/topDown.json",
+      "sha256": "b0b79b978b6cc68ec65f78f292253425f82440bcd193f498cdf2acd66ba7d7b7"
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Nifty Auto",
+      "index": "NIFTY_AUTO",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 106.92807007422407,
+          "rsMomentum": 100.78267652195557,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 107.88,
+            "rsMomentum": 100.73,
+            "price": 28741.0
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 97.42546178075938,
+          "rsMomentum": 97.90368532294937,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 97.6,
+            "rsMomentum": 97.83,
+            "price": 28700.35
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Bank",
+      "index": "NIFTY_BANK",
+      "previouslyOmitted": true,
+      "membership": "official",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 104.25068925898198,
+          "rsMomentum": 100.74354499168956,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 105.19,
+            "rsMomentum": 100.7,
+            "price": 64787.15
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Leading",
+          "rsRatio": 101.43157059271586,
+          "rsMomentum": 100.0561723780669,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 101.62,
+            "rsMomentum": 99.98,
+            "price": 64552.9
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": "P4"
+    },
+    {
+      "name": "Nifty Capital Goods",
+      "index": "NIFTY_CAPITAL_GOODS",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 107.02777171715057,
+          "rsMomentum": 103.89305962088953,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 108.0,
+            "rsMomentum": 103.84,
+            "price": 15945.62
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 93.2158376957872,
+          "rsMomentum": 95.11384049736465,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 93.39,
+            "rsMomentum": 95.04,
+            "price": 15861.9
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Cement",
+      "index": "NIFTY_CEMENT",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Lagging",
+          "rsRatio": 94.22174486341065,
+          "rsMomentum": 98.17345393332428,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 95.11,
+            "rsMomentum": 98.14,
+            "price": 14918.1
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 94.50650691746098,
+          "rsMomentum": 98.25639468074058,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 94.69,
+            "rsMomentum": 98.18,
+            "price": 14047.45
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Chemicals",
+      "index": "NIFTY_CHEMICALS",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 100.02005456387495,
+          "rsMomentum": 101.45650640169556,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 100.95,
+            "rsMomentum": 101.42,
+            "price": 29054.15
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 94.77536490270751,
+          "rsMomentum": 96.54167984755284,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 94.95,
+            "rsMomentum": 96.47,
+            "price": 29703.95
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Commercial & Transport Services",
+      "index": "NIFTY_COMMERCIAL_TRANSPORT_SERVICES",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 103.99969275141372,
+          "rsMomentum": 102.95260900826293,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 104.96,
+            "rsMomentum": 102.9,
+            "price": 13870.57
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 98.73451194854032,
+          "rsMomentum": 97.09850043259522,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 98.92,
+            "rsMomentum": 97.02,
+            "price": 13832.54
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Construction",
+      "index": "NIFTY_CONSTRUCTION",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Lagging",
+          "rsRatio": 87.45773092591737,
+          "rsMomentum": 99.66398254077991,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 88.35,
+            "rsMomentum": 99.64,
+            "price": 11231.26
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 91.53784469208843,
+          "rsMomentum": 96.8420565324791,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 91.72,
+            "rsMomentum": 96.76,
+            "price": 11032.59
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Consumer Durables",
+      "index": "NIFTY_CONSUMER_DURABLES",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Improving",
+          "rsRatio": 98.4992275543895,
+          "rsMomentum": 102.21039532611739,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 99.44,
+            "rsMomentum": 102.17,
+            "price": 38185.9
+          },
+          "dashboardPRQuadrant": "Improving",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 96.43269822367816,
+          "rsMomentum": 96.58060426144893,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 96.61,
+            "rsMomentum": 96.5,
+            "price": 38226.4
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Consumer Services",
+      "index": "NIFTY_CONSUMER_SERVICES",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Lagging",
+          "rsRatio": 92.75134600921336,
+          "rsMomentum": 99.44313901976555,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 93.67,
+            "rsMomentum": 99.44,
+            "price": 3846.64
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 101.2958544192992,
+          "rsMomentum": 97.40968597675483,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 101.48,
+            "rsMomentum": 97.33,
+            "price": 3919.48
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Financial Services",
+      "index": "NIFTY_FINANCIAL_SERVICES",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Weakening",
+          "rsRatio": 103.00197029459434,
+          "rsMomentum": 99.37306810556242,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 103.93,
+            "rsMomentum": 99.34,
+            "price": 29041.55
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Leading",
+          "rsRatio": 100.4614479454603,
+          "rsMomentum": 100.39559448942484,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 100.65,
+            "rsMomentum": 100.31,
+            "price": 28920.05
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Financial Services 25/50",
+      "index": "NIFTY_FINANCIAL_SERVICES_25_50",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Weakening",
+          "rsRatio": 103.09752979191285,
+          "rsMomentum": 99.07696538352126,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 104.02,
+            "rsMomentum": 99.04,
+            "price": 31070.9
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Improving",
+          "rsRatio": 99.36814443815072,
+          "rsMomentum": 100.16198117840224,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 99.55,
+            "rsMomentum": 100.08,
+            "price": 30698.65
+          },
+          "dashboardPRQuadrant": "Improving",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Financial Services Ex Bank",
+      "index": "NIFTY_FINANCIAL_SERVICES_EX_BANK",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Weakening",
+          "rsRatio": 107.98797896956276,
+          "rsMomentum": 99.6675536116624,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 108.93,
+            "rsMomentum": 99.62,
+            "price": 32808.3
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 96.62240622338291,
+          "rsMomentum": 98.15710576122892,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 96.8,
+            "rsMomentum": 98.08,
+            "price": 32214.9
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty FMCG",
+      "index": "NIFTY_FMCG",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Lagging",
+          "rsRatio": 90.02496509111523,
+          "rsMomentum": 99.37920523438093,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 90.91,
+            "rsMomentum": 99.34,
+            "price": 49632.1
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Improving",
+          "rsRatio": 96.11746873023358,
+          "rsMomentum": 100.32276289480518,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 96.3,
+            "rsMomentum": 100.24,
+            "price": 49150.25
+          },
+          "dashboardPRQuadrant": "Improving",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Healthcare",
+      "index": "NIFTY_HEALTHCARE",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 109.35147750592245,
+          "rsMomentum": 104.34831683053874,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 110.33,
+            "rsMomentum": 104.3,
+            "price": 18123.15
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 101.01795688802717,
+          "rsMomentum": 98.13826778849717,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 101.2,
+            "rsMomentum": 98.06,
+            "price": 18414.9
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Hospitals",
+      "index": "NIFTY_HOSPITALS",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Weakening",
+          "rsRatio": 110.39714581185045,
+          "rsMomentum": 99.31503918736249,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 111.33,
+            "rsMomentum": 99.28,
+            "price": 4462.46
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 93.51697171653727,
+          "rsMomentum": 96.76212444867978,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 93.7,
+            "rsMomentum": 96.69,
+            "price": 4563.29
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Housing Finance",
+      "index": "NIFTY_HOUSING_FINANCE",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Improving",
+          "rsRatio": 95.25044806370249,
+          "rsMomentum": 101.93774547335663,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 96.17,
+            "rsMomentum": 101.89,
+            "price": 693.65
+          },
+          "dashboardPRQuadrant": "Improving",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 92.46931069744532,
+          "rsMomentum": 95.85408428159097,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 92.65,
+            "rsMomentum": 95.78,
+            "price": 676.88
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Insurance",
+      "index": "NIFTY_INSURANCE",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Lagging",
+          "rsRatio": 96.98783607446295,
+          "rsMomentum": 96.88454832857227,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 97.88,
+            "rsMomentum": 96.85,
+            "price": 1902.27
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 95.23427843454982,
+          "rsMomentum": 98.94315923418644,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 95.42,
+            "rsMomentum": 98.86,
+            "price": 1848.65
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty IT",
+      "index": "NIFTY_IT",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Lagging",
+          "rsRatio": 84.92840719411777,
+          "rsMomentum": 97.5772668485799,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 85.8,
+            "rsMomentum": 97.57,
+            "price": 33443.7
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Leading",
+          "rsRatio": 104.73043857881402,
+          "rsMomentum": 100.6923943914134,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 104.92,
+            "rsMomentum": 100.61,
+            "price": 34191.6
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Media",
+      "index": "NIFTY_MEDIA",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Improving",
+          "rsRatio": 92.62257085856737,
+          "rsMomentum": 110.00074452500111,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 93.58,
+            "rsMomentum": 109.92,
+            "price": 1666.7
+          },
+          "dashboardPRQuadrant": "Improving",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 103.6870370568904,
+          "rsMomentum": 98.44024611864194,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 103.87,
+            "rsMomentum": 98.36,
+            "price": 1640.2
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Metal",
+      "index": "NIFTY_METAL",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 119.67080402140668,
+          "rsMomentum": 104.27254991703589,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 120.66,
+            "rsMomentum": 104.19,
+            "price": 11990.35
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 93.52579817221603,
+          "rsMomentum": 95.20509742719295,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 93.7,
+            "rsMomentum": 95.13,
+            "price": 11642.25
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty NBFC",
+      "index": "NIFTY_NBFC",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 110.83738598901758,
+          "rsMomentum": 100.35852519308884,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 111.79,
+            "rsMomentum": 100.3,
+            "price": 54570.5
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 94.21701595872429,
+          "rsMomentum": 95.25298780441645,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 94.39,
+            "rsMomentum": 95.18,
+            "price": 53463.64
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Oil & Gas",
+      "index": "NIFTY_OIL_GAS",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Improving",
+          "rsRatio": 98.7646802413594,
+          "rsMomentum": 100.84615291272421,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 99.69,
+            "rsMomentum": 100.79,
+            "price": 11489.75
+          },
+          "dashboardPRQuadrant": "Improving",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 97.38996101883508,
+          "rsMomentum": 99.02026475712097,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 97.57,
+            "rsMomentum": 98.94,
+            "price": 11260.8
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Pharma",
+      "index": "NIFTY_PHARMA",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 111.24851465776287,
+          "rsMomentum": 106.1486368248226,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 112.24,
+            "rsMomentum": 106.09,
+            "price": 29713.9
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 103.20525059829744,
+          "rsMomentum": 98.0576447085465,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 103.39,
+            "rsMomentum": 97.98,
+            "price": 30224.45
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Power",
+      "index": "NIFTY_POWER",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 103.413873469,
+          "rsMomentum": 105.81917553060254,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 104.38,
+            "rsMomentum": 105.74,
+            "price": 8273.9
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 91.96327150672849,
+          "rsMomentum": 97.92021447284948,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 92.15,
+            "rsMomentum": 97.84,
+            "price": 7974.97
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Private Bank",
+      "index": "NIFTY_PRIVATE_BANK",
+      "previouslyOmitted": true,
+      "membership": "official",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 103.2871734033728,
+          "rsMomentum": 101.57868517901139,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 104.23,
+            "rsMomentum": 101.53,
+            "price": 31765.6
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Leading",
+          "rsRatio": 102.83881521771812,
+          "rsMomentum": 100.40506893296018,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 103.03,
+            "rsMomentum": 100.32,
+            "price": 31932.85
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": "P4"
+    },
+    {
+      "name": "Nifty PSU Bank",
+      "index": "NIFTY_PSU_BANK",
+      "previouslyOmitted": true,
+      "membership": "official",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 113.76547308507563,
+          "rsMomentum": 102.22086857717308,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 114.72,
+            "rsMomentum": 102.14,
+            "price": 9747.8
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Leading",
+          "rsRatio": 101.90879657724237,
+          "rsMomentum": 101.09946608418802,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 102.09,
+            "rsMomentum": 101.02,
+            "price": 9848.75
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": "P4"
+    },
+    {
+      "name": "Nifty Realty",
+      "index": "NIFTY_REALTY",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Improving",
+          "rsRatio": 92.04951324300606,
+          "rsMomentum": 104.33328541290494,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 92.99,
+            "rsMomentum": 104.3,
+            "price": 985.1
+          },
+          "dashboardPRQuadrant": "Improving",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 100.07019068240062,
+          "rsMomentum": 97.98396961929477,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 100.25,
+            "rsMomentum": 97.91,
+            "price": 946.55
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty REITs & Realty",
+      "index": "NIFTY_REITS_REALTY",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 102.81247475702418,
+          "rsMomentum": 101.88414997336307,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 103.76,
+            "rsMomentum": 101.84,
+            "price": 1970.35
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 98.15978321316025,
+          "rsMomentum": 96.94051949249726,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 98.34,
+            "rsMomentum": 96.86,
+            "price": 1948.1
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Retail",
+      "index": "NIFTY_RETAIL",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Lagging",
+          "rsRatio": 94.23851872247097,
+          "rsMomentum": 99.22012011832119,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 95.16,
+            "rsMomentum": 99.22,
+            "price": 3237.69
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 100.00901623790296,
+          "rsMomentum": 96.87653924998247,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 100.19,
+            "rsMomentum": 96.8,
+            "price": 3285.77
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty Telecommunications",
+      "index": "NIFTY_TELECOMMUNICATIONS",
+      "previouslyOmitted": false,
+      "membership": "industry",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 113.55953884346503,
+          "rsMomentum": 108.65493679076236,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 114.58,
+            "rsMomentum": 108.57,
+            "price": 3631.96
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 98.14052766557491,
+          "rsMomentum": 94.3295100277041,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 98.32,
+            "rsMomentum": 94.26,
+            "price": 3535.6
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty500 Healthcare",
+      "index": "NIFTY500_HEALTHCARE",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 109.50195018335592,
+          "rsMomentum": 104.46047167271966,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 110.48,
+            "rsMomentum": 104.41,
+            "price": 23518.85
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 101.15234412820742,
+          "rsMomentum": 97.71990844305977,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 101.33,
+            "rsMomentum": 97.64,
+            "price": 23987.05
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty MidSmall Financial Services",
+      "index": "NIFTY_MIDSMALL_FINANCIAL_SERVICES",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 117.02318057821131,
+          "rsMomentum": 100.68582372384571,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 117.98,
+            "rsMomentum": 100.63,
+            "price": 23074.95
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Lagging",
+          "rsRatio": 96.25560808979307,
+          "rsMomentum": 97.19048521650977,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 96.44,
+            "rsMomentum": 97.11,
+            "price": 22519.05
+          },
+          "dashboardPRQuadrant": "Lagging",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty MidSmall Healthcare",
+      "index": "NIFTY_MIDSMALL_HEALTHCARE",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Leading",
+          "rsRatio": 112.21211644705913,
+          "rsMomentum": 104.48671581680375,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 113.2,
+            "rsMomentum": 104.44,
+            "price": 56085.4
+          },
+          "dashboardPRQuadrant": "Leading",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 101.14055083833735,
+          "rsMomentum": 97.39258410842653,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 101.32,
+            "rsMomentum": 97.32,
+            "price": 57615.55
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    },
+    {
+      "name": "Nifty MidSmall IT & Telecom",
+      "index": "NIFTY_MIDSMALL_IT_TELECOM",
+      "previouslyOmitted": true,
+      "membership": "unavailable",
+      "periods": {
+        "monthly": {
+          "date": "2026-11-30",
+          "quadrant": "Improving",
+          "rsRatio": 95.41473088122765,
+          "rsMomentum": 103.23262584421742,
+          "dashboardPR": {
+            "date": "30th Nov 2026",
+            "rsRatio": 96.36,
+            "rsMomentum": 103.19,
+            "price": 10219.2
+          },
+          "dashboardPRQuadrant": "Improving",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        },
+        "weekly": {
+          "date": "2026-12-11",
+          "quadrant": "Weakening",
+          "rsRatio": 101.23354312830448,
+          "rsMomentum": 96.78830342708686,
+          "dashboardPR": {
+            "date": "11th Dec 2026",
+            "rsRatio": 101.42,
+            "rsMomentum": 96.72,
+            "price": 10342.35
+          },
+          "dashboardPRQuadrant": "Weakening",
+          "independentArithmeticMatch": true,
+          "sameInputDashboardMatch": true,
+          "originalPRSnapshotMatch": true,
+          "storedSnapshotMatch": true
+        }
+      },
+      "priority": null
+    }
+  ]
+}

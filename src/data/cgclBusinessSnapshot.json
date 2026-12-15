@@ -1,0 +1,203 @@
+{
+  "symbol": "CGCL",
+  "financial_type": "consolidated",
+  "units": "₹ Cr (OPM % and EPS as labelled)",
+  "quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+  ],
+  "rows": [
+    {
+      "label": "Revenue",
+      "values": [
+        821,
+        957,
+        1004,
+        1122,
+        1223,
+        1385,
+        1576,
+        1786
+      ]
+    },
+    {
+      "label": "YoY Revenue growth",
+      "values": [
+        36,
+        48,
+        40,
+        49,
+        49,
+        45,
+        57,
+        59
+      ]
+    },
+    {
+      "label": "Interest",
+      "values": [
+        333,
+        358,
+        394,
+        406,
+        431,
+        499,
+        587,
+        652
+      ]
+    },
+    {
+      "label": "Expenses",
+      "values": [
+        293,
+        336,
+        356,
+        378,
+        426,
+        485,
+        496,
+        548
+      ]
+    },
+    {
+      "label": "Financing Profit",
+      "values": [
+        195,
+        263,
+        253,
+        338,
+        366,
+        401,
+        494,
+        585
+      ]
+    },
+    {
+      "label": "Financing Margin %",
+      "values": [
+        24,
+        28,
+        25,
+        30,
+        30,
+        29,
+        31,
+        33
+      ]
+    },
+    {
+      "label": "Other Income",
+      "values": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2
+      ]
+    },
+    {
+      "label": "Depreciation",
+      "values": [
+        26,
+        29,
+        25,
+        26,
+        28,
+        31,
+        29,
+        30
+      ]
+    },
+    {
+      "label": "Profit before tax",
+      "values": [
+        171,
+        236,
+        230,
+        314,
+        340,
+        373,
+        470,
+        557
+      ]
+    },
+    {
+      "label": "Tax %",
+      "values": [
+        25,
+        25,
+        24,
+        25,
+        25,
+        24,
+        25,
+        25
+      ]
+    },
+    {
+      "label": "Net Profit",
+      "values": [
+        128,
+        178,
+        175,
+        236,
+        255,
+        283,
+        353,
+        418
+      ]
+    },
+    {
+      "label": "EPS in Rs",
+      "values": [
+        1.55,
+        2.15,
+        1.82,
+        2.45,
+        2.65,
+        2.94,
+        3.67,
+        4.35
+      ]
+    },
+    {
+      "label": "Gross NPA %",
+      "values": [
+        1.7,
+        1.53,
+        1.67,
+        1.28,
+        1.4,
+        1,
+        1.1,
+        1.2
+      ]
+    },
+    {
+      "label": "Net NPA %",
+      "values": [
+        1.1,
+        0.9,
+        0.99,
+        0.74,
+        0.9,
+        0.7,
+        0.6,
+        0.8
+      ]
+    }
+  ],
+  "source": "Screener.in via connected stock-data tool",
+  "sourceUrl": "https://www.screener.in/company/CGCL/consolidated/#quarters",
+  "retrievedOn": "2026-12-13",
+  "collectionMode": "Dated one-stock sample; not automatically recollected by market Refresh All"
+}

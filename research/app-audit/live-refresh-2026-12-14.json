@@ -1,0 +1,2631 @@
+{
+  "startedBy": "Dashboard Refresh All click, compiled8802",
+  "events": [
+    {
+      "observedAt": 1797246750.9645429,
+      "refresh": {
+        "ok": true,
+        "completed": 0,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "india",
+        "label": "India RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 19
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246755.970963,
+      "refresh": {
+        "ok": true,
+        "completed": 0,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "india",
+        "label": "India RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 24
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246760.974584,
+      "refresh": {
+        "ok": true,
+        "completed": 0,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "india",
+        "label": "India RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 29
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246765.98255,
+      "refresh": {
+        "ok": true,
+        "completed": 0,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "india",
+        "label": "India RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 34
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246770.987596,
+      "refresh": {
+        "ok": true,
+        "completed": 0,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "india",
+        "label": "India RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 39
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246775.994304,
+      "refresh": {
+        "ok": true,
+        "completed": 0,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "india",
+        "label": "India RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 44
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246781.001152,
+      "refresh": {
+        "ok": true,
+        "completed": 1,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "world",
+        "label": "World RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 49
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246786.006818,
+      "refresh": {
+        "ok": true,
+        "completed": 1,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "world",
+        "label": "World RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 54
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246791.016052,
+      "refresh": {
+        "ok": true,
+        "completed": 1,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "world",
+        "label": "World RRG",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 59
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246796.0235,
+      "refresh": {
+        "ok": true,
+        "completed": 2,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "riskRegime",
+        "label": "Risk Regime",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 64
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246801.029831,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 69
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246806.036418,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 74
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246811.0436502,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 79
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246816.048966,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 84
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246821.055583,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 89
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246826.0641448,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 95
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246831.0693781,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 100
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246836.077674,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 105
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246841.084629,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 110
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246846.091379,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 115
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246851.099863,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 120
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246856.1085498,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 125
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246861.11814,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 130
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246866.126406,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 135
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246871.130589,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 140
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246876.14319,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 145
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246881.156524,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 150
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246886.1660318,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 155
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246891.178375,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 160
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246896.188391,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 165
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246901.194299,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 170
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246906.203207,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 175
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246911.2113101,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 180
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246916.2156649,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 185
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246921.2230668,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 190
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246926.22846,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 195
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246931.236415,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 200
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246936.24354,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 205
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246941.250768,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 210
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246946.2579799,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 215
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246951.262712,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 220
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246956.2697349,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 225
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246961.277762,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 230
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246966.286069,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 235
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246971.29161,
+      "refresh": {
+        "ok": true,
+        "completed": 3,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "stage2",
+        "label": "Stage 2 & Saved Stocks",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 240
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246976.3003619,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 245
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246981.312243,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 250
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246986.322348,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 255
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246991.3271492,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 260
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797246996.3301,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 265
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247001.3334038,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 270
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247006.340487,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 275
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247011.3465989,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 280
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247016.354073,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 285
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247021.3597791,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 290
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247026.3667579,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 295
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247031.3742871,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 300
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247036.381483,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 305
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247041.3885372,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 310
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247046.398259,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 315
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247051.406008,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 320
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247056.4372532,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 325
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247061.4661021,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 330
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247066.491992,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 335
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247071.50459,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 340
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247076.514335,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 345
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247081.528175,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 350
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247086.558079,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 355
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247091.576162,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 360
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247096.590574,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 365
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247101.613908,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 370
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247106.6536279,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 375
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247111.664418,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 380
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247116.6866298,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 385
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247121.712629,
+      "refresh": {
+        "ok": true,
+        "completed": 4,
+        "total": 6,
+        "state": "running",
+        "phase": "market",
+        "phaseLabel": "Market data first",
+        "pacedSources": {
+          "state": "waiting",
+          "source": "Screener.in"
+        },
+        "stepId": "terminal",
+        "label": "Macro, Breadth & Phase",
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": true,
+        "elapsedSeconds": 390
+      },
+      "collector": {
+        "state": "complete",
+        "pid": 59138,
+        "completed": 50,
+        "total": 50,
+        "failures": 47,
+        "startedAt": "2026-12-14T11:05:47.111899+00:00",
+        "currentSymbol": "SALSTEEL",
+        "message": "Screener collection finished; unavailable source data remains explicit.",
+        "finishedAt": "2026-12-14T11:10:41.457056+00:00"
+      }
+    },
+    {
+      "observedAt": 1797247127.212714,
+      "refresh": {
+        "ok": true,
+        "completed": 6,
+        "total": 6,
+        "state": "complete",
+        "phase": "paced",
+        "phaseLabel": "Starting paced source updates",
+        "pacedSources": {
+          "source": "Screener.in",
+          "state": "running",
+          "pid": 59995,
+          "completed": 0,
+          "total": 0,
+          "message": "Collecting Screener fundamentals in background"
+        },
+        "stepId": "athBreakouts",
+        "label": "Screener.in fundamentals",
+        "refreshedCount": 6,
+        "warningCount": 10,
+        "steps": [
+          {
+            "id": "india",
+            "label": "India RRG",
+            "ok": true,
+            "asOfDate": "14th Dec 2026"
+          },
+          {
+            "id": "world",
+            "label": "World RRG",
+            "ok": true,
+            "asOfDate": "14th Dec 2026"
+          },
+          {
+            "id": "riskRegime",
+            "label": "Risk Regime",
+            "ok": true,
+            "asOfDate": "11th Dec 2026"
+          },
+          {
+            "id": "stage2",
+            "label": "Stage 2 & Saved Stocks",
+            "ok": true,
+            "asOfDate": "2026-12-14"
+          },
+          {
+            "id": "terminal",
+            "label": "Macro, Breadth & Phase",
+            "ok": true,
+            "asOfDate": "14th Dec 2026"
+          },
+          {
+            "id": "athBreakouts",
+            "label": "ATH Breakout",
+            "ok": true,
+            "asOfDate": "2026-12-14"
+          }
+        ],
+        "refreshOrder": [
+          "market",
+          "paced"
+        ],
+        "running": false,
+        "elapsedSeconds": 395
+      },
+      "collector": {
+        "state": "running",
+        "pid": 59995,
+        "completed": 1,
+        "total": 47,
+        "failures": 1,
+        "startedAt": "2026-12-14T11:18:46.867469+00:00",
+        "currentSymbol": "TTKHLTCARE"
+      }
+    }
+  ]
+}

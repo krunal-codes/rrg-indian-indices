@@ -1,0 +1,315 @@
+{
+  "before_count": 501,
+  "after_count": 501,
+  "added": [
+    {
+      "isin": "INE02IJ01035",
+      "nse_symbol": "AZAD"
+    },
+    {
+      "isin": "INE041025011",
+      "nse_symbol": "EMBASSY"
+    },
+    {
+      "isin": "INE05HV01027",
+      "nse_symbol": "CMPDI"
+    },
+    {
+      "isin": "INE05XR01022",
+      "nse_symbol": "BHARATCOAL"
+    },
+    {
+      "isin": "INE085J01014",
+      "nse_symbol": "THANGAMAYL"
+    },
+    {
+      "isin": "INE089C01029",
+      "nse_symbol": "STLTECH"
+    },
+    {
+      "isin": "INE0BWX01014",
+      "nse_symbol": "AETHER"
+    },
+    {
+      "isin": "INE0FDU25010",
+      "nse_symbol": "BIRET"
+    },
+    {
+      "isin": "INE1CDF01017",
+      "nse_symbol": "VAML"
+    },
+    {
+      "isin": "INE1CLE01013",
+      "nse_symbol": "VISL"
+    },
+    {
+      "isin": "INE212S01015",
+      "nse_symbol": "FRACTAL"
+    },
+    {
+      "isin": "INE2OVN25015",
+      "nse_symbol": "BAGMANE"
+    },
+    {
+      "isin": "INE419M01035",
+      "nse_symbol": "TDPOWERSYS"
+    },
+    {
+      "isin": "INE506V01022",
+      "nse_symbol": "RUBICON"
+    },
+    {
+      "isin": "INE509F01029",
+      "nse_symbol": "CUPID"
+    },
+    {
+      "isin": "INE526E01018",
+      "nse_symbol": "SHRIPISTON"
+    },
+    {
+      "isin": "INE616N01034",
+      "nse_symbol": "INOXINDIA"
+    },
+    {
+      "isin": "INE647U01026",
+      "nse_symbol": "CLEANMAX"
+    },
+    {
+      "isin": "INE676A01027",
+      "nse_symbol": "BBOX"
+    },
+    {
+      "isin": "INE694L01019",
+      "nse_symbol": "VEDPOWER"
+    },
+    {
+      "isin": "INE704J01044",
+      "nse_symbol": "VOGL"
+    },
+    {
+      "isin": "INE732A01036",
+      "nse_symbol": "KIRLOSBROS"
+    },
+    {
+      "isin": "INE864I01014",
+      "nse_symbol": "MTARTECH"
+    },
+    {
+      "isin": "INE871C01038",
+      "nse_symbol": "AVANTIFEED"
+    },
+    {
+      "isin": "INE953O01021",
+      "nse_symbol": "SANSERA"
+    },
+    {
+      "isin": "INE959A01019",
+      "nse_symbol": "PRIVISCL"
+    },
+    {
+      "isin": "INE999A01023",
+      "nse_symbol": "KSB"
+    }
+  ],
+  "removed": [
+    {
+      "isin": "INE00E101023",
+      "nse_symbol": "BIKAJI"
+    },
+    {
+      "isin": "INE03JT01014",
+      "nse_symbol": "GODIGIT"
+    },
+    {
+      "isin": "INE050A01025",
+      "nse_symbol": "BBTC"
+    },
+    {
+      "isin": "INE065X01017",
+      "nse_symbol": "INDGN"
+    },
+    {
+      "isin": "INE0AQ201015",
+      "nse_symbol": "THELEELA"
+    },
+    {
+      "isin": "INE0BV301023",
+      "nse_symbol": "MAPMYINDIA"
+    },
+    {
+      "isin": "INE0I7C01011",
+      "nse_symbol": "LATENTVIEW"
+    },
+    {
+      "isin": "INE0KBH01020",
+      "nse_symbol": "BLUEJET"
+    },
+    {
+      "isin": "INE103V01028",
+      "nse_symbol": "TRAVELFOOD"
+    },
+    {
+      "isin": "INE133A01029",
+      "nse_symbol": "JSWDULUX"
+    },
+    {
+      "isin": "INE14LE01019",
+      "nse_symbol": "ABLBL"
+    },
+    {
+      "isin": "INE182A01018",
+      "nse_symbol": "PFIZER"
+    },
+    {
+      "isin": "INE233B01017",
+      "nse_symbol": "BLUEDART"
+    },
+    {
+      "isin": "INE269A01021",
+      "nse_symbol": "SONATSOFTW"
+    },
+    {
+      "isin": "INE406M01024",
+      "nse_symbol": "ERIS"
+    },
+    {
+      "isin": "INE423Y01016",
+      "nse_symbol": "SBFC"
+    },
+    {
+      "isin": "INE427F01016",
+      "nse_symbol": "CHALET"
+    },
+    {
+      "isin": "INE462A01022",
+      "nse_symbol": "BAYERCROP"
+    },
+    {
+      "isin": "INE470A01017",
+      "nse_symbol": "3MINDIA"
+    },
+    {
+      "isin": "INE499A01024",
+      "nse_symbol": "DCMSHRIRAM"
+    },
+    {
+      "isin": "INE619B01017",
+      "nse_symbol": "NEWGEN"
+    },
+    {
+      "isin": "INE647O01011",
+      "nse_symbol": "ABFRL"
+    },
+    {
+      "isin": "INE663A01033",
+      "nse_symbol": "SPLPETRO"
+    },
+    {
+      "isin": "INE700A01033",
+      "nse_symbol": "JUBLPHARMA"
+    },
+    {
+      "isin": "INE806T01020",
+      "nse_symbol": "SAPPHIRE"
+    },
+    {
+      "isin": "INE979A01025",
+      "nse_symbol": "SAREGAMA"
+    },
+    {
+      "isin": "INE995S01015",
+      "nse_symbol": "NIVABUPA"
+    }
+  ],
+  "expected_additions_not_observed": [],
+  "unexpected_additions": [],
+  "expected_removals_not_observed": [],
+  "unexpected_removals": [],
+  "symbol_changes_same_isin": [],
+  "membership_transition_matches": true,
+  "vendor_post_not_in_fund_anchor": [
+    {
+      "isin": "INE0Y9J01020",
+      "nse_symbol": "HEGRAPHITE"
+    }
+  ],
+  "fund_anchor_not_in_vendor_post": [],
+  "scope": "Adjacent vendor snapshots checked against official change symbols and independent fund table",
+  "requested_dates": [
+    "2026-09-29",
+    "2026-09-30"
+  ],
+  "vendor_pages": [
+    {
+      "path": "research/dvmg/reports/pilot-membership-transition/dalalos-pre-20260929.json",
+      "sha256": "09dc89699bc5757746be91a896ef17ca4c45557c5a72b42c10a68349de8d91d5"
+    },
+    {
+      "path": "research/dvmg/reports/pilot-membership-transition/dalalos-pre-20260929-page2.json",
+      "sha256": "9310bf9df1be0f0ad809938c95aff0566fc0a28e0b39a95ac53f7b5d8d205b2e"
+    },
+    {
+      "path": "research/dvmg/reports/pilot-membership-transition/dalalos-post-20260930.json",
+      "sha256": "b9fb080ac151bf8c6ef23a291c6e59929a3b185f4f9af2262bebb1b0e85697b1"
+    },
+    {
+      "path": "research/dvmg/reports/pilot-membership-transition/dalalos-post-20260930-page2.json",
+      "sha256": "63ae980d5d852ab4273e8513cd16992e1f2b66af9216e9b533a42eec1c7911e3"
+    }
+  ],
+  "official_notice_url": "https://niftyindices.com/Press_Release/ind_prs10082026.pdf",
+  "official_notice_sha256": "56a3d162e4aabd8767686010afb01eb8dd21dc089d5cf8995a8a34091eef9bff",
+  "notice_evidence": [
+    {
+      "id": "heg-dummy-inclusion",
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs03092026.pdf",
+      "retrieved_at": "2026-12-11T02:45:42.954573+00:00",
+      "retrieval_method": "document export from exact official URL in browser; prior urllib timeout retained",
+      "status": "original_pdf_preserved",
+      "sha256": "5086c32763739c50f450a6bbbf0c7fa648ea8ac918b4bb3748e96471c77a211a",
+      "bytes": 342820,
+      "local_path": "data/dvmg/raw/5086c32763739c50f450a6bbbf0c7fa648ea8ac918b4bb3748e96471c77a211a.pdf"
+    },
+    {
+      "id": "heg-dummy-exclusion",
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs03122026.pdf",
+      "retrieved_at": "2026-12-11T02:45:43.380865+00:00",
+      "retrieval_method": "document export from exact official URL in browser; prior urllib timeout retained",
+      "status": "original_pdf_preserved",
+      "sha256": "a27e7bd65117500ab2f0fd7fc6487a5711c09b5a880a61e64208065b6e6298ad",
+      "bytes": 337013,
+      "local_path": "data/dvmg/raw/a27e7bd65117500ab2f0fd7fc6487a5711c09b5a880a61e64208065b6e6298ad.pdf"
+    },
+    {
+      "id": "nifty-rebalance-20260810",
+      "url": "https://niftyindices.com/Press_Release/ind_prs10082026.pdf",
+      "retrieved_at": "2026-12-11T02:45:43.666055+00:00",
+      "retrieval_method": "document export from exact official URL in browser; prior urllib timeout retained",
+      "status": "original_pdf_preserved",
+      "sha256": "56a3d162e4aabd8767686010afb01eb8dd21dc089d5cf8995a8a34091eef9bff",
+      "bytes": 983307,
+      "local_path": "data/dvmg/raw/56a3d162e4aabd8767686010afb01eb8dd21dc089d5cf8995a8a34091eef9bff.pdf"
+    }
+  ],
+  "dummy_component_evidence": {
+    "announced_date": "2026-09-03",
+    "effective_from": "2026-09-07",
+    "effective_after_close": "2026-09-04",
+    "historical_symbol": "DUMMYHEG",
+    "vendor_resolved_symbol": "HEGRAPHITE",
+    "vendor_isin": "INE0Y9J01020",
+    "listing_date_reported_in_december_notice": "2026-11-27",
+    "exclusion_effective_from": "2026-12-07",
+    "exclusion_after_close": "2026-12-04",
+    "inclusion_at_zero_price": "index accounting instruction only, never an executable stock price",
+    "source_ids": [
+      "heg-dummy-inclusion",
+      "heg-dummy-exclusion"
+    ],
+    "historical_isin_continuity_independently_verified": false
+  },
+  "independent_full_pre_event_anchor_verified": false,
+  "point_in_time_ready": false,
+  "identity_limit": "Vendor historical rows use resolved current symbols; historical dummy-symbol/ISIN continuity not certified",
+  "credit_limit": "Four MCP calls; responses expose no measured credit charge. First pages say next_charged=true despite tool text saying free continuation."
+}

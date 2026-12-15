@@ -1,0 +1,27 @@
+{
+  "before_logical_sha256": "7f53ca329c31d459f8ade6c2627ed9e2ae487132a0ac9dbb3f1c3f897ff7c319",
+  "schema_version": 2,
+  "integrity": "ok",
+  "observation_counts": {
+    "event": 123,
+    "evidence_issue": 5,
+    "financial": 202,
+    "membership": 2,
+    "price": 2,
+    "revision_fact": 300
+  },
+  "sources": 256,
+  "artifacts": 196,
+  "securities": 529,
+  "certified_publication_observations": 0,
+  "logical_sha256": "e4c0226efbd198545e70e2f764667d01870a447b340f15314339ace5ed78ff32",
+  "batch_observation_keys": [
+    "fedd58d35edd8169d19133900d9d8e064e35c287825e7a247007969f57e27d24",
+    "903d280bd9f6bedcf30cef4d042c7fa4de84268128a4b37d1b3cddcb0c1e984f",
+    "06c1f7ed236682667966d6bc2312e5539e104a2c1a0b03e664f8cdfe8e0b2a30",
+    "67d23ac75859119034fb5f27f319b5bd32258a55c0a657cb64fef0faa2fd755b",
+    "207095471df60019de4106cbe5839fbb6c65982800720e0b337850acc9e9226d"
+  ],
+  "backup": "data/dvmg/backups/evidence-before-apar-quarterly-definitions-scope-2026-12-11T191156933627Z.sqlite",
+  "import_observed_at": "2026-12-11T19:11:56.965668Z"
+}

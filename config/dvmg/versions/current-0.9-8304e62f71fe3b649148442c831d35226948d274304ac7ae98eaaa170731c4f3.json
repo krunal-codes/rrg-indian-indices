@@ -1,0 +1,943 @@
+{
+  "version": "current-0.9",
+  "status": "provisional research hypotheses; no historical validation requested",
+  "eligibility": {
+    "market_cap_cr": 500,
+    "annual_revenue_cr": 100
+  },
+  "minimum_weight_coverage": 0.8,
+  "minimum_reference_size": 5,
+  "minimum_industry_peers": 3,
+  "borderline_tolerance": 5,
+  "max_market_age_days": 7,
+  "max_annual_age_days": 550,
+  "features": {
+    "roe": {
+      "family": "profitability",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Owners PAT / mean opening and closing owners equity",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "roa": {
+      "family": "profitability",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Group PAT / mean opening and closing total assets",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "op_margin": {
+      "family": "profitability",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "EBIT excluding other income / annual operating revenue",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "cfo_pat_3y": {
+      "family": "cash_quality",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Sum annual operating cash / sum group PAT, three contiguous annual periods",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "fcf_margin": {
+      "family": "cash_quality",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Provider-labelled annual free cash flow / annual sales; detailed capex independently unverified",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "debt_equity": {
+      "family": "balance_sheet",
+      "weight": 10,
+      "direction": "lower",
+      "formula": "Explicit raw Borrowings / (Equity Capital + Reserves), same source basis and annual date; both equity components required; source lease treatment retained",
+      "unit": "multiple",
+      "positive_only": false,
+      "nonnegative_only": true
+    },
+    "interest_coverage": {
+      "family": "balance_sheet",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "EBIT excluding other income / positive finance cost",
+      "unit": "multiple",
+      "positive_only": false
+    },
+    "receivable_days": {
+      "family": "working_capital",
+      "weight": 10,
+      "direction": "lower",
+      "formula": "Provider disclosed receivable days / annual sales basis",
+      "unit": "days",
+      "positive_only": false
+    },
+    "profitable_years": {
+      "family": "consistency",
+      "weight": 5,
+      "direction": "higher",
+      "formula": "Share of three contiguous annual periods with positive group PAT",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "positive_cfo_years": {
+      "family": "consistency",
+      "weight": 5,
+      "direction": "higher",
+      "formula": "Share of three contiguous annual periods with positive operating cash",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "dilution": {
+      "family": "capital_allocation",
+      "weight": 5,
+      "direction": "lower",
+      "formula": "One-year shares outstanding change; unavailable across split/bonus",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "historical_pe": {
+      "family": "historical",
+      "weight": 30,
+      "direction": "lower",
+      "formula": "Positive current PE / median of three provider-reported fiscal-year-end PE snapshots (last chart value on/before each year end; underlying exact point dates not returned); not a daily median",
+      "unit": "multiple",
+      "positive_only": true
+    },
+    "historical_pb": {
+      "family": "historical",
+      "weight": 30,
+      "direction": "lower",
+      "formula": "Positive current PB / median of three provider-reported fiscal-year-end PB snapshots; underlying exact chart dates unavailable; not a daily median",
+      "unit": "multiple",
+      "positive_only": true
+    },
+    "industry_pe": {
+      "family": "industry",
+      "weight": 25,
+      "direction": "lower",
+      "formula": "Positive current PE / median valid eligible same-model industry PE",
+      "unit": "multiple",
+      "positive_only": true
+    },
+    "industry_pb": {
+      "family": "industry",
+      "weight": 25,
+      "direction": "lower",
+      "formula": "Positive current PB / median valid eligible same-model industry PB",
+      "unit": "multiple",
+      "positive_only": true
+    },
+    "pe": {
+      "family": "absolute",
+      "weight": 25,
+      "direction": "lower",
+      "formula": "Positive provider trailing PE; negative or zero excluded",
+      "unit": "multiple",
+      "positive_only": true
+    },
+    "fcf_yield": {
+      "family": "absolute",
+      "weight": 12.5,
+      "direction": "higher",
+      "formula": "Latest annual free cash flow / dated equity market capitalization",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "peg": {
+      "family": "adjusted",
+      "weight": 20,
+      "direction": "lower",
+      "formula": "Positive current trailing PE / (positive reported three-year EPS CAGR x 100); historical-growth proxy, not a forecast or certified sustainable growth",
+      "unit": "multiple",
+      "positive_only": true
+    },
+    "pb": {
+      "family": "absolute",
+      "weight": 25,
+      "direction": "lower",
+      "formula": "Positive provider PB with positive owners equity",
+      "unit": "multiple",
+      "positive_only": true
+    },
+    "pb_roe": {
+      "family": "adjusted",
+      "weight": 20,
+      "direction": "lower",
+      "formula": "Positive PB / positive sustainable ROE",
+      "unit": "multiple",
+      "positive_only": true
+    },
+    "sales_cagr_3y": {
+      "family": "long_term",
+      "weight": 17.5,
+      "direction": "higher",
+      "formula": "Provider annual revenue CAGR with exact positive base, no base-effect cautions",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "eps_cagr_3y": {
+      "family": "long_term",
+      "weight": 17.5,
+      "direction": "higher",
+      "formula": "Provider adjusted EPS CAGR with exact positive base and no cautions",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "quarter_sales_yoy": {
+      "family": "recent",
+      "weight": 12.5,
+      "direction": "higher",
+      "formula": "Latest discrete-quarter revenue / matching year-earlier quarter - 1",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "quarter_eps_yoy": {
+      "family": "recent",
+      "weight": 12.5,
+      "direction": "higher",
+      "formula": "Latest adjusted discrete-quarter EPS / matching year-earlier quarter - 1",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "sales_acceleration": {
+      "family": "acceleration",
+      "weight": 7.5,
+      "direction": "higher",
+      "formula": "Latest quarterly revenue YoY minus previous quarter revenue YoY",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "eps_acceleration": {
+      "family": "acceleration",
+      "weight": 7.5,
+      "direction": "higher",
+      "formula": "Latest quarterly EPS YoY minus previous quarter EPS YoY",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "sales_consistency": {
+      "family": "consistency",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Share of valid annual revenue changes positive over three contiguous years",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "margin_expansion": {
+      "family": "operating_leverage",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Annual EBIT excluding other income margin minus prior annual margin",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "industry_growth": {
+      "family": "industry",
+      "weight": 5,
+      "direction": "higher",
+      "formula": "Annual revenue YoY minus eligible same-model industry median YoY",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "rs_12m": {
+      "family": "market_rs",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Stock adjusted-close return between the common benchmark end date and its 252-session anchor, minus Nifty50 TRI return over the identical dates",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "rs_6m": {
+      "family": "market_rs",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Stock adjusted-close return between common benchmark end and its 126-session anchor, minus Nifty50 TRI return on the same dates",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "price_sma200": {
+      "family": "trend",
+      "weight": 12.5,
+      "direction": "higher",
+      "formula": "Adjusted close / 200-session simple moving average - 1; upper scoring clip at +50%",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "sma200_slope": {
+      "family": "trend",
+      "weight": 12.5,
+      "direction": "higher",
+      "formula": "Current SMA200 / SMA200 twenty sessions earlier - 1",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "risk_adjusted": {
+      "family": "risk_adjusted",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Common 252-benchmark-session stock return / annualized standard deviation of 252 aligned observed daily returns; missing dates are not filled",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "up_down_volume": {
+      "family": "volume",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "60-session sum volume on positive-price-return days / down-day volume",
+      "unit": "multiple",
+      "positive_only": false
+    },
+    "industry_rs": {
+      "family": "industry",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Stock adjusted 12-month return minus median of all eligible same-industry, same-return-date peers across accounting models; excludes company",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "near_high": {
+      "family": "highs",
+      "weight": 5,
+      "direction": "higher",
+      "formula": "Adjusted close / maximum adjusted close over 252 sessions - 1",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "gnpa": {
+      "family": "asset_quality",
+      "weight": 15,
+      "direction": "lower",
+      "formula": "Disclosed gross NPA ratio",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "nnpa": {
+      "family": "asset_quality",
+      "weight": 15,
+      "direction": "lower",
+      "formula": "Disclosed net NPA ratio",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "capital_adequacy": {
+      "family": "capital",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Disclosed total regulatory capital adequacy ratio at period end; preserve source regulatory perimeter separately from accounting consolidation",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "liquidity_coverage": {
+      "family": "funding",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Disclosed regulatory liquidity coverage ratio, quarter daily average; preserve source regulatory perimeter separately from accounting consolidation",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_roa": {
+      "family": "profitability",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Group PAT / average total assets; lending model",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_roe": {
+      "family": "profitability",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Owners PAT / average owners equity; lending model",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_consistency": {
+      "family": "consistency",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Share of three annual periods profitable; lending model",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "roce": {
+      "family": "profitability",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Source-reported annual ROCE; source ratio definition, percent converted to fraction",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "roce_3y": {
+      "family": "profitability",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Arithmetic mean of three contiguous annual source-reported ROCE values",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_nii_cagr_3y": {
+      "family": "long_term",
+      "weight": 20,
+      "direction": "higher",
+      "formula": "Three-year net interest income CAGR; four comparable annual endpoints required",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_pat_cagr_3y": {
+      "family": "long_term",
+      "weight": 15,
+      "direction": "higher",
+      "formula": "Three-year group PAT CAGR; four comparable annual endpoints required",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_nii_yoy": {
+      "family": "recent",
+      "weight": 12.5,
+      "direction": "higher",
+      "formula": "Latest completed annual net interest income growth YoY",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_pat_yoy": {
+      "family": "recent",
+      "weight": 12.5,
+      "direction": "higher",
+      "formula": "Latest completed annual group PAT growth YoY",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_nii_acceleration": {
+      "family": "acceleration",
+      "weight": 7.5,
+      "direction": "higher",
+      "formula": "Annual NII YoY growth minus previous annual YoY growth; not quarterly",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_pat_acceleration": {
+      "family": "acceleration",
+      "weight": 7.5,
+      "direction": "higher",
+      "formula": "Annual group PAT YoY growth minus previous annual YoY growth; not quarterly",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_nii_consistency": {
+      "family": "consistency",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Share of two annual comparisons with increasing NII; three adjacent endpoints",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_efficiency_improvement": {
+      "family": "operating_leverage",
+      "weight": 10,
+      "direction": "higher",
+      "formula": "Comparable disclosed cost-to-income improvement; unavailable without explicit observations",
+      "unit": "fraction",
+      "positive_only": false
+    },
+    "lender_industry_nii": {
+      "family": "industry",
+      "weight": 5,
+      "direction": "higher",
+      "formula": "Annual NII YoY minus median of eligible same-model/same-industry/same-period peers excluding company",
+      "unit": "fraction",
+      "positive_only": false
+    }
+  },
+  "models": {
+    "non_financial": {
+      "D": [
+        "roce",
+        "roce_3y",
+        "op_margin",
+        "cfo_pat_3y",
+        "fcf_margin",
+        "debt_equity",
+        "interest_coverage",
+        "receivable_days",
+        "profitable_years",
+        "positive_cfo_years",
+        "dilution"
+      ],
+      "V": [
+        "historical_pe",
+        "industry_pe",
+        "pe",
+        "peg"
+      ],
+      "G": [
+        "sales_cagr_3y",
+        "eps_cagr_3y",
+        "quarter_sales_yoy",
+        "quarter_eps_yoy",
+        "sales_acceleration",
+        "eps_acceleration",
+        "sales_consistency",
+        "margin_expansion",
+        "industry_growth"
+      ]
+    },
+    "bank": {
+      "D": [
+        "lender_roa",
+        "lender_roe",
+        "gnpa",
+        "nnpa",
+        "capital_adequacy",
+        "liquidity_coverage",
+        "lender_consistency"
+      ],
+      "V": [
+        "historical_pb",
+        "industry_pb",
+        "pb",
+        "pb_roe"
+      ],
+      "G": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ]
+    },
+    "nbfc": {
+      "D": [
+        "lender_roa",
+        "lender_roe",
+        "gnpa",
+        "nnpa",
+        "capital_adequacy",
+        "liquidity_coverage",
+        "lender_consistency"
+      ],
+      "V": [
+        "historical_pb",
+        "industry_pb",
+        "pb",
+        "pb_roe"
+      ],
+      "G": [
+        "lender_nii_cagr_3y",
+        "lender_pat_cagr_3y",
+        "lender_nii_yoy",
+        "lender_pat_yoy",
+        "lender_nii_acceleration",
+        "lender_pat_acceleration",
+        "lender_nii_consistency",
+        "lender_efficiency_improvement",
+        "lender_industry_nii"
+      ]
+    },
+    "life_insurer": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "general_insurer": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "amc": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "exchange": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "broker": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "other_financial": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "unclassified": {
+      "D": [],
+      "V": [],
+      "G": []
+    }
+  },
+  "momentum": [
+    "rs_12m",
+    "rs_6m",
+    "price_sma200",
+    "sma200_slope",
+    "risk_adjusted",
+    "up_down_volume",
+    "industry_rs",
+    "near_high"
+  ],
+  "patterns": [
+    {
+      "id": "quality_compounder",
+      "minimum": {
+        "D": 80,
+        "G": 70,
+        "V": 35
+      }
+    },
+    {
+      "id": "growth_at_reasonable_price",
+      "minimum": {
+        "D": 65,
+        "G": 75,
+        "V": 65
+      }
+    },
+    {
+      "id": "early_accumulation",
+      "minimum": {
+        "D": 65,
+        "G": 70,
+        "V": 55
+      }
+    },
+    {
+      "id": "earnings_acceleration",
+      "minimum": {
+        "D": 50,
+        "G": 70
+      }
+    },
+    {
+      "id": "valuation_rerating",
+      "minimum": {
+        "D": 65,
+        "V": 75,
+        "G": 60
+      }
+    },
+    {
+      "id": "financial_turnaround",
+      "minimum": {},
+      "signals": [
+        "loss_to_profit",
+        "cfo_improving",
+        "balance_improving",
+        "roce_improving",
+        "margin_improving"
+      ]
+    },
+    {
+      "id": "emerging_quality",
+      "minimum": {
+        "D": 50,
+        "G": 85
+      },
+      "signals": [
+        "roce_improving"
+      ]
+    },
+    {
+      "id": "exceptional_individual_strength",
+      "minimum": {},
+      "signals": [
+        "exceptional_rs",
+        "fundamental_improving"
+      ]
+    },
+    {
+      "id": "stage2_growth_breakout",
+      "minimum": {
+        "D": 60,
+        "G": 65,
+        "M": 75
+      },
+      "signals": [
+        "fresh_stage2"
+      ]
+    }
+  ],
+  "required": {
+    "D": [
+      "roce",
+      "cfo_pat_3y",
+      "debt_equity"
+    ],
+    "V": [
+      "pe"
+    ],
+    "G": [
+      "sales_cagr_3y"
+    ],
+    "M": [
+      "rs_12m"
+    ]
+  },
+  "warnings": {
+    "interest_coverage_below": 1.5,
+    "cfo_pat_3y_below": 0.5,
+    "roce_below": 0.1
+  },
+  "deferred_patterns": [
+    "business_transformation",
+    "premium_compounder",
+    "cyclical_recovery"
+  ],
+  "score_bands": [
+    [
+      90,
+      "Exceptional"
+    ],
+    [
+      80,
+      "Very strong"
+    ],
+    [
+      70,
+      "Strong"
+    ],
+    [
+      60,
+      "Above average"
+    ],
+    [
+      40,
+      "Average"
+    ],
+    [
+      20,
+      "Weak"
+    ],
+    [
+      0,
+      "Very weak"
+    ]
+  ],
+  "denominators": {
+    "financial_cr": 0.01,
+    "dimensionless": 1e-09
+  },
+  "small_base_fraction": 0.1,
+  "signal_warnings": {
+    "other_income_share_of_ebit": 0.5,
+    "zero_volume_sessions_in_60": 12
+  },
+  "family_weight_limits": {
+    "non_financial": {
+      "D": {
+        "profitability": 30.0,
+        "cash_quality": 25.0,
+        "balance_sheet": 20.0,
+        "working_capital": 10.0,
+        "consistency": 10.0,
+        "capital_allocation": 5.0
+      },
+      "V": {
+        "historical": 30.0,
+        "industry": 25.0,
+        "absolute": 25.0,
+        "adjusted": 20.0
+      },
+      "G": {
+        "long_term": 35.0,
+        "recent": 25.0,
+        "acceleration": 15.0,
+        "consistency": 10.0,
+        "operating_leverage": 10.0,
+        "industry": 5.0
+      }
+    },
+    "bank": {
+      "D": {
+        "profitability": 30.0,
+        "asset_quality": 30.0,
+        "capital": 15.0,
+        "funding": 15.0,
+        "consistency": 10.0
+      },
+      "V": {
+        "historical": 30.0,
+        "industry": 25.0,
+        "absolute": 25.0,
+        "adjusted": 20.0
+      },
+      "G": {
+        "long_term": 35,
+        "recent": 25,
+        "acceleration": 15,
+        "consistency": 10,
+        "operating_leverage": 10,
+        "industry": 5
+      }
+    },
+    "nbfc": {
+      "D": {
+        "profitability": 30.0,
+        "asset_quality": 30.0,
+        "capital": 15.0,
+        "funding": 15.0,
+        "consistency": 10.0
+      },
+      "V": {
+        "historical": 30.0,
+        "industry": 25.0,
+        "absolute": 25.0,
+        "adjusted": 20.0
+      },
+      "G": {
+        "long_term": 35,
+        "recent": 25,
+        "acceleration": 15,
+        "consistency": 10,
+        "operating_leverage": 10,
+        "industry": 5
+      }
+    },
+    "life_insurer": {
+      "D": {},
+      "V": {},
+      "G": {}
+    },
+    "general_insurer": {
+      "D": {},
+      "V": {},
+      "G": {}
+    },
+    "amc": {
+      "D": {},
+      "V": {},
+      "G": {}
+    },
+    "exchange": {
+      "D": {},
+      "V": {},
+      "G": {}
+    },
+    "broker": {
+      "D": {},
+      "V": {},
+      "G": {}
+    },
+    "other_financial": {
+      "D": {},
+      "V": {},
+      "G": {}
+    },
+    "unclassified": {
+      "D": {},
+      "V": {},
+      "G": {}
+    }
+  },
+  "momentum_family_weight_limits": {
+    "market_rs": 30.0,
+    "trend": 25.0,
+    "risk_adjusted": 15.0,
+    "volume": 15.0,
+    "industry": 10.0,
+    "highs": 5.0
+  },
+  "required_by_model": {
+    "non_financial": {
+      "D": [
+        "roce",
+        "cfo_pat_3y",
+        "debt_equity"
+      ],
+      "V": [
+        "pe"
+      ],
+      "G": [
+        "sales_cagr_3y"
+      ]
+    },
+    "bank": {
+      "D": [
+        "lender_roa",
+        "gnpa"
+      ],
+      "V": [
+        "pb"
+      ],
+      "G": [
+        "lender_nii_cagr_3y",
+        "lender_nii_yoy"
+      ]
+    },
+    "nbfc": {
+      "D": [
+        "lender_roa",
+        "gnpa"
+      ],
+      "V": [
+        "pb"
+      ],
+      "G": [
+        "lender_nii_cagr_3y",
+        "lender_nii_yoy"
+      ]
+    },
+    "life_insurer": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "general_insurer": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "amc": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "exchange": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "broker": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "other_financial": {
+      "D": [],
+      "V": [],
+      "G": []
+    },
+    "unclassified": {
+      "D": [],
+      "V": [],
+      "G": []
+    }
+  },
+  "max_momentum_window_calendar_days": 400,
+  "trend_extension_cap": 0.5,
+  "momentum_benchmark": {
+    "id": "NIFTY_50_TRI",
+    "basis": "total_return",
+    "file": "benchmark-tri.json"
+  },
+  "require_complete_eligibility_reference": false,
+  "max_quarter_age_days": 200,
+  "discovery": {
+    "exceptional_rs_percentile": 85
+  },
+  "regulatory_claims_sha256": "6f45a0c94782ae8fc777c9fd0b0a44117d91981f666ec62da1ab9f970d0eb5fc",
+  "lender_comparability_claims_sha256": "63643d1b7ba83a92586df82cad3f490eb2529bbd5f48216fbd49dfc575f8397e"
+}

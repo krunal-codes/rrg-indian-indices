@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "bajaj-annual",
+      "symbol": "BAJFINANCE",
+      "document_kind": "annual-consolidated-statements",
+      "period_end": "2026-03-31",
+      "url": "https://www.bajajfinserv.in/finance-digital-annual-report-fy26/bajaj-finance-ltd-ar-2025-26-assets/pdf/consolidated-financial-statements.pdf",
+      "provenance_limit": "issuer-hosted annual statements"
+    },
+    {
+      "id": "tatasteel-annual-results-mirror",
+      "symbol": "TATASTEEL",
+      "document_kind": "annual-results",
+      "period_end": "2026-03-31",
+      "url": "https://cdn.financialreports.eu/financialreports/media/filings/10565/2026/RNS/10565_rns_2026-05-15_4249af99-147f-4e76-b627-c413f4769958.pdf",
+      "provenance_limit": "mirror of signed issuer filing; canonical primary bytes not compared"
+    },
+    {
+      "id": "yesbank-clarification",
+      "symbol": "YESBANK",
+      "document_kind": "auditor-wording-correction",
+      "period_end": "2026-09-30",
+      "url": "https://nsearchives.nseindia.com/corporate/YESBANK_20102026091917_YBL_SE_Intimation_Outcome_FR_Signed.pdf",
+      "provenance_limit": "exchange-hosted clarification; numbers unchanged per issuer"
+    }
+  ]
+}

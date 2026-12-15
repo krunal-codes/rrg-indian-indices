@@ -1,0 +1,96 @@
+{
+  "status": "success",
+  "data": {
+    "isin": "INE878B01027",
+    "nse_symbol": "KEI",
+    "name": "KEI Industries Limited",
+    "search_text": "revised inadvertently",
+    "filters": {
+      "from_date": "2026-08-01",
+      "to_date": "2026-08-05",
+      "document_types": [
+        "results"
+      ],
+      "limit": 3
+    },
+    "coverage": {
+      "indexed_filings": 181,
+      "indexed_from": "2024-11-16T15:27:30",
+      "indexed_to": "2026-11-27T14:07:51",
+      "parsed_filings_without_page_index": 0,
+      "ocr_chunks": 119,
+      "note": "Search is cache-only and includes only filings with preserved PDF page text.",
+      "documents": {
+        "from_date": "2026-08-01",
+        "to_date": "2026-08-05",
+        "types": [
+          {
+            "type": "presentation",
+            "label": "Presentations and investor decks",
+            "listed": 1,
+            "with_page_text": 1,
+            "pages_ocr": 0,
+            "ocr_pages_not_read": 0,
+            "boilerplate_lines_dropped": 0,
+            "legacy_filings": 1,
+            "missing": [],
+            "missing_total": 0,
+            "page_text_share": 1
+          },
+          {
+            "type": "investor_meet",
+            "label": "Analyst and investor meet notices",
+            "listed": 1,
+            "with_page_text": 0,
+            "pages_ocr": 0,
+            "ocr_pages_not_read": 0,
+            "boilerplate_lines_dropped": 0,
+            "legacy_filings": 0,
+            "missing": [
+              {
+                "news_id": "de681651-b4a9-42f2-a784-23faf1949d07",
+                "filed_at": "2026-08-03T20:22:30",
+                "reason": "not_fetched_by_policy"
+              }
+            ],
+            "missing_total": 1,
+            "page_text_share": 0
+          }
+        ],
+        "decks_linked_not_attached": []
+      }
+    },
+    "count": 0,
+    "results": [],
+    "search_budget": {
+      "truncated_by_budget": false,
+      "budget_seconds": 8,
+      "chunks_scanned": 1,
+      "chunks_in_window": 1,
+      "scanned_from": null,
+      "coalesced_with": 0,
+      "cache_hit": false
+    },
+    "note": "indexed filings found, but none matched the search and filters",
+    "total_rows": 0,
+    "returned_rows": 0,
+    "truncated": false,
+    "next_cursor": null,
+    "has_more": false,
+    "page": {
+      "number": 1,
+      "rows_before": 0,
+      "rows_after": 0,
+      "walk": "next",
+      "first_key": [],
+      "last_key": [],
+      "cut_by": null,
+      "next_charged": false
+    }
+  },
+  "cached_at": null,
+  "source": "indian-stock-mcp",
+  "stale": false,
+  "error": null,
+  "reason_code": "no_data"
+}

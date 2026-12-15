@@ -1,0 +1,35 @@
+{
+  "source": "data/india-rrg/classification/nse-current-2026-12-14.json",
+  "observedOn": "2026-12-14",
+  "levels": {
+    "sector": {
+      "catalogCount": 22,
+      "mappedStocks": 1370,
+      "unmappedStocks": 4,
+      "classificationAsOf": "2026-12-14",
+      "singleStockGroups": 0,
+      "groupsAwaitingHistory": 0,
+      "availableWeeklyBaskets": 22
+    },
+    "industry": {
+      "catalogCount": 59,
+      "mappedStocks": 1370,
+      "unmappedStocks": 4,
+      "classificationAsOf": "2026-12-14",
+      "singleStockGroups": 2,
+      "groupsAwaitingHistory": 1,
+      "availableWeeklyBaskets": 55
+    },
+    "basic": {
+      "catalogCount": 197,
+      "mappedStocks": 1370,
+      "unmappedStocks": 4,
+      "classificationAsOf": "2026-12-14",
+      "singleStockGroups": 26,
+      "groupsAwaitingHistory": 2,
+      "availableWeeklyBaskets": 141
+    }
+  },
+  "topDownUnchanged": true,
+  "topDownFingerprint": "3b5a9748041fe4ff0c69e2f9e67c3e2762f60d37f41964e239194883f032830e"
+}

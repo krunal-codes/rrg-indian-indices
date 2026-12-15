@@ -1,0 +1,77 @@
+{
+  "captured_no_later_than": "2026-12-11T04:42:57.143146+00:00",
+  "clock_basis": "Conservative local manifest creation after tool responses, not first publication",
+  "provider_calls": 12,
+  "provider_payments_inr": 0,
+  "measured_total_credits": null,
+  "query_policy": {
+    "identity": "exact cohort ISIN",
+    "period_type": "annual",
+    "from_fy": 2026,
+    "to_fy": 2026,
+    "limit": 1,
+    "statement_type": "consolidated; separate standalone requests only for POWERINDIA and VAML"
+  },
+  "artifacts": [
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/BSE-financial-response.json",
+      "sha256": "f3735c878ad0551a9727348819a25ab179ecdc9ad3e31729f9a84187007eedaf",
+      "bytes": 18749
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/IDEA-financial-response.json",
+      "sha256": "2e291975bd0aebb32e67e7620ddde161f000ce8193b5775886dbb12ad68c5eba",
+      "bytes": 19701
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/INDHOTEL-financial-response.json",
+      "sha256": "5cb91a5b55be08fc16b0e7844660c4f8d41dfc50d9d7bc126f0855c6df2f282b",
+      "bytes": 21751
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/LODHA-financial-response.json",
+      "sha256": "0c388d95f23a9250318238d3c65df60a84eafce38f1d7e5da17355c960185ba9",
+      "bytes": 18606
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/POLYCAB-financial-response.json",
+      "sha256": "6fab76818fa85ddd80bfc1f3fd25189a296374039e744ccc0a5883491d76f3ea",
+      "bytes": 22076
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/POWERINDIA-financial-response.json",
+      "sha256": "da77c3624dde05853322365ccfa73e7f40c514c86059c551e9c560bf299ebe48",
+      "bytes": 2076
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/POWERINDIA-standalone-response.json",
+      "sha256": "367f11cc4fca74f8bd7ad946bddc065aa1dd92903c3a4eac874fe37eaa296ad8",
+      "bytes": 18338
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/RECLTD-financial-response.json",
+      "sha256": "e0fbb42408931159d10feac9489780798c853ffb96336ff5d00e6357340f0770",
+      "bytes": 11879
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/SHREECEM-financial-response.json",
+      "sha256": "e275de51259e3ed198bc7e733dee1223670992aecb47a87b00ced06eb635152f",
+      "bytes": 18573
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/UNITDSPR-financial-response.json",
+      "sha256": "5a9e5ba15f795c56a4be785342295a7f466b250cee89346be48bef78699f3d0c",
+      "bytes": 371
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/VAML-financial-response.json",
+      "sha256": "1a074ec927e24c4e052deabfbf3747b83fd80ca85c2263485c349c0347a6aecd",
+      "bytes": 2051
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/filing-sample/VAML-standalone-response.json",
+      "sha256": "ce969953159fe2bf2cd8de0171ed6c1c0a7a9fb965518a97867fe0e3f7b8834a",
+      "bytes": 13879
+    }
+  ]
+}

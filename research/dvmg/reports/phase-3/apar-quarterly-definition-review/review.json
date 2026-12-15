@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-11T19:10:44.549121Z",
+  "sources": [
+    {
+      "bytes": 6050840,
+      "document_kind": "quarterly",
+      "final_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+      "http_status": 200,
+      "id": "apar-q2",
+      "local_path": "data/dvmg/raw/dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e.pdf",
+      "period_end": "2026-09-30",
+      "retrieved_at": "2026-12-10T16:59:19.487294+00:00",
+      "sha256": "dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e",
+      "status": "original_pdf_preserved",
+      "symbol": "APARINDS",
+      "url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf"
+    },
+    {
+      "bytes": 2476687,
+      "document_kind": "quarterly",
+      "final_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "http_status": 200,
+      "id": "apar-q1",
+      "local_path": "data/dvmg/raw/c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612.pdf",
+      "period_end": "2026-06-30",
+      "retrieved_at": "2026-12-10T16:59:16.014766+00:00",
+      "sha256": "c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612",
+      "status": "original_pdf_preserved",
+      "symbol": "APARINDS",
+      "url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf"
+    }
+  ],
+  "inputs": [
+    {
+      "local_path": "research/dvmg/reports/phase-3/apar-quarterly-review/review.json",
+      "sha256": "0b99c092b4dae74bd7094e392472d86eaa7513fdb8399008fa56a52543841a53",
+      "bytes": 11001
+    },
+    {
+      "local_path": "research/dvmg/reports/phase-3/apar-metadata/review-notes.json",
+      "sha256": "3d4f2a340cf345fcf0d03ade337e4e9e422b75b5988a7cd803c0c32e30c80161",
+      "bytes": 14222
+    },
+    {
+      "bytes": 16682535,
+      "document_kind": "annual-report",
+      "final_url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf",
+      "http_status": 200,
+      "id": "apar-annual",
+      "local_path": "data/dvmg/raw/85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a.pdf",
+      "period_end": "2026-03-31",
+      "retrieved_at": "2026-12-10T16:59:22.267959+00:00",
+      "sha256": "85527d3a3a97132514652443fc114d915e9020c6097775c225e7004a1918986a",
+      "status": "original_pdf_preserved",
+      "symbol": "APARINDS",
+      "url": "https://apar.com/wp-content/uploads/2026/08/apar-ir-25-26.pdf"
+    },
+    {
+      "pdf_page_1_based": 187,
+      "printed_pages": [
+        370,
+        371
+      ],
+      "sha256": "dca4d48a80b1b889da64fc23cc052feb52ce7d3134ae12272a73e024ea0cfd0b",
+      "bytes": 680302,
+      "local_path": "data/dvmg/raw/dca4d48a80b1b889da64fc23cc052feb52ce7d3134ae12272a73e024ea0cfd0b.png"
+    },
+    {
+      "bytes": 6050840,
+      "document_kind": "quarterly",
+      "final_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+      "http_status": 200,
+      "id": "apar-q2",
+      "local_path": "data/dvmg/raw/dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e.pdf",
+      "period_end": "2026-09-30",
+      "retrieved_at": "2026-12-10T16:59:19.487294+00:00",
+      "sha256": "dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e",
+      "status": "original_pdf_preserved",
+      "symbol": "APARINDS",
+      "url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf"
+    },
+    {
+      "source_id": "apar-q2",
+      "pdf_page_1_based": 3,
+      "sha256": "05fdb3e070aaf964d7b15da42684b3d6dc7fbcd7e63d1b6228e0f0cc08132b10",
+      "bytes": 1854352,
+      "local_path": "data/dvmg/raw/05fdb3e070aaf964d7b15da42684b3d6dc7fbcd7e63d1b6228e0f0cc08132b10.png"
+    },
+    {
+      "source_id": "apar-q2",
+      "pdf_page_1_based": 5,
+      "sha256": "b88c0be1ca5c8dcdbe6dfe15f3a892b33c6bcbff40ef039c6415ce5e801191e6",
+      "bytes": 770582,
+      "local_path": "data/dvmg/raw/b88c0be1ca5c8dcdbe6dfe15f3a892b33c6bcbff40ef039c6415ce5e801191e6.png"
+    },
+    {
+      "source_id": "apar-q2",
+      "pdf_page_1_based": 10,
+      "sha256": "9322f755763fd990a6c96f778b0c0cb985d3e24d6060e5986fc3b4cf15159b86",
+      "bytes": 1649555,
+      "local_path": "data/dvmg/raw/9322f755763fd990a6c96f778b0c0cb985d3e24d6060e5986fc3b4cf15159b86.png"
+    },
+    {
+      "bytes": 2476687,
+      "document_kind": "quarterly",
+      "final_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "http_status": 200,
+      "id": "apar-q1",
+      "local_path": "data/dvmg/raw/c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612.pdf",
+      "period_end": "2026-06-30",
+      "retrieved_at": "2026-12-10T16:59:16.014766+00:00",
+      "sha256": "c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612",
+      "status": "original_pdf_preserved",
+      "symbol": "APARINDS",
+      "url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf"
+    },
+    {
+      "source_id": "apar-q1",
+      "pdf_page_1_based": 3,
+      "sha256": "512e09e68a353f8d0e03e0458f110439a5fafc9f98ff76e19960fcf9c1eeca1f",
+      "bytes": 1861921,
+      "local_path": "data/dvmg/raw/512e09e68a353f8d0e03e0458f110439a5fafc9f98ff76e19960fcf9c1eeca1f.png"
+    },
+    {
+      "source_id": "apar-q1",
+      "pdf_page_1_based": 5,
+      "sha256": "ba323b61fe4f3767a5e99a29847c4a7ecaa08d79652ebd76dcb4c1747ac4bb91",
+      "bytes": 741280,
+      "local_path": "data/dvmg/raw/ba323b61fe4f3767a5e99a29847c4a7ecaa08d79652ebd76dcb4c1747ac4bb91.png"
+    },
+    {
+      "source_id": "apar-q1",
+      "pdf_page_1_based": 8,
+      "sha256": "eab7c22bb26612def101a6fa807ff2415b028c5d4302393273fc7911629e5ae3",
+      "bytes": 1742107,
+      "local_path": "data/dvmg/raw/eab7c22bb26612def101a6fa807ff2415b028c5d4302393273fc7911629e5ae3.png"
+    }
+  ],
+  "records": [
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:945ef64edf9bc0846769bd49057d239f38195615f660d2c236a16991da36326f",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "945ef64edf9bc0846769bd49057d239f38195615f660d2c236a16991da36326f",
+        "metric": "profit_after_tax",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "quarter",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30"
+        },
+        "source_label": "Profit after tax (11-12)",
+        "reviewed_definition": "Reported consolidated group profit after tax for the selected quarter, after the presented share of associates and before OCI. The separately presented owners attribution remains a distinct line and metric.",
+        "value_inr_crore": "447.32",
+        "source_sha256": "dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e",
+        "source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+        "pdf_page_1_based": 3,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "945ef64edf9bc0846769bd49057d239f38195615f660d2c236a16991da36326f",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "417b1e6e871d6c0fc0b45a6e1aac8039bd2a0a1bdc2726116f4a46ddc6aefbb6",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":3,\"period_end\":\"2026-09-30\",\"period_start\":\"2026-07-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"447.32\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-q2\",\"source_sha256\":\"dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"447.32\"}"
+        },
+        "original_sources": [
+          "6a0cc3111a04f26a547815b20df5266c51e8d9d13de50470c99cc3ec672affa3"
+        ]
+      },
+      "quality": [
+        "quarter_column_only",
+        "parent_group_metrics_separate",
+        "cross_filing_OCI_unreconciled",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:52de5c69915becc055fb43c3fc3390319038a4fb4570a2481077c63094ddd9b8",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "52de5c69915becc055fb43c3fc3390319038a4fb4570a2481077c63094ddd9b8",
+        "metric": "revenue_from_operations",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "quarter",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30"
+        },
+        "source_label": "Revenue from operations (1+2)",
+        "reviewed_definition": "Reported consolidated revenue for the selected quarter, comprising sales plus other operating income and excluding separately presented other income. Half-year, annual and standalone columns are excluded.",
+        "value_inr_crore": "6931.19",
+        "source_sha256": "dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e",
+        "source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+        "pdf_page_1_based": 3,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "52de5c69915becc055fb43c3fc3390319038a4fb4570a2481077c63094ddd9b8",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "a6d53880fe083806cc817ddcd82c19fbd1b1427b4490e5e783903444a723f4d5",
+          "period_start": "2026-07-01",
+          "period_end": "2026-09-30",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":3,\"period_end\":\"2026-09-30\",\"period_start\":\"2026-07-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"6,931.19\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-q2\",\"source_sha256\":\"dc2e41f901b101b6ff6089bc12f3079762f180621748795cdca383cde98b837e\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"6931.19\"}"
+        },
+        "original_sources": [
+          "6a0cc3111a04f26a547815b20df5266c51e8d9d13de50470c99cc3ec672affa3"
+        ]
+      },
+      "quality": [
+        "quarter_column_only",
+        "parent_group_metrics_separate",
+        "cross_filing_OCI_unreconciled",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:6f48e465d0692225626d0948cb5a996a42736f9570e8686c8d5b5bd427fe37e4",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "6f48e465d0692225626d0948cb5a996a42736f9570e8686c8d5b5bd427fe37e4",
+        "metric": "profit_attributable_to_parent",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "quarter",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30"
+        },
+        "source_label": "Owners of the Company - profit attribution",
+        "reviewed_definition": "Reported quarter consolidated profit attributable to owners of the Company, excluding the separately presented non-controlling-interest attribution. Equal reported group profit does not authorize merging the two metrics.",
+        "value_inr_crore": "467.45",
+        "source_sha256": "c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612",
+        "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+        "pdf_page_1_based": 3,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "6f48e465d0692225626d0948cb5a996a42736f9570e8686c8d5b5bd427fe37e4",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "761ab324767b0923e6ce1a786522353e6082854b2fdc4d9ef1dfaa661869a8e1",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_attributable_to_parent\",\"pdf_page_1_based\":3,\"period_end\":\"2026-06-30\",\"period_start\":\"2026-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"467.45\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-q1\",\"source_sha256\":\"c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"467.45\"}"
+        },
+        "original_sources": [
+          "17fbe5e464a8ddf31b3839671986113d524a50497e6ff283b148446929731dff"
+        ]
+      },
+      "quality": [
+        "quarter_column_only",
+        "parent_group_metrics_separate",
+        "cross_filing_OCI_unreconciled",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:8ed4cc7868113a797567a437f63e8f038408bd00358121b045e88f0020dee3f2",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "8ed4cc7868113a797567a437f63e8f038408bd00358121b045e88f0020dee3f2",
+        "metric": "revenue_from_operations",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "quarter",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30"
+        },
+        "source_label": "Revenue from operations (1+2)",
+        "reviewed_definition": "Reported consolidated revenue for the selected quarter, comprising sales plus other operating income and excluding separately presented other income. Half-year, annual and standalone columns are excluded.",
+        "value_inr_crore": "6591.06",
+        "source_sha256": "c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612",
+        "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+        "pdf_page_1_based": 3,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "8ed4cc7868113a797567a437f63e8f038408bd00358121b045e88f0020dee3f2",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "d45dc4e5af961e323d140dfc606837b9fee4c86f91ac4e439ff5173df8242c4c",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"revenue_from_operations\",\"pdf_page_1_based\":3,\"period_end\":\"2026-06-30\",\"period_start\":\"2026-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"6,591.06\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-q1\",\"source_sha256\":\"c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"6591.06\"}"
+        },
+        "original_sources": [
+          "17fbe5e464a8ddf31b3839671986113d524a50497e6ff283b148446929731dff"
+        ]
+      },
+      "quality": [
+        "quarter_column_only",
+        "parent_group_metrics_separate",
+        "cross_filing_OCI_unreconciled",
+        "uncertified_publication"
+      ]
+    },
+    {
+      "entity_ref": "pilot:APARINDS",
+      "natural_key": "definition-review:ae7a4cd53c3688913aa898f584c78bd1d00d1b6a2c17451a22e27a337617362e",
+      "payload": {
+        "record_type": "financial_definition_claim",
+        "observation_key": "ae7a4cd53c3688913aa898f584c78bd1d00d1b6a2c17451a22e27a337617362e",
+        "metric": "profit_after_tax",
+        "stored_definition": null,
+        "stored_scope": {
+          "statement_basis": "consolidated",
+          "period_kind": null,
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "accounting_model": null,
+          "accounting_regime": null
+        },
+        "reviewed_scope": {
+          "statement_basis": "consolidated",
+          "accounting_model": "non_financial",
+          "accounting_regime": "Ind AS",
+          "period_kind": "quarter",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30"
+        },
+        "source_label": "Profit after tax (11-12)",
+        "reviewed_definition": "Reported consolidated group profit after tax for the selected quarter, after the presented share of associates and before OCI. The separately presented owners attribution remains a distinct line and metric.",
+        "value_inr_crore": "467.45",
+        "source_sha256": "c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612",
+        "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+        "pdf_page_1_based": 3,
+        "reported_unit": "INR crore",
+        "global_alias_merge_allowed": false,
+        "uniform_feature_inputs_certified": false,
+        "historical_uniformity_certified": false,
+        "original_record_rewrite_allowed": false,
+        "public_available_at": null,
+        "point_in_time_ready": false
+      },
+      "target": {
+        "observation": {
+          "observation_key": "ae7a4cd53c3688913aa898f584c78bd1d00d1b6a2c17451a22e27a337617362e",
+          "kind": "financial",
+          "entity_ref": "pilot:APARINDS",
+          "security_key": null,
+          "natural_key": "eba042603f2147975a6333e4372cd82c9ff0804d1991486cffa6c28972da80c5",
+          "period_start": "2026-04-01",
+          "period_end": "2026-06-30",
+          "first_observed_at": "2026-12-11T03:59:17.649306Z",
+          "available_observed_at": "2026-12-11T03:59:17.649306Z",
+          "certified_public_available_at": null,
+          "quality_json": "[\"accounting_model_unavailable\",\"accounting_regime_unavailable\",\"period_kind_unavailable\",\"selected_periods_only\",\"uncertified_publication\"]",
+          "payload_json": "{\"evidence_kind\":\"reported_current_period\",\"metric\":\"profit_after_tax\",\"pdf_page_1_based\":3,\"period_end\":\"2026-06-30\",\"period_start\":\"2026-04-01\",\"point_in_time_ready\":false,\"public_available_at\":null,\"reported_unit\":\"INR crore\",\"reported_value\":\"467.45\",\"review\":\"PDF page rendered and visually checked; small curated sample\",\"source_id\":\"apar-q1\",\"source_sha256\":\"c0c2b2fa5510a776331c2092f03301c65dbea5a98ee42ecbc31f768513278612\",\"source_url\":\"https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf\",\"statement_basis\":\"consolidated\",\"symbol\":\"APARINDS\",\"value_inr_crore\":\"467.45\"}"
+        },
+        "original_sources": [
+          "17fbe5e464a8ddf31b3839671986113d524a50497e6ff283b148446929731dff"
+        ]
+      },
+      "quality": [
+        "quarter_column_only",
+        "parent_group_metrics_separate",
+        "cross_filing_OCI_unreconciled",
+        "uncertified_publication"
+      ]
+    }
+  ],
+  "source_diagnostics": {
+    "apar-q2": {
+      "current_revenue_sales_plus_operating_income_matches": true,
+      "current_total_income_matches": true,
+      "current_profit_after_printed_tax_matches": true,
+      "current_owner_profit_matches_group": true,
+      "current_profit_plus_oci_matches_comprehensive": true,
+      "printed_nci_marker": "-",
+      "earlier_year_tax_current_column": "no_numeric_amount_printed",
+      "missing_markers_converted_to_financial_zero": false,
+      "comparative_sales_native_text_unreliable": true,
+      "comparative_sales_repair_allowed": false,
+      "owner_profit_columns": [
+        "447.32",
+        "467.45",
+        "251.70",
+        "914.80",
+        "514.61",
+        "976.93"
+      ],
+      "owner_oci_columns": [
+        "8.90",
+        "-29.28",
+        "22.95",
+        "-20.37",
+        "30.08",
+        "89.26"
+      ],
+      "owner_comprehensive_columns": [
+        "456.22",
+        "438.17",
+        "274.65",
+        "894.43",
+        "544.69",
+        "1066.20"
+      ]
+    },
+    "apar-q1": {
+      "current_revenue_sales_plus_operating_income_matches": true,
+      "current_total_income_matches": true,
+      "current_profit_after_printed_tax_matches": true,
+      "current_owner_profit_matches_group": true,
+      "current_profit_plus_oci_matches_comprehensive": true,
+      "printed_nci_marker": "-",
+      "earlier_year_tax_current_column": "no_numeric_amount_printed",
+      "missing_markers_converted_to_financial_zero": false,
+      "comparative_sales_native_text_unreliable": false,
+      "comparative_sales_repair_allowed": false,
+      "owner_profit_columns": [
+        "467.45",
+        "253.44",
+        "262.91",
+        "976.93"
+      ],
+      "owner_oci_columns": [
+        "-138.56",
+        "-3.04",
+        "7.13",
+        "89.26"
+      ],
+      "owner_comprehensive_columns": [
+        "328.89",
+        "250.40",
+        "270.04",
+        "1066.20"
+      ]
+    },
+    "cross_filing_June_OCI": {
+      "original_Q1_inr_crore": "-138.56",
+      "later_Q2_comparative_inr_crore": "-29.28",
+      "difference_inr_crore": "109.28",
+      "status": "unreconciled_non_target_cross_filing_difference",
+      "replacement_or_normalization_allowed": false
+    }
+  }
+}

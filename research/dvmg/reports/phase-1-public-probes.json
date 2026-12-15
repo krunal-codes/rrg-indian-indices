@@ -1,0 +1,800 @@
+{
+  "observed_at": "2026-12-10T16:28:39.177446+00:00",
+  "scope": "Public schema and one official archive; no authenticated stock data calls",
+  "sources": [
+    {
+      "name": "dalalos_openapi",
+      "url": "https://mcp.dalalos.in/v1/openapi.json",
+      "http_status": 200,
+      "final_url": "https://mcp.dalalos.in/v1/openapi.json",
+      "bytes": 534624,
+      "sha256": "61b6b6c02eb705ec3534b921439d28de45148f37cfb1528700385439c3158c45",
+      "openapi": "3.1.0",
+      "info": {
+        "contact": {
+          "name": "DalalOS",
+          "url": "https://dalalos.in"
+        },
+        "description": "BETA \u2014 new tools/routes/fields are still being added; the specifics of an individual route's payload may grow. STABILITY POLICY (issue #333, in effect since 2026-07-18): `/v1` is ADDITIVE-ONLY -- a published route, field, or `reason_code` value is never silently removed or renamed. The envelope shape itself (`status`/`data`/`cached_at`/`source`/`stale`/`error`/`reason_code`, plus the conditional `resolved_via`/`data_age_seconds`/`as_of`/`exchange_prices` -- see the `Envelope` schema) and every `reason_code` value in current use are STABLE under that rule. When a route or tool is renamed (e.g. issue #285's `/fii-dii` -> `/market-fii-dii-flow`), the OLD path is kept working as a deprecated alias -- marked `\"deprecated\": true` on its operation here, and carrying RFC 8594 `Deprecation`/`Sunset`/`Link` response headers once a removal date exists (mechanism: `src/deprecation.py`) -- rather than being deleted outright. VERSION-NEGOTIATION POSTURE: `/v1` is the breaking-change boundary. A genuinely breaking change (removing/renaming a field or route without an alias, changing a field's type/meaning, or repurposing a `reason_code`) ships as a new `/v2` mount, never a silent mutation of `/v1` -- there is no per-request version header to negotiate; the path prefix IS the version. See CHANGELOG.md for the policy's introduction and any future deprecations. This is the HTTP/JSON adapter over the same read-only tools the MCP server exposes; every response is the standard DalalOS envelope. All data is raw-as-reported or a mechanically-computed ratio \u2014 never a verdict, target price, or buy/sell call (SEBI research-analyst boundary). Authenticate with an `isk_live_` API key as a Bearer token (create one in the DalalOS dashboard) \u2014 except on the routes whose own operation declares an empty `security` array, which take no credential at all (today: `GET /reports/{symbol}`, the company report behind a public web page). The account/key-management control-plane (`/v1/account/*`) and the coverage-request routes the website calls for a signed-in reader (`/v1/coverage/*`) are intentionally NOT part of this public spec.",
+        "title": "DalalOS Indian Stock REST API",
+        "version": "0.1.0-beta",
+        "x-api-status": "beta"
+      },
+      "routes": {
+        "/changes/financials": {
+          "get": {
+            "parameters": [
+              {
+                "description": "ISO-8601 timestamp (UTC, our clock). Default 24h ago; at most 30 days ago unless `after_id` is sent.",
+                "in": "query",
+                "name": "since",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Max rows (1..500).",
+                "in": "query",
+                "name": "limit",
+                "required": false,
+                "schema": {
+                  "default": 100,
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "original | revised | corrected_reparse.",
+                "in": "query",
+                "name": "revision_kind",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Second half of the cursor: the previous page's last version_id. Send with since so a batch written inside one second is neither skipped nor repeated.",
+                "in": "query",
+                "name": "after_id",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        },
+        "/index-events": {
+          "get": {
+            "parameters": [
+              {
+                "description": "Index id, display name or provider name.",
+                "in": "query",
+                "name": "index",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "One company: NSE symbol, ISIN or BSE code.",
+                "in": "query",
+                "name": "query",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Optional ISO date (YYYY-MM-DD) on the effective date.",
+                "in": "query",
+                "name": "from",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Optional ISO date (YYYY-MM-DD) on the effective date.",
+                "in": "query",
+                "name": "to",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "add | delete | segment_up | segment_down | weight_change.",
+                "in": "query",
+                "name": "change_type",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Max rows (1..200).",
+                "in": "query",
+                "name": "limit",
+                "required": false,
+                "schema": {
+                  "default": 100,
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "Also superseded and cancelled rows.",
+                "in": "query",
+                "name": "include_superseded",
+                "required": false,
+                "schema": {
+                  "default": false,
+                  "type": "boolean"
+                }
+              },
+              {
+                "description": "The previous result's next_cursor, unchanged; send the same other arguments. Continues the same answer; a continuation of what was already paid for costs no credit.",
+                "in": "query",
+                "name": "cursor",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Comma-separated row keys to return (identity and date keys always come back). Fewer keys fit more rows in one page. Does not change the price.",
+                "in": "query",
+                "name": "fields",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "rows (default) or table: columns plus row arrays, about half the size for long series. Does not change the price. Values: `rows`, `table`.",
+                "in": "query",
+                "name": "format",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "end a page at about this many characters (10000 to 500000) and return next_cursor for the rest. Omitted: no size limit. Does not change the price.",
+                "in": "query",
+                "name": "page_chars",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        },
+        "/index-events/flow": {
+          "get": {
+            "parameters": [
+              {
+                "description": "NSE symbol, ISIN or BSE code.",
+                "in": "query",
+                "name": "query",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Index id, display name or provider name.",
+                "in": "query",
+                "name": "index",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Your figure for the money tracking the index, in full currency units.",
+                "in": "query",
+                "name": "tracking_assets",
+                "required": false,
+                "schema": {
+                  "type": "number"
+                }
+              },
+              {
+                "description": "Currency of tracking_assets (default INR).",
+                "in": "query",
+                "name": "tracking_assets_currency",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        },
+        "/index-events/study": {
+          "get": {
+            "parameters": [
+              {
+                "description": "Index id, display name or provider name.",
+                "in": "query",
+                "name": "index",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "One company: NSE symbol, ISIN or BSE code.",
+                "in": "query",
+                "name": "query",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Change type (default add).",
+                "in": "query",
+                "name": "change_type",
+                "required": false,
+                "schema": {
+                  "default": "add",
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Optional ISO date (YYYY-MM-DD) on the effective date.",
+                "in": "query",
+                "name": "from",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Optional ISO date (YYYY-MM-DD) on the effective date.",
+                "in": "query",
+                "name": "to",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "NSE index name used as benchmark (default Nifty 500).",
+                "in": "query",
+                "name": "benchmark",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Include events with overlap flags.",
+                "in": "query",
+                "name": "include_flagged",
+                "required": false,
+                "schema": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              {
+                "description": "Max event rows (1..200).",
+                "in": "query",
+                "name": "limit",
+                "required": false,
+                "schema": {
+                  "default": 50,
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "The previous result's next_cursor, unchanged; send the same other arguments. Continues the same answer; a continuation of what was already paid for costs no credit.",
+                "in": "query",
+                "name": "cursor",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Comma-separated row keys to return (identity and date keys always come back). Fewer keys fit more rows in one page. Does not change the price.",
+                "in": "query",
+                "name": "fields",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "rows (default) or table: columns plus row arrays, about half the size for long series. Does not change the price. Values: `rows`, `table`.",
+                "in": "query",
+                "name": "format",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "end a page at about this many characters (10000 to 500000) and return next_cursor for the rest. Omitted: no size limit. Does not change the price.",
+                "in": "query",
+                "name": "page_chars",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        },
+        "/indices/{index}/constituents": {
+          "get": {
+            "parameters": [
+              {
+                "description": "Path parameter: index.",
+                "in": "path",
+                "name": "index",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Max constituents per page (1..500).",
+                "in": "query",
+                "name": "limit",
+                "required": false,
+                "schema": {
+                  "default": 100,
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "Optional ISO date (YYYY-MM-DD): membership on that date.",
+                "in": "query",
+                "name": "as_of",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Members to skip, largest first (the previous next_offset).",
+                "in": "query",
+                "name": "offset",
+                "required": false,
+                "schema": {
+                  "default": 0,
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "The previous result's next_cursor, unchanged; send the same other arguments. Continues the same answer; a continuation of what was already paid for costs no credit.",
+                "in": "query",
+                "name": "cursor",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Comma-separated row keys to return (identity and date keys always come back). Fewer keys fit more rows in one page. Does not change the price.",
+                "in": "query",
+                "name": "fields",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "rows (default) or table: columns plus row arrays, about half the size for long series. Does not change the price. Values: `rows`, `table`.",
+                "in": "query",
+                "name": "format",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "end a page at about this many characters (10000 to 500000) and return next_cursor for the rest. Omitted: no size limit. Does not change the price.",
+                "in": "query",
+                "name": "page_chars",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        },
+        "/market-cap": {
+          "get": {
+            "parameters": [
+              {
+                "description": "NSE symbol (omit for the day's largest).",
+                "in": "query",
+                "name": "symbol",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "ISO date (default: newest stored day).",
+                "in": "query",
+                "name": "date",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Window for one symbol (default 30).",
+                "in": "query",
+                "name": "days",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "Optional ISO date (YYYY-MM-DD).",
+                "in": "query",
+                "name": "from",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Optional ISO date (YYYY-MM-DD).",
+                "in": "query",
+                "name": "to",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Max rows (1..100).",
+                "in": "query",
+                "name": "limit",
+                "required": false,
+                "schema": {
+                  "default": 25,
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "The previous result's next_cursor, unchanged; send the same other arguments. Continues the same answer; a continuation of what was already paid for costs no credit.",
+                "in": "query",
+                "name": "cursor",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Comma-separated row keys to return (identity and date keys always come back). Fewer keys fit more rows in one page. Does not change the price.",
+                "in": "query",
+                "name": "fields",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "rows (default) or table: columns plus row arrays, about half the size for long series. Does not change the price. Values: `rows`, `table`.",
+                "in": "query",
+                "name": "format",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "end a page at about this many characters (10000 to 500000) and return next_cursor for the rest. Omitted: no size limit. Does not change the price.",
+                "in": "query",
+                "name": "page_chars",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        },
+        "/stocks/{q}/financials": {
+          "get": {
+            "parameters": [
+              {
+                "description": "NSE symbol, ISIN, or BSE code.",
+                "in": "path",
+                "name": "q",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "quarterly | annual | half_yearly. half_yearly serves the six-month statements a BSE SME platform company files instead of quarters.",
+                "in": "query",
+                "name": "period_type",
+                "required": false,
+                "schema": {
+                  "default": "quarterly",
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Max periods, newest first (default 8; 1..20, 1..40 with a range).",
+                "in": "query",
+                "name": "limit",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "Inclusive ISO date (YYYY-MM-DD) on the record's own date. A range spans at most 10 years (`range_too_long`), is clipped to the plan's history (Free 3 years, Plus 5, Pro and above 10; `meta.history.clipped_by_plan`), and cannot be combined with the old window parameter (`conflicting_range_params`). Alias `from_date`.",
+                "in": "query",
+                "name": "from",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Inclusive end ISO date (default today). Alias `to_date`.",
+                "in": "query",
+                "name": "to",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Indian fiscal year (ending March) the range starts in: 2019 is FY2018-19.",
+                "in": "query",
+                "name": "from_fy",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "Indian fiscal year (ending March) the range ends in.",
+                "in": "query",
+                "name": "to_fy",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "auto (default) | consolidated | standalone. auto reads consolidated and falls back to standalone for a filer that publishes no consolidated statement; naming a basis reads that one only and answers no_data when the filer has none. `statement_scope` in the response says which basis was served and what the other holds.",
+                "in": "query",
+                "name": "statement_type",
+                "required": false,
+                "schema": {
+                  "default": "auto",
+                  "type": "string"
+                }
+              },
+              {
+                "description": "The previous result's next_cursor, unchanged; send the same other arguments. Continues the same answer; a continuation of what was already paid for costs no credit.",
+                "in": "query",
+                "name": "cursor",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Comma-separated row keys to return (identity and date keys always come back). Fewer keys fit more rows in one page. Does not change the price.",
+                "in": "query",
+                "name": "fields",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "rows (default) or table: columns plus row arrays, about half the size for long series. Does not change the price. Values: `rows`, `table`.",
+                "in": "query",
+                "name": "format",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "end a page at about this many characters (10000 to 500000) and return next_cursor for the rest. Omitted: no size limit. Does not change the price.",
+                "in": "query",
+                "name": "page_chars",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        },
+        "/stocks/{q}/financials/versions": {
+          "get": {
+            "parameters": [
+              {
+                "description": "NSE symbol, ISIN, or BSE code.",
+                "in": "path",
+                "name": "q",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "quarterly | annual | half_yearly.",
+                "in": "query",
+                "name": "period_type",
+                "required": false,
+                "schema": {
+                  "default": "quarterly",
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Max versions (1..50).",
+                "in": "query",
+                "name": "limit",
+                "required": false,
+                "schema": {
+                  "default": 20,
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "auto (default) | consolidated | standalone.",
+                "in": "query",
+                "name": "statement_type",
+                "required": false,
+                "schema": {
+                  "default": "auto",
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Optional ISO date: narrow to one period.",
+                "in": "query",
+                "name": "period_end",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        },
+        "/stocks/{q}/price-history": {
+          "get": {
+            "parameters": [
+              {
+                "description": "NSE symbol, ISIN, or BSE code.",
+                "in": "path",
+                "name": "q",
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Lookback window (1..1825).",
+                "in": "query",
+                "name": "days",
+                "required": false,
+                "schema": {
+                  "default": 90,
+                  "type": "integer"
+                }
+              },
+              {
+                "description": "Split/bonus-adjusted series: open, high, low, close, prev_close, last_price and vwap are multiplied by the factor; volume and deliv_qty are divided by it; turnover is unchanged, so vwap = turnover / volume. Share counts are whole as traded; adjusted, they are numbers with up to 4 decimals when the factor does not divide them evenly.",
+                "in": "query",
+                "name": "adjusted",
+                "required": false,
+                "schema": {
+                  "default": false,
+                  "type": "boolean"
+                }
+              },
+              {
+                "description": "daily | weekly | monthly.",
+                "in": "query",
+                "name": "interval",
+                "required": false,
+                "schema": {
+                  "default": "daily",
+                  "type": "string"
+                }
+              },
+              {
+                "description": "The previous result's next_cursor, unchanged; send the same other arguments. Continues the same answer; a continuation of what was already paid for costs no credit.",
+                "in": "query",
+                "name": "cursor",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "Comma-separated row keys to return (identity and date keys always come back). Fewer keys fit more rows in one page. Does not change the price.",
+                "in": "query",
+                "name": "fields",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "rows (default) or table: columns plus row arrays, about half the size for long series. Does not change the price. Values: `rows`, `table`.",
+                "in": "query",
+                "name": "format",
+                "required": false,
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "description": "end a page at about this many characters (10000 to 500000) and return next_cursor for the rest. Omitted: no size limit. Does not change the price.",
+                "in": "query",
+                "name": "page_chars",
+                "required": false,
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            ],
+            "security": null,
+            "extensions": {}
+          }
+        }
+      }
+    },
+    {
+      "name": "nse_monthly_membership_sample",
+      "url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataNov2026.zip",
+      "http_status": 200,
+      "final_url": "https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_dataNov2026.zip",
+      "bytes": 920248,
+      "sha256": "909406407647a28c344498ce7bfbfb8f8b9bc581a52eb6050352f41da61c5ca4",
+      "members": [
+        "NIFTY_50_Nov2026.pdf",
+        "NIFTY_Bank_Nov2026.pdf",
+        "NIFTY_Financial_Services_Nov2026.pdf",
+        "NIFTY_Midcap_Select_Nov2026.pdf",
+        "NIFTY_IT_Nov2026.pdf",
+        "NIFTY_Next_50_Nov2026.pdf",
+        "NIFTY_India_FPI_150_Nov2026.pdf"
+      ],
+      "membership_candidates": []
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "file": "EQUITY_L.csv",
+    "url": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+    "status": 200,
+    "sha256": "d7d95e80d6236b28cd174fd2e091af840046332ad3ddabe77cba6b9b0bfad533",
+    "bytes": 188003,
+    "contentType": "text/csv"
+  },
+  {
+    "file": "SME_EQUITY_L.csv",
+    "url": "https://nsearchives.nseindia.com/emerge/corporates/content/SME_EQUITY_L.csv",
+    "status": 200,
+    "sha256": "7128cab8762be2f765291aafc3717fcdfea833a1db972dcdca9d98061025d745",
+    "bytes": 40741,
+    "contentType": "text/csv"
+  },
+  {
+    "file": "INVITS_L.csv",
+    "url": "https://nsearchives.nseindia.com/content/equities/INVITS_L.csv",
+    "status": 200,
+    "sha256": "22f1e18c38d9892ac76a34d0ce0a330a6a29421e03c5ff6221416847f9af04db",
+    "bytes": 613,
+    "contentType": "text/csv"
+  },
+  {
+    "file": "REITS_L.csv",
+    "url": "https://nsearchives.nseindia.com/content/equities/REITS_L.csv",
+    "status": 200,
+    "sha256": "3bffef48718ebb805033f96f057433770be72baab7f653f1cd8297c40d4d0ca8",
+    "bytes": 482,
+    "contentType": "text/csv"
+  },
+  {
+    "file": "structure.pdf",
+    "url": "https://www.niftyindices.com/docs/default-source/default-document-library/industry-classification/nse-indices_industry-classification-structure-2023-07.pdf",
+    "status": 200,
+    "sha256": "8ae58cbd10d7dd5184d76cfec6486f91c019026c8de329432b69c54ff7235f8b",
+    "bytes": 452220,
+    "contentType": "application/pdf"
+  }
+]

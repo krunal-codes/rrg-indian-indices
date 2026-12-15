@@ -1,0 +1,59 @@
+{
+  "validated_at": "2026-12-11T05:11:22.925697Z",
+  "verification": {
+    "schema_version": 2,
+    "integrity": "ok",
+    "observation_counts": {
+      "event": 17,
+      "evidence_issue": 3,
+      "financial": 172,
+      "membership": 2,
+      "price": 2,
+      "revision_fact": 300
+    },
+    "sources": 113,
+    "artifacts": 95,
+    "securities": 529,
+    "certified_publication_observations": 0,
+    "logical_sha256": "676da5768499a3115bb44d9a3733fe9e7f77f1b45e7e8ce780ab43964059bcc6"
+  },
+  "previous_rows_retained_unchanged": {
+    "store_meta": true,
+    "artifacts": true,
+    "sources": true,
+    "securities": true,
+    "observations": true,
+    "evidence_links": true,
+    "membership_members": true,
+    "version_links": true,
+    "version_link_observations": true
+  },
+  "before_import_cutoff": "2026-12-11T05:10:43.510330Z",
+  "session_observations": {
+    "2026-06-12": {
+      "series": null,
+      "security_presence": "not_observed_in_received_cm_file"
+    },
+    "2026-06-15": {
+      "series": "BE",
+      "security_presence": "observed"
+    },
+    "2026-06-29": {
+      "series": "BE",
+      "security_presence": "observed"
+    },
+    "2026-06-30": {
+      "series": "EQ",
+      "security_presence": "observed"
+    }
+  },
+  "new_event_records": 6,
+  "unsampled_date_unavailable": true,
+  "new_records_hidden_before_import": true,
+  "original_vintage_empty": true,
+  "earlier_missing_source_issue_preserved_and_linked": true,
+  "continuous_interval_certified": false,
+  "financial_price_security_counts_unchanged": true,
+  "rebuild_repeat_import_same_digest": true,
+  "query_digest_unchanged": true
+}

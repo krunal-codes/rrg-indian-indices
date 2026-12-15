@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from incremental_cache import serialize_cache
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -306,54 +307,17 @@ def _fetch_official_index(index_name: str, start: pd.Timestamp = HISTORY_START) 
     return combined[~combined.index.duplicated(keep="last")].sort_index().rename(index_name)
 
 
-def _fetch_yahoo_etf(
-    symbol: str,
-    col_name: str,
-    start: pd.Timestamp = HISTORY_START,
-) -> pd.Series:
-    try:
-        import yfinance as yf  # type: ignore
-
-        yf.set_tz_cache_location(str(ENGINE_ROOT / ".yf-cache"))
-        raw = yf.download(
-            symbol,
-            period="10y",
-            interval="1d",
-            auto_adjust=True,
-            progress=False,
-            threads=False,
-            timeout=30,
-        )
-        if not raw.empty:
-            close = raw["Close"]
-            if isinstance(close, pd.DataFrame):
-                close = close.iloc[:, 0]
-            close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
-            close = close[~close.index.duplicated(keep="last")].sort_index()
-            if pd.isna(close.iloc[-1]):
-                last_px = yf.Ticker(symbol).fast_info.get("lastPrice")
-                if last_px and float(last_px) > 0:
-                    close.iloc[-1] = float(last_px)
-            close = close.dropna()
-            return close.loc[close.index >= start].astype(float).rename(col_name)
-    except Exception:
-        pass
-
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
-    resp = requests.get(
-        url,
-        params={"range": "10y", "interval": "1d"},
-        headers={"User-Agent": HEADERS["User-Agent"]},
-        timeout=30,
-    )
-    resp.raise_for_status()
-    result = resp.json()["chart"]["result"][0]
-    timestamps = result["timestamp"]
-    closes = result["indicators"]["adjclose"][0]["adjclose"] if "adjclose" in result["indicators"] else result["indicators"]["quote"][0]["close"]
-    dates = pd.to_datetime(timestamps, unit="s").tz_localize(None).normalize()
-    series = pd.Series(closes, index=dates, dtype=float, name=col_name).dropna()
-    series = series[~series.index.duplicated(keep="last")].sort_index()
-    return series.loc[series.index >= start]
+def _fetch_yahoo_etf(symbol: str, col_name: str, start: pd.Timestamp = HISTORY_START) -> pd.Series:
+    from incremental_cache import read_frame, save_frame
+    from registry import fetch_yfinance_incremental
+    path=CACHE_PATH.with_name(f'etf-{col_name.lower()}.csv.gz')
+    if not path.exists() and CACHE_PATH.exists():
+        seed=read_frame(CACHE_PATH)
+        if col_name in seed:save_frame(path,seed[[col_name]].rename(columns={col_name:symbol}))
+    frame,warnings=fetch_yfinance_incremental([symbol],path,str(HISTORY_START.date()),ENGINE_ROOT/'.yf-cache',india=True)
+    if symbol not in frame or frame[symbol].dropna().empty:
+        raise RuntimeError('; '.join(warnings) or f'{symbol}: observed ETF history unavailable')
+    return frame[symbol].dropna().rename(col_name)
 
 
 def _fetch_gold(start: pd.Timestamp = HISTORY_START) -> pd.Series:
@@ -361,41 +325,19 @@ def _fetch_gold(start: pd.Timestamp = HISTORY_START) -> pd.Series:
 
 
 def _fetch_india_stocks(start: pd.Timestamp = HISTORY_START) -> pd.DataFrame:
-    """Fetch adjusted INR daily closes for starter Indian large-cap stocks via yfinance."""
-    import yfinance as yf  # type: ignore
-
-    yf.set_tz_cache_location(str(ENGINE_ROOT / ".yf-cache"))
-    series: dict[str, pd.Series] = {}
-    for sym, _, _ in STARTER_STOCKS:
-        try:
-            raw = yf.download(
-                sym,
-                period="10y",
-                interval="1d",
-                auto_adjust=True,
-                progress=False,
-                threads=False,
-                timeout=25,
-            )
-            if raw.empty:
-                continue
-            close = raw["Close"]
-            if isinstance(close, pd.DataFrame):
-                close = close.iloc[:, 0]
-            close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
-            close = close[~close.index.duplicated(keep="last")].dropna().sort_index()
-            col = slug_ticker(sym)
-            series[col] = close.loc[close.index >= start].astype(float).rename(col)
-        except Exception:
-            continue
-    if not series:
-        return pd.DataFrame()
-    frame = pd.DataFrame(series).sort_index()
-    frame.index.name = "date"
-    STOCKS_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp = STOCKS_CACHE_PATH.with_suffix(".tmp.gz")
-    frame.to_csv(tmp, compression="gzip")
-    tmp.replace(STOCKS_CACHE_PATH)
+    """Reuse saved starter-stock history; update each ticker only after a new session."""
+    from incremental_cache import read_frame, save_frame
+    from registry import fetch_yfinance_incremental
+    provider_cache=STOCKS_CACHE_PATH.with_name('starter-provider-close.csv.gz')
+    to_column={symbol:slug_ticker(symbol) for symbol,_,_ in STARTER_STOCKS}
+    if not provider_cache.exists() and STOCKS_CACHE_PATH.exists():
+        seed=read_frame(STOCKS_CACHE_PATH).rename(columns={v:k for k,v in to_column.items()})
+        save_frame(provider_cache,seed)
+    frame,warnings=fetch_yfinance_incremental(list(to_column),provider_cache,str(start.date()),ENGINE_ROOT/'.yf-cache',india=True)
+    frame=frame.rename(columns=to_column)
+    if frame.empty:raise RuntimeError('Starter-stock history unavailable; saved cache preserved')
+    save_frame(STOCKS_CACHE_PATH,frame)
+    frame.attrs['refreshWarnings']=warnings
     return frame
 
 
@@ -434,10 +376,10 @@ def _load_or_fetch_stocks() -> pd.DataFrame:
         return pd.DataFrame()
 
 
+@serialize_cache(lambda:CACHE_PATH)
 def refresh_official_prices() -> tuple[pd.DataFrame, list[str]]:
-    """Download 5 years of official NSE index closes and Yahoo Gold BeES, saving atomically."""
+    """Append new NSE observations with a short revision overlap; retain saved histories."""
     cfg = parse_markets_yaml(ENGINE_ROOT / "config" / "markets.yaml")
-    catalog = _official_catalog()
     bench_ticker = cfg["benchmark"]["ticker"]
     bench_name = cfg["benchmark"]["name"]
     requested: list[tuple[str, str]] = [(bench_ticker, bench_name)]
@@ -447,59 +389,46 @@ def refresh_official_prices() -> tuple[pd.DataFrame, list[str]]:
         for name in names:
             requested.append((slug_ticker(name), name))
 
-    missing_catalog = [name for _, name in requested if _normal_name(name) not in catalog]
-    if missing_catalog:
-        raise RuntimeError("Official catalogue did not recognize: " + ", ".join(missing_catalog))
-
-    series: dict[str, pd.Series] = {}
-    errors: list[str] = []
+    from incremental_cache import read_frame, save_frame, update_start, settled_session
+    cached=read_frame(CACHE_PATH)
+    target=settled_session(india=True)
+    needing=[(ticker,name) for ticker,name in requested if update_start(cached[ticker] if ticker in cached else pd.Series(dtype=float),HISTORY_START,target) is not None]
+    catalog=_official_catalog() if needing else {}
+    missing_catalog=[name for _,name in needing if _normal_name(name) not in catalog]
+    if missing_catalog:raise RuntimeError('Official catalogue did not recognize: '+', '.join(missing_catalog))
+    series={}
+    errors=[]
+    updates={ticker:(name,update_start(cached[ticker] if ticker in cached else pd.Series(dtype=float),HISTORY_START,target)) for ticker,name in requested}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = {
-            pool.submit(_fetch_official_index, catalog[_normal_name(name)]): (ticker, name)
-            for ticker, name in requested
-        }
+        futures={pool.submit(_fetch_official_index,catalog[_normal_name(name)],start):(ticker,name) for ticker,(name,start) in updates.items() if start is not None}
         for future in as_completed(futures):
-            ticker, name = futures[future]
+            ticker,name=futures[future]
             try:
-                values = future.result()
-                if values.empty:
-                    errors.append(f"{name}: empty response")
-                else:
-                    series[ticker] = values.rename(ticker)
-            except Exception as exc:
-                errors.append(f"{name}: {exc}")
-
-    yahoo_symbols = cfg.get("yahoo_symbols", {})
-    for alt_name in cfg["groups"].get("Alternative Assets", []):
-        col_name = slug_ticker(alt_name)
-        sym = yahoo_symbols.get(alt_name)
-        if not sym:
-            continue
+                values=future.result().loc[:target]
+                if values.empty:errors.append(f'{name}: no new observations; saved history retained')
+                else:series[ticker]=values.rename(ticker)
+            except Exception as exc:errors.append(f'{name}: {exc}; saved history retained')
+    yahoo_symbols=cfg.get('yahoo_symbols',{})
+    for alt_name in cfg['groups'].get('Alternative Assets',[]):
+        column=slug_ticker(alt_name);symbol=yahoo_symbols.get(alt_name)
+        start=update_start(cached[column] if column in cached else pd.Series(dtype=float),HISTORY_START,target)
+        if not symbol or start is None:continue
         try:
-            etf_s = _fetch_yahoo_etf(sym, col_name)
-            if not etf_s.empty:
-                series[col_name] = etf_s
-            else:
-                errors.append(f"{alt_name}: empty response")
-        except Exception as exc:
-            errors.append(f"{alt_name}: {exc}")
-
-    if bench_ticker not in series or series[bench_ticker].empty:
-        raise RuntimeError("Official NSE benchmark download failed: " + "; ".join(errors[:5]))
-    if len(series) < max(2, int(len(requested) * 0.9)):
-        raise RuntimeError(f"Only {len(series)} of {len(requested)} indices downloaded. Errors: " + "; ".join(errors[:5]))
-
-    frame = pd.DataFrame(series).sort_index()
-    frame.index.name = "date"
-    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = CACHE_PATH.with_suffix(".tmp.gz")
-    frame.to_csv(tmp_path, compression="gzip")
-    tmp_path.replace(CACHE_PATH)
+            values=_fetch_yahoo_etf(symbol,column,start).loc[:target]
+            if not values.empty:series[column]=values
+            else:errors.append(f'{alt_name}: no new observations; saved history retained')
+        except Exception as exc:errors.append(f'{alt_name}: {exc}; saved history retained')
+    fresh=pd.DataFrame(series)
+    frame=cached if fresh.empty else fresh.combine_first(cached).sort_index()
+    if bench_ticker not in frame or frame[bench_ticker].dropna().empty:
+        raise RuntimeError('Official NSE benchmark unavailable; saved histories preserved')
+    frame.index.name='date'
+    save_frame(CACHE_PATH,frame)
     try:
-        _fetch_india_stocks()
-    except Exception as exc:
-        errors.append(f"Starter stocks refresh warning: {exc}")
-    return frame, errors
+        starter=_fetch_india_stocks()
+        errors.extend(starter.attrs.get('refreshWarnings',[]))
+    except Exception as exc:errors.append(f'Starter stocks refresh warning: {exc}')
+    return frame,errors
 
 
 def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
@@ -525,6 +454,10 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
         tmp_path.replace(CACHE_PATH)
     stocks_daily = _load_or_fetch_stocks()
     combined_daily = daily.join(stocks_daily, how="left") if not stocks_daily.empty else daily
+    tri_path = ROOT / 'rrg-indian-indices/data/processed/risk_regime_tri_daily.csv.gz'
+    if 'NIFTY_50_TRI' not in combined_daily and tri_path.exists():
+        tri = pd.read_csv(tri_path,parse_dates=['date'],index_col='date')['NIFTY_50_TRI']
+        combined_daily = combined_daily.join(tri)
 
     benchmark_meta = cfg["benchmark"]
     benchmark_col = benchmark_meta["ticker"]
@@ -568,6 +501,7 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
 
     benchmark_defs = [
         (benchmark_meta["name"], benchmark_col, yahoo_symbols.get(benchmark_meta["name"], "^CNX500")),
+        ("Nifty 50 TRI", "NIFTY_50_TRI", "NIFTY_50_TRI"),
         ("Nifty 50", "NIFTY_50", yahoo_symbols.get("Nifty 50", "^NSEI")),
         ("Nifty 500", "NIFTY_500", yahoo_symbols.get("Nifty 500", "NIFTY_500.NS")),
         ("Nifty FMCG", "NIFTY_FMCG", "NIFTY_FMCG.NS"),
@@ -576,7 +510,7 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
         ("Nifty Pharma", "NIFTY_PHARMA", "NIFTY_PHARMA.NS"),
         ("Nifty India Manufacturing", "NIFTY_INDIA_MANUFACTURING", "NIFTY_INDIA_MANUFACTURING.NS"),
     ]
-    core_bench_cols = {benchmark_col, "NIFTY_50", "NIFTY_500"}
+    core_bench_cols = {benchmark_col, "NIFTY_50", "NIFTY_500", "NIFTY_50_TRI"}
     active_benchmarks = [(n, c, y) for (n, c, y) in benchmark_defs if c in combined_daily.columns]
     stock_tickers = [m["ticker"] for m in markets if m["assetType"] == "Stock"]
 
@@ -628,7 +562,7 @@ def build_bootstrap_payload(daily: pd.DataFrame | None = None) -> dict:
             "name": b_name,
             "yfTicker": b_yf,
             "currency": "INR",
-            "returnBasis": "PR",
+            "returnBasis": "TR" if b_col.endswith("_TRI") else "PR",
             "provider": "NSE Indices",
             "price": round(float(combined_daily[b_col].dropna().iloc[-1]), 2),
             "changePct": pct_change_1d(b_col),

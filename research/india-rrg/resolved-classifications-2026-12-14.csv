@@ -1,0 +1,15 @@
+symbol,isin,sector,nseIndustry,industry,basicIndustryCode,classificationProvider,sourceUrl,previousNseBasicIndustry
+ARIHANT,INE413D01011,Realty,Realty,Residential Commercial Projects,IN020501001,BSE,https://www.bseindia.com/stock-share-price/arihant-foundations-housing-ltd/arihant/531381,RESIDENTIAL/COMMERCIAL/SEZ Project
+BATLIBOI,INE177C01022,Capital Goods,Industrial Manufacturing,Industrial Products,IN070204008,BSE,https://www.bseindia.com/stock-share-price/batliboi-ltd/batliboi/522004,Industrial Equipments
+BIMETAL,INE469A01019,Automobile and Auto Components,Auto Components,Auto Components & Equipments,IN020102001,BSE,https://www.bseindia.com/stock-share-price/bimetal-bearings-ltd/bimetal/505681,AUTO ANCILLARIES
+DKEGL,INE0GN101014,Capital Goods,Industrial Products,Packaging,IN070205008,Screener,https://www.screener.in/company/DKEGL/consolidated/,-
+ELCIDIN,INE927X01018,Financial Services,Finance,Investment Company,IN050101003,BSE,https://www.bseindia.com/stock-share-price/el-cid-investments-ltd/elcidin/503681,-
+IPRINGLTD,INE558A01019,Automobile and Auto Components,Auto Components,Auto Components & Equipments,IN020102001,BSE,https://www.bseindia.com/stock-share-price/ip-rings-ltd/ipringltd/523638,AUTO ANCILLARIES
+KSE,INE953E01022,Fast Moving Consumer Goods,Food Products,Animal Feed,IN040104001,BSE,https://www.bseindia.com/stock-share-price/kse-ltd/kse/519421,CONSUMER FOOD
+LAKSHMIMIL,INE938C01019,Textiles,Textiles & Apparels,Other Textile Products,IN020301002,BSE,https://www.bseindia.com/stock-share-price/lakshmi-mills-company-ltd/lakshmimil/502958,SPINNING-COTTON/BLENDED
+NIRMAN,INE0OK701014,Fast Moving Consumer Goods,Agricultural Food & other Products,Other Agricultural Products,IN040101004,Screener,https://www.screener.in/company/NIRMAN/,-
+SAMBANDAM,INE304D01012,Textiles,Textiles & Apparels,Other Textile Products,IN020301002,BSE,https://www.bseindia.com/stock-share-price/sambandam-spinning-mills-ltd/sambandam/521240,SPINNING-COTTON/BLENDED
+SICAGEN,INE176J01011,Services,Commercial Services & Supplies,Trading & Distributors,IN090104001,BSE,https://www.bseindia.com/stock-share-price/sicagen-india-ltd/sicagen/533014,TRADING
+TANFACIND,INE639B01023,Chemicals,Chemicals & Petrochemicals,Commodity Chemicals,IN010101001,BSE,https://www.bseindia.com/stock-share-price/tanfac-industries-ltd/tanfacind/506854,CHEMICALS - SPECIALITY
+TIMESCAN,INE0IJY01014,Services,Transport Services,Logistics Solution Provider,IN090102002,Screener,https://www.screener.in/company/TIMESCAN/consolidated/,-
+WILLAMAGOR,INE210A01017,Financial Services,Finance,Investment Company,IN050101003,BSE,https://www.bseindia.com/stock-share-price/williamson-magor--company-ltd/willamagor/519224,-

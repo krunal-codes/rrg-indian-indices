@@ -2,9 +2,11 @@
 
 > **Philosophy:** *Think globally, invest locally.* India is the primary investment universe; global markets, macro liquidity, and FPI/DII flows serve as cycle and regime intelligence.
 
-An institutional-grade market intelligence, Relative Rotation Graph (RRG-style), and equity screening terminal built with **React + TypeScript + Vite** and a **Python** quantitative & data-pipeline backend (`yfinance`, `niftyindices.com`, NSE/NSDL, AMFI, FRED).
+A local market intelligence, Relative Rotation Graph (RRG-style), and equity screening terminal built with **React + TypeScript + Vite** and a **Python** quantitative & data-pipeline backend (`yfinance`, `niftyindices.com`, NSE/NSDL, AMFI, FRED).
 
 ---
+
+**Continuing this work:** read [ANTIGRAVITY_HANDOFF.md](ANTIGRAVITY_HANDOFF.md) first. It records the current NSE 22 / 59 / 197 hierarchy, verified fixes, setup, source policies and remaining work. Older module inventory and historical statistics below may describe earlier snapshots.
 
 ## Core Modules (Top-Down Investor Workflow)
 
@@ -38,7 +40,8 @@ The navigation bar is organized around a top-down institutional decision workflo
 ---
 
 ## Global UX & Performance Features
-- **1-Click `Refresh All`** (Topbar → `POST /api/refresh-all`): Refreshes all 6 backend data pipelines (`India RRG`, `World RRG`, `Risk Regime`, `Macro/Breadth/Phase`, `Stage 2`, `ATH Breakout`) in one click with per-module status reporting.
+- **Separate refresh controls**: `Refresh Market Data` runs the six market pipelines, followed by verified Top-Down calculations. `Refresh Fundamentals & Scores` uses the existing paced Screener consolidated-fundamentals and Trendlyne DVM collectors. Each has independent persistent progress and successful observation/update times. `Refresh Everything` is in the topbar menu and runs market data before paced sources. Failed attempts preserve prior dates and cached observations; source warnings and sign-in requirements remain explicit. Opening a stock card reads saved fundamentals without starting provider collection.
+- **Incremental data refresh**: saved history is reused; only behind/new series request data, with a short correction overlap. Current data is skipped and unchanged caches are not rewritten. [Source behavior and verification](docs/INCREMENTAL_REFRESH.md).
 - **Command Palette (`⌘K` / `Ctrl+K`)** (`src/components/CommandPalette.tsx`): Jump to any module, India instrument, or sub-industry.
 - **Light & Dark Design System** (`src/index.css`): Semantic tokens, tabular numerals (`tabular-nums`), sticky table headers, `React.lazy` + `Suspense` module loading, and `prefers-reduced-motion` support.
 
@@ -48,7 +51,7 @@ The navigation bar is organized around a top-down institutional decision workflo
 
 ```text
 ├── src/
-│   ├── App.tsx                        # Main shell, grouped top-down nav, India/World RRG, Refresh All
+│   ├── App.tsx                        # Main shell, grouped navigation, India/World RRG, separate refresh controls
 │   ├── index.css                      # Unified Light/Dark design tokens, sticky tables, skeletons
 │   ├── components/
 │   │   ├── RrgChart.tsx               # Hero SVG RRG canvas, trails, zoom/fullscreen, playback
@@ -129,7 +132,10 @@ npm run mcp:http
 ## API Endpoints (`scripts/api_server.py`)
 
 - `GET /api/health` — Server health check
-- `POST /api/refresh-all` — Refresh all 6 data pipelines (`India RRG`, `World RRG`, `Risk Regime`, `Terminal Intelligence`, `Stage 2`, `ATH Breakout`)
+- `POST /api/refresh-jobs/start` — Start `{ "mode": "market" | "slow" | "everything" }`; returns immediately with HTTP 202, or 409 for a duplicate job.
+- `GET /api/refresh-jobs/status` — Separate durable market/source progress and successful timestamps.
+- `GET /api/refresh-jobs/result` — Latest current files for the completed market job.
+- `POST /api/refresh-all` — Legacy synchronous compatibility route for the 6 market pipelines (`India RRG`, `World RRG`, `Risk Regime`, `Terminal Intelligence`, `Stage 2`, `ATH Breakout`)
 - `POST /api/refresh` / `POST /api/world/refresh` / `POST /api/terminal/refresh` / `POST /api/risk-regime/refresh` — Per-module refreshes
 - `POST /api/risk-regime/recalculate` — Custom weights & thresholds simulation
 - `POST /api/india/check-custom-stocks` — Live Stage 2 + Weekly RRG check for `.NS`/`.BO` symbols or a Screener.in URL
@@ -146,7 +152,7 @@ uv run --with pytest --with mcp --with pandas --with numpy --with requests --wit
 # TypeScript unit tests (5 tests)
 node --experimental-strip-types --test tests/rrgHelpers.test.ts
 
-# Production typecheck + singlefile bundle
+# Production typecheck + split code/data assets
 npm run build
 ```
 
@@ -156,3 +162,24 @@ npm run build
 - Read **`AGENTS.md`** first for core constraints (no fabricated/mock data, preserve `10/30 SMA` + `9 SMA` RRG-style attribution, keep data providers free/₹0).
 - Check **`KNOWN_ISSUES.md`** before changing data pipelines (e.g., NSE Price Return vs Total Return nuances, FRED `INDCPIALLMINMEI` lag, `viteSingleFile()` bundle behavior in `vite.config.ts`).
 - Git tag `checkpoint-pre-redesign` marks the pre-redesign baseline (`a196e9c`).
+
+
+## Current DVMG research
+
+Open `?module=dvmg` for four independent D/V/M/G scores over a bounded500-record current-source universe (495 confirmed eligible). Current-0.10 provides nine configurable OR discovery routes with59 primary candidates, accounting-appropriate lender inputs and 21 reviewed regulatory disclosure cells across eleven banks (capital10/26, liquidity11/26). Missing-data and limited-reference warnings remain explicit; issuer-disclosed accounting breaks withhold affected growth windows. Secondary-source inputs and percentile reference remain provisional; no combined score or backtesting. See [implementation report](research/dvmg/reports/current-nifty500-implementation.md) and [continuation checkpoint](research/dvmg/CONTINUATION.md).
+
+
+### Current DVMG app — source-only, downside-first
+
+Open **DVMG Research** in the running platform (verified at http://127.0.0.1:5184/?module=dvmg). Current version 1.0.2 provides four independent D/V/M/G scores, explicit exclude/review/retain decisions, 69 retained upside candidates from 501 saved identities, detailed dated explanations and filtered CSV export. Only Screener.in MCP and yfinance supply its analytics; no backtesting. Unsupported financial models remain visibly unavailable. See [the app guide](research/dvmg/CURRENT_APP_GUIDE.md).
+
+Run `npm run dvmg:refresh` for a paced on-demand collection in a new isolated vintage, verified build and activation. It uses the configured local Screener MCP connection and free yfinance, stops on provider access restrictions and preserves prior snapshots. The dashboard's reload button reloads the saved snapshot.
+
+
+## Top-Down Opportunity Screener
+
+Open **Top-Down Opportunities** in the existing dashboard, or `/?module=top-down`. Sector-first P1–P4 discovery uses completed monthly/weekly RRG-style coordinates against Nifty 50 TRI, then independent 30-week Pre/Early Stage 2 rules. Existing screeners remain separate. See [methodology, files, limitations and verification](docs/TOP_DOWN_SCREENER.md). Rebuild the offline bootstrap with `python3 scripts/top_down.py`; UI refresh reads local caches and Refresh Market Data acquires prices and verifies the derived Top-Down snapshot. Refresh Everything adds paced fundamentals and separately labelled DVM scores afterward.
+
+## Compiled app and subscription readiness
+
+Run `npm run build && npm run serve` to test the compiled app at `http://127.0.0.1:8802/` with its local API. `npm test` runs frontend checks. See [verified work, remaining commercial blockers and launch scope](docs/PRODUCTION_READINESS.md). The app is still a single-user local deployment; accounts, customer isolation, billing and commercial data permissions are not implemented.

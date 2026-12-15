@@ -1,0 +1,151 @@
+{
+  "view": "separate_financial_metadata",
+  "as_of": "2026-12-11T13:29:56.855076Z",
+  "mode": "observed",
+  "rows": [
+    {
+      "observation_key": "52de5c69915becc055fb43c3fc3390319038a4fb4570a2481077c63094ddd9b8",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "6931.19",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-09-30",
+        "period_kind": null,
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+      "pdf_page_1_based": 3,
+      "classification_basis": "Research classification from disclosed engineering/manufacturing operations in annual PDF page 187; quarterly report scope independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:29:37.073668Z",
+      "claim_observation_key": "d62f197d9666804f21d1f2ea9310bcf686a0d0ac6eff0e4f5dd1cfa8c146a0bb"
+    },
+    {
+      "observation_key": "6f48e465d0692225626d0948cb5a996a42736f9570e8686c8d5b5bd427fe37e4",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_attributable_to_parent",
+      "value_inr_crore": "467.45",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-06-30",
+        "period_kind": null,
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "pdf_page_1_based": 3,
+      "classification_basis": "Research classification from disclosed engineering/manufacturing operations in annual PDF page 187; quarterly report scope independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:29:37.073668Z",
+      "claim_observation_key": "f731957fb8f3b1c965c68df3b3622f3e69ca806f8cbb69f869226cb5f6cdd375"
+    },
+    {
+      "observation_key": "8ed4cc7868113a797567a437f63e8f038408bd00358121b045e88f0020dee3f2",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "revenue_from_operations",
+      "value_inr_crore": "6591.06",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-06-30",
+        "period_kind": null,
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "pdf_page_1_based": 3,
+      "classification_basis": "Research classification from disclosed engineering/manufacturing operations in annual PDF page 187; quarterly report scope independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:29:37.073668Z",
+      "claim_observation_key": "6991a463c4d61c882f9605407e78bbc5d44cd33001d9af413910ab359fdbc858"
+    },
+    {
+      "observation_key": "945ef64edf9bc0846769bd49057d239f38195615f660d2c236a16991da36326f",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-09-30",
+        "period_kind": "quarter",
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "value_inr_crore": "447.32",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-09-30",
+        "period_kind": null,
+        "period_start": "2026-07-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/10/Outcome-Q2FY27.pdf",
+      "pdf_page_1_based": 3,
+      "classification_basis": "Research classification from disclosed engineering/manufacturing operations in annual PDF page 187; quarterly report scope independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:29:37.073668Z",
+      "claim_observation_key": "859cdf518f2666dbd0b2e5c57ee776235d37d9c986ef5bf71aa784f4b3189845"
+    },
+    {
+      "observation_key": "ae7a4cd53c3688913aa898f584c78bd1d00d1b6a2c17451a22e27a337617362e",
+      "status": "current_period_metadata_supported",
+      "reviewed_metadata": {
+        "accounting_model": "non_financial",
+        "accounting_regime": "Ind AS",
+        "period_end": "2026-06-30",
+        "period_kind": "quarter",
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "entity_ref": "pilot:APARINDS",
+      "metric": "profit_after_tax",
+      "value_inr_crore": "467.45",
+      "stored_metadata": {
+        "accounting_model": null,
+        "accounting_regime": null,
+        "period_end": "2026-06-30",
+        "period_kind": null,
+        "period_start": "2026-04-01",
+        "statement_basis": "consolidated"
+      },
+      "source_url": "https://apar.com/wp-content/uploads/2026/07/OUTCOME_RESULTS-Q1FY27.pdf",
+      "pdf_page_1_based": 3,
+      "classification_basis": "Research classification from disclosed engineering/manufacturing operations in annual PDF page 187; quarterly report scope independently checked.",
+      "claim_available_observed_at": "2026-12-11T13:29:37.073668Z",
+      "claim_observation_key": "1d990746e95a562a88f5c76f8a74aac6ae1419a54d0edf72db7212e391219c2d"
+    }
+  ],
+  "supported_metadata_count": 5,
+  "stored_metadata_rewritten": false,
+  "historical_uniformity_certified": false,
+  "original_publication_certified": false
+}

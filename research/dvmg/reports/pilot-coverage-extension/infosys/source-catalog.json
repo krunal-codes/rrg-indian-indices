@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "infosys-q2-indas",
+      "symbol": "INFY",
+      "document_kind": "consolidated-Ind-AS-statements",
+      "period_end": "2026-09-30",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/consolidated/consol-fy27-q2-and-h1-finstatement.pdf",
+      "provenance_limit": "issuer-hosted report; exact first-publication vintage unverified"
+    }
+  ]
+}
