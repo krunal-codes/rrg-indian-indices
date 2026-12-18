@@ -51,9 +51,11 @@ async function update(patch) {
 try {
   await update({ message: 'Preparing the missing/stale score queue' });
   const stage = await readJson(path.join(root, 'src/data/stage2Stocks.json'), { stocks: [] });
+  const topDown = await readJson(path.join(root, 'src/data/topDown.json'), { stocks: [] });
+  const topDownStages = Object.fromEntries((topDown.stocks || []).map(s => [s.symbol, s.stage]));
   const saved = await readJson(path.join(root, 'data/saved_stocks.json'), { entries: [] });
   const cache = await readJson(path.join(root, 'data/trendlyne_dvm.json'), { stocks: {} });
-  const targets = queueDvmStocks(stage.stocks, saved.entries, cache.stocks).slice(0, limit);
+  const targets = queueDvmStocks(stage.stocks, saved.entries, cache.stocks, Date.now(), topDownStages).slice(0, limit);
   await update({ total: targets.length });
   if (!targets.length && !login) {
     await update({ state: 'complete', message: 'All covered stocks were retrieved within 24 hours; nothing to fetch.' });

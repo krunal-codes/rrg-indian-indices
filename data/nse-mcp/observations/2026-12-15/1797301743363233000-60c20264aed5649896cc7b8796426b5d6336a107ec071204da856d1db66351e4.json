@@ -1,0 +1,33 @@
+{
+  "provider": "NSE official MCP",
+  "serverUrl": "https://mcp.nseindia.in/cmmkt/mcp",
+  "tool": "cm_get_stock_quote",
+  "arguments": {
+    "symbol": "MEHTAHITEC"
+  },
+  "retrievedAt": "2026-12-15T07:59:03.362902+05:30",
+  "retrievedEpoch": 1797301743.362921,
+  "priceBasis": "Raw / unadjusted NSE data; separate from adjusted RRG prices",
+  "data": {
+    "updatedAt": "2026-12-15T02:28:26.808758192Z",
+    "stock": {
+      "type": "CM",
+      "symbol": "MEHTAHITEC",
+      "series": "BE",
+      "openPrice": null,
+      "highPrice": null,
+      "lowPrice": null,
+      "preClosePrice": 240.0,
+      "lastTradedPrice": null,
+      "indicativeClosePrice": null,
+      "change": 0.0,
+      "perChange": 0.0,
+      "volume": null,
+      "value": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "perChange30d": 0.0,
+      "latestTimestamp": "2026-12-14 16:00:27"
+    }
+  }
+}

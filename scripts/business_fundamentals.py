@@ -178,6 +178,14 @@ def checked_today(row,today):
     return row.get('lastAttemptOn')==today or (row.get('retrievedOn')==today and row.get('financialType')=='consolidated' and row.get('state') in ('available','delayed'))
 
 
+def _target_symbols(symbols=None):
+    default=read(ROOT/'src/data/stage2Stocks.json',{}).get('stocks',[])
+    top_down=read(ROOT/'src/data/topDown.json',{}).get('stocks',[])
+    early_td=[row['symbol'] for row in top_down if row.get('stage') in ('Pre-Stage 2','Early Stage 2')]
+    above_200=[row['symbol'] for row in default if row.get('stage')=='Stage 2' or row.get('above200Sma') is True]
+    return list(dict.fromkeys((symbols or [])+early_td+above_200))
+
+
 def start_collection(symbols=None):
     with _LOCK:
         current=status()
@@ -190,8 +198,7 @@ def start_collection(symbols=None):
         symbols=[s for s in (symbols or []) if isinstance(s,str) and re.fullmatch(r'[A-Z0-9&_.-]{1,30}',s)]
         cache=read(CACHE,{})
         today=datetime.now(timezone.utc).date().isoformat()
-        stage=read(ROOT/'src/data/stage2Stocks.json',{}).get('stocks',[])
-        targets=set(symbols+[r['symbol'] for r in stage if r.get('stage')=='Stage 2']+pending_symbols())
+        targets=set(_target_symbols(symbols)+pending_symbols())
         if targets and all(checked_today(cache.get(s,{}),today) for s in targets):return current
         args=[sys.executable,'-u',str(Path(__file__).resolve()),'--collect',*symbols[:1500]]
         BASE.mkdir(parents=True,exist_ok=True)
@@ -248,10 +255,9 @@ def collect(symbols):
     with (BASE/'collector.lock').open('w') as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:return
-        default=read(ROOT/'src/data/stage2Stocks.json',{}).get('stocks',[])
-        # Entire current Stage 2 universe, then explicit custom/visible stocks.
+        # Prioritize Pre/Early Stage 2, then Stage 2 / above-200-DMA, then explicit pending/visible stocks.
         pending=pending_symbols(drain=True)
-        targets=list(dict.fromkeys(symbols+[row['symbol'] for row in default if row.get('stage')=='Stage 2']+pending))
+        targets=list(dict.fromkeys(_target_symbols(symbols)+pending))
         cache=read(CACHE,{})
         today=datetime.now(timezone.utc).date().isoformat()
         targets=[s for s in targets if not checked_today(cache.get(s,{}),today)]

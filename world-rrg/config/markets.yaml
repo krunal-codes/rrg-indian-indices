@@ -1,0 +1,26 @@
+benchmark:
+  name: MSCI ACWI
+  ticker: ACWI
+  label: Global equities
+
+markets:
+  - {country: United States, index: S&P 500, ticker: "^GSPC", region: Americas, flag: "🇺🇸"}
+  - {country: Canada, index: TSX Composite, ticker: "^GSPTSE", region: Americas, flag: "🇨🇦"}
+  - {country: Brazil, index: Bovespa, ticker: "^BVSP", region: Americas, flag: "🇧🇷"}
+  - {country: Mexico, index: IPC, ticker: "^MXX", region: Americas, flag: "🇲🇽"}
+  - {country: Germany, index: DAX, ticker: "^GDAXI", region: Europe, flag: "🇩🇪"}
+  - {country: United Kingdom, index: FTSE 100, ticker: "^FTSE", region: Europe, flag: "🇬🇧"}
+  - {country: France, index: CAC 40, ticker: "^FCHI", region: Europe, flag: "🇫🇷"}
+  - {country: Switzerland, index: SMI, ticker: "^SSMI", region: Europe, flag: "🇨🇭"}
+  - {country: Netherlands, index: AEX, ticker: "^AEX", region: Europe, flag: "🇳🇱"}
+  - {country: Italy, index: FTSE MIB, ticker: "FTSEMIB.MI", region: Europe, flag: "🇮🇹"}
+  - {country: Spain, index: IBEX 35, ticker: "^IBEX", region: Europe, flag: "🇪🇸"}
+  - {country: India, index: Nifty 50, ticker: "^NSEI", region: Asia-Pacific, flag: "🇮🇳"}
+  - {country: Japan, index: Nikkei 225, ticker: "^N225", region: Asia-Pacific, flag: "🇯🇵"}
+  - {country: Hong Kong, index: Hang Seng, ticker: "^HSI", region: Asia-Pacific, flag: "🇭🇰"}
+  - {country: China, index: Shanghai Composite, ticker: "000001.SS", region: Asia-Pacific, flag: "🇨🇳"}
+  - {country: South Korea, index: KOSPI, ticker: "^KS11", region: Asia-Pacific, flag: "🇰🇷"}
+  - {country: Taiwan, index: TAIEX, ticker: "^TWII", region: Asia-Pacific, flag: "🇹🇼"}
+  - {country: Australia, index: ASX 200, ticker: "^AXJO", region: Asia-Pacific, flag: "🇦🇺"}
+  - {country: Singapore, index: STI, ticker: "^STI", region: Asia-Pacific, flag: "🇸🇬"}
+  - {country: Gold, index: SPDR Gold Shares (USD), ticker: "GLD", region: Commodities, flag: "🟨"}

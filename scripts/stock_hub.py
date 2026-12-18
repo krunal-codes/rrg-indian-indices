@@ -35,6 +35,19 @@ def load_nse_classification_map() -> dict[str, dict[str, str]]:
             'industry': row.get('nseIndustry') or row.get('sector') or 'Other',
             'subIndustry': row.get('industry') or row.get('nseIndustry') or 'Other',
         }
+    fallback_path = ROOT / 'data/top-down/classification/nse-basic-industries-2026-12-14.json'
+    if fallback_path.exists():
+        fb = _read_json(fallback_path)
+        for row in fb.get('stocks', []):
+            sym = row.get('symbol')
+            if not sym or sym in mapping:
+                continue
+            mapping[sym] = {
+                'name': names.get(sym, sym),
+                'sector': row.get('sector') or 'Other',
+                'industry': row.get('nseIndustry') or row.get('sector') or 'Other',
+                'subIndustry': row.get('industry') or row.get('nseIndustry') or 'Other',
+            }
     return mapping
 
 

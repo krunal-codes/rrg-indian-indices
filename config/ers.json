@@ -1,0 +1,15 @@
+{
+  "benchmark": "NIFTY_500_TRI",
+  "universe_id": "india_eq_500_50000",
+  "min_market_cap_cr": 500.0,
+  "max_market_cap_cr": 50000.0,
+  "min_liquidity_cr": 0.0,
+  "exclude_non_equity": true,
+  "rs_weight": 0.50,
+  "accel_weight": 0.50,
+  "latest_accel_weight": 0.70,
+  "prev_accel_weight": 0.30,
+  "config_version": "v1_rs50_ac50_la70_pa30",
+  "ers_high_threshold": 80.0,
+  "max_stale_sessions": 10
+}

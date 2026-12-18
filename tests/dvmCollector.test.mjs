@@ -2,13 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { queueDvmStocks, createRequestGate, verifiedSearchUrl } from '../scripts/dvm_collector.mjs';
 
-test('queue prioritizes saved, Stage 2, above-SMA, then others and skips only fresh complete observations', () => {
+test('queue prioritizes saved, Pre/Early Stage 2, Stage 2, above-SMA, excludes below-200-DMA, and skips fresh observations', () => {
   const now = Date.parse('2026-12-08T18:00:00Z');
-  const stocks = [{symbol:'OTHER',stage:'Stage 4'}, {symbol:'SMA',above200Sma:true}, {symbol:'STAGE',stage:'Stage 2'}, {symbol:'FRESH'}, {symbol:'FAILED'}];
+  const stocks = [
+    {symbol:'BELOW',stage:'Stage 4',above200Sma:false},
+    {symbol:'SMA',above200Sma:true},
+    {symbol:'STAGE',stage:'Stage 2',above200Sma:true},
+    {symbol:'EARLY',stage:'Stage 1',above200Sma:false},
+    {symbol:'FRESH',above200Sma:true},
+    {symbol:'FAILED',above200Sma:true},
+  ];
   const fresh = {status:'available',lastAttemptStatus:'available',fetchedAt:'2026-12-08T16:00:00Z'};
-  const result = queueDvmStocks(stocks,[{symbol:'SAVED',snapshot:{symbol:'SAVED'}}], {FRESH:fresh,FAILED:{...fresh,lastAttemptStatus:'blocked'}}, now);
-  assert.deepEqual(result.map(row=>row.symbol), ['SAVED','STAGE','SMA','FAILED','OTHER']);
-  assert.equal(queueDvmStocks([{symbol:'FRESH'}],[],{FRESH:fresh},now+24*3600000).length,1);
+  const result = queueDvmStocks(
+    stocks,
+    [{symbol:'SAVED',snapshot:{symbol:'SAVED'}}],
+    {FRESH:fresh,FAILED:{...fresh,lastAttemptStatus:'blocked'}},
+    now,
+    {EARLY:'Pre-Stage 2'},
+  );
+  assert.deepEqual(result.map(row=>row.symbol), ['SAVED','EARLY','STAGE','FAILED','SMA']);
+  assert.equal(queueDvmStocks([{symbol:'FRESH',above200Sma:true}],[],{FRESH:fresh},now+24*3600000).length,1);
 });
 
 test('shared action gate spaces lookup/navigation starts and refuses rates above the ceiling', async () => {

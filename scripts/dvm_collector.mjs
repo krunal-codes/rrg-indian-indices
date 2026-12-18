@@ -1,15 +1,26 @@
 import { validateStockUrl, createDvmReader } from './trendlyne_dvm.mjs';
 
-export function queueDvmStocks(stocks, saved, cache, now = Date.now()) {
+export function queueDvmStocks(stocks, saved, cache, now = Date.now(), topDownStages = {}) {
   const rows = new Map(stocks.map(row => [row.symbol, row]));
   for (const entry of saved) rows.set(entry.symbol, rows.get(entry.symbol) || entry.snapshot || entry);
   const savedSymbols = new Set(saved.map(row => row.symbol));
+  const isEarlyTopDown = symbol => topDownStages[symbol] === 'Pre-Stage 2' || topDownStages[symbol] === 'Early Stage 2';
+  const eligible = row =>
+    savedSymbols.has(row.symbol)
+    || isEarlyTopDown(row.symbol)
+    || row.stage === 'Stage 2'
+    || row.above200Sma === true;
   return [...rows.values()].filter(row => {
+    if (!eligible(row)) return false;
     const cached = cache[row.symbol];
     return !cached || cached.status !== 'available' || cached.lastAttemptStatus !== 'available'
       || !Number.isFinite(Date.parse(cached.fetchedAt)) || now - Date.parse(cached.fetchedAt) >= 24 * 3600000;
   }).sort((a, b) => {
-    const priority = row => savedSymbols.has(row.symbol) ? 0 : row.stage === 'Stage 2' ? 1 : row.above200Sma ? 2 : 3;
+    const priority = row =>
+      savedSymbols.has(row.symbol) ? 0
+      : isEarlyTopDown(row.symbol) ? 1
+      : row.stage === 'Stage 2' ? 2
+      : 3;
     return priority(a) - priority(b) || a.symbol.localeCompare(b.symbol);
   });
 }

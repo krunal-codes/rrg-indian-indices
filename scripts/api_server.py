@@ -479,6 +479,68 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             except Exception as exc:
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return
+        if parsed.path == "/api/ers/snapshot":
+            try:
+                from ers_pipeline import get_ers_snapshot
+                from ers_engine import ErsConfig, load_ers_config
+                qs = parse_qs(parsed.query)
+                cfg = load_ers_config()
+                if any(k in qs for k in ("universe_id", "benchmark", "min_market_cap_cr", "max_market_cap_cr", "min_liquidity_cr")):
+                    min_mc = float(qs["min_market_cap_cr"][0]) if qs.get("min_market_cap_cr") and qs["min_market_cap_cr"][0] != "" else cfg.min_market_cap_cr
+                    max_mc = float(qs["max_market_cap_cr"][0]) if qs.get("max_market_cap_cr") and qs["max_market_cap_cr"][0] != "" else cfg.max_market_cap_cr
+                    if qs.get("universe_id") == ["india_eq_all"]:
+                        min_mc, max_mc = None, None
+                    cfg = ErsConfig(
+                        benchmark=(qs.get("benchmark") or [cfg.benchmark])[0],
+                        universe_id=(qs.get("universe_id") or [cfg.universe_id])[0],
+                        min_market_cap_cr=min_mc,
+                        max_market_cap_cr=max_mc,
+                        min_liquidity_cr=float((qs.get("min_liquidity_cr") or [cfg.min_liquidity_cr])[0]),
+                        exclude_non_equity=cfg.exclude_non_equity,
+                        rs_weight=cfg.rs_weight,
+                        accel_weight=cfg.accel_weight,
+                        latest_accel_weight=cfg.latest_accel_weight,
+                        prev_accel_weight=cfg.prev_accel_weight,
+                        ers_high_threshold=cfg.ers_high_threshold,
+                    )
+                payload = get_ers_snapshot(cfg=cfg)
+                self._send_json(200, {"ok": True, "payload": payload})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/ers/stock":
+            qs = parse_qs(parsed.query)
+            symbol = (qs.get("symbol") or [""])[0].strip()
+            if not symbol:
+                self._send_json(400, {"ok": False, "error": "Missing symbol query parameter"})
+                return
+            try:
+                from ers_pipeline import get_ers_stock_detail
+                weeks = int((qs.get("weeks") or ["52"])[0])
+                payload = get_ers_stock_detail(symbol, weeks=weeks)
+                self._send_json(200, {"ok": True, "payload": payload})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/ers/config":
+            try:
+                from dataclasses import asdict
+                from ers_engine import load_ers_config
+                self._send_json(200, {"ok": True, "config": asdict(load_ers_config())})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/ers/backtest":
+            try:
+                from ers_backtest import BACKTEST_CACHE, run_ers_backtest
+                if BACKTEST_CACHE.exists():
+                    report = json.loads(BACKTEST_CACHE.read_text(encoding="utf-8"))
+                else:
+                    report = run_ers_backtest()
+                self._send_json(200, {"ok": True, "report": report})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
         self._send_json(404, {"ok": False, "error": "Not found"})
 
     def do_POST(self) -> None:
@@ -675,6 +737,57 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 self._send_json(200, {"ok": True, "payload": payload})
             except Exception as exc:
                 self._send_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/ers/config":
+            try:
+                from dataclasses import asdict
+                from ers_engine import ErsConfig, load_ers_config, save_ers_config
+                from ers_pipeline import get_ers_snapshot, run_ers_refresh
+                body = self._read_json_body()
+                cur = load_ers_config()
+                min_mc = body.get("min_market_cap_cr", cur.min_market_cap_cr)
+                max_mc = body.get("max_market_cap_cr", cur.max_market_cap_cr)
+                uid = str(body.get("universe_id", cur.universe_id))
+                if uid == "india_eq_all":
+                    min_mc, max_mc = None, None
+                elif uid == "india_eq_500_50000" and "min_market_cap_cr" not in body and "max_market_cap_cr" not in body:
+                    min_mc, max_mc = 500.0, 50000.0
+                new_cfg = ErsConfig(
+                    benchmark=str(body.get("benchmark", cur.benchmark)),
+                    universe_id=uid,
+                    min_market_cap_cr=float(min_mc) if min_mc is not None and min_mc != "" else None,
+                    max_market_cap_cr=float(max_mc) if max_mc is not None and max_mc != "" else None,
+                    min_liquidity_cr=float(body.get("min_liquidity_cr", cur.min_liquidity_cr) or 0.0),
+                    exclude_non_equity=bool(body.get("exclude_non_equity", cur.exclude_non_equity)),
+                    rs_weight=float(body.get("rs_weight", cur.rs_weight)),
+                    accel_weight=float(body.get("accel_weight", cur.accel_weight)),
+                    latest_accel_weight=float(body.get("latest_accel_weight", cur.latest_accel_weight)),
+                    prev_accel_weight=float(body.get("prev_accel_weight", cur.prev_accel_weight)),
+                    ers_high_threshold=float(body.get("ers_high_threshold", cur.ers_high_threshold)),
+                    max_stale_sessions=int(body.get("max_stale_sessions", cur.max_stale_sessions)),
+                )
+                new_cfg = ErsConfig(**{**asdict(new_cfg), "config_version": new_cfg.canonical_version()})
+                new_cfg.validate()
+                save_ers_config(new_cfg)
+                run_ers_refresh(cfg=new_cfg, backfill_weeks=52)
+                payload = get_ers_snapshot(cfg=new_cfg)
+                self._send_json(200, {"ok": True, "payload": payload})
+            except Exception as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/ers/refresh":
+            try:
+                from ers_pipeline import get_ers_snapshot, run_ers_refresh
+                body = self._read_json_body() if int(self.headers.get("Content-Length", "0") or "0") > 0 else {}
+                refresh_bench = bool(body.get("refreshBenchmark", True))
+                weeks = int(body.get("backfillWeeks", 156))
+                result = run_ers_refresh(backfill_weeks=weeks, refresh_benchmark=refresh_bench)
+                payload = get_ers_snapshot()
+                self._send_json(200, {"ok": True, "refresh": result, "payload": payload})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
             return
 
         self._send_json(404, {"ok": False, "error": "Not found"})

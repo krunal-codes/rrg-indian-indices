@@ -39,6 +39,9 @@ data/custom-prices/
 data/top-down/snapshots/
 data/top-down/archives/
 
+# Rebuildable ERS SQLite history database (>100MB, exceeds GitHub limit).
+data/ers/*.db*
+
 # Portable current observed price inputs for offline continuation.
 !rrg-indian-indices/data/
 rrg-indian-indices/data/*

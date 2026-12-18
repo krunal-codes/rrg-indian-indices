@@ -257,7 +257,7 @@ export function DataHealthView({ onMarketUpdated }: { onMarketUpdated: (payloads
                 <button
                   type="button"
                   className="watchlist-chip"
-                  disabled={dvm.starting || dvm.collector?.state === 'needs_login'}
+                  disabled={dvm.starting}
                   onClick={() => void dvm.startCollector('login')}
                 >
                   Open Collector Login

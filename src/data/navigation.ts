@@ -2,7 +2,7 @@ import type {TerminalModule} from '../types/terminal';
 export const modules:ReadonlyArray<{id:TerminalModule;label:string}>=[
  {id:'market-overview',label:'Market Overview'},{id:'macro-flows',label:'Macro & Flows'},
  {id:'india',label:'India RRG'},{id:'world',label:'World RRG'},
- {id:'top-down',label:'Top-Down Opportunities'},{id:'stage2',label:'Stage 2'},{id:'ath-breakout',label:'ATH Breakout'},
+ {id:'top-down',label:'Top-Down Opportunities'},{id:'ers',label:'Emerging Stock Leaders'},{id:'stage2',label:'Stage 2'},{id:'ath-breakout',label:'ATH Breakout'},
  {id:'dvmg',label:'DVMG Research'},{id:'saved-stocks',label:'Saved Stocks'},
  {id:'data-health',label:'Data Health'},
 ];

@@ -1,0 +1,360 @@
+{
+  "generatedAt": "2026-12-17T23:12:06.749046",
+  "benchmark": "NIFTY_500_TRI",
+  "sampleStepWeeks": 4,
+  "topN": 25,
+  "ersThreshold": 80.0,
+  "evalWeeksCount": 138,
+  "historyStart": "2016-02-26",
+  "historyEnd": "2026-08-28",
+  "splitDate": "2021-06-11",
+  "methodologyNotes": [
+    "Evaluates Configurations A-F on rolling completed weekly closes using Nifty 500 TRI.",
+    "Development vs Out-of-Sample split at midpoint of evaluation history.",
+    "Limitation: Historical market-cap buckets use latest available market capitalization; survivorship/delisted stocks not in current price cache are absent."
+  ],
+  "configurations": [
+    {
+      "code": "A",
+      "name": "100% RS / 0% Accel",
+      "rsWeight": 1.0,
+      "accelWeight": 0.0,
+      "overall": {
+        "fwd_3m": 14.89,
+        "fwd_6m": 23.18,
+        "fwd_12m": 44.49,
+        "fwd_24m": 87.68,
+        "mdd_12m": -44.36
+      },
+      "development": {
+        "fwd_3m": 14.68,
+        "fwd_6m": 22.45,
+        "fwd_12m": 50.64,
+        "fwd_24m": 102.58,
+        "mdd_12m": -41.23
+      },
+      "outOfSample": {
+        "fwd_3m": 15.11,
+        "fwd_6m": 23.95,
+        "fwd_12m": 37.3,
+        "fwd_24m": 65.32,
+        "mdd_12m": -48.03
+      },
+      "multibaggerCaptureRatePct": 24.71,
+      "missedMultibaggersPct": 75.29,
+      "falsePositiveRatePct": 40.85,
+      "weeklyTurnoverPct": 57.96,
+      "breakdowns": {
+        "Small (<5,000 Cr)": {
+          "count": 2046,
+          "fwd_12m": 36.1
+        },
+        "Mid (5,000-50,000 Cr)": {
+          "count": 787,
+          "fwd_12m": 64.34
+        },
+        "Large (>50,000 Cr)": {
+          "count": 209,
+          "fwd_12m": 71.03
+        },
+        "Unclassified": {
+          "count": 5,
+          "fwd_12m": 14.23
+        },
+        "Bull Regime": {
+          "count": 2625,
+          "fwd_12m": 44.02
+        },
+        "Bear/Correction Regime": {
+          "count": 825,
+          "fwd_12m": 46.05
+        }
+      }
+    },
+    {
+      "code": "B",
+      "name": "70% RS / 30% Accel",
+      "rsWeight": 0.7,
+      "accelWeight": 0.3,
+      "overall": {
+        "fwd_3m": 10.84,
+        "fwd_6m": 21.85,
+        "fwd_12m": 52.75,
+        "fwd_24m": 97.67,
+        "mdd_12m": -41.16
+      },
+      "development": {
+        "fwd_3m": 9.8,
+        "fwd_6m": 22.24,
+        "fwd_12m": 66.38,
+        "fwd_24m": 112.73,
+        "mdd_12m": -38.65
+      },
+      "outOfSample": {
+        "fwd_3m": 11.89,
+        "fwd_6m": 21.44,
+        "fwd_12m": 36.8,
+        "fwd_24m": 75.05,
+        "mdd_12m": -44.09
+      },
+      "multibaggerCaptureRatePct": 12.1,
+      "missedMultibaggersPct": 87.9,
+      "falsePositiveRatePct": 40.83,
+      "weeklyTurnoverPct": 94.86,
+      "breakdowns": {
+        "Small (<5,000 Cr)": {
+          "count": 2055,
+          "fwd_12m": 37.88
+        },
+        "Mid (5,000-50,000 Cr)": {
+          "count": 842,
+          "fwd_12m": 92.13
+        },
+        "Large (>50,000 Cr)": {
+          "count": 240,
+          "fwd_12m": 54.25
+        },
+        "Unclassified": {
+          "count": 2,
+          "fwd_12m": 20.51
+        },
+        "Bull Regime": {
+          "count": 2625,
+          "fwd_12m": 43.38
+        },
+        "Bear/Correction Regime": {
+          "count": 825,
+          "fwd_12m": 83.35
+        }
+      }
+    },
+    {
+      "code": "C",
+      "name": "60% RS / 40% Accel",
+      "rsWeight": 0.6,
+      "accelWeight": 0.4,
+      "overall": {
+        "fwd_3m": 10.83,
+        "fwd_6m": 21.77,
+        "fwd_12m": 53.11,
+        "fwd_24m": 97.78,
+        "mdd_12m": -41.15
+      },
+      "development": {
+        "fwd_3m": 9.76,
+        "fwd_6m": 22.12,
+        "fwd_12m": 67.25,
+        "fwd_24m": 113.19,
+        "mdd_12m": -38.66
+      },
+      "outOfSample": {
+        "fwd_3m": 11.9,
+        "fwd_6m": 21.4,
+        "fwd_12m": 36.55,
+        "fwd_24m": 74.65,
+        "mdd_12m": -44.06
+      },
+      "multibaggerCaptureRatePct": 11.7,
+      "missedMultibaggersPct": 88.3,
+      "falsePositiveRatePct": 41.05,
+      "weeklyTurnoverPct": 95.39,
+      "breakdowns": {
+        "Small (<5,000 Cr)": {
+          "count": 2077,
+          "fwd_12m": 38.07
+        },
+        "Mid (5,000-50,000 Cr)": {
+          "count": 832,
+          "fwd_12m": 93.36
+        },
+        "Large (>50,000 Cr)": {
+          "count": 235,
+          "fwd_12m": 53.27
+        },
+        "Unclassified": {
+          "count": 2,
+          "fwd_12m": 20.51
+        },
+        "Bull Regime": {
+          "count": 2625,
+          "fwd_12m": 43.57
+        },
+        "Bear/Correction Regime": {
+          "count": 825,
+          "fwd_12m": 84.23
+        }
+      }
+    },
+    {
+      "code": "D",
+      "name": "50% RS / 50% Accel (Default)",
+      "rsWeight": 0.5,
+      "accelWeight": 0.5,
+      "overall": {
+        "fwd_3m": 10.55,
+        "fwd_6m": 21.57,
+        "fwd_12m": 52.83,
+        "fwd_24m": 96.64,
+        "mdd_12m": -41.14
+      },
+      "development": {
+        "fwd_3m": 9.61,
+        "fwd_6m": 21.64,
+        "fwd_12m": 65.83,
+        "fwd_24m": 111.26,
+        "mdd_12m": -38.71
+      },
+      "outOfSample": {
+        "fwd_3m": 11.49,
+        "fwd_6m": 21.5,
+        "fwd_12m": 37.62,
+        "fwd_24m": 74.68,
+        "mdd_12m": -43.99
+      },
+      "multibaggerCaptureRatePct": 11.77,
+      "missedMultibaggersPct": 88.23,
+      "falsePositiveRatePct": 41.31,
+      "weeklyTurnoverPct": 95.8,
+      "breakdowns": {
+        "Small (<5,000 Cr)": {
+          "count": 2105,
+          "fwd_12m": 37.99
+        },
+        "Mid (5,000-50,000 Cr)": {
+          "count": 807,
+          "fwd_12m": 93.02
+        },
+        "Large (>50,000 Cr)": {
+          "count": 231,
+          "fwd_12m": 55.32
+        },
+        "Unclassified": {
+          "count": 2,
+          "fwd_12m": 20.51
+        },
+        "Bull Regime": {
+          "count": 2625,
+          "fwd_12m": 43.3
+        },
+        "Bear/Correction Regime": {
+          "count": 825,
+          "fwd_12m": 83.96
+        }
+      }
+    },
+    {
+      "code": "E",
+      "name": "40% RS / 60% Accel",
+      "rsWeight": 0.4,
+      "accelWeight": 0.6,
+      "overall": {
+        "fwd_3m": 11.27,
+        "fwd_6m": 22.76,
+        "fwd_12m": 53.7,
+        "fwd_24m": 97.47,
+        "mdd_12m": -41.25
+      },
+      "development": {
+        "fwd_3m": 11.29,
+        "fwd_6m": 23.58,
+        "fwd_12m": 67.85,
+        "fwd_24m": 112.34,
+        "mdd_12m": -38.86
+      },
+      "outOfSample": {
+        "fwd_3m": 11.26,
+        "fwd_6m": 21.91,
+        "fwd_12m": 37.14,
+        "fwd_24m": 75.13,
+        "mdd_12m": -44.05
+      },
+      "multibaggerCaptureRatePct": 12.16,
+      "missedMultibaggersPct": 87.84,
+      "falsePositiveRatePct": 41.56,
+      "weeklyTurnoverPct": 96.26,
+      "breakdowns": {
+        "Small (<5,000 Cr)": {
+          "count": 2113,
+          "fwd_12m": 40.73
+        },
+        "Mid (5,000-50,000 Cr)": {
+          "count": 804,
+          "fwd_12m": 92.08
+        },
+        "Large (>50,000 Cr)": {
+          "count": 233,
+          "fwd_12m": 50.41
+        },
+        "Unclassified": {
+          "count": 2,
+          "fwd_12m": 20.51
+        },
+        "Bull Regime": {
+          "count": 2625,
+          "fwd_12m": 45.03
+        },
+        "Bear/Correction Regime": {
+          "count": 825,
+          "fwd_12m": 82.01
+        }
+      }
+    },
+    {
+      "code": "F",
+      "name": "30% RS / 70% Accel",
+      "rsWeight": 0.3,
+      "accelWeight": 0.7,
+      "overall": {
+        "fwd_3m": 10.98,
+        "fwd_6m": 21.81,
+        "fwd_12m": 54.26,
+        "fwd_24m": 95.83,
+        "mdd_12m": -41.47
+      },
+      "development": {
+        "fwd_3m": 10.87,
+        "fwd_6m": 22.3,
+        "fwd_12m": 67.28,
+        "fwd_24m": 108.92,
+        "mdd_12m": -39.22
+      },
+      "outOfSample": {
+        "fwd_3m": 11.09,
+        "fwd_6m": 21.31,
+        "fwd_12m": 39.03,
+        "fwd_24m": 76.16,
+        "mdd_12m": -44.1
+      },
+      "multibaggerCaptureRatePct": 12.97,
+      "missedMultibaggersPct": 87.03,
+      "falsePositiveRatePct": 41.89,
+      "weeklyTurnoverPct": 96.38,
+      "breakdowns": {
+        "Small (<5,000 Cr)": {
+          "count": 2130,
+          "fwd_12m": 41.73
+        },
+        "Mid (5,000-50,000 Cr)": {
+          "count": 801,
+          "fwd_12m": 92.42
+        },
+        "Large (>50,000 Cr)": {
+          "count": 218,
+          "fwd_12m": 46.74
+        },
+        "Unclassified": {
+          "count": 2,
+          "fwd_12m": 20.51
+        },
+        "Bull Regime": {
+          "count": 2625,
+          "fwd_12m": 46.12
+        },
+        "Bear/Correction Regime": {
+          "count": 825,
+          "fwd_12m": 80.85
+        }
+      }
+    }
+  ]
+}

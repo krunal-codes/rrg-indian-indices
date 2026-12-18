@@ -6,6 +6,7 @@ export type TerminalModule =
   | 'world'
   | 'dvmg'
   | 'top-down'
+  | 'ers'
   | 'stage2'
   | 'saved-stocks'
   | 'ath-breakout'
@@ -18,6 +19,7 @@ export interface AthBreakoutStockRow {
   symbol: string;
   name: string;
   sector: string;
+  industry?: string;
   subIndustry: string;
   bucket: AthBreakoutBucket;
   breakoutMonth: string | null;
@@ -82,6 +84,7 @@ export interface Stage2StockRow {
   symbol: string;
   name: string;
   sector: string;
+  industry?: string;
   subIndustry: string;
   stage: WeinsteinStage | 'Unavailable';
   daysInStage2: number;

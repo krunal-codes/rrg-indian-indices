@@ -17,6 +17,10 @@ def collector_status():
     data = json.loads(STATUS_PATH.read_text())
     if data.get('state') in ('starting', 'running', 'needs_login'):
         try:
+            os.waitpid(int(data['pid']), os.WNOHANG)
+        except (OSError, ValueError, KeyError):
+            pass
+        try:
             os.kill(int(data['pid']), 0)
         except (OSError, ValueError, KeyError):
             data = {**data, 'state': 'interrupted', 'message': 'Collector stopped; cached scores are preserved. Resume to continue the queue.'}
@@ -26,8 +30,18 @@ def collector_status():
 def start_collector(login=False):
     with _LOCK:
         current = collector_status()
-        if current.get('state') in ('starting', 'running', 'needs_login'):
+        blocked_states = ('starting', 'running') if login else ('starting', 'running', 'needs_login')
+        if current.get('state') in blocked_states:
             return current
+        lock_path = STATUS_PATH.parent / 'dvm-worker.lock'
+        if lock_path.exists():
+            try:
+                lock_pid = int(lock_path.read_text().strip())
+                os.kill(lock_pid, 0)
+                return {**current, 'state': 'needs_login' if login else 'running', 'pid': lock_pid,
+                        'message': 'Collector browser is already open. Sign in and close that browser window, then resume.'}
+            except (OSError, ValueError):
+                pass
         node = shutil.which('node')
         if not node:
             raise RuntimeError('Node.js is required for the DVM collector')

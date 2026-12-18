@@ -36,6 +36,7 @@ const MacroFlowsDashboard = lazy(() =>
   import('./components/MacroFlowsDashboard').then((m) => ({ default: m.MacroFlowsDashboard })),
 );
 const TopDownView = lazy(() => import('./components/TopDownView').then(m => ({ default: m.TopDownView })));
+const EmergingLeadersView = lazy(() => import('./components/EmergingLeadersView').then(m => ({ default: m.EmergingLeadersView })));
 const DataHealthView = lazy(() => import('./components/DataHealthView').then(m => ({ default: m.DataHealthView })));
 const DvmgView = lazy(() => import('./components/DvmgView').then((m) => ({ default: m.DvmgView })));
 const Stage2View = lazy(() =>
@@ -826,6 +827,7 @@ export function App() {
           </button>
           <span className="nav-group-divider" aria-hidden="true" />
           <button type="button" className={`page-nav-btn ${activeModule === 'top-down' ? 'active' : ''}`} onClick={() => handleOpenModule('top-down')}>Top-Down Opportunities</button>
+          <button type="button" className={`page-nav-btn ${activeModule === 'ers' ? 'active' : ''}`} onClick={() => handleOpenModule('ers')}>Emerging Leaders</button>
           <button
             type="button"
             className={`page-nav-btn ${activeModule === 'stage2' ? 'active' : ''}`}
@@ -889,6 +891,7 @@ export function App() {
       {activeModule === 'ath-breakout' && <AthBreakoutView />}
       {activeModule === 'dvmg' && <DvmgView />}
       {activeModule === 'top-down' && <TopDownView />}
+      {activeModule === 'ers' && <EmergingLeadersView />}
       {activeModule === 'data-health' && <DataHealthView onMarketUpdated={handleMarketUpdated} />}
       {activeModule === 'macro-flows' && (
         <MacroFlowsDashboard onJumpToIndiaSector={handleJumpToIndiaSector} />

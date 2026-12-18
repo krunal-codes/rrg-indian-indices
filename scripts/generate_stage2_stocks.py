@@ -89,6 +89,7 @@ def build_stage2_payload(refresh_enrichment: bool = True) -> dict:
         meta_map[sym] = {
             "name": (nse["name"] if nse else str(r.get("Company Name", sym)).strip()),
             "sector": (nse["sector"] if nse else str(r.get("Industry", "Other")).strip()),
+            "industry": (nse["industry"] if nse else str(r.get("Industry", "Other")).strip()),
             "subIndustry": (nse["subIndustry"] if nse else str(r.get("SubIndustry", "") or r.get("BasicIndustry", "") or r.get("Industry", "Other")).strip()),
         }
 
@@ -215,11 +216,12 @@ def build_stage2_payload(refresh_enrichment: bool = True) -> dict:
             conv_r = round(math.hypot(rs_ratio - 100.0, rs_mom - 100.0), 2)
 
         clean_sym = str(sym).replace(".NS", "").strip()
-        info = meta_map.get(clean_sym, {"name": clean_sym, "sector": "Other", "subIndustry": "Other"})
+        info = meta_map.get(clean_sym, {"name": clean_sym, "sector": "Other", "industry": "Other", "subIndustry": "Other"})
         stocks_out.append({
             "symbol": clean_sym,
             "name": info["name"],
             "sector": info["sector"],
+            "industry": info.get("industry", info["sector"]),
             "subIndustry": info["subIndustry"],
             "stage": cur_stage,
             "daysInStage2": days_in_s2,
