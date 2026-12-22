@@ -36,7 +36,7 @@ from risk_regime_engine import (  # noqa: E402
 )
 from sector_stocks_drilldown import build_sector_stocks_payload  # noqa: E402
 from stock_mini_charts import build_stock_mini_charts  # noqa: E402
-from saved_stocks import get_saved_stocks, change_saved_stock, remember_custom_stocks, refresh_saved_stocks
+from saved_stocks import get_saved_stocks, change_saved_stock, remember_custom_stocks, refresh_saved_stocks, save_stocks
 from nifty500_screener import (  # noqa: E402
     build_industry_stocks_rrg_payload,
     build_sub_industries_index_rrg_payload,
@@ -614,7 +614,11 @@ class RrgApiHandler(BaseHTTPRequestHandler):
         if self.path == '/api/saved-stocks':
             try:
                 body = self._read_json_body()
-                self._send_json(200, {'ok': True, 'payload': change_saved_stock(body.get('action'), body.get('symbol'))})
+                if body.get('action') == 'save' and 'symbols' in body:
+                    payload = save_stocks(body['symbols'])
+                else:
+                    payload = change_saved_stock(body.get('action'), body.get('symbol'))
+                self._send_json(200, {'ok': True, 'payload': payload})
             except Exception as exc:
                 self._send_json(400, {'ok': False, 'error': str(exc)})
             return

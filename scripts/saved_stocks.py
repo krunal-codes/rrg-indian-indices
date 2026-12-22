@@ -266,22 +266,37 @@ def _resolve_cached_stock(symbol):
     return _dated(row, date)
 
 
-def change_saved_stock(action, symbol):
-    symbol = normalize_symbol(symbol)
-    if action not in ('save', 'remove'):
-        raise ValueError('Choose save or remove')
+def save_stocks(symbols):
+    if not isinstance(symbols, list) or not symbols:
+        raise ValueError('Select at least one stock to save')
+    selected = dict.fromkeys(normalize_symbol(symbol) for symbol in symbols)
     with _LOCK:
         entries = _read()
-        if action == 'remove':
-            entries = [entry for entry in entries if entry['symbol'] != symbol]
-        elif not any(entry['symbol'] == symbol for entry in entries):
-            row = _current().get(symbol) or _resolve_cached_stock(symbol)
+        existing = {entry['symbol'] for entry in entries}
+        new_symbols = [symbol for symbol in selected if symbol not in existing]
+        if not new_symbols:
+            return _payload(entries)
+        current = _current()
+        saved_at = datetime.now(timezone.utc).isoformat()
+        for symbol in new_symbols:
+            row = current.get(symbol) or _resolve_cached_stock(symbol)
             if row is None:
-                raise ValueError('Stock data unavailable. Check this stock in Stage 2 before saving it.')
-            entries.append({'symbol': symbol, 'savedAt': datetime.now(timezone.utc).isoformat(), 'snapshot': row})
+                raise ValueError(f'{symbol}: Stock data unavailable. Check this stock in Stage 2 before saving it.')
+            entries.append({'symbol': symbol, 'savedAt': saved_at, 'snapshot': row})
         _write(entries)
-        cloud_sync = _push_cloud(entries)
-        return _payload(entries, cloud_sync)
+        return _payload(entries, _push_cloud(entries))
+
+
+def change_saved_stock(action, symbol):
+    symbol = normalize_symbol(symbol)
+    if action == 'save':
+        return save_stocks([symbol])
+    if action != 'remove':
+        raise ValueError('Choose save or remove')
+    with _LOCK:
+        entries = [entry for entry in _read() if entry['symbol'] != symbol]
+        _write(entries)
+        return _payload(entries, _push_cloud(entries))
 
 
 def refresh_saved_stocks():

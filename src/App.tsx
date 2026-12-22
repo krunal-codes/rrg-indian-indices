@@ -891,7 +891,7 @@ export function App() {
 
       <ErrorBoundary key={activeModule} onReset={()=>handleOpenModule('india')}><Suspense fallback={<div className="terminal-page"><div className="module-skeleton">Loading intelligence module…</div></div>}>
       {activeModule === 'market-overview' && <MarketOverview onOpenIndiaRrg={() => handleOpenModule('india')} />}
-      {(activeModule === 'stage2' || activeModule === 'saved-stocks') && <Stage2View savedOnly={activeModule === 'saved-stocks'} onOpenResults={()=>handleOpenModule('stage2')} />}
+      {(activeModule === 'stage2' || activeModule === 'saved-stocks') && <Stage2View savedOnly={activeModule === 'saved-stocks'} onOpenResults={()=>handleOpenModule('stage2')} onOpenSaved={()=>handleOpenModule('saved-stocks')} />}
       {activeModule === 'ath-breakout' && <AthBreakoutView />}
       {activeModule === 'dvmg' && <DvmgView />}
       {activeModule === 'top-down' && <TopDownView />}

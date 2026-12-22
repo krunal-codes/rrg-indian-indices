@@ -2,7 +2,7 @@ import { StockAnalysisButton } from './StockAnalysisButton';
 import { BusinessImprovements, useBusinessFundamentals } from './BusinessImprovements';
 import { readApiJson } from '../data/apiResponse';
 import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpDown, Download, Sparkles, Upload, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Sparkles, Upload, X } from 'lucide-react';
 import { useAppDatasets } from '../data/liveData';
 import { SaveStockButton } from './SaveStockButton';
 import { useSavedStocks } from '../data/savedStocks';
@@ -16,7 +16,7 @@ import { RotationBadge, useStageRotation } from './StageRotation';
 import topDownSnapshotUrl from '../data/topDown.json?url';
 import { loadAsset } from '../data/loadAsset';
 import type { Timeframe, Quadrant } from '../types/rrg';
-import type { Stage2StockRow, Stage2StocksPayload, WeinsteinStage } from '../types/terminal';
+import type { Stage2StocksPayload, WeinsteinStage } from '../types/terminal';
 import type { OpportunityStock, TopDownPayload } from '../types/topDown';
 import './Stage2View.css';
 
@@ -40,7 +40,7 @@ const SCREEN_MODES: Array<{ id: StockScreen; label: string; short: string; tone:
   { id: 'Below 200-day SMA (Exit watch)', label: 'Below 200-day SMA (Exit watch)', short: 'Exit Watch <200', tone: 'rose' },
 ];
 
-export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}> = ({savedOnly=false, onOpenResults}) => {
+export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void; onOpenSaved?:()=>void}> = ({savedOnly=false, onOpenResults, onOpenSaved}) => {
   const { stage2: defaultPayload, india: indiaDataset } = useAppDatasets();
   const [topDownData, setTopDownData] = useState<TopDownPayload | null>(null);
   useEffect(() => {
@@ -104,6 +104,10 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   const [sortKey, setSortKey] = useState<SortKey>('daysInStage2');
   const [sortAsc, setSortAsc] = useState<boolean>(true);
   const [selectedSymbol, setSelectedSymbol] = useState<string | null>(null);
+  const [checkedSymbols, setCheckedSymbols] = useState<string[]>([]);
+  const [saveMessage, setSaveMessage] = useState('');
+  const inspectorRef = useRef<HTMLElement>(null);
+  const resultsRef = useRef<HTMLElement>(null);
 
   const runCustomCheck = async (syms: string[], screenUrl?: string) => {
     setIsCheckingCustom(true);
@@ -259,6 +263,11 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   useEffect(() => setPage(0), [stageTab, sectorFilter, industryFilter, marketCapFilter, volumeFilter, sectorRrgFilter, rrgFilter, deferredSearch, sortKey, sortAsc, payload, stockTimeframe]);
   useEffect(() => { setSectorFilter('ALL'); setIndustryFilter('ALL'); setSectorRrgFilter('All'); setRrgFilter('All'); setMarketCapFilter('all'); setVolumeFilter('all'); setSearch(''); setPage(0); }, [savedOnly]);
 
+  useEffect(() => {
+    setCheckedSymbols([]);
+    setSaveMessage('');
+  }, [savedOnly, customPayload]);
+
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
       setSortAsc((v) => !v);
@@ -273,20 +282,32 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
     return sortAsc ? <ArrowUp size={12} /> : <ArrowDown size={12} />;
   };
 
-  const handleExportCsv = () => {
-    const header = `Symbol,Name,Sector,SubIndustry,Stage,Stage2EntryDate,Stage2EntryFrom,Stage2EntryKnown,${aboveSmaMode ? 'DaysAbove200SMA,Above200SMASince,Above200SMAStartKnown,Above200SMAAsOf' : 'DaysInStage2'},Price,MarketCapINRCr,MarketCapAsOf,SectorTimeframe,SectorBenchmark,SectorRRG,StockTimeframe,StockBenchmark,StockRRG,TopDownStage,MansfieldRS52W,MansfieldRSChange4W,RelativeVolume,30WSMASlopePct,VolumeAsOf,VolumeWindowComplete,RecentSpikeDate,RecentSpikeRatio,RecentSpikeDirection,RecentSpikePriceChangePct,SavedAt,DataAsOf\n`;
-    const body = filtered
-      .map((s: Stage2StockRow) => {
-        const td = topDownBySymbol.get(s.symbol);
-        return `${s.symbol},"${s.name.replace(/"/g, '""')}","${s.sector}","${s.subIndustry}",${s.stage},${s.stage2EntryDate ?? ''},${s.stage2EntryFrom ?? ''},${s.stage2EntryKnown ?? ''},${aboveSmaMode ? `${s.daysAbove200Sma ?? ''},${s.above200SmaSince ?? ''},${s.above200SmaStartKnown ?? ''},${s.above200SmaAsOf ?? ''}` : s.daysInStage2},${s.price},${s.marketCapCr ?? ''},${s.marketCapAsOf ?? ''},${sectorTimeframe},NIFTY_500,${sectorRotationOf(s.symbol)?.series[sectorTimeframe]?.quadrant ?? ''},${stockTimeframe},${rotation.data?.stocks[s.symbol]?.benchmark ?? ''},${rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant ?? ''},${td?.stage ?? ''},${td?.mrs ?? ''},${td?.mrsChange ?? ''},${td?.relativeVolume ?? ''},${td?.slope ?? ''},${s.volumeSignal?.asOfDate ?? ''},${s.volumeSignal?.windowComplete ?? ''},${s.volumeSignal?.recentSpike?.date ?? ''},${s.volumeSignal?.recentSpike?.ratio ?? ''},${s.volumeSignal?.recentSpike?.direction ?? ''},${s.volumeSignal?.recentSpike?.priceChangePct ?? ''},${s.savedAt ?? ''},${s.savedDataAsOf ?? s.above200SmaAsOf ?? payload.asOfDate}`;
-      }).join('\n');
-    const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${savedOnly ? 'saved-stocks' : 'nifty500'}-${stageTab.toLowerCase().replace(/\s+/g, '')}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+  const savedSymbols = new Set(saved.payload.stocks.map(stock => stock.symbol));
+  const selectedToSave = checkedSymbols.filter(symbol => !savedSymbols.has(symbol));
+  const pageToSave = visibleRows.map(stock => stock.symbol).filter(symbol => !savedSymbols.has(symbol));
+  const checkedOnPage = pageToSave.filter(symbol => checkedSymbols.includes(symbol)).length;
+  const allPageChecked = pageToSave.length > 0 && checkedOnPage === pageToSave.length;
+
+  const updateSelection = (symbols: string[], checked: boolean) => {
+    setSaveMessage('');
+    setCheckedSymbols(previous => checked
+      ? [...new Set([...previous, ...symbols])]
+      : previous.filter(symbol => !symbols.includes(symbol)));
+  };
+
+  const saveSelection = async () => {
+    if (await saved.saveMany(selectedToSave)) {
+      setCheckedSymbols([]);
+      setSaveMessage(`Saved ${selectedToSave.length} ${selectedToSave.length === 1 ? 'stock' : 'stocks'}.`);
+    }
+  };
+
+  const inspectStock = (symbol: string) => {
+    setSelectedSymbol(symbol);
+    if (window.matchMedia('(max-width: 1100px)').matches) {
+      inspectorRef.current?.focus({ preventScroll: true });
+      inspectorRef.current?.scrollIntoView({ block: 'start' });
+    }
   };
 
   const resetFilters = () => {
@@ -366,62 +387,53 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
           )}
           <div className="s2-header-actions">
             <button type="button" className="watchlist-chip" onClick={() => resourcesRef.current?.showModal()}>Lists &amp; resources</button>
-            <button type="button" className="watchlist-chip s2-export-btn" onClick={handleExportCsv}>
-              <Download size={13} />
-              <span>Export CSV ({filtered.length})</span>
-            </button>
           </div>
         </div>
       </header>
 
-      {/* 3-Pane Institutional Trader Workspace */}
-      <div className="s2-terminal-grid">
-        {/* LEFT RAIL: Stage & 200-DMA Modes + Technical Filters */}
-        <aside className="s2-rail" aria-label="Stage modes and filters">
-          {!savedOnly && (
-            <section className="s2-panel s2-rail-section" aria-label="Stage and 200-DMA modes">
-              <div className="s2-pane-header">
-                <h2>Stage &amp; 200-DMA Modes</h2>
-              </div>
-              <div className="s2-modes">
-                {SCREEN_MODES.map((mode) => {
-                  const active = stageTab === mode.id;
-                  return (
-                    <button
-                      key={mode.id}
-                      type="button"
-                      className={`s2-mode-btn ${active ? 'selected' : ''}`}
-                      aria-pressed={active}
-                      onClick={() => { setStageTab(mode.id); setSortKey('daysInStage2'); setSortAsc(true); }}
-                    >
-                      <span className="s2-mode-label">{mode.short}</span>
-                      <span className={`s2-mode-count s2-tone-${mode.tone}`}>{modeCounts[mode.id] ?? 0}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-          )}
-
-          <section className="s2-panel s2-rail-section" aria-label="Stock filters">
-            <div className="s2-pane-header">
-              <h2>Filters</h2>
-              <button type="button" className="s2-text-btn s2-reset-btn" onClick={resetFilters}>Reset</button>
+      <div className="s2-controls">
+        {!savedOnly && (
+          <section className="s2-panel" aria-label="Stage and 200-DMA modes">
+            <div className="s2-modes">
+              {SCREEN_MODES.map((mode) => {
+                const active = stageTab === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    className={`s2-mode-btn ${active ? 'selected' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => { setStageTab(mode.id); setSortKey('daysInStage2'); setSortAsc(true); }}
+                  >
+                    <span className="s2-mode-label">{mode.short}</span>
+                    <span className={`s2-mode-count s2-tone-${mode.tone}`}>{modeCounts[mode.id] ?? 0}</span>
+                  </button>
+                );
+              })}
             </div>
+          </section>
+        )}
+
+        <section className="s2-panel" aria-label="Stock filters">
+          <div className="s2-main-filters">
+            <label className="s2-field">
+              <span>Search</span>
+              <input type="search" aria-label="Search stocks" placeholder="Ticker, company, sector…" value={search} onChange={e => setSearch(e.target.value)} />
+            </label>
+
+            <label className="s2-field">
+              <span>Sector</span>
+              <select aria-label="Filter by sector" value={sectorFilter} onChange={e => { setSectorFilter(e.target.value); setIndustryFilter('ALL'); }}>
+                <option value="ALL">All sectors ({sectors.length})</option>
+                {sectors.map(sector => <option key={sector} value={sector}>{sector}</option>)}
+              </select>
+            </label>
+
+            <button type="button" className="s2-text-btn s2-reset-btn" onClick={resetFilters}>Reset filters</button>
+          </div>
+          <details className="s2-more-filters">
+            <summary>More filters</summary>
             <div className="s2-rail-filters">
-              <label className="s2-field">
-                <span>Search</span>
-                <input type="search" aria-label="Search stocks" placeholder="Ticker, company, sector…" value={search} onChange={e => setSearch(e.target.value)} />
-              </label>
-
-              <label className="s2-field">
-                <span>Sector</span>
-                <select aria-label="Filter by sector" value={sectorFilter} onChange={e => { setSectorFilter(e.target.value); setIndustryFilter('ALL'); }}>
-                  <option value="ALL">All sectors ({sectors.length})</option>
-                  {sectors.map(sector => <option key={sector} value={sector}>{sector}</option>)}
-                </select>
-              </label>
-
               <label className="s2-field">
                 <span>Industry</span>
                 <select aria-label="Filter by industry" value={industryFilter} onChange={e => setIndustryFilter(e.target.value)}>
@@ -476,30 +488,30 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                   </select>
                 </label>
               </div>
-
-              {rotation.error && (
-                <div className="s2-rail-warnings">
-                  <span role="status">Rotation unavailable</span>
-                </div>
-              )}
-
-              <details className="s2-coverage-details">
-                <summary>Data coverage &amp; collectors</summary>
-                <div className="s2-coverage-body">
-                  <div className="business-collection-status" role="status" title={fundamentals.error || fundamentals.collector?.message}>
-                    Fundamentals · {fundamentals.collector?.available ?? 0}/{fundamentals.collector?.coverageTotal ?? '—'} · {fundamentals.error || (fundamentals.collector?.state === 'running' ? `updating ${fundamentals.collector.completed ?? 0}/${fundamentals.collector.total ?? 0}` : fundamentals.collector?.state === 'blocked' ? 'paused by provider' : 'source dates per stock')}
-                  </div>
-                </div>
-              </details>
             </div>
-          </section>
-        </aside>
+          </details>
+          {rotation.error && (
+            <div className="s2-rail-warnings">
+              <span role="status">Rotation unavailable</span>
+            </div>
+          )}
 
-        {/* CENTER PANE: Multi-Row Stage 2 Blotter */}
-        <section className="s2-center s2-panel" aria-label="Stage 2 stock blotter">
+          <details className="s2-coverage-details">
+            <summary>Data coverage &amp; collectors</summary>
+            <div className="s2-coverage-body">
+              <div className="business-collection-status" role="status" title={fundamentals.error || fundamentals.collector?.message}>
+                Fundamentals · {fundamentals.collector?.available ?? 0}/{fundamentals.collector?.coverageTotal ?? '—'} · {fundamentals.error || (fundamentals.collector?.state === 'running' ? `updating ${fundamentals.collector.completed ?? 0}/${fundamentals.collector.total ?? 0}` : fundamentals.collector?.state === 'blocked' ? 'paused by provider' : 'source dates per stock')}
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+
+      <div className="s2-terminal-grid">
+        <section ref={resultsRef} tabIndex={-1} className="s2-center s2-panel" aria-label={savedOnly ? 'Saved stocks' : 'Stage 2 results'}>
           <div className="s2-pane-header">
             <div className="s2-pane-title">
-              <h2>{savedOnly ? 'Saved Stocks Blotter' : 'Stage 2 Blotter'}</h2>
+              <h2>{savedOnly ? 'Saved stocks' : 'Stage 2 results'}</h2>
               <span className="s2-count-pill">{filtered.length} {filtered.length === 1 ? 'match' : 'matches'}</span>
             </div>
             <div className="s2-pagination-compact" aria-label="Stock results pages">
@@ -509,16 +521,33 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
             </div>
           </div>
 
+          {!savedOnly && (
+            <div className="s2-save-bar">
+              <button type="button" className="watchlist-chip s2-save-selected" disabled={!selectedToSave.length || saved.loading || saved.pending} onClick={() => void saveSelection()}>
+                {saved.pending && selectedToSave.length ? 'Saving…' : `Save selected${selectedToSave.length ? ` (${selectedToSave.length})` : ''}`}
+              </button>
+              {!!selectedToSave.length && (
+                <button type="button" className="s2-text-btn" disabled={saved.pending} onClick={() => setCheckedSymbols([])}>Clear selection</button>
+              )}
+              <span className="s2-muted" role="status">{saveMessage}</span>
+              {onOpenSaved && <button type="button" className="s2-text-btn s2-open-saved" onClick={onOpenSaved}>View saved stocks</button>}
+            </div>
+          )}
+
           <div className="s2-scroll">
             <table className="s2-table">
               <thead>
                 <tr>
-                  <th className="s2-frozen">Stock</th>
-                  <th>Sector</th>
-                  <th>
-                    <button type="button" className="s2-sort-btn" onClick={() => toggleSort('marketCapCr')}>
-                      <span>M.Cap (₹ Cr)</span> {renderSortIcon('marketCapCr')}
-                    </button>
+                  <th scope="col" className="s2-frozen">
+                    <div className="s2-stock-name">
+                      {!savedOnly && (
+                        <input type="checkbox" aria-label="Select unsaved stocks on this page"
+                          checked={allPageChecked} disabled={!pageToSave.length || saved.loading || saved.pending}
+                          ref={input => { if (input) input.indeterminate = checkedOnPage > 0 && !allPageChecked; }}
+                          onChange={event => updateSelection(pageToSave, event.target.checked)} />
+                      )}
+                      Stock
+                    </div>
                   </th>
                   <th>
                     {savedOnly ? daysLabel : (
@@ -527,13 +556,19 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                       </button>
                     )}
                   </th>
-                  <th>Rotation (S / S)</th>
                   <th>
                     <button type="button" className="s2-sort-btn" onClick={() => toggleSort('price')}>
                       <span>Price</span> {renderSortIcon('price')}
                     </button>
                   </th>
                   <th>MRS (52W)</th>
+                  <th className="s2-sector">Sector</th>
+                  <th>
+                    <button type="button" className="s2-sort-btn" onClick={() => toggleSort('marketCapCr')}>
+                      <span>M.Cap (₹ Cr)</span> {renderSortIcon('marketCapCr')}
+                    </button>
+                  </th>
+                  <th>Rotation (Sector / Stock)</th>
                 </tr>
               </thead>
               <tbody>
@@ -543,7 +578,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                       {savedOnly && saved.payload.totalStocks === 0
                         ? saved.loading
                           ? 'Loading saved stocks…'
-                          : 'No saved stocks yet. Star a stock in Stage 2, India RRG or ATH Breakout to keep it here.'
+                          : 'No saved stocks yet. Select stocks in Stage 2 and choose Save selected, or use the star to save one.'
                         : 'No stocks match these filters.'}
                     </td>
                   </tr>
@@ -556,29 +591,24 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                     <tr
                       key={stock.symbol}
                       className={isSelected ? 's2-row-active' : ''}
-                      onClick={() => setSelectedSymbol(stock.symbol)}
+                      onClick={() => inspectStock(stock.symbol)}
                     >
-                      <th className="s2-frozen">
+                      <th scope="row" className="s2-frozen">
                         <div className="s2-stock-name">
+                          {!savedOnly && (
+                            <input type="checkbox" aria-label={savedSymbols.has(stock.symbol) ? `${stock.symbol} is already saved` : `Select ${stock.symbol}`}
+                              checked={!savedSymbols.has(stock.symbol) && checkedSymbols.includes(stock.symbol)}
+                              disabled={savedSymbols.has(stock.symbol) || saved.loading || saved.pending}
+                              onClick={event => event.stopPropagation()}
+                              onChange={event => updateSelection([stock.symbol], event.target.checked)} />
+                          )}
                           <SaveStockButton symbol={stock.symbol} />
-                          <button type="button" className="s2-text-btn s2-ticker-btn" onClick={(e) => { e.stopPropagation(); setSelectedSymbol(stock.symbol); }}>
+                          <button type="button" className="s2-text-btn s2-ticker-btn" onClick={(e) => { e.stopPropagation(); inspectStock(stock.symbol); }}>
                             {stock.symbol}
                           </button>
                         </div>
                         <small className="s2-company-sub">{stock.name}</small>
                       </th>
-                      <td>
-                        <div>{stock.sector}</div>
-                        <small>{[stock.industry || td?.classification?.nseIndustry, stock.subIndustry].filter(Boolean).join(' · ')}</small>
-                      </td>
-                      <td title={stock.marketCapAsOf ? `${stock.marketCapSource} · as of ${stock.marketCapAsOf}` : 'No verified market cap available'}>
-                        {stock.marketCapCr != null ? (
-                          <>
-                            <span>{stock.marketCapCr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
-                            {stock.marketCapAsOf && Date.now() - Date.parse(stock.marketCapAsOf) > 7 * 86400000 && <small>Delayed</small>}
-                          </>
-                        ) : <span className="s2-muted">Unavailable</span>}
-                      </td>
                       <td title={stock.above200SmaSince ? `${stock.above200SmaStartKnown ? 'Above 200 DMA since' : 'At least since'} ${stock.above200SmaSince}` : undefined}>
                         <span className={`s2-stage-pill ${stageClass}`}>{uStage}</span>
                         <small>
@@ -588,12 +618,6 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                               ? `${stock.above200SmaStartKnown === false ? '≥' : ''}${stock.daysAbove200Sma ?? '—'}d > 200DMA`
                               : 'Below 200DMA · Exit'}
                         </small>
-                      </td>
-                      <td>
-                        <div className="s2-rot-stack">
-                          <span><small className="s2-rot-lbl">S:</small><RotationBadge item={sectorRotationOf(stock.symbol)} timeframe={sectorTimeframe} /></span>
-                          <span><small className="s2-rot-lbl">I:</small><RotationBadge item={rotation.data?.stocks[stock.symbol]} timeframe={stockTimeframe} /></span>
-                        </div>
                       </td>
                       <td>
                         <strong>₹{stock.price.toLocaleString('en-IN')}</strong>
@@ -609,6 +633,24 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                           </div>
                         ) : <span className="s2-muted">—</span>}
                       </td>
+                      <td className="s2-sector">
+                        <div>{stock.sector}</div>
+                        <small>{[stock.industry || td?.classification?.nseIndustry, stock.subIndustry].filter(Boolean).join(' · ')}</small>
+                      </td>
+                      <td title={stock.marketCapAsOf ? `${stock.marketCapSource} · as of ${stock.marketCapAsOf}` : 'No verified market cap available'}>
+                        {stock.marketCapCr != null ? (
+                          <>
+                            <span>{stock.marketCapCr.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</span>
+                            {stock.marketCapAsOf && Date.now() - Date.parse(stock.marketCapAsOf) > 7 * 86400000 && <small>Delayed</small>}
+                          </>
+                        ) : <span className="s2-muted">Unavailable</span>}
+                      </td>
+                      <td>
+                        <div className="s2-rot-stack">
+                          <span><small className="s2-rot-lbl">S:</small><RotationBadge item={sectorRotationOf(stock.symbol)} timeframe={sectorTimeframe} /></span>
+                          <span><small className="s2-rot-lbl">I:</small><RotationBadge item={rotation.data?.stocks[stock.symbol]} timeframe={stockTimeframe} /></span>
+                        </div>
+                      </td>
                     </tr>
                   );
                 })}
@@ -617,10 +659,13 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
           </div>
         </section>
 
-        {/* RIGHT PANE: Sticky Stock Evidence Inspector */}
-        <aside className="s2-inspector s2-panel" aria-label="Stock evidence inspector">
+        <aside ref={inspectorRef} tabIndex={-1} className="s2-inspector s2-panel" aria-label="Stock details">
           {selectedStock ? (
             <div className="s2-inspector-body">
+              <button type="button" className="s2-text-btn s2-back-results" onClick={() => {
+                resultsRef.current?.focus({ preventScroll: true });
+                resultsRef.current?.scrollIntoView({ block: 'start' });
+              }}>↑ Back to results</button>
               <header className="s2-inspector-header">
                 <div>
                   <div className="s2-inspector-title-row">
@@ -642,31 +687,6 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                   <small>{selectedStock.savedDataAsOf || selectedStock.above200SmaAsOf || payload.asOfDate}</small>
                 </div>
               </header>
-
-              <div className="s2-inspector-chart-card">
-                <div className="s2-chart-header">
-                  <span>5Y Price · 200-DMA · 1Y Vol Spikes</span>
-                  <div className="s2-chart-links">
-                    <a href={stockLinks(selectedStock.symbol).tradingView} target="_blank" rel="noopener noreferrer">TradingView ↗</a>
-                    <a href={stockLinks(selectedStock.symbol).screener} target="_blank" rel="noopener noreferrer">Screener ↗</a>
-                  </div>
-                </div>
-                <a
-                  className="stage-chart-link"
-                  href={stockLinks(selectedStock.symbol).tradingView}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={`Open ${selectedStock.name} chart on TradingView`}
-                >
-                  <StockMiniTrend trend={selectedStock.trend1y} symbol={selectedStock.symbol} volumeSignal={selectedStock.volumeSignal} expanded />
-                </a>
-                <div className="s2-vol-legend" aria-label="Volume surge legend">
-                  <span className="s2-vol-tier"><i style={{ background: 'var(--sem-weakening, #fbbf24)' }} />Up ≥4×</span>
-                  <span className="s2-vol-tier"><i style={{ background: 'var(--sem-leading, #22c55e)' }} />Up 3–4×</span>
-                  <span className="s2-vol-tier"><i style={{ background: '#2dd4bf' }} />Up 2–3×</span>
-                  <span className="s2-vol-tier"><i style={{ background: 'var(--sem-lagging, #f87171)' }} />Down ≥2×</span>
-                </div>
-              </div>
 
               <section className="s2-inspector-section">
                 <h3>Top-Down 30W Metrics</h3>
@@ -702,6 +722,31 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                 )}
               </section>
 
+              <div className="s2-inspector-chart-card">
+                <div className="s2-chart-header">
+                  <span>5Y Price · 200-DMA · 1Y Vol Spikes</span>
+                  <div className="s2-chart-links">
+                    <a href={stockLinks(selectedStock.symbol).tradingView} target="_blank" rel="noopener noreferrer">TradingView ↗</a>
+                    <a href={stockLinks(selectedStock.symbol).screener} target="_blank" rel="noopener noreferrer">Screener ↗</a>
+                  </div>
+                </div>
+                <a
+                  className="stage-chart-link"
+                  href={stockLinks(selectedStock.symbol).tradingView}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Open ${selectedStock.name} chart on TradingView`}
+                >
+                  <StockMiniTrend trend={selectedStock.trend1y} symbol={selectedStock.symbol} volumeSignal={selectedStock.volumeSignal} expanded />
+                </a>
+                <div className="s2-vol-legend" aria-label="Volume surge legend">
+                  <span className="s2-vol-tier"><i style={{ background: 'var(--sem-weakening, #fbbf24)' }} />Up ≥4×</span>
+                  <span className="s2-vol-tier"><i style={{ background: 'var(--sem-leading, #22c55e)' }} />Up 3–4×</span>
+                  <span className="s2-vol-tier"><i style={{ background: '#2dd4bf' }} />Up 2–3×</span>
+                  <span className="s2-vol-tier"><i style={{ background: 'var(--sem-lagging, #f87171)' }} />Down ≥2×</span>
+                </div>
+              </div>
+
               <section className="s2-inspector-section">
                 <h3>Trendlyne QVT Widget &amp; Screener.in Fundamentals</h3>
                 <TrendlyneWidget symbol={selectedStock.symbol} />
@@ -725,7 +770,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
             </div>
           ) : (
             <div className="s2-empty-cell">
-              Select any stock in the Stage 2 Blotter to inspect its 5Y chart, 30W metrics, Trendlyne D/V/M, and Screener.in fundamentals.
+              Select a stock to see its metrics and chart.
             </div>
           )}
         </aside>

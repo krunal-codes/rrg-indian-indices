@@ -87,6 +87,32 @@ def test_api_saves_and_reads_same_shortlist(store):
     assert [s for s,_ in responses] == [200,200]
     assert responses[1][1]['payload']['stocks'][0]['symbol'] == 'DLF'
 
+def test_bulk_save_is_atomic_and_idempotent(store, monkeypatch):
+    import api_server
+
+    saved.remember_custom_stocks({'asOfDate': '2026-12-07', 'stocks': [{**store, 'symbol': 'CUSTOM'}]})
+    monkeypatch.setattr(saved, '_resolve_cached_stock', lambda symbol: None)
+    handler = object.__new__(api_server.RrgApiHandler)
+    handler.path = '/api/saved-stocks'
+    request = {'action': 'save', 'symbols': ['DLF', 'MISSING']}
+    handler._read_json_body = lambda: request
+    responses = []
+    handler._send_json = lambda status, body: responses.append((status, body))
+
+    handler.do_POST()
+    assert responses[-1][0] == 400
+    assert not saved.SAVED_PATH.exists()
+
+    request['symbols'] = [' dlf.ns ', 'DLF', 'CUSTOM']
+    handler.do_POST()
+    status, body = responses[-1]
+    assert status == 200
+    assert [row['symbol'] for row in body['payload']['stocks']] == ['DLF', 'CUSTOM']
+
+    handler.do_POST()
+    assert responses[-1][1]['payload']['stocks'] == body['payload']['stocks']
+
+
 def test_rrg_short_history_stock_can_be_saved_without_fabricated_stage(store,tmp_path,monkeypatch):
     import pandas as pd
     import stock_mini_charts
