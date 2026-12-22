@@ -3,7 +3,6 @@ import { Activity, CheckCircle2, Cloud, Copy, Check, Database, GitCompare, Alert
 import { readApiJson } from '../data/apiResponse';
 import type { AppDatasets } from '../data/liveData';
 import { RefreshControls } from './RefreshControls';
-import { useDvmScores } from './DvmScores';
 import { useBusinessFundamentals } from './BusinessImprovements';
 import type { TopDownPayload } from '../types/topDown';
 
@@ -42,7 +41,6 @@ export function DataHealthView({ onMarketUpdated }: { onMarketUpdated: (payloads
   const [hubStock, setHubStock] = useState<Record<string, unknown> | null>(null);
   const [hubError, setHubError] = useState('');
 
-  const dvm = useDvmScores();
   const fundamentals = useBusinessFundamentals([]);
 
   const loadAll = (signal?: AbortSignal) => {
@@ -140,7 +138,6 @@ export function DataHealthView({ onMarketUpdated }: { onMarketUpdated: (payloads
       targetSession: report?.targetSession ?? null,
       totalSources: allRows.length,
       dataGaps: report?.issues ?? gapCount,
-      dvm: { cached: Object.keys(dvm.stocks).length, state: dvm.collector?.state ?? 'unknown', error: dvm.error || null },
       screener: { available: fundamentals.collector?.available ?? 0, total: fundamentals.collector?.coverageTotal ?? null, state: fundamentals.collector?.state ?? 'idle', error: fundamentals.error || null },
       cloudSync,
       savedStocks: savedCount,
@@ -207,7 +204,7 @@ export function DataHealthView({ onMarketUpdated }: { onMarketUpdated: (payloads
               <Database size={15} />
             </div>
             <div className="dh-kpi-value">{fundamentals.collector?.available ?? 0} / {fundamentals.collector?.coverageTotal ?? '—'}</div>
-            <div className="dh-kpi-sub">DVM cached: {Object.keys(dvm.stocks).length} · {dvm.collector?.state ?? 'idle'}</div>
+            <div className="dh-kpi-sub">Screener consolidated: {fundamentals.collector?.state ?? 'idle'}</div>
           </div>
 
           <div className="dh-kpi-card">
@@ -227,7 +224,7 @@ export function DataHealthView({ onMarketUpdated }: { onMarketUpdated: (payloads
               <h2><Activity size={16} /> Refresh Controls</h2>
               <p className="terminal-subtitle">
                 <strong>Refresh Market Data</strong> runs incremental price/technical feeds (same pipeline as daily 6:30 PM IST GitHub Actions).{' '}
-                <strong>Refresh Fundamentals &amp; Scores</strong> runs local-only paced Screener.in and Trendlyne DVM collectors.
+                <strong>Refresh Fundamentals</strong> runs the local-only paced Screener.in collector.
               </p>
             </div>
           </div>
@@ -238,34 +235,6 @@ export function DataHealthView({ onMarketUpdated }: { onMarketUpdated: (payloads
 
         {/* Detailed Collector & Pipeline Cards */}
         <section className="dh-detail-grid" aria-label="Collectors and pipeline status">
-          <div className="dh-detail-card">
-            <div className="dh-card-header">
-              <h3>Trendlyne DVM Collector</h3>
-              <span className={`dh-pill ${dvm.error ? 'dh-pill-err' : dvm.collector?.state === 'needs_login' || dvm.collector?.state === 'blocked' ? 'dh-pill-warn' : 'dh-pill-ok'}`}>
-                {dvm.collector?.state === 'needs_login' ? 'Sign-in pending' : dvm.collector?.state || 'Idle'}
-              </span>
-            </div>
-            <div className="dh-kv-list">
-              <div><span>Scope</span><strong>Local browser session only</strong></div>
-              <div><span>Cached stocks</span><strong>{Object.keys(dvm.stocks).length}</strong></div>
-              {dvm.collector?.total ? <div><span>Progress</span><strong>{dvm.collector.completed ?? 0} / {dvm.collector.total}</strong></div> : null}
-            </div>
-            {dvm.collector?.message && <p className="terminal-subtitle">{dvm.collector.message}</p>}
-            {dvm.error && <p className="neg-text" style={{ fontSize: 12 }}>DVM cache unavailable — retained scores may be stale.</p>}
-            {['blocked', 'needs_login', 'needs_attention', 'failed', 'interrupted', 'idle'].includes(dvm.collector?.state ?? '') && (
-              <div style={{ marginTop: 4 }}>
-                <button
-                  type="button"
-                  className="watchlist-chip"
-                  disabled={dvm.starting}
-                  onClick={() => void dvm.startCollector('login')}
-                >
-                  Open Collector Login
-                </button>
-              </div>
-            )}
-          </div>
-
           <div className="dh-detail-card">
             <div className="dh-card-header">
               <h3>Screener.in Fundamentals</h3>

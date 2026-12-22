@@ -35,3 +35,11 @@ test('recent transition screen requires observed Stage 1 origin and at most five
   }
   assert.equal(stockScreenDays(row,'Recent Stage 1 → 2'),5);
 });
+
+test('Above 200-day SMA excludes Pre-Stage 2, Early Stage 2, and Established Stage 2', () => {
+  const row = { stage: 'Stage 2', above200Sma: true, daysAbove200Sma: 45, daysInStage2: 20 } as Stage2StockRow;
+  for (const tdStage of ['Pre-Stage 2', 'Early Stage 2', 'Established Stage 2']) {
+    assert.equal(matchesStockScreen(row, 'Above 200-day SMA', '2026-12-21', tdStage), false);
+  }
+  assert.equal(matchesStockScreen(row, 'Above 200-day SMA', '2026-12-21', 'No setup'), true);
+});

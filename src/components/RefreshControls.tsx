@@ -75,7 +75,7 @@ export function RefreshControls({onMarketUpdated}: {onMarketUpdated: (payloads: 
     {(['market', 'slow'] as const).map(kind => {
       const job = status[kind];
       const busy = active(job);
-      const title = kind === 'market' ? 'Refresh Market Data' : 'Refresh Fundamentals & Scores';
+      const title = kind === 'market' ? 'Refresh Market Data' : 'Refresh Fundamentals';
       const sources = kind === 'slow' ? {...job.sources, ...status.sources} : undefined;
       const externallyBusy = kind === 'slow' && Object.values(status.sources ?? {}).some(source => ['starting','running'].includes(source.state ?? ''));
       const runningSources = Object.values(sources ?? {}).filter(source => ['starting','running'].includes(source.state ?? '') && source.total);
@@ -83,11 +83,11 @@ export function RefreshControls({onMarketUpdated}: {onMarketUpdated: (payloads: 
       const progressValue = runningSources.length ? runningSources.reduce((sum, source) => sum + (source.completed ?? 0), 0) : job.completed || 0;
       return <div className="refresh-control" key={kind}>
         <button className="refresh-all-btn" disabled={!loaded || pending || busy || externallyBusy} onClick={() => {void start(kind);}}
-          title={kind === 'market' ? 'Prices, India & World RRG, technical screens and verified Top-Down calculations' : 'Screener consolidated fundamentals and separately labelled Trendlyne DVM scores at safe provider pacing'}>
+          title={kind === 'market' ? 'Prices, India & World RRG, technical screens and verified Top-Down calculations' : 'Screener consolidated fundamentals at safe provider pacing'}>
           <RefreshCw size={13} className={busy || externallyBusy ? 'spin' : undefined}/>{title}
         </button>
         <small role="status" className="refresh-control-status">
-          {busy || externallyBusy ? kind === 'slow' && sources ? Object.entries(sources).map(([key, source]) => `${key === 'screener' ? 'Screener' : 'DVM'}: ${['starting','running'].includes(source.state ?? '') && source.total ? `${source.completed ?? 0}/${source.total}` : source.state?.replaceAll('_', ' ')}`).join(' · ') : `${job.message} · ${job.completed ?? 0}/${job.total ?? 0}` : externallyBusy ? 'Source collection already running' : job.state === 'idle' ? '' : job.message}
+          {busy || externallyBusy ? kind === 'slow' && sources ? Object.entries(sources).map(([key, source]) => `${key === 'screener' ? 'Screener' : key}: ${['starting','running'].includes(source.state ?? '') && source.total ? `${source.completed ?? 0}/${source.total}` : source.state?.replaceAll('_', ' ')}`).join(' · ') : `${job.message} · ${job.completed ?? 0}/${job.total ?? 0}` : externallyBusy ? 'Source collection already running' : job.state === 'idle' ? '' : job.message}
           {kind === 'market' ? <span>Last successful refresh: {date(job.lastSuccessfulAt)}</span> : <><span>Screener updated: {date(job.sourceUpdatedAt?.screener)}</span><span>DVM updated: {date(job.sourceUpdatedAt?.dvm)}</span></>}
         </small>
         {(busy || externallyBusy) && <progress aria-label={`${title} progress`} max={progressTotal} value={progressValue}/>}

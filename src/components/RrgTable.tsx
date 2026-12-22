@@ -13,7 +13,6 @@ import { IndiaFlag } from './IndiaFlag';
 import { SaveStockButton } from './SaveStockButton';
 import { useSavedStocks } from '../data/savedStocks';
 import { StockMiniTrend } from './StockMiniTrend';
-import { DvmScores, useDvmScores } from './DvmScores';
 import { stockLinks } from '../data/stockLinks';
 import { useStockMiniCharts } from '../data/stockMiniCharts';
 
@@ -84,7 +83,6 @@ export const RrgTable: React.FC<RrgTableProps> = ({
   const [sortDir, setSortDir] = useState<SortDir>('none');
   const [statusMessage, setStatusMessage] = useState('');
   const showStockCharts = universe === 'india' && instruments.some(inst => inst.assetType === 'Stock');
-  const dvm = useDvmScores(showStockCharts);
 
   const refEndDate = useMemo(
     () => pickReferenceEndDate(instruments, timeframe, windowEndIndex),
@@ -360,12 +358,12 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                 <td className="col-num" data-label="% Change">{changePct.toFixed(2)} %</td>
                 {showStockCharts && <td className="rrg-mini-cell" data-label="1Y price / 200-day SMA">
                   {instrument.assetType === 'Stock' ? <>
-                    <div className="stage-chart-with-dvm"><div className="stage-chart-cell">
+                    <div className="stage-chart-cell">
                       <a className="stage-chart-link" href={stockLinks(instrument.yfTicker).tradingView} target="_blank" rel="noopener noreferrer" title={`Open ${instrument.name} chart on TradingView`} aria-label={`Open ${instrument.name} chart on TradingView`}>
                         {miniCharts.loading ? <span className="rrg-mini-status">Loading chart…</span> : <StockMiniTrend trend={chart?.trend1y} symbol={instrument.shortCode} volumeSignal={chart?.volumeSignal} />}
                       </a>
                       <a className="stage-screener-link" href={stockLinks(instrument.yfTicker).screener} target="_blank" rel="noopener noreferrer" title={`View ${instrument.name} on Screener.in`} aria-label={`View ${instrument.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a>
-                    </div><DvmScores symbol={instrument.yfTicker.replace(/\.(NS|BO)$/i, '').toUpperCase()} row={dvm.stocks[instrument.yfTicker.replace(/\.(NS|BO)$/i, '').toUpperCase()]} loading={dvm.loading} serviceError={dvm.error} /></div>
+                    </div>
                     {chart?.asOfDate && chart.asOfDate < chart.requestedAsOf && <span className="rrg-mini-asof">As of {chart.asOfDate}</span>}
                   </> : <span className="muted-dash">—</span>}
                 </td>}

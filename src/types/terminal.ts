@@ -7,6 +7,8 @@ export type TerminalModule =
   | 'dvmg'
   | 'top-down'
   | 'ers'
+  | 'vlrt'
+  | 'bandhan'
   | 'stage2'
   | 'saved-stocks'
   | 'ath-breakout'

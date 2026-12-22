@@ -36,8 +36,6 @@ from risk_regime_engine import (  # noqa: E402
 )
 from sector_stocks_drilldown import build_sector_stocks_payload  # noqa: E402
 from stock_mini_charts import build_stock_mini_charts  # noqa: E402
-from dvm_cache import get_dvm_cache  # noqa: E402
-from dvm_worker import collector_status, start_collector  # noqa: E402
 from saved_stocks import get_saved_stocks, change_saved_stock, remember_custom_stocks, refresh_saved_stocks
 from nifty500_screener import (  # noqa: E402
     build_industry_stocks_rrg_payload,
@@ -124,7 +122,10 @@ def perform_refresh_step(step_id):
 
 
 class RrgApiHandler(BaseHTTPRequestHandler):
+    timeout = 15
+
     def _send_json(self, status: int, body: dict) -> None:
+        self.close_connection = True
         raw = json.dumps(body, separators=(",", ":"), allow_nan=False).encode("utf-8")
         headers=getattr(self,'headers',{})
         etag='"'+hashlib.sha256(raw).hexdigest()+'"'
@@ -240,12 +241,6 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                     self._send_json(200, {'ok': True, 'payload': json.loads(path.read_text())})
             except (OSError, ValueError, KeyError, TypeError):
                 self._send_json(503, {'ok': False, 'error': 'Current DVMG snapshot unreadable; no scores substituted.'})
-            return
-        if self.path == '/api/india/dvm':
-            try:
-                self._send_json(200, {'ok': True, **get_dvm_cache(), 'collector': collector_status()})
-            except Exception:
-                self._send_json(500, {'ok': False, 'error': 'DVM cache could not be read; existing file preserved.'})
             return
         if self.path == '/api/saved-stocks':
             try:
@@ -541,6 +536,51 @@ class RrgApiHandler(BaseHTTPRequestHandler):
             except Exception as exc:
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return
+        if parsed.path == "/api/strategies/vlrt":
+            try:
+                from strategy_pipeline import get_vlrt_snapshot
+                self._send_json(200, {"ok": True, "payload": get_vlrt_snapshot()})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/strategies/bandhan":
+            try:
+                from strategy_pipeline import get_bandhan_snapshot
+                self._send_json(200, {"ok": True, "payload": get_bandhan_snapshot()})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/strategies/comparison":
+            try:
+                from strategy_pipeline import get_comparison_snapshot
+                self._send_json(200, {"ok": True, "payload": get_comparison_snapshot()})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/strategies/stock":
+            try:
+                from strategy_pipeline import get_strategy_stock_detail
+                qs = parse_qs(parsed.query)
+                symbol = (qs.get("symbol") or [""])[0].strip().upper()
+                if not symbol:
+                    self._send_json(400, {"ok": False, "error": "symbol is required"})
+                    return
+                self._send_json(200, get_strategy_stock_detail(symbol))
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+        if parsed.path == "/api/strategies/config":
+            try:
+                from dataclasses import asdict
+                from strategy_common import load_bandhan_config, load_vlrt_config
+                self._send_json(200, {
+                    "ok": True,
+                    "vlrt": asdict(load_vlrt_config()),
+                    "bandhan": asdict(load_bandhan_config()),
+                })
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
         self._send_json(404, {"ok": False, "error": "Not found"})
 
     def do_POST(self) -> None:
@@ -570,21 +610,6 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 self._send_json(200, {'ok':True,'collector':collector})
             except Exception:
                 self._send_json(503, {'ok':False,'error':'Screener fundamental collector unavailable'})
-            return
-        if self.path == '/api/india/dvm/collect':
-            # Browser-start actions are same-origin UI/local CLI operations.
-            origin = self.headers.get('Origin')
-            if origin and urlsplit(origin).hostname not in ('127.0.0.1', 'localhost'):
-                self._send_json(403, {'ok': False, 'error': 'Collector controls require the local dashboard'})
-                return
-            try:
-                body = self._read_json_body()
-                action = body.get('action', 'collect')
-                if action not in ('collect', 'login'):
-                    raise ValueError('Unknown collector action')
-                self._send_json(200, {'ok': True, 'collector': start_collector(login=action == 'login')})
-            except Exception as exc:
-                self._send_json(400, {'ok': False, 'error': str(exc)})
             return
         if self.path == '/api/saved-stocks':
             try:
@@ -790,10 +815,55 @@ class RrgApiHandler(BaseHTTPRequestHandler):
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return
 
+        if self.path == "/api/strategies/refresh":
+            try:
+                from strategy_pipeline import run_strategies_refresh
+                body = self._read_json_body() if int(self.headers.get("Content-Length", "0") or "0") > 0 else {}
+                run_bt = bool(body.get("runBacktest", False))
+                result = run_strategies_refresh(run_backtest=run_bt)
+                self._send_json(200, result)
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/strategies/evidence":
+            try:
+                from bandhan_engine import save_analyst_evidence
+                from strategy_pipeline import run_strategies_refresh
+                body = self._read_json_body()
+                symbol = str(body.get("symbol") or "").strip().upper()
+                if not symbol:
+                    self._send_json(400, {"ok": False, "error": "symbol is required"})
+                    return
+                save_analyst_evidence(symbol, body)
+                res = run_strategies_refresh(run_backtest=False)
+                self._send_json(200, {"ok": True, "symbol": symbol, "refresh": res})
+            except Exception as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
+            return
+
+        if self.path == "/api/strategies/backtest":
+            try:
+                from strategy_pipeline import run_strategies_refresh, get_comparison_snapshot
+                run_strategies_refresh(run_backtest=True)
+                self._send_json(200, {"ok": True, "payload": get_comparison_snapshot()})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+
         self._send_json(404, {"ok": False, "error": "Not found"})
 
 
 def main() -> None:
+    try:
+        import resource
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        target = 4096 if hard == resource.RLIM_INFINITY else min(4096, hard)
+        if soft < target:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (target, hard))
+    except Exception:
+        pass
+    ThreadingHTTPServer.daemon_threads = True
     server = ThreadingHTTPServer((HOST, PORT), RrgApiHandler)
     print(f"RRG Terminal API listening on http://{HOST}:{PORT}", flush=True)
     server.serve_forever()

@@ -5,10 +5,23 @@ import type { Quadrant } from '../types/rrg';
 import type {
   IndiaFiiDiiRow,
   MonthlyCashComparisonRow,
-  NsdlDailyMtdRow,
   NsdlMonthlyRow,
   NsdlSectorFpiRow,
 } from '../types/terminal';
+
+const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function weekEndingLabel(dateStr: string): string {
+  const m = /^(\d{2})-([A-Za-z]{3})-(\d{4})$/.exec(dateStr.trim());
+  if (!m) return dateStr;
+  const monIdx = MONTH_ABBR.findIndex((x) => x.toLowerCase() === m[2].toLowerCase());
+  if (monIdx < 0) return dateStr;
+  const d = new Date(Date.UTC(Number(m[3]), monIdx, Number(m[1])));
+  const day = d.getUTCDay(); // 0=Sun..6=Sat
+  const diffToFri = day === 6 ? 6 : 5 - day;
+  d.setUTCDate(d.getUTCDate() + diffToFri);
+  return `${String(d.getUTCDate()).padStart(2, '0')}-${MONTH_ABBR[d.getUTCMonth()]}`;
+}
 
 const QUADRANT_BADGE_CLASS: Record<Quadrant, string> = {
   Leading: 'badge-leading',
@@ -233,15 +246,16 @@ const CashEquityComparisonChart: React.FC<{
   );
 };
 
-/** Recent NSE FII vs DII Net Cash paired column chart */
+/** Weekly NSE FII vs DII Net Cash paired column chart (aggregated from daily sessions) */
 const NseFiiDiiChart: React.FC<{ rows: IndiaFiiDiiRow[] }> = ({ rows }) => {
   const byDate = useMemo(() => {
     const map = new Map<string, { date: string; fii: number; dii: number }>();
     for (const r of rows) {
-      const entry = map.get(r.date) ?? { date: r.date, fii: 0, dii: 0 };
-      if (r.category.includes('FII')) entry.fii = r.netValueCr;
-      else if (r.category.includes('DII')) entry.dii = r.netValueCr;
-      map.set(r.date, entry);
+      const wk = weekEndingLabel(r.date);
+      const entry = map.get(wk) ?? { date: wk, fii: 0, dii: 0 };
+      if (r.category.includes('FII')) entry.fii += r.netValueCr;
+      else if (r.category.includes('DII')) entry.dii += r.netValueCr;
+      map.set(wk, entry);
     }
     return Array.from(map.values()).slice(-6);
   }, [rows]);
@@ -374,7 +388,6 @@ export const MacroFlowsDashboard: React.FC<{
   const { terminal: data, india: indiaBoot } = useAppDatasets();
 
   const [sortCol, setSortCol] = useState<'latestFortnightCr' | 'm1Cr' | 'm3Cr' | 'm6Cr' | 'y1Cr'>('latestFortnightCr');
-  const [cashGranularity, setCashGranularity] = useState<'daily' | 'monthly'>('monthly');
   const [cashViewMode, setCashViewMode] = useState<'paired' | 'combined'>('combined');
   const [selectedSector, setSelectedSector] = useState<string>(
     () => data.institutionalFlows.nsdlSectorFpi.sectors[0]?.sector ?? '',
@@ -411,10 +424,22 @@ export const MacroFlowsDashboard: React.FC<{
   const activeSectorRow =
     nsdlSectors.find((s) => s.sector === selectedSector) ?? nsdlSectors[0];
 
-  // Summary metrics for visual cards
-  const latestFii = [...flows.fiiDiiDaily].reverse().find((r) => r.category.includes('FII'));
-  const latestDii = [...flows.fiiDiiDaily].reverse().find((r) => r.category.includes('DII'));
-  const mtdSum = flows.nsdlDailyMtd.reduce((acc, d) => acc + d.netEquityCr, 0);
+  // Weekly & Monthly summary metrics for positional / 3-5Y investing
+  const weeklyTotals = useMemo(() => {
+    const map = new Map<string, { week: string; fii: number; dii: number }>();
+    for (const r of flows.fiiDiiDaily) {
+      const wk = weekEndingLabel(r.date);
+      const entry = map.get(wk) ?? { week: wk, fii: 0, dii: 0 };
+      if (r.category.includes('FII')) entry.fii += r.netValueCr;
+      else if (r.category.includes('DII')) entry.dii += r.netValueCr;
+      map.set(wk, entry);
+    }
+    return Array.from(map.values());
+  }, [flows.fiiDiiDaily]);
+  const latestWeek = weeklyTotals.at(-1);
+
+  const monthlyCash12m = (flows.monthlyCashComparison ?? []).slice(-12);
+  const sum12mCombined = monthlyCash12m.reduce((acc, m) => acc + m.combinedNetCr, 0);
   const ytdSum = flows.nsdlMonthly2026.reduce((acc, m) => acc + m.netEquityCr, 0);
 
   const monthlyChartPts = flows.nsdlMonthly2026.map((m: NsdlMonthlyRow) => ({
@@ -423,10 +448,10 @@ export const MacroFlowsDashboard: React.FC<{
     tooltip: `${m.month}: ${fmtInrCr(m.netEquityCr)} Cr`,
   }));
 
-  const dailyChartPts = flows.nsdlDailyMtd.slice(-15).map((d: NsdlDailyMtdRow) => ({
-    label: d.date.slice(0, 6),
-    value: d.netEquityCr,
-    tooltip: `${d.date}: ${fmtInrCr(d.netEquityCr)} Cr`,
+  const rolling12mPts = monthlyCash12m.map((m: MonthlyCashComparisonRow) => ({
+    label: m.shortLabel.slice(0, 3),
+    value: m.combinedNetCr,
+    tooltip: `${m.month} Combined (FPI + DII): ${fmtInrCr(m.combinedNetCr)} Cr`,
   }));
 
   return (
@@ -434,27 +459,27 @@ export const MacroFlowsDashboard: React.FC<{
       <div className="terminal-card">
         <div className="terminal-section-header">
           <div>
-            <h1 className="rrg-title">FPI &amp; DII Cash Flows</h1>
+            <h1 className="rrg-title">FPI &amp; DII Cash Flows (Weekly &amp; Monthly)</h1>
             <p className="terminal-subtitle">
-              Cash equity only · Excludes F&amp;O and debt
+              Positional &amp; 3–5Y horizon · Cash equity only · Excludes F&amp;O and debt
             </p>
           </div>
         </div>
 
-        {/* 1. Market-Wide FPI Pulse (3 Visual Charts — Cash Equity Net Only) */}
+        {/* 1. Market-Wide Weekly & Monthly Pulse */}
         <div className="fpi-pulse-grid">
           <div className="flows-panel">
             <div className="fpi-pulse-head">
               <div>
-                <h3>Latest NSE FII vs DII Net Cash</h3>
-                <span className="macro-group">{latestFii?.date ?? 'Recent sessions'}</span>
+                <h3>Weekly NSE FII vs DII Net Cash</h3>
+                <span className="macro-group">{latestWeek ? `W/E ${latestWeek.week}` : 'Completed weeks'}</span>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div className={`bar-val ${latestFii && latestFii.netValueCr >= 0 ? 'pos-text' : 'neg-text'}`} style={{ fontSize: 13.5, fontWeight: 700 }}>
-                  FII: {latestFii ? `${fmtInrCr(latestFii.netValueCr)} Cr` : '—'}
+                <div className={`bar-val ${latestWeek && latestWeek.fii >= 0 ? 'pos-text' : 'neg-text'}`} style={{ fontSize: 13.5, fontWeight: 700 }}>
+                  FII: {latestWeek ? `${fmtInrCr(latestWeek.fii)} Cr` : '—'}
                 </div>
                 <div style={{ fontSize: 11, color: '#64748b' }}>
-                  DII: {latestDii ? `${fmtInrCr(latestDii.netValueCr)} Cr` : '—'}
+                  DII: {latestWeek ? `${fmtInrCr(latestWeek.dii)} Cr` : '—'}
                 </div>
               </div>
             </div>
@@ -464,14 +489,14 @@ export const MacroFlowsDashboard: React.FC<{
           <div className="flows-panel">
             <div className="fpi-pulse-head">
               <div>
-                <h3>NSDL Daily Net FPI Equity (MTD)</h3>
-                <span className="macro-group">Last {dailyChartPts.length} reported days</span>
+                <h3>12M Combined Institutional (FPI + DII)</h3>
+                <span className="macro-group">Trailing {rolling12mPts.length} months</span>
               </div>
-              <strong className={mtdSum >= 0 ? 'pos-text' : 'neg-text'} style={{ fontSize: 13.5 }}>
-                {fmtInrCr(mtdSum)} Cr
+              <strong className={sum12mCombined >= 0 ? 'pos-text' : 'neg-text'} style={{ fontSize: 13.5 }}>
+                {fmtInrCr(sum12mCombined)} Cr
               </strong>
             </div>
-            <DivergingColumnSvg points={dailyChartPts} ariaLabel="NSDL daily net FPI cash equity trend" />
+            <DivergingColumnSvg points={rolling12mPts} ariaLabel="12-month combined FPI and DII net cash equity trend" />
           </div>
 
           <div className="flows-panel">
@@ -488,93 +513,53 @@ export const MacroFlowsDashboard: React.FC<{
           </div>
         </div>
 
-        {/* 1B. Side-by-Side Net FPI vs Net DII Cash Equity Comparison (Excludes F&O & Debt) */}
+        {/* 1B. Side-by-Side Net FPI vs Net DII Cash Equity Comparison (Monthly 10Y · 3-5Y Horizon) */}
         {(() => {
           const monthlyRows = flows.monthlyCashComparison ?? [];
-          const hasMonthly = monthlyRows.length > 0;
-          const activeGran = cashGranularity === 'monthly' && hasMonthly ? 'monthly' : 'daily';
-
-          const h1w = flows.cumulativeHorizons.find((h) => h.horizon === '1W');
-          const h1m = flows.cumulativeHorizons.find((h) => h.horizon === '1M');
-          const fiiRows = flows.fiiDiiDaily.filter((r) => r.category.includes('FII'));
-          const diiRows = flows.fiiDiiDaily.filter((r) => r.category.includes('DII'));
-          const totFii = fiiRows.reduce((a, r) => a + r.netValueCr, 0);
-          const totDii = diiRows.reduce((a, r) => a + r.netValueCr, 0);
-          const sessCount = Math.max(fiiRows.length, diiRows.length);
+          const activeGran = 'monthly' as const;
 
           const m2026 = monthlyRows.filter((m) => m.month.endsWith('2026'));
-          const m2025 = monthlyRows.filter((m) => m.month.endsWith('2025'));
+          const m3y = monthlyRows.slice(-36);
+          const m5y = monthlyRows.slice(-60);
           const lastFullMonth = [...monthlyRows].reverse().find((m) => !m.isPartial) ?? monthlyRows.at(-1);
           const sumM = (arr: MonthlyCashComparisonRow[]) => ({
             fii: arr.reduce((a, x) => a + x.fiiNetCr, 0),
             dii: arr.reduce((a, x) => a + x.diiNetCr, 0),
           });
 
-          const buckets =
-            activeGran === 'monthly'
-              ? [
-                  {
-                    label: lastFullMonth ? `${lastFullMonth.month} (Latest Full)` : 'Latest Month',
-                    fii: lastFullMonth?.fiiNetCr ?? null,
-                    dii: lastFullMonth?.diiNetCr ?? null,
-                  },
-                  {
-                    label: `2026 YTD (${m2026.length}M)`,
-                    fii: m2026.length ? sumM(m2026).fii : null,
-                    dii: m2026.length ? sumM(m2026).dii : null,
-                  },
-                  {
-                    label: `2025 Full Year (${m2025.length}M)`,
-                    fii: m2025.length ? sumM(m2025).fii : null,
-                    dii: m2025.length ? sumM(m2025).dii : null,
-                  },
-                ]
-              : [
-                  {
-                    label: '1W (5 Sessions)',
-                    fii: h1w?.fiiNetCr ?? null,
-                    dii: h1w?.diiNetCr ?? null,
-                  },
-                  {
-                    label: '1M (21 Sessions)',
-                    fii: h1m?.fiiNetCr ?? null,
-                    dii: h1m?.diiNetCr ?? null,
-                  },
-                  {
-                    label: `${sessCount}-Session Total`,
-                    fii: sessCount > 0 ? totFii : null,
-                    dii: sessCount > 0 ? totDii : null,
-                  },
-                ];
+          const buckets = [
+            {
+              label: lastFullMonth ? `${lastFullMonth.month} (Latest Full)` : 'Latest Month',
+              fii: lastFullMonth?.fiiNetCr ?? null,
+              dii: lastFullMonth?.diiNetCr ?? null,
+            },
+            {
+              label: `2026 YTD (${m2026.length}M)`,
+              fii: m2026.length ? sumM(m2026).fii : null,
+              dii: m2026.length ? sumM(m2026).dii : null,
+            },
+            {
+              label: `3Y Cumulative (${m3y.length}M)`,
+              fii: m3y.length ? sumM(m3y).fii : null,
+              dii: m3y.length ? sumM(m3y).dii : null,
+            },
+            {
+              label: `5Y Cumulative (${m5y.length}M)`,
+              fii: m5y.length ? sumM(m5y).fii : null,
+              dii: m5y.length ? sumM(m5y).dii : null,
+            },
+          ];
 
           return (
             <div className="flows-panel" style={{ marginBottom: 16 }}>
               <div className="portfolio-bar" style={{ marginBottom: 10 }}>
                 <div>
-                  <h3>FII / DII cash flows</h3>
+                  <h3>FII / DII cash flows (Monthly · 10Y)</h3>
                   <p className="terminal-subtitle">
-                    {activeGran === 'monthly' ? `${monthlyRows.length} reported months` : `${sessCount} trading sessions`}
+                    {monthlyRows.length} reported months · Long-term institutional absorption
                   </p>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                  {hasMonthly && (
-                    <div className="currency-toggle" role="group" aria-label="Cash equity timeframe">
-                      <button
-                        type="button"
-                        className={`currency-btn ${activeGran === 'monthly' ? 'active' : ''}`}
-                        onClick={() => setCashGranularity('monthly')}
-                      >
-                        Monthly (10Y)
-                      </button>
-                      <button
-                        type="button"
-                        className={`currency-btn ${activeGran === 'daily' ? 'active' : ''}`}
-                        onClick={() => setCashGranularity('daily')}
-                      >
-                        Daily (30D)
-                      </button>
-                    </div>
-                  )}
                   <div className="currency-toggle" role="group" aria-label="Cash equity chart view">
                     <button
                       type="button"
@@ -856,40 +841,44 @@ export const MacroFlowsDashboard: React.FC<{
 
               <div className="crisis-grid">
                 <div>
-                  <h4 style={{ margin: '0 0 8px', fontSize: 13 }}>NSE FII / DII Daily Cash</h4>
+                  <h4 style={{ margin: '0 0 8px', fontSize: 13 }}>Monthly FPI / DII Cash (Last 12 Months)</h4>
                   <table className="rrg-table">
                     <thead>
                       <tr>
-                        <th>Date</th>
-                        <th>Category</th>
-                        <th className="num-col">Net (Cr)</th>
+                        <th>Month</th>
+                        <th className="num-col">FPI Net (Cr)</th>
+                        <th className="num-col">DII Net (Cr)</th>
+                        <th className="num-col">Combined (Cr)</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {flows.fiiDiiDaily.map((row, i) => (
-                        <tr key={i}>
-                          <td>{row.date}</td>
-                          <td><strong>{row.category}</strong></td>
-                          <td className={`num-col ${row.netValueCr >= 0 ? 'pos-text' : 'neg-text'}`}>{fmtInrCr(row.netValueCr)}</td>
+                      {[...(flows.monthlyCashComparison ?? [])].reverse().slice(0, 12).map((m) => (
+                        <tr key={m.month}>
+                          <td><strong>{m.month}</strong></td>
+                          <td className={`num-col ${m.fiiNetCr >= 0 ? 'pos-text' : 'neg-text'}`}>{fmtInrCr(m.fiiNetCr)}</td>
+                          <td className={`num-col ${m.diiNetCr >= 0 ? 'pos-text' : 'neg-text'}`}>{fmtInrCr(m.diiNetCr)}</td>
+                          <td className={`num-col ${m.combinedNetCr >= 0 ? 'pos-text' : 'neg-text'}`}>{fmtInrCr(m.combinedNetCr)}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
                 <div>
-                  <h4 style={{ margin: '0 0 8px', fontSize: 13 }}>NSDL Confirmed Daily Net FPI Cash Equity (MTD)</h4>
+                  <h4 style={{ margin: '0 0 8px', fontSize: 13 }}>Weekly NSE FII / DII Cash (Last 6 Weeks)</h4>
                   <table className="rrg-table">
                     <thead>
                       <tr>
-                        <th>Date</th>
-                        <th className="num-col">Net FPI Cash (Cr)</th>
+                        <th>Week Ending</th>
+                        <th className="num-col">FII Net (Cr)</th>
+                        <th className="num-col">DII Net (Cr)</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {[...flows.nsdlDailyMtd].reverse().slice(0, 10).map((d) => (
-                        <tr key={d.date}>
-                          <td>{d.date}</td>
-                          <td className={`num-col ${d.netEquityCr >= 0 ? 'pos-text' : 'neg-text'}`}>{fmtInrCr(d.netEquityCr)}</td>
+                      {[...weeklyTotals].reverse().map((w) => (
+                        <tr key={w.week}>
+                          <td><strong>{w.week}</strong></td>
+                          <td className={`num-col ${w.fii >= 0 ? 'pos-text' : 'neg-text'}`}>{fmtInrCr(w.fii)}</td>
+                          <td className={`num-col ${w.dii >= 0 ? 'pos-text' : 'neg-text'}`}>{fmtInrCr(w.dii)}</td>
                         </tr>
                       ))}
                     </tbody>

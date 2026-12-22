@@ -1,0 +1,36 @@
+{
+  "config_version": "vlrt_v1.0",
+  "benchmark": "NIFTY_50_TRI",
+  "w_valuation": 0.25,
+  "w_liquidity": 0.25,
+  "w_risk_appetite": 0.2,
+  "w_time": 0.3,
+  "min_peer_obs": 10,
+  "min_own_history_obs": 12,
+  "min_vlrt_score_risk_on": 70.0,
+  "min_vlrt_score_neutral_p1": 80.0,
+  "min_v_score": 40.0,
+  "min_l_score": 60.0,
+  "min_t_score": 65.0,
+  "min_unclassified_rank": 80.0,
+  "min_interest_coverage": 2.0,
+  "common": {
+    "min_market_cap_cr": 500.0,
+    "max_market_cap_cr": 50000.0,
+    "min_annual_revenue_cr": 100.0,
+    "min_median_traded_val_cr": 1.0,
+    "liquidity_window_days": 60,
+    "early_stage2_lookback_sessions": 30,
+    "early_stage2_max_sma200_mult": 1.15,
+    "pre_stage2_max_below_sma200_pct": 5.0,
+    "stage2_variant": "strategy_stage2_v1"
+  },
+  "portfolio": {
+    "initial_cash_inr": 10000000.0,
+    "max_positions": 25,
+    "position_size_pct_nav": 4.0,
+    "max_sector_exposure_pct": 20.0,
+    "target_cash_reserve_pct": 10.0,
+    "allow_fractional_shares": false
+  }
+}

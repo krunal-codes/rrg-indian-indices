@@ -527,30 +527,6 @@ fortnightEnd,periodLabel,sector,netEquityCr,prevNetEquityCr,aucEquityCr
 2026-10-31,"October 16-31, 2026",Utilities,-27,-34,2529
 2026-10-31,"October 16-31, 2026",Sovereign,0,0,0
 2026-10-31,"October 16-31, 2026",Others,594,-372,29724
-2026-11-30,"November 16-30, 2026",Automobile and Auto Components,6223,7551,552785
-2026-11-30,"November 16-30, 2026",Capital Goods,-2970,-3781,459468
-2026-11-30,"November 16-30, 2026",Chemicals,66,-370,121640
-2026-11-30,"November 16-30, 2026",Construction,693,2929,129011
-2026-11-30,"November 16-30, 2026",Construction Materials,384,1041,108314
-2026-11-30,"November 16-30, 2026",Consumer Durables,1416,1091,190948
-2026-11-30,"November 16-30, 2026",Consumer Services,6489,6519,330829
-2026-11-30,"November 16-30, 2026",Diversified,-25,-8,3452
-2026-11-30,"November 16-30, 2026",Fast Moving Consumer Goods,3410,3042,295314
-2026-11-30,"November 16-30, 2026",Financial Services,40216,43102,2389078
-2026-11-30,"November 16-30, 2026",Forest Materials,-6,-10,989
-2026-11-30,"November 16-30, 2026",Healthcare,3934,998,584546
-2026-11-30,"November 16-30, 2026",Information Technology,3949,5080,426959
-2026-11-30,"November 16-30, 2026","Media, Entertainment & Publication",154,612,12697
-2026-11-30,"November 16-30, 2026",Metals & Mining,-4446,267,261584
-2026-11-30,"November 16-30, 2026","Oil, Gas & Consumable Fuels",2415,2036,475145
-2026-11-30,"November 16-30, 2026",Power,1210,705,244835
-2026-11-30,"November 16-30, 2026",Realty,798,649,132824
-2026-11-30,"November 16-30, 2026",Services,1719,2633,204670
-2026-11-30,"November 16-30, 2026",Telecommunication,2877,7570,403655
-2026-11-30,"November 16-30, 2026",Textiles,-278,-98,21489
-2026-11-30,"November 16-30, 2026",Utilities,-52,15,2443
-2026-11-30,"November 16-30, 2026",Sovereign,0,0,0
-2026-11-30,"November 16-30, 2026",Others,4021,2719,38199
 2026-11-15,"November 01-15, 2026",Automobile and Auto Components,7551,-1098,529709
 2026-11-15,"November 01-15, 2026",Capital Goods,-3781,-825,470287
 2026-11-15,"November 01-15, 2026",Chemicals,-370,-862,119017
@@ -575,3 +551,51 @@ fortnightEnd,periodLabel,sector,netEquityCr,prevNetEquityCr,aucEquityCr
 2026-11-15,"November 01-15, 2026",Utilities,15,-27,2823
 2026-11-15,"November 01-15, 2026",Sovereign,0,0,0
 2026-11-15,"November 01-15, 2026",Others,2719,594,35645
+2026-12-15,"December 01-15, 2026",Automobile and Auto Components,1709,6223,563158
+2026-12-15,"December 01-15, 2026",Capital Goods,-857,-2970,456974
+2026-12-15,"December 01-15, 2026",Chemicals,-1052,66,122161
+2026-12-15,"December 01-15, 2026",Construction,-881,693,129852
+2026-12-15,"December 01-15, 2026",Construction Materials,207,384,103289
+2026-12-15,"December 01-15, 2026",Consumer Durables,-672,1416,192633
+2026-12-15,"December 01-15, 2026",Consumer Services,8587,6489,349194
+2026-12-15,"December 01-15, 2026",Diversified,-8,-25,3433
+2026-12-15,"December 01-15, 2026",Fast Moving Consumer Goods,4117,3410,294264
+2026-12-15,"December 01-15, 2026",Financial Services,24332,40216,2402492
+2026-12-15,"December 01-15, 2026",Forest Materials,-11,-6,973
+2026-12-15,"December 01-15, 2026",Healthcare,3281,3934,617268
+2026-12-15,"December 01-15, 2026",Information Technology,6500,3949,460864
+2026-12-15,"December 01-15, 2026","Media, Entertainment & Publication",326,154,12814
+2026-12-15,"December 01-15, 2026",Metals & Mining,-1241,-4446,251675
+2026-12-15,"December 01-15, 2026","Oil, Gas & Consumable Fuels",-3063,2415,446158
+2026-12-15,"December 01-15, 2026",Power,-18414,1210,215616
+2026-12-15,"December 01-15, 2026",Realty,679,798,131164
+2026-12-15,"December 01-15, 2026",Services,-2152,1719,199533
+2026-12-15,"December 01-15, 2026",Telecommunication,-891,2877,385556
+2026-12-15,"December 01-15, 2026",Textiles,136,-278,22142
+2026-12-15,"December 01-15, 2026",Utilities,-4,-52,2467
+2026-12-15,"December 01-15, 2026",Sovereign,0,0,0
+2026-12-15,"December 01-15, 2026",Others,1372,4021,39683
+2026-11-30,"November 16-30, 2026",Automobile and Auto Components,6223,7551,552785
+2026-11-30,"November 16-30, 2026",Capital Goods,-2970,-3781,459468
+2026-11-30,"November 16-30, 2026",Chemicals,66,-370,121640
+2026-11-30,"November 16-30, 2026",Construction,693,2929,129011
+2026-11-30,"November 16-30, 2026",Construction Materials,384,1041,108314
+2026-11-30,"November 16-30, 2026",Consumer Durables,1416,1091,190948
+2026-11-30,"November 16-30, 2026",Consumer Services,6489,6519,330829
+2026-11-30,"November 16-30, 2026",Diversified,-25,-8,3452
+2026-11-30,"November 16-30, 2026",Fast Moving Consumer Goods,3410,3042,295314
+2026-11-30,"November 16-30, 2026",Financial Services,40216,43102,2389078
+2026-11-30,"November 16-30, 2026",Forest Materials,-6,-10,989
+2026-11-30,"November 16-30, 2026",Healthcare,3934,998,584546
+2026-11-30,"November 16-30, 2026",Information Technology,3949,5080,426959
+2026-11-30,"November 16-30, 2026","Media, Entertainment & Publication",154,612,12697
+2026-11-30,"November 16-30, 2026",Metals & Mining,-4446,267,261584
+2026-11-30,"November 16-30, 2026","Oil, Gas & Consumable Fuels",2415,2036,475145
+2026-11-30,"November 16-30, 2026",Power,1210,705,244835
+2026-11-30,"November 16-30, 2026",Realty,798,649,132824
+2026-11-30,"November 16-30, 2026",Services,1719,2633,204670
+2026-11-30,"November 16-30, 2026",Telecommunication,2877,7570,403655
+2026-11-30,"November 16-30, 2026",Textiles,-278,-98,21489
+2026-11-30,"November 16-30, 2026",Utilities,-52,15,2443
+2026-11-30,"November 16-30, 2026",Sovereign,0,0,0
+2026-11-30,"November 16-30, 2026",Others,4021,2719,38199

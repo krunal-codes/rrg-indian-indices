@@ -7,10 +7,8 @@ import { useAppDatasets } from '../data/liveData';
 import { SaveStockButton } from './SaveStockButton';
 import { useSavedStocks } from '../data/savedStocks';
 import { StockMiniTrend } from './StockMiniTrend';
-import { useDvmScores } from './DvmScores';
 import { TrendlyneWidget } from './TrendlyneWidget';
 import { stockSymbolsFromCsv } from '../data/stockListCsv';
-import { dvmStatus } from '../data/dvm';
 import { stockLinks } from '../data/stockLinks';
 import { matchesStockScreen, stockScreenDays, matchesVolumeFilter, type StockScreen, type VolumeFilter } from '../data/stageScreen';
 import { marketCapOptions, matchesMarketCap, type MarketCapFilter } from '../data/marketCap';
@@ -35,7 +33,6 @@ const STAGE_TABS: Array<{ id: WeinsteinStage; label: string; desc: string }> = [
 ];
 
 const SCREEN_MODES: Array<{ id: StockScreen; label: string; short: string; tone: 'emerald' | 'amber' | 'blue' | 'teal' | 'rose' }> = [
-  { id: 'Pre & Early Stage 2', label: 'Pre & Early Stage 2 (30W)', short: 'Pre & Early S2', tone: 'emerald' },
   { id: 'Pre-Stage 2', label: 'Pre-Stage 2 (30W)', short: 'Pre-Stage 2', tone: 'amber' },
   { id: 'Early Stage 2', label: 'Early Stage 2 (30W)', short: 'Early Stage 2', tone: 'emerald' },
   { id: 'Established Stage 2', label: 'Established Stage 2 (30W)', short: 'Established S2', tone: 'blue' },
@@ -74,15 +71,25 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const saved = useSavedStocks();
-  const dvm = useDvmScores();
   const payload = savedOnly ? saved.payload : customPayload ?? defaultPayload;
+  const uniqueStocks = useMemo(() => {
+    const seen = new Set<string>();
+    return payload.stocks.filter((s) => {
+      const key = s.symbol.trim().toUpperCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [payload.stocks]);
 
-  const [stageTab, setStageTab] = useState<StockScreen>('Pre & Early Stage 2');
+  const [stageTab, setStageTab] = useState<StockScreen>('Early Stage 2');
   const aboveSmaMode = stageTab === 'Above 200-day SMA' || stageTab === 'Below 200-day SMA (Exit watch)';
   const daysLabel = savedOnly ? 'Unified Stage / 200-DMA' : aboveSmaMode ? 'Days above 200 SMA' : 'Stage (30W) / 200-DMA';
   const [sectorTimeframe, setSectorTimeframe] = useState<Timeframe>('monthly');
   const [stockTimeframe, setStockTimeframe] = useState<Timeframe>('weekly');
-  const rotation = useStageRotation(JSON.stringify(payload.stocks.map(s => s.symbol).sort()), payload.asOfDate, payload);
+  const dedupedPayload = useMemo(() => ({ ...payload, stocks: uniqueStocks }), [payload, uniqueStocks]);
+  const symbolKey = useMemo(() => JSON.stringify(uniqueStocks.map((s) => s.symbol).sort()), [uniqueStocks]);
+  const rotation = useStageRotation(symbolKey, payload.asOfDate, dedupedPayload);
   const [sectorRrgFilter, setSectorRrgFilter] = useState<RrgFilter>('All');
   const [rrgFilter, setRrgFilter] = useState<RrgFilter>('All');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
@@ -170,37 +177,37 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
 
   const sectors = useMemo(() => {
     const set = new Set<string>();
-    for (const s of payload.stocks) {
+    for (const s of uniqueStocks) {
       if (s.sector) set.add(s.sector);
     }
     return Array.from(set).sort();
-  }, [payload.stocks]);
+  }, [uniqueStocks]);
 
   const industries = useMemo(() => {
     const set = new Set<string>();
-    for (const s of payload.stocks) {
+    for (const s of uniqueStocks) {
       if (sectorFilter !== 'ALL' && s.sector !== sectorFilter) continue;
       const ind = s.industry || topDownBySymbol.get(s.symbol)?.classification?.nseIndustry;
       if (ind) set.add(ind);
     }
     return Array.from(set).sort();
-  }, [payload.stocks, sectorFilter, topDownBySymbol]);
+  }, [uniqueStocks, sectorFilter, topDownBySymbol]);
 
   const modeCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const mode of SCREEN_MODES) counts[mode.id] = 0;
-    for (const s of payload.stocks) {
+    for (const s of uniqueStocks) {
       const tdStage = topDownBySymbol.get(s.symbol)?.stage;
       for (const mode of SCREEN_MODES) {
         if (matchesStockScreen(s, mode.id, payload.asOfDate, tdStage)) counts[mode.id] += 1;
       }
     }
     return counts;
-  }, [payload.stocks, payload.asOfDate, topDownBySymbol]);
+  }, [uniqueStocks, payload.asOfDate, topDownBySymbol]);
 
   const filtered = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase();
-    return payload.stocks
+    return uniqueStocks
       .filter((s) => savedOnly || matchesStockScreen(s, stageTab, payload.asOfDate, topDownBySymbol.get(s.symbol)?.stage))
       .filter((s) => matchesVolumeFilter(s, volumeFilter))
       .filter((s) => matchesMarketCap(s.marketCapCr, marketCapFilter))
@@ -237,7 +244,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
         const bv = (sortKey === 'daysInStage2' ? stockScreenDays(b, stageTab) : b[sortKey]) ?? 0;
         return sortAsc ? av - bv : bv - av;
       });
-  }, [payload.stocks, savedOnly, stageTab, sectorFilter, industryFilter, marketCapFilter, volumeFilter, sectorRrgFilter, rrgFilter, deferredSearch, sortKey, sortAsc, rotation.data, sectorTimeframe, stockTimeframe, topDownBySymbol, payload.asOfDate]);
+  }, [uniqueStocks, savedOnly, stageTab, sectorFilter, industryFilter, marketCapFilter, volumeFilter, sectorRrgFilter, rrgFilter, deferredSearch, sortKey, sortAsc, rotation.data, sectorTimeframe, stockTimeframe, topDownBySymbol, payload.asOfDate]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pageCount - 1);
@@ -267,15 +274,11 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
   };
 
   const handleExportCsv = () => {
-    const header = `Symbol,Name,Sector,SubIndustry,Stage,Stage2EntryDate,Stage2EntryFrom,Stage2EntryKnown,${aboveSmaMode ? 'DaysAbove200SMA,Above200SMASince,Above200SMAStartKnown,Above200SMAAsOf' : 'DaysInStage2'},Price,MarketCapINRCr,MarketCapAsOf,SectorTimeframe,SectorBenchmark,SectorRRG,StockTimeframe,StockBenchmark,StockRRG,TopDownStage,MansfieldRS52W,MansfieldRSChange4W,RelativeVolume,30WSMASlopePct,VolumeAsOf,VolumeWindowComplete,RecentSpikeDate,RecentSpikeRatio,RecentSpikeDirection,RecentSpikePriceChangePct,SavedAt,DataAsOf,Durability,Valuation,Momentum,DVMStatus,DVMRetrievedAt,DVMSourceURL\n`;
+    const header = `Symbol,Name,Sector,SubIndustry,Stage,Stage2EntryDate,Stage2EntryFrom,Stage2EntryKnown,${aboveSmaMode ? 'DaysAbove200SMA,Above200SMASince,Above200SMAStartKnown,Above200SMAAsOf' : 'DaysInStage2'},Price,MarketCapINRCr,MarketCapAsOf,SectorTimeframe,SectorBenchmark,SectorRRG,StockTimeframe,StockBenchmark,StockRRG,TopDownStage,MansfieldRS52W,MansfieldRSChange4W,RelativeVolume,30WSMASlopePct,VolumeAsOf,VolumeWindowComplete,RecentSpikeDate,RecentSpikeRatio,RecentSpikeDirection,RecentSpikePriceChangePct,SavedAt,DataAsOf\n`;
     const body = filtered
       .map((s: Stage2StockRow) => {
         const td = topDownBySymbol.get(s.symbol);
         return `${s.symbol},"${s.name.replace(/"/g, '""')}","${s.sector}","${s.subIndustry}",${s.stage},${s.stage2EntryDate ?? ''},${s.stage2EntryFrom ?? ''},${s.stage2EntryKnown ?? ''},${aboveSmaMode ? `${s.daysAbove200Sma ?? ''},${s.above200SmaSince ?? ''},${s.above200SmaStartKnown ?? ''},${s.above200SmaAsOf ?? ''}` : s.daysInStage2},${s.price},${s.marketCapCr ?? ''},${s.marketCapAsOf ?? ''},${sectorTimeframe},NIFTY_500,${sectorRotationOf(s.symbol)?.series[sectorTimeframe]?.quadrant ?? ''},${stockTimeframe},${rotation.data?.stocks[s.symbol]?.benchmark ?? ''},${rotation.data?.stocks[s.symbol]?.series[stockTimeframe]?.quadrant ?? ''},${td?.stage ?? ''},${td?.mrs ?? ''},${td?.mrsChange ?? ''},${td?.relativeVolume ?? ''},${td?.slope ?? ''},${s.volumeSignal?.asOfDate ?? ''},${s.volumeSignal?.windowComplete ?? ''},${s.volumeSignal?.recentSpike?.date ?? ''},${s.volumeSignal?.recentSpike?.ratio ?? ''},${s.volumeSignal?.recentSpike?.direction ?? ''},${s.volumeSignal?.recentSpike?.priceChangePct ?? ''},${s.savedAt ?? ''},${s.savedDataAsOf ?? s.above200SmaAsOf ?? payload.asOfDate}`;
-      })
-      .map((line, i) => {
-        const row = dvm.stocks[filtered[i].symbol];
-        return `${line},${row?.durability ?? ''},${row?.valuation ?? ''},${row?.momentum ?? ''},${dvm.error && row ? 'Stale' : dvmStatus(row)},${row?.fetchedAt ?? ''},${row?.sourceUrl ?? ''}`;
       }).join('\n');
     const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -474,25 +477,15 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                 </label>
               </div>
 
-              {(rotation.error || dvm.error) && (
+              {rotation.error && (
                 <div className="s2-rail-warnings">
-                  {rotation.error && <span role="status">Rotation unavailable</span>}
-                  {dvm.error && <span role="status">DVM cache unavailable</span>}
+                  <span role="status">Rotation unavailable</span>
                 </div>
               )}
 
               <details className="s2-coverage-details">
                 <summary>Data coverage &amp; collectors</summary>
                 <div className="s2-coverage-body">
-                  <div className="dvm-collector-status" role="status" title={dvm.collector?.message}>
-                    DVM · {Object.keys(dvm.stocks).length} cached · {dvm.collector?.state === 'needs_login' ? 'sign-in pending' : dvm.collector?.state || 'checking'}
-                    {dvm.collector?.total ? ` · ${dvm.collector.completed ?? 0}/${dvm.collector.total}` : ''}
-                    {['blocked', 'needs_login', 'needs_attention', 'failed', 'interrupted', 'idle'].includes(dvm.collector?.state ?? '') && (
-                      <button type="button" className="watchlist-chip" disabled={dvm.starting} onClick={() => void dvm.startCollector('login')}>
-                        Collector login
-                      </button>
-                    )}
-                  </div>
                   <div className="business-collection-status" role="status" title={fundamentals.error || fundamentals.collector?.message}>
                     Fundamentals · {fundamentals.collector?.available ?? 0}/{fundamentals.collector?.coverageTotal ?? '—'} · {fundamentals.error || (fundamentals.collector?.state === 'running' ? `updating ${fundamentals.collector.completed ?? 0}/${fundamentals.collector.total ?? 0}` : fundamentals.collector?.state === 'blocked' ? 'paused by provider' : 'source dates per stock')}
                   </div>
@@ -726,8 +719,6 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
                     stockTimeframe,
                     fundamentals: fundamentals.stocks[selectedStock.symbol],
                     fundamentalsError: fundamentals.error,
-                    dvm: dvm.stocks[selectedStock.symbol],
-                    dvmState: dvm.error ? 'Stale — local cache unavailable' : dvmStatus(dvm.stocks[selectedStock.symbol]),
                   }}
                 />
               </section>
@@ -748,12 +739,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void}>
         </div>
         <p className="terminal-subtitle">Price: violet · 200-day SMA: teal. Charts cover up to five calendar years where available, using observed daily-close history. The SMA uses 200 daily observations, with no estimated values.</p>
         <p className="terminal-subtitle">Above 200-day SMA uses only the latest adjusted daily close &gt; its 200-day simple moving average. Connected rotation is RRG-style (10/30 SMA RS-Ratio and 9 SMA RS-Momentum): official sector indices versus Nifty 500, and stocks versus their mapped sector index.</p>
-        <p className="terminal-subtitle">Market cap uses verified consolidated Screener.in snapshots in ₹ crore. D/V/M shows observed Trendlyne Durability, Valuation and Momentum scores, each out of 100.</p>
-        <div style={{ display: 'flex', gap: 8, margin: '10px 0' }}>
-          <button type="button" className="watchlist-chip" disabled={dvm.starting || ['starting', 'running', 'needs_login'].includes(dvm.collector?.state ?? '')} onClick={() => void dvm.startCollector('collect')}>
-            Fetch DVM
-          </button>
-        </div>
+        <p className="terminal-subtitle">Market cap uses verified consolidated Screener.in snapshots in ₹ crore. D/V/M is rendered via the embedded Trendlyne QVT widget.</p>
         {STAGE_TABS.map(tab => (
           <p className="terminal-subtitle" key={tab.id}><strong>{tab.label}:</strong> {tab.desc}</p>
         ))}

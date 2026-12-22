@@ -618,6 +618,172 @@ def get_instrument_rrg_trail(
     }
 
 
+@mcp.tool()
+def get_vlrt_signals(
+    status: str = "ACTIVE",
+    priority: str | None = None,
+    sector: str | None = None,
+    min_score: float | None = None,
+    limit: int = 50,
+) -> dict[str, Any]:
+    """Query the Quant-inspired VLRT strategy engine (Valuation, Liquidity, Risk Appetite, Time).
+
+    status: 'ACTIVE' (ENTRY_SIGNAL, WATCH, HOLD, EXIT_PENDING), 'ALL', or an exact status.
+    priority: Optional 'P1', 'P2', 'P3', 'P4', 'Unclassified', 'Other'.
+    """
+    from strategy_pipeline import get_vlrt_snapshot
+
+    snap = get_vlrt_snapshot()
+    rows = snap.get("stocks", [])
+    st_up = (status or "ACTIVE").strip().upper()
+    filtered = []
+    for r in rows:
+        if st_up == "ACTIVE":
+            if r["status"] not in ("ENTRY_SIGNAL", "WATCH", "HOLD", "EXIT_PENDING"):
+                continue
+        elif st_up != "ALL" and r["status"] != st_up:
+            continue
+        if priority and r.get("priority") != priority:
+            continue
+        if sector and (r.get("sector") or "").lower() != sector.lower():
+            continue
+        if min_score is not None and (r.get("score") is None or r["score"] < min_score):
+            continue
+        filtered.append(r)
+
+    return {
+        "asOfDate": snap.get("asOfDate"),
+        "regime": snap.get("regime"),
+        "ruleVersion": snap.get("ruleVersion"),
+        "counts": snap.get("counts"),
+        "portfolio": snap.get("portfolio"),
+        "returnedCount": len(filtered[: max(1, min(limit, 200))]),
+        "stocks": filtered[: max(1, min(limit, 200))],
+    }
+
+
+@mcp.tool()
+def get_bandhan_signals(
+    status: str = "ROUTE_MATCH",
+    route: str | None = None,
+    quality_tier: str | None = None,
+    sector: str | None = None,
+    limit: int = 50,
+) -> dict[str, Any]:
+    """Query the Bandhan-inspired GARP & Business Transformation strategy engine.
+
+    status: 'ROUTE_MATCH' (any stock passing >=1 fundamental route, including those awaiting analyst evidence),
+            'ACTIVE' (ENTRY_SIGNAL, WATCH, HOLD, EXIT_PENDING), 'ALL', or an exact status.
+    route: Optional substring ('GARP Compounder', 'Earnings Acceleration', 'Business Transformation', 'Financial Re-rating').
+    quality_tier: Optional 'L1', 'L2', 'L3', 'Incomplete'.
+    """
+    from strategy_pipeline import get_bandhan_snapshot
+
+    snap = get_bandhan_snapshot()
+    rows = snap.get("stocks", [])
+    st_up = (status or "ROUTE_MATCH").strip().upper()
+    filtered = []
+    for r in rows:
+        if st_up == "ROUTE_MATCH":
+            if not r.get("routes"):
+                continue
+        elif st_up == "ACTIVE":
+            if r["status"] not in ("ENTRY_SIGNAL", "WATCH", "HOLD", "EXIT_PENDING"):
+                continue
+        elif st_up != "ALL" and r["status"] != st_up:
+            continue
+        if route and not any(route.lower() in rt.lower() for rt in r.get("routes", [])):
+            continue
+        if quality_tier and r.get("qualityTier") != quality_tier:
+            continue
+        if sector and (r.get("sector") or "").lower() != sector.lower():
+            continue
+        filtered.append(r)
+
+    return {
+        "asOfDate": snap.get("asOfDate"),
+        "regime": snap.get("regime"),
+        "ruleVersion": snap.get("ruleVersion"),
+        "counts": snap.get("counts"),
+        "portfolio": snap.get("portfolio"),
+        "returnedCount": len(filtered[: max(1, min(limit, 200))]),
+        "stocks": filtered[: max(1, min(limit, 200))],
+    }
+
+
+@mcp.tool()
+def get_strategy_stock_analysis(symbol: str) -> dict[str, Any]:
+    """Get full VLRT & Bandhan pass/fail checklists, Screener consolidated fundamentals,
+    4-year Bear/Base/Bull scenarios, RRG context, analyst evidence, and signal history for one NSE symbol.
+    """
+    from strategy_pipeline import get_strategy_stock_detail
+
+    detail = get_strategy_stock_detail(symbol)
+    # Trim chart series for compact MCP context
+    if detail.get("chart"):
+        detail["chartTail5"] = detail["chart"][-5:]
+        del detail["chart"]
+    return detail
+
+
+@mcp.tool()
+def submit_bandhan_analyst_evidence(
+    symbol: str,
+    execution_score: float,
+    execution_evidence: str,
+    governance_score: float,
+    governance_evidence: str,
+    catalyst_evidence: str = "",
+    severe_governance_issue: bool = False,
+    review_date: str | None = None,
+) -> dict[str, Any]:
+    """Save dated analyst qualitative Execution (0-10) & Governance (0-10) scores and evidence
+    for a stock in the Bandhan GARP engine, then re-score and refresh snapshots.
+    """
+    from bandhan_engine import save_analyst_evidence
+    from strategy_pipeline import get_strategy_stock_detail, run_strategies_refresh
+
+    if not (0.0 <= execution_score <= 10.0) or not (0.0 <= governance_score <= 10.0):
+        raise ValueError("execution_score and governance_score must be between 0 and 10.")
+    if not execution_evidence.strip() or not governance_evidence.strip():
+        raise ValueError("Dated qualitative evidence text is required for both execution and governance.")
+
+    save_analyst_evidence(
+        symbol,
+        {
+            "executionScore": execution_score,
+            "executionEvidence": execution_evidence.strip(),
+            "governanceScore": governance_score,
+            "governanceEvidence": governance_evidence.strip(),
+            "catalystEvidence": catalyst_evidence.strip(),
+            "severeGovernanceIssue": severe_governance_issue,
+            "reviewDate": review_date,
+        },
+    )
+    refresh_res = run_strategies_refresh(run_backtest=False)
+    detail = get_strategy_stock_detail(symbol)
+    if detail.get("chart"):
+        del detail["chart"]
+    return {
+        "ok": True,
+        "refresh": refresh_res,
+        "bandhan": detail.get("bandhan"),
+    }
+
+
+@mcp.tool()
+def get_strategy_comparison_and_backtest() -> dict[str, Any]:
+    """Get overlap between VLRT and Bandhan strategies, independent model portfolios,
+    and point-in-time backtest metrics (including dev 2021-2023 vs eval 2024+ and recorded data gaps).
+    """
+    from strategy_pipeline import get_comparison_snapshot
+
+    comp = get_comparison_snapshot()
+    if comp.get("overlap"):
+        comp["overlap"] = comp["overlap"][:100]
+    return comp
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="India & Global RRG Terminal MCP Server")
     parser.add_argument(

@@ -64,16 +64,14 @@ def test_partial_market_retains_last_success_and_continues_later_steps(monkeypat
     assert 'india' not in jobs.read(jobs.RUNTIME / 'refresh-market-result.json')['datasets']
 
 
-def test_slow_does_not_claim_success_for_blocked_login_or_failed_fundamentals(monkeypatch, tmp_path):
+def test_slow_does_not_claim_success_for_failed_fundamentals(monkeypatch, tmp_path):
     setup(monkeypatch, tmp_path)
     import business_fundamentals as fundamentals
-    import dvm_worker
     monkeypatch.setattr(fundamentals, 'start_collection', lambda: {'state':'complete', 'completed':47, 'total':47, 'failures':47})
-    monkeypatch.setattr(dvm_worker, 'start_collector', lambda: {'state':'needs_login'})
-    monkeypatch.setattr(jobs, 'source_updated_at', lambda: {'screener':'2026-12-12', 'dvm':None})
+    monkeypatch.setattr(jobs, 'source_updated_at', lambda: {'screener':'2026-12-12'})
     state = {'id':'test', 'lastSuccessfulAt':'2026-12-12T10:00:00Z'}
     jobs.run_slow(state)
-    assert state['state'] == 'partial' and state['completed'] == 2
+    assert state['state'] == 'partial' and state['completed'] == 1
     assert state['lastSuccessfulAt'] == '2026-12-12T10:00:00Z'
     assert state['sourceUpdatedAt']['screener'] == '2026-12-12'
 

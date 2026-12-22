@@ -87,9 +87,8 @@ def release_legacy():
 
 def statuses():
     from business_fundamentals import status as fundamentals_status
-    from dvm_worker import collector_status
     return {'ok': True, 'market': status('market'), 'slow': {**status('slow'), 'sourceUpdatedAt': source_updated_at()},
-            'sources': {'screener': fundamentals_status(), 'dvm': collector_status()}}
+            'sources': {'screener': fundamentals_status()}}
 
 
 def start(mode):
@@ -110,7 +109,7 @@ def start(mode):
             previous = status(kind)
             write(RUNTIME / f'refresh-{kind}-status.json', {
                 'id': job_id, 'pid': process.pid, 'state': 'waiting' if kind == 'slow' and mode == 'everything' else 'starting',
-                'completed': 0, 'total': 7 if kind == 'market' else 2, 'startedAt': now(),
+                'completed': 0, 'total': 7 if kind == 'market' else 1, 'startedAt': now(),
                 'lastSuccessfulAt': previous.get('lastSuccessfulAt'),
                 'message': 'Waiting for market data' if kind == 'slow' and mode == 'everything' else 'Starting refresh'})
     return statuses()
@@ -155,21 +154,20 @@ def run_market(state):
 
 def run_slow(state):
     from business_fundamentals import start_collection, status as business_status
-    from dvm_worker import start_collector, collector_status
     path = RUNTIME / 'refresh-slow-status.json'
     sources = {}
-    for key, starter in (('screener', start_collection), ('dvm', start_collector)):
+    for key, starter in (('screener', start_collection),):
         try:
             sources[key] = starter()
         except Exception as exc:
             sources[key] = {'state': 'unavailable', 'message': str(exc)}
     while True:
-        for key, getter in (('screener', business_status), ('dvm', collector_status)):
+        for key, getter in (('screener', business_status),):
             if sources[key].get('state') in ('starting', 'running'):
                 sources[key] = getter()
         running = any(s.get('state') in ('starting', 'running') for s in sources.values())
         state.update(state='running', sources=sources, completed=sum(s.get('state') not in ('starting', 'running') for s in sources.values()),
-                     message='Updating Screener fundamentals and Trendlyne DVM scores')
+                     message='Updating Screener fundamentals')
         # Successful observations only; failed attempts never advance these clocks.
         state['sourceUpdatedAt'] = source_updated_at()
         write(path, state)

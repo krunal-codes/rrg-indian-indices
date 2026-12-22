@@ -7,7 +7,7 @@ export interface StockAnalysisContext {
   stock:Stage2StockRow;asOf:string;rotation?:RotationData;rotationError?:string;
   sectorTimeframe:string;stockTimeframe:string;
   fundamentals?:ScreenerBusinessSnapshot & {state?:string};fundamentalsError?:string;
-  dvm?:DvmScore;dvmState:string;
+  dvm?:DvmScore;dvmState?:string;
 }
 function rotationSnapshot(item?:RotationItem){
   if(!item)return {status:'Unavailable'};

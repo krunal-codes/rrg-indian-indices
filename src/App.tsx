@@ -37,6 +37,8 @@ const MacroFlowsDashboard = lazy(() =>
 );
 const TopDownView = lazy(() => import('./components/TopDownView').then(m => ({ default: m.TopDownView })));
 const EmergingLeadersView = lazy(() => import('./components/EmergingLeadersView').then(m => ({ default: m.EmergingLeadersView })));
+const VlrtStrategyView = lazy(() => import('./components/VlrtStrategyView').then(m => ({ default: m.VlrtStrategyView })));
+const BandhanStrategyView = lazy(() => import('./components/BandhanStrategyView').then(m => ({ default: m.BandhanStrategyView })));
 const DataHealthView = lazy(() => import('./components/DataHealthView').then(m => ({ default: m.DataHealthView })));
 const DvmgView = lazy(() => import('./components/DvmgView').then((m) => ({ default: m.DvmgView })));
 const Stage2View = lazy(() =>
@@ -828,6 +830,8 @@ export function App() {
           <span className="nav-group-divider" aria-hidden="true" />
           <button type="button" className={`page-nav-btn ${activeModule === 'top-down' ? 'active' : ''}`} onClick={() => handleOpenModule('top-down')}>Top-Down Opportunities</button>
           <button type="button" className={`page-nav-btn ${activeModule === 'ers' ? 'active' : ''}`} onClick={() => handleOpenModule('ers')}>Emerging Leaders</button>
+          <button type="button" className={`page-nav-btn ${activeModule === 'vlrt' ? 'active' : ''}`} onClick={() => handleOpenModule('vlrt')}>VLRT Strategy</button>
+          <button type="button" className={`page-nav-btn ${activeModule === 'bandhan' ? 'active' : ''}`} onClick={() => handleOpenModule('bandhan')}>Bandhan GARP</button>
           <button
             type="button"
             className={`page-nav-btn ${activeModule === 'stage2' ? 'active' : ''}`}
@@ -892,6 +896,8 @@ export function App() {
       {activeModule === 'dvmg' && <DvmgView />}
       {activeModule === 'top-down' && <TopDownView />}
       {activeModule === 'ers' && <EmergingLeadersView />}
+      {activeModule === 'vlrt' && <VlrtStrategyView />}
+      {activeModule === 'bandhan' && <BandhanStrategyView />}
       {activeModule === 'data-health' && <DataHealthView onMarketUpdated={handleMarketUpdated} />}
       {activeModule === 'macro-flows' && (
         <MacroFlowsDashboard onJumpToIndiaSector={handleJumpToIndiaSector} />
