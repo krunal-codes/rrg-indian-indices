@@ -57,3 +57,9 @@ PYTHONPATH=scripts uv run --with-requirements requirements-mcp.txt --with yfinan
 ```
 
 In the browser, inspect the displayed as-of date, at least one entry's **Why it passed** details and a pending stock's missing valuation reason. Compare counts and reasons with the live API payload. Check a missing valuation still has no entry and currency is shown in INR. Look at [KNOWN_ISSUES.md](../KNOWN_ISSUES.md) for provider gaps.
+
+## Last verified checkpoint
+
+At the 24-12-2026 close, the local screen evaluated 1,984 AMFI small caps and showed 11 entries, 174 watchlist stocks and 774 awaiting valuation. INDGN entered after another paced Screener.in refresh was applied. The stock and benchmark observations were both dated 24-12-2026. Broad market risk was still dated 21-12-2026 because the terminal refresh timed out. The confirming US liquidity observation was dated 17-12-2026.
+
+At the checkpoint, the one-worker Screener.in run had attempted 102 of 791 queued names, with 21 failed attempts. The queue was active. Read the live status and confirm the worker before starting another. Local data, the in-flight queue and generated snapshots are outside Git, so a clean checkout can have different coverage. Rebuild after applying newly verified source data. At the checkpoint the production build, all 86 TypeScript tests, 15 targeted Python tests, and browser checks of the entry and pending states passed.
