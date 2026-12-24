@@ -3,6 +3,7 @@ export type StrategyStatus =
   | 'WATCH'
   | 'HOLD'
   | 'EXIT_PENDING'
+  | 'AWAITING_VALUATION'
   | 'DATA_INCOMPLETE'
   | 'NOT_ELIGIBLE';
 
@@ -55,6 +56,19 @@ export interface StrategyPortfolioSummary {
   recentTrades: PortfolioTrade[];
 }
 
+export interface VlrtEvidence {
+  text: string;
+  asOf: string;
+  source: string;
+  direction: 'supportive' | 'opposing' | 'mixed' | 'context';
+}
+
+export interface VlrtLiveSignal {
+  trigger: VlrtEvidence | null;
+  confirmations: VlrtEvidence[];
+  pending: string[];
+}
+
 export interface VlrtStockRow {
   symbol: string;
   name: string;
@@ -92,6 +106,7 @@ export interface VlrtStockRow {
   weeklyQuadrant: string | null;
   priority: string;
   whyNow: string | null;
+  liveSignal?: VlrtLiveSignal;
   lastSignalDate: string;
   latestQuarterPeriod: string | null;
   latestQuarterPubDate: string | null;
@@ -114,10 +129,54 @@ export interface VlrtSnapshotPayload {
   rawRegimeLabel: string;
   benchmark: string;
   benchmarkBasis: string;
+  universe?: { asOfDate: string; sourceUrl: string; publishedCount: number; matchedNseEquities: number };
   totalEvaluated: number;
-  counts: Record<StrategyStatus, number>;
+  counts: Partial<Record<StrategyStatus, number>>;
   stocks: VlrtStockRow[];
   portfolio?: StrategyPortfolioSummary;
+  liveContext?: {
+    asOf: string;
+    stockCoverage?: {
+      asOf: string;
+      benchmarkAsOf: string;
+      matchedStocks: number;
+      latestSessionMatchedStocks: number;
+      bestRecentMatchedStocks: number;
+    };
+    market: {
+      state: 'confirmed' | 'pending' | 'opposing';
+      trigger: VlrtEvidence | null;
+      confirmation: VlrtEvidence | null;
+      evidence: VlrtEvidence[];
+      missing: string[];
+      pending: string | null;
+    };
+    sectors: Record<string, {
+      trigger: VlrtEvidence | null;
+      confirmation: VlrtEvidence | null;
+      evidence: VlrtEvidence[];
+      hasSectorFlow: boolean;
+    }>;
+  };
+  allocation?: {
+    regime: string;
+    reason: string;
+    targetEquityPct: number;
+    targetCashPct: number;
+    equityTargetsPct: Record<string, number>;
+    actualEquityPct: number | null;
+    actualCashPct: number | null;
+    availableForEntriesInr: number;
+    marketRegime: string | null;
+    marketAsOfDate: string | null;
+    smallcapRotation: {
+      asOfDate: string;
+      quadrant: string | null;
+      previousQuadrant: string | null;
+      laggingToImprovingDate: string | null;
+    };
+    sectorBreadth: { supportiveCount: number; coveredCount: number; minimumCount: number };
+  };
   institutionalFlows?: Array<{
     date: string;
     category: string;
@@ -201,7 +260,7 @@ export interface BandhanSnapshotPayload {
   regime: string;
   rawRegimeLabel: string;
   totalEvaluated: number;
-  counts: Record<StrategyStatus, number>;
+  counts: Record<Exclude<StrategyStatus, 'AWAITING_VALUATION'>, number>;
   stocks: BandhanStockRow[];
   portfolio?: StrategyPortfolioSummary;
 }
@@ -242,8 +301,8 @@ export interface StrategyDetailPayload {
 export interface ComparisonPayload {
   asOfDate: string;
   regime: string;
-  vlrtCounts: Record<StrategyStatus, number>;
-  bandhanCounts: Record<StrategyStatus, number>;
+  vlrtCounts: VlrtSnapshotPayload['counts'];
+  bandhanCounts: BandhanSnapshotPayload['counts'];
   vlrtPortfolio: StrategyPortfolioSummary;
   bandhanPortfolio: StrategyPortfolioSummary;
   overlapCount: number;

@@ -8,6 +8,7 @@ export const STATUS_META: Record<
   WATCH: { label: 'Watchlist', shortIcon: '◎', className: 'st-watch' },
   HOLD: { label: 'Hold', shortIcon: '●', className: 'st-hold' },
   EXIT_PENDING: { label: 'Exit Pending', shortIcon: '▼', className: 'st-exit' },
+  AWAITING_VALUATION: { label: 'Awaiting Valuation', shortIcon: '◷', className: 'st-incomplete' },
   DATA_INCOMPLETE: { label: 'Incomplete', shortIcon: '?', className: 'st-incomplete' },
   NOT_ELIGIBLE: { label: 'Not Eligible', shortIcon: '—', className: 'st-ineligible' },
 };
@@ -24,7 +25,7 @@ export function buildVlrtCsv(rows: VlrtStockRow[]): string {
     'Symbol', 'Name', 'Sector', 'Status', 'Score', 'V', 'L', 'R', 'T',
     'Priority', 'RRG Grouping', 'RRG Group', 'Stage', 'Price', 'SMA200',
     'Dist SMA200 %', 'Market Cap Cr', 'Med Val Cr', 'RS12', 'Accel',
-    'Last Signal Date', 'Latest Q', 'Failed Checks', 'Missing Fields',
+    'Last Signal Date', 'Latest Q', 'Trigger', 'Trigger Date', 'Confirmations', 'Failed Checks', 'Missing Fields',
   ];
   const lines = [headers.join(',')];
   for (const r of rows) {
@@ -35,7 +36,10 @@ export function buildVlrtCsv(rows: VlrtStockRow[]): string {
         r.rrgGrouping, r.rrgGroupName, r.stageLabel, r.price, r.sma200 ?? '',
         r.distSma200Pct ?? '', r.marketCapCr ?? '', r.medTradedValCr ?? '',
         r.rs12 ?? '', r.acceleration ?? '', r.lastSignalDate,
-        r.latestQuarterPeriod ?? '', r.failedChecks.join('; '),
+        r.latestQuarterPeriod ?? '', r.liveSignal?.trigger?.text ?? '',
+        r.liveSignal?.trigger?.asOf ?? '',
+        r.liveSignal?.confirmations.map((item) => `${item.text} (${item.asOf})`).join(' · ') ?? '',
+        r.failedChecks.join('; '),
         r.missingFields.join('; '),
       ]
         .map(sanitizeCsvCell)

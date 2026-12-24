@@ -213,6 +213,7 @@ def load_all_screener_fundamentals(
         cache_json_path = ROOT / "data" / "business-fundamentals" / "cache.json"
 
     retrieved_map: dict[str, str] = {}
+    reported_source_hashes: dict[str, str] = {}
     if cache_json_path.exists():
         try:
             bf_cache = json.loads(cache_json_path.read_text(encoding="utf-8"))
@@ -220,6 +221,9 @@ def load_all_screener_fundamentals(
                 for sym, entry in bf_cache.items():
                     if isinstance(entry, dict) and entry.get("retrievedOn"):
                         retrieved_map[sym.upper()] = str(entry["retrievedOn"])
+                        digest = entry.get("sourceSha256")
+                        if isinstance(digest, str) and re.fullmatch(r"[a-f0-9]{64}", digest):
+                            reported_source_hashes[sym.upper()] = digest
         except Exception:
             pass
 
@@ -239,18 +243,29 @@ def load_all_screener_fundamentals(
     to_upsert: list[tuple[str, str, str, str | None, str, str]] = []
     now_iso = datetime.utcnow().isoformat() + "Z"
 
-    # Map symbol -> newest raw file
+    # A filename hash does not encode observation time. Prefer the reported
+    # snapshot's exact source when the cache identifies it.
     files_by_sym: dict[str, Path] = {}
     for p in sorted(raw_dir.glob("*.html.gz")):
-        sym = p.name.split("-")[0].upper().strip()
+        stem = p.name.removesuffix(".html.gz")
+        symbol, separator, digest = stem.rpartition("-")
+        if not separator or not re.fullmatch(r"[a-f0-9]{64}", digest):
+            symbol = stem.split("-", 1)[0]
+        sym = symbol.upper().strip()
         if sym:
             files_by_sym[sym] = p
+    for sym, digest in reported_source_hashes.items():
+        source = raw_dir / f"{sym}-{digest}.html.gz"
+        if source.is_file():
+            files_by_sym[sym] = source
+        else:
+            files_by_sym.pop(sym, None)
 
     for sym, path in files_by_sym.items():
         # Extract sha from filename if present: SYM-<sha256>.html.gz
-        stem = path.name[:-8] if path.name.endswith(".html.gz") else path.stem
-        parts = stem.split("-", 1)
-        sha = parts[1] if len(parts) == 2 else ""
+        sha = path.name.removesuffix(".html.gz").rpartition("-")[2]
+        if not re.fullmatch(r"[a-f0-9]{64}", sha):
+            sha = ""
 
         cached = existing_rows.get(sym)
         if cached and sha and cached[0] == sha:

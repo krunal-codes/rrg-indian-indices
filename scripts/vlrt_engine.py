@@ -4,7 +4,7 @@ Dynamic top-down strategy combining:
 - Valuation (V, 25%): 60% inverse peer percentile + 40% inverse 3Y own-history percentile
 - Liquidity (L, 25%): 50% RVOL percentile + 50% ValueTrend percentile
 - Risk Appetite (R, 20%): 50% market regime score + 50% RRG group priority score
-- Time (T, 30%): 60% RS12 percentile + 40% Acceleration percentile (vs Nifty 50 TRI)
+- Time (T, 30%): 60% RS12 percentile + 40% Acceleration percentile against the configured TRI
 
 Not a replica of any AMC's proprietary algorithm. All thresholds are configurable.
 """
@@ -19,6 +19,7 @@ import pandas as pd
 
 from ers_engine import completed_weekly_frame
 from screener_fundamentals import extract_pit_metrics
+from vlrt_live_context import evaluate_live_candidate
 from strategy_common import (
     REGIME_MILD_RISK_ON,
     REGIME_NEUTRAL,
@@ -48,6 +49,8 @@ GROUP_PRIORITY_SCORES = {
     "Unclassified": 75.0,
     "Other": 0.0,
 }
+
+BENCHMARK_LABELS = {"NIFTY_SMALLCAP_250_TRI": "Nifty Smallcap 250 TRI", "NIFTY_50_TRI": "Nifty 50 TRI"}
 
 
 def classify_rrg_priority(monthly_quadrant: str | None, weekly_quadrant: str | None) -> str:
@@ -273,7 +276,7 @@ def compute_liquidity_proxies(
 def compute_vlrt_snapshot(
     daily_prices: pd.DataFrame,
     daily_volumes: pd.DataFrame,
-    bench_nifty50_tri: pd.Series,
+    benchmark_tri: pd.Series,
     master: dict[str, dict[str, Any]],
     screener_by_sym: dict[str, dict[str, Any]],
     top_down_payload: dict[str, Any],
@@ -284,9 +287,14 @@ def compute_vlrt_snapshot(
     suspended_symbols: set[str] | None = None,
     governance_blocked_symbols: set[str] | None = None,
     real_estate_evidence: dict[str, dict[str, Any]] | None = None,
+    *,
+    amfi_smallcap_isins: set[str],
+    live_context: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Run full cross-sectional VLRT scoring and decision engine."""
     cfg.validate()
+    if daily_prices.empty or benchmark_tri.empty:
+        raise ValueError(f"VLRT requires stock prices and {cfg.benchmark} observations")
     held_set = held_symbols or set()
     susp_set = suspended_symbols or set()
     gov_set = governance_blocked_symbols or set()
@@ -298,13 +306,22 @@ def compute_vlrt_snapshot(
     if as_of_date is not None:
         ref_ts = pd.Timestamp(as_of_date).normalize()
     else:
-        ref_ts = min(pd.Timestamp(daily_prices.index.max()), pd.Timestamp(bench_nifty50_tri.index.max())).normalize()
+        ref_ts = min(pd.Timestamp(daily_prices.index.max()), pd.Timestamp(benchmark_tri.index.max())).normalize()
     ref_date_str = str(ref_ts.date())
     ref_date_obj = ref_ts.date()
 
     px_slice = daily_prices.loc[daily_prices.index.normalize() <= ref_ts]
     vol_slice = daily_volumes.loc[daily_volumes.index.normalize() <= ref_ts] if not daily_volumes.empty else pd.DataFrame()
-    weekly_stocks, weekly_bench = completed_weekly_frame(px_slice, bench_nifty50_tri, reference_date=ref_ts)
+    amfi_members = {
+        sym for sym, meta in master.items()
+        if meta.get("is_equity", True) and str(meta.get("isin") or "").strip().upper() in amfi_smallcap_isins
+    }
+    scored_symbols = (amfi_members | held_set) & set(px_slice.columns)
+    weekly_stocks, weekly_bench = completed_weekly_frame(
+        px_slice.loc[:, sorted(scored_symbols)], benchmark_tri, reference_date=ref_ts,
+    )
+    benchmark_label = BENCHMARK_LABELS.get(cfg.benchmark, cfg.benchmark)
+    benchmark_basis = f"{benchmark_label} (stock series uses split/bonus-adjusted prices; stock dividends unavailable)"
 
     group_lookup = build_rrg_group_lookup(top_down_payload)
 
@@ -316,7 +333,7 @@ def compute_vlrt_snapshot(
         "sector": {},
     }
 
-    all_symbols = sorted(set(px_slice.columns) & set(master.keys()))
+    all_symbols = sorted(scored_symbols & master.keys())
     for sym in all_symbols:
         meta = master[sym]
         if not meta.get("is_equity", True):
@@ -325,10 +342,7 @@ def compute_vlrt_snapshot(
             continue
 
         mcap_cr = meta.get("market_cap_cr")
-        mcap_pass = (
-            mcap_cr is not None
-            and cfg.common.min_market_cap_cr <= mcap_cr <= cfg.common.max_market_cap_cr
-        )
+        amfi_member = sym in amfi_members
 
         s_px = pd.to_numeric(px_slice[sym], errors="coerce").dropna()
         if len(s_px) < 220:
@@ -339,12 +353,14 @@ def compute_vlrt_snapshot(
         rvol, val_trend, med_val_cr = compute_liquidity_proxies(s_px, s_vol)
         liq_pass = (med_val_cr is not None and med_val_cr >= cfg.common.min_median_traded_val_cr)
 
-        # Weekly RS12, RS6, PriorRS6, Acceleration vs Nifty 50 TRI
+        # Weekly RS12, RS6, PriorRS6 and Acceleration against the configured benchmark
         rs12 = rs6 = prior_rs6 = accel = None
+        weekly_as_of = None
         rs_improving_daily = None
         if sym in weekly_stocks.columns and len(weekly_bench) >= 13:
             ws = pd.concat([weekly_stocks[sym], weekly_bench], axis=1, keys=["s", "b"]).dropna()
             if len(ws) >= 13:
+                weekly_as_of = str(ws.index[-1].date())
                 rel = ws["s"] / ws["b"]
                 r_t = float(rel.iloc[-1])
                 r_6 = float(rel.iloc[-7])
@@ -386,7 +402,7 @@ def compute_vlrt_snapshot(
             fy_cfo = fund.get("latestFyCfoCr")
             cfo_ok = (fy_cfo is not None and fy_cfo > 0)
 
-        common_pass = mcap_pass and liq_pass and cons_ok and rev_ok and cfo_ok
+        common_pass = amfi_member and liq_pass and cons_ok and rev_ok and cfo_ok
 
         if common_pass and meta.get("classification_available"):
             for lvl, k in (("subIndustry", "sub_industry"), ("industry", "industry"), ("sector", "sector")):
@@ -423,6 +439,9 @@ def compute_vlrt_snapshot(
                 "sectorType": sector_type,
                 "marketCapCr": mcap_cr,
                 "price": cur_price,
+                "priceAsOf": str(s_px.index[-1].date()),
+                "volumeAsOf": str(s_vol.index[-1].date()) if len(s_vol) and s_vol.iloc[-1] > 0 else None,
+                "weeklyAsOf": weekly_as_of,
                 "medTradedValCr": med_val_cr,
                 "rvol": rvol,
                 "valTrend": val_trend,
@@ -437,7 +456,7 @@ def compute_vlrt_snapshot(
                 "ownInvValPct": own_inv_pct,
                 "ownValObs": own_obs,
                 "ownValBasis": own_basis,
-                "mcapPass": mcap_pass,
+                "amfiMember": amfi_member,
                 "liqPass": liq_pass,
                 "consOk": cons_ok,
                 "revOk": rev_ok,
@@ -454,6 +473,10 @@ def compute_vlrt_snapshot(
             "asOfDate": ref_date_str,
             "regime": regime,
             "rawRegimeLabel": raw_regime_label,
+            "stage2Variant": cfg.common.stage2_variant,
+            "benchmark": cfg.benchmark,
+            "benchmarkBasis": benchmark_basis,
+            "matchedAmfiEquities": len(amfi_members),
             "totalEvaluated": 0,
             "counts": {},
             "stocks": [],
@@ -461,30 +484,20 @@ def compute_vlrt_snapshot(
 
     df = pd.DataFrame(pre_rows)
 
-    # Eligible universe mask for cross-sectional ranking
-    elig_mask = df["commonPass"]
-    if elig_mask.sum() < cfg.min_peer_obs:
-        # Fallback to all mcap+liq valid if consolidated coverage is smaller in a test fixture
-        elig_mask = df["mcapPass"] & df["liqPass"]
-
-    # L factor: 0.50 * pct(RVOL) + 0.50 * pct(ValueTrend) among eligible universe
-    rvol_pct = pd.Series(np.nan, index=df.index)
-    vt_pct = pd.Series(np.nan, index=df.index)
-    if elig_mask.sum() >= cfg.min_peer_obs:
-        rvol_pct.loc[elig_mask] = rank_percentile_avg(df.loc[elig_mask, "rvol"], min_obs=cfg.min_peer_obs)
-        vt_pct.loc[elig_mask] = rank_percentile_avg(df.loc[elig_mask, "valTrend"], min_obs=cfg.min_peer_obs)
-
-    # T factor: 0.60 * pct(RS12) + 0.40 * pct(Acceleration) among eligible universe
-    rs12_pct = pd.Series(np.nan, index=df.index)
-    acc_pct = pd.Series(np.nan, index=df.index)
-    if elig_mask.sum() >= cfg.min_peer_obs:
-        rs12_pct.loc[elig_mask] = rank_percentile_avg(df.loc[elig_mask, "rs12"], min_obs=cfg.min_peer_obs)
-        acc_pct.loc[elig_mask] = rank_percentile_avg(df.loc[elig_mask, "acceleration"], min_obs=cfg.min_peer_obs)
+    # Rank market factors among AMFI small caps that pass the traded-value floor.
+    market_eligible = df["amfiMember"] & df["liqPass"]
+    rvol_pct, vt_pct, rs12_pct, acc_pct = (
+        rank_percentile_avg(df[column].where(market_eligible), min_obs=cfg.min_peer_obs)
+        for column in ("rvol", "valTrend", "rs12", "acceleration")
+    )
 
     # V factor: peer inverse valuation percentile (within sector if >= 10 valid, else broader eligible universe)
     peer_inv_pct = pd.Series(np.nan, index=df.index)
     val_peer_scope = pd.Series("Insufficient", index=df.index)
-    valid_val_elig = elig_mask & df["valMultiple"].notna()
+    valuation_eligible = df["commonPass"]
+    if valuation_eligible.sum() < cfg.min_peer_obs:
+        valuation_eligible = market_eligible
+    valid_val_elig = valuation_eligible & df["valMultiple"].notna()
 
     # Broader peer groups: non-financials vs lenders
     for is_lend_grp, grp_label in ((False, "Non-Financial Universe"), (True, "Lender Universe")):
@@ -509,6 +522,7 @@ def compute_vlrt_snapshot(
         "WATCH": 0,
         "HOLD": 0,
         "EXIT_PENDING": 0,
+        "AWAITING_VALUATION": 0,
         "DATA_INCOMPLETE": 0,
         "NOT_ELIGIBLE": 0,
     }
@@ -540,7 +554,7 @@ def compute_vlrt_snapshot(
         # Factor scores (no neutral default for missing values!)
         p_inv = float(peer_inv_pct.loc[idx]) if pd.notna(peer_inv_pct.loc[idx]) else None
         o_inv = row["ownInvValPct"]
-        v_score = (0.60 * p_inv + 0.40 * o_inv) if (p_inv is not None and o_inv is not None) else None
+        v_score = (0.60 * p_inv + 0.40 * o_inv) if (p_inv is not None and pd.notna(o_inv)) else None
 
         rv_p = float(rvol_pct.loc[idx]) if pd.notna(rvol_pct.loc[idx]) else None
         vt_p = float(vt_pct.loc[idx]) if pd.notna(vt_pct.loc[idx]) else None
@@ -565,11 +579,8 @@ def compute_vlrt_snapshot(
         # Fundamental safety gate
         safety_failures: list[str] = []
         missing_fields: list[str] = list(fund.get("missingFields", []))
-        if not row["mcapPass"]:
-            if row["marketCapCr"] is None:
-                missing_fields.append("marketCapCr")
-            else:
-                safety_failures.append(f"Market cap ₹{row['marketCapCr']:.0f} Cr outside ₹{cfg.common.min_market_cap_cr:.0f}-{cfg.common.max_market_cap_cr:.0f} Cr")
+        if not row["amfiMember"]:
+            safety_failures.append("Outside the AMFI small-cap universe")
         if not row["liqPass"]:
             if row["medTradedValCr"] is None:
                 missing_fields.append("median60dTradedValCr")
@@ -610,8 +621,9 @@ def compute_vlrt_snapshot(
                 elif ic <= cfg.min_interest_coverage:
                     safety_failures.append(f"Interest coverage {ic:.2f}x <= {cfg.min_interest_coverage:.1f}x")
 
+        valuation_basis = row["ownValBasis"] if pd.isna(o_inv) else "Current multiple or valuation peers unavailable"
         if v_score is None:
-            missing_fields.append(f"V ({row['ownValBasis']})")
+            missing_fields.append(f"V ({valuation_basis})")
         if l_score is None:
             missing_fields.append("L (RVOL/ValueTrend)")
         if t_score is None:
@@ -619,20 +631,29 @@ def compute_vlrt_snapshot(
 
         # Entry gate checks
         gate_failures = list(safety_failures)
-        if regime == REGIME_RISK_OFF:
-            gate_failures.append("Market regime is Risk-Off (no new entries)")
-        elif regime == REGIME_NEUTRAL:
-            if priority != "P1":
-                gate_failures.append(f"Neutral regime requires P1 group (got {priority})")
-            if vlrt_score is not None and vlrt_score < cfg.min_vlrt_score_neutral_p1:
-                gate_failures.append(f"VLRT {vlrt_score:.1f} < {cfg.min_vlrt_score_neutral_p1:.0f} (Neutral P1 threshold)")
+        signal = None
+        if live_context is not None:
+            signal = evaluate_live_candidate(
+                live_context["market"], live_context["sectors"].get(row["sector"]),
+                ref_date_str, row["priceAsOf"], row["volumeAsOf"], row["weeklyAsOf"],
+                row["rs12"], row["acceleration"],
+            )
+            gate_failures.extend(signal["pending"])
         else:
-            if priority == "Other":
-                gate_failures.append("RRG group priority is Other (requires P1-P4)")
-            elif priority == "Unclassified" and not unclassified_qualifies:
-                gate_failures.append("Unclassified stock requires RS12 & Accel rank >= 80")
-            if vlrt_score is not None and vlrt_score < cfg.min_vlrt_score_risk_on:
-                gate_failures.append(f"VLRT {vlrt_score:.1f} < {cfg.min_vlrt_score_risk_on:.0f}")
+            if regime == REGIME_RISK_OFF:
+                gate_failures.append("Market regime is Risk-Off (no new entries)")
+            elif regime == REGIME_NEUTRAL:
+                if priority != "P1":
+                    gate_failures.append(f"Neutral regime requires P1 group (got {priority})")
+                if vlrt_score is not None and vlrt_score < cfg.min_vlrt_score_neutral_p1:
+                    gate_failures.append(f"VLRT {vlrt_score:.1f} < {cfg.min_vlrt_score_neutral_p1:.0f} (Neutral P1 threshold)")
+            else:
+                if priority == "Other":
+                    gate_failures.append("RRG group priority is Other (requires P1-P4)")
+                elif priority == "Unclassified" and not unclassified_qualifies:
+                    gate_failures.append("Unclassified stock requires RS12 & Accel rank >= 80")
+                if vlrt_score is not None and vlrt_score < cfg.min_vlrt_score_risk_on:
+                    gate_failures.append(f"VLRT {vlrt_score:.1f} < {cfg.min_vlrt_score_risk_on:.0f}")
 
         if v_score is not None and v_score < cfg.min_v_score:
             gate_failures.append(f"V {v_score:.1f} < {cfg.min_v_score:.0f}")
@@ -640,9 +661,9 @@ def compute_vlrt_snapshot(
             gate_failures.append(f"L {l_score:.1f} < {cfg.min_l_score:.0f}")
         if t_score is not None and t_score < cfg.min_t_score:
             gate_failures.append(f"T {t_score:.1f} < {cfg.min_t_score:.0f}")
-        if row["rs12"] is not None and row["rs12"] <= 0:
+        if signal is None and row["rs12"] is not None and row["rs12"] <= 0:
             gate_failures.append(f"RS12 {row['rs12']:.1f}% <= 0%")
-        if row["acceleration"] is not None and row["acceleration"] <= 0:
+        if signal is None and row["acceleration"] is not None and row["acceleration"] <= 0:
             gate_failures.append(f"Acceleration {row['acceleration']:.1f} <= 0")
 
         mandatory_complete = (len(missing_fields) == 0 and factors_complete)
@@ -651,8 +672,19 @@ def compute_vlrt_snapshot(
         # State machine
         if is_held:
             status = "EXIT_PENDING" if st2["belowSma200"] else "HOLD"
+        elif v_score is None and l_score is not None and t_score is not None:
+            status = "AWAITING_VALUATION"
         elif not mandatory_complete:
             status = "DATA_INCOMPLETE"
+        elif signal is not None:
+            if setup_pass:
+                status = "ENTRY_SIGNAL"
+            elif row["commonPass"] and not safety_failures and (
+                signal["trigger"] or st2["preStage2"] or st2["earlyStage2"]
+            ):
+                status = "WATCH"
+            else:
+                status = "NOT_ELIGIBLE"
         elif setup_pass and st2["earlyStage2"]:
             status = "ENTRY_SIGNAL"
         elif setup_pass and st2["preStage2"]:
@@ -668,13 +700,17 @@ def compute_vlrt_snapshot(
         counts[status] = counts.get(status, 0) + 1
 
         why_now_parts = []
-        if status == "ENTRY_SIGNAL":
+        if status == "ENTRY_SIGNAL" and signal:
+            why_now_parts.append(signal["trigger"]["text"])
+        elif status == "ENTRY_SIGNAL":
             why_now_parts.append(f"Early Stage 2 + {priority} ({rrg_ctx['groupName']})")
             why_now_parts.append(f"VLRT {vlrt_score:.1f} (V:{v_score:.0f} L:{l_score:.0f} R:{r_score:.0f} T:{t_score:.0f})")
         elif status == "WATCH":
             why_now_parts.append(f"{st2['stageLabel']} · {priority}")
             if vlrt_score is not None:
                 why_now_parts.append(f"VLRT {vlrt_score:.1f}")
+        elif status == "AWAITING_VALUATION":
+            why_now_parts.append(valuation_basis)
 
         out_stocks.append(
             {
@@ -714,6 +750,7 @@ def compute_vlrt_snapshot(
                 "weeklyQuadrant": rrg_ctx["weeklyQuadrant"],
                 "priority": priority,
                 "whyNow": " · ".join(why_now_parts) if why_now_parts else None,
+                **({"liveSignal": signal} if signal is not None else {}),
                 "lastSignalDate": ref_date_str,
                 "latestQuarterPeriod": fund.get("latestQuarterPeriod"),
                 "latestQuarterPubDate": fund.get("latestQuarterPubDate"),
@@ -728,14 +765,15 @@ def compute_vlrt_snapshot(
             }
         )
 
-    # Sort: ENTRY_SIGNAL first, then HOLD/EXIT_PENDING/WATCH, then by VLRT desc, accel desc, medTradedValCr desc
+    # Keep actionable rows first, then valuation candidates and other results.
     status_order = {
         "EXIT_PENDING": 0,
         "ENTRY_SIGNAL": 1,
         "HOLD": 2,
         "WATCH": 3,
-        "NOT_ELIGIBLE": 4,
-        "DATA_INCOMPLETE": 5,
+        "AWAITING_VALUATION": 4,
+        "NOT_ELIGIBLE": 5,
+        "DATA_INCOMPLETE": 6,
     }
     out_stocks.sort(
         key=lambda r: (
@@ -755,7 +793,8 @@ def compute_vlrt_snapshot(
         "regime": regime,
         "rawRegimeLabel": raw_regime_label,
         "benchmark": cfg.benchmark,
-        "benchmarkBasis": "Nifty 50 TRI (stock series uses split/bonus-adjusted price-relative; stock dividends unavailable)",
+        "benchmarkBasis": benchmark_basis,
+        "matchedAmfiEquities": len(amfi_members),
         "totalEvaluated": len(out_stocks),
         "counts": counts,
         "stocks": out_stocks,

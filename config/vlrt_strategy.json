@@ -1,6 +1,6 @@
 {
-  "config_version": "vlrt_v1.0",
-  "benchmark": "NIFTY_50_TRI",
+  "config_version": "vlrt_v1.4",
+  "benchmark": "NIFTY_SMALLCAP_250_TRI",
   "w_valuation": 0.25,
   "w_liquidity": 0.25,
   "w_risk_appetite": 0.2,
@@ -14,9 +14,8 @@
   "min_t_score": 65.0,
   "min_unclassified_rank": 80.0,
   "min_interest_coverage": 2.0,
+  "equity_targets_pct": {"Risk-On": 90, "Mild Risk-On": 70, "Neutral": 50, "Risk-Off": 20},
   "common": {
-    "min_market_cap_cr": 500.0,
-    "max_market_cap_cr": 50000.0,
     "min_annual_revenue_cr": 100.0,
     "min_median_traded_val_cr": 1.0,
     "liquidity_window_days": 60,

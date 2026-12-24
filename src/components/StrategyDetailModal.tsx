@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { readApiJson } from '../data/apiResponse';
 import type { StrategyDetailPayload } from '../types/strategy';
 import { STATUS_META } from '../utils/strategyHelpers';
@@ -10,6 +10,7 @@ interface Props {
 }
 
 export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props) {
+  const closeButton = useRef<HTMLButtonElement>(null);
   const [detail, setDetail] = useState<StrategyDetailPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,6 +23,12 @@ export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props)
   const [severeGov, setSevereGov] = useState(false);
   const [savingEv, setSavingEv] = useState(false);
   const [evMsg, setEvMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const previous = document.activeElement;
+    closeButton.current?.focus();
+    return () => { if (previous instanceof HTMLElement) previous.focus(); };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -122,15 +129,34 @@ export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props)
 
   return (
     <div className="strategy-modal-backdrop" onClick={onClose}>
-      <div className="strategy-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="strategy-modal" role="dialog" aria-modal="true" aria-labelledby="strategy-stock-title"
+        onClick={(e) => e.stopPropagation()} onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            event.stopPropagation();
+            onClose();
+          } else if (event.key === 'Tab') {
+            const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+              'button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), select:not(:disabled), summary',
+            )).filter((element) => element.getClientRects().length > 0);
+            const first = controls[0];
+            const last = controls.at(-1);
+            if (event.shiftKey && event.target === first) {
+              event.preventDefault();
+              last?.focus();
+            } else if (!event.shiftKey && event.target === last) {
+              event.preventDefault();
+              first?.focus();
+            }
+          }
+        }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <h3 style={{ margin: 0 }}>{symbol} · {detail?.vlrt?.name || detail?.bandhan?.name || ''}</h3>
+            <h3 id="strategy-stock-title" style={{ margin: 0 }}>{symbol}{(detail?.vlrt?.name || detail?.bandhan?.name) && ` · ${detail?.vlrt?.name || detail?.bandhan?.name}`}</h3>
             <div className="strategy-card-sub">
               {detail?.vlrt?.sector} · {detail?.vlrt?.industry} · {detail?.vlrt?.subIndustry}
             </div>
           </div>
-          <button type="button" className="strategy-btn" onClick={onClose}>Close</button>
+          <button ref={closeButton} type="button" className="strategy-btn" onClick={onClose}>Close</button>
         </div>
 
         {loading && <p>Loading stock diagnostics…</p>}
@@ -158,6 +184,19 @@ export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props)
                   <div className="strategy-card-sub">
                     RS12: {detail.vlrt.rs12 ?? '-'}% · Accel: {detail.vlrt.acceleration ?? '-'} · Stage: {detail.vlrt.stageLabel}
                   </div>
+                  {detail.vlrt.liveSignal && (
+                    <div>
+                      <h5>Trigger and confirmation</h5>
+                      {detail.vlrt.liveSignal.trigger ? (
+                        <p>{detail.vlrt.liveSignal.trigger.text} · {detail.vlrt.liveSignal.trigger.asOf} · {detail.vlrt.liveSignal.trigger.source}</p>
+                      ) : <p>Trigger pending</p>}
+                      {detail.vlrt.liveSignal.confirmations.length > 0 && (
+                        <ul>{detail.vlrt.liveSignal.confirmations.map((item) => (
+                          <li key={item.text}>{item.text} · {item.asOf} · {item.source}</li>
+                        ))}</ul>
+                      )}
+                    </div>
+                  )}
                   {detail.vlrt.failedChecks.length > 0 && (
                     <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: '0.76rem', color: '#f87171' }}>
                       {detail.vlrt.failedChecks.map((f, idx) => <li key={idx}>{f}</li>)}

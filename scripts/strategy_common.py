@@ -75,8 +75,8 @@ class PortfolioConfig:
 
 @dataclass(frozen=True)
 class VlrtConfig:
-    config_version: str = "vlrt_v1.0"
-    benchmark: str = "NIFTY_50_TRI"
+    config_version: str = "vlrt_v1.3"
+    benchmark: str = "NIFTY_SMALLCAP_250_TRI"
     w_valuation: float = 0.25
     w_liquidity: float = 0.25
     w_risk_appetite: float = 0.20
@@ -90,6 +90,9 @@ class VlrtConfig:
     min_t_score: float = 65.0
     min_unclassified_rank: float = 80.0
     min_interest_coverage: float = 2.0
+    equity_targets_pct: dict[str, float] = field(default_factory=lambda: {
+        REGIME_RISK_ON: 90, REGIME_MILD_RISK_ON: 70, REGIME_NEUTRAL: 50, REGIME_RISK_OFF: 20,
+    })
     common: CommonUniverseConfig = field(default_factory=CommonUniverseConfig)
     portfolio: PortfolioConfig = field(default_factory=PortfolioConfig)
 
@@ -97,6 +100,12 @@ class VlrtConfig:
         total_w = self.w_valuation + self.w_liquidity + self.w_risk_appetite + self.w_time
         if not math.isclose(total_w, 1.0, abs_tol=1e-6):
             raise ValueError(f"VLRT weights must sum to 1.0 (got {total_w}).")
+        regimes = (REGIME_RISK_OFF, REGIME_NEUTRAL, REGIME_MILD_RISK_ON, REGIME_RISK_ON)
+        if set(self.equity_targets_pct) != set(regimes):
+            raise ValueError("VLRT equity targets require all four regimes")
+        targets = [self.equity_targets_pct[regime] for regime in regimes]
+        if targets != sorted(targets) or not 0 <= targets[0] <= targets[-1] <= 100 - self.portfolio.target_cash_reserve_pct:
+            raise ValueError("VLRT equity targets must rise from Risk-Off to Risk-On and respect the base cash reserve")
 
 
 @dataclass(frozen=True)
@@ -490,6 +499,9 @@ class PortfolioSimulator:
             holdings_val += pos["shares"] * px
         return self.cash_inr + holdings_val
 
+    def available_entry_cash(self, nav: float) -> float:
+        return max(0.0, self.cash_inr - nav * self.cfg.target_cash_reserve_pct / 100.0)
+
     def sector_exposure(self, sector: str, prices: dict[str, float]) -> float:
         val = 0.0
         for sym, pos in self.positions.items():
@@ -584,7 +596,6 @@ class PortfolioSimulator:
 
             # 3. Execute new entries (sorted by rank) after exits
             nav = self.total_nav(close_prices)
-            min_cash_reserve = nav * (self.cfg.target_cash_reserve_pct / 100.0)
             target_pos_notional = nav * (self.cfg.position_size_pct_nav / 100.0)
             max_sector_notional = nav * (self.cfg.max_sector_exposure_pct / 100.0)
 
@@ -599,7 +610,7 @@ class PortfolioSimulator:
                 if not is_tradeable or fill_px is None or fill_px <= 0:
                     continue
 
-                available_cash = self.cash_inr - min_cash_reserve
+                available_cash = self.available_entry_cash(nav)
                 if available_cash <= 0:
                     break
 

@@ -22,6 +22,7 @@ from strategy_common import (
     compute_strategy_stage2_series,
     rank_percentile_avg,
 )
+from vlrt_allocation import build_vlrt_allocation
 from vlrt_engine import classify_rrg_priority, compute_vlrt_snapshot
 
 
@@ -303,6 +304,7 @@ def test_rrg_priority_and_risk_off_blocks_new_entries():
         master[sym] = {
             "symbol": sym,
             "name": sym,
+            "isin": f"INE000A{i:05d}",
             "is_equity": True,
             "sector": "Capital Goods",
             "industry": "Electrical Equipment",
@@ -322,12 +324,14 @@ def test_rrg_priority_and_risk_off_blocks_new_entries():
     }
 
     snap_off = compute_vlrt_snapshot(
-        px_df, vol_df, bench, master, screener, top_down, "Risk-Off", VlrtConfig(min_peer_obs=5)
+        px_df, vol_df, bench, master, screener, top_down, "Risk-Off", VlrtConfig(min_peer_obs=5),
+        amfi_smallcap_isins={row["isin"] for row in master.values()},
     )
     assert snap_off["counts"]["ENTRY_SIGNAL"] == 0
 
     snap_on = compute_vlrt_snapshot(
-        px_df, vol_df, bench, master, screener, top_down, "Risk-On", VlrtConfig(min_peer_obs=5)
+        px_df, vol_df, bench, master, screener, top_down, "Risk-On", VlrtConfig(min_peer_obs=5),
+        amfi_smallcap_isins={row["isin"] for row in master.values()},
     )
     # SYM11 should be labeled Unclassified, never fabricated into Capital Goods
     sym11 = next(r for r in snap_on["stocks"] if r["symbol"] == "SYM11")
@@ -386,3 +390,168 @@ def test_split_adjusted_continuity_and_backtest_no_future_leak():
     )
     assert bt["executionBasis"] == "Next-tradable-open (OHLC)"
     assert bt["fullPeriod"]["valid"] is True
+
+
+def test_vlrt_scores_market_factors_without_valuation(monkeypatch):
+    dates = pd.bdate_range("2024-01-01", periods=300)
+    symbols = ("COVERED_A", "COVERED_B", "MISSING", "SHORT_VOLUME", "MISSING_HISTORY", "OUTSIDE_AMFI")
+    prices = pd.DataFrame({symbol: np.linspace(100, 130, len(dates)) for symbol in symbols}, index=dates)
+    volumes = pd.DataFrame(500_000.0, index=dates, columns=symbols)
+    volumes.loc[dates[:-60], "SHORT_VOLUME"] = np.nan
+    benchmark = pd.Series(np.linspace(1000, 1100, len(dates)), index=dates)
+    master = {
+        symbol: {
+            "name": symbol, "isin": f"INE000A{i:05d}", "sector": "Capital Goods", "industry": "Electrical Equipment",
+            "sub_industry": "Heavy Electrical Equipment", "market_cap_cr": 2000.0,
+        }
+        for i, symbol in enumerate(symbols)
+    }
+    master["MISSING"]["market_cap_cr"] = 250.0
+    reports = {symbol: {"symbol": symbol} for symbol in ("COVERED_A", "COVERED_B", "MISSING_HISTORY")}
+    monkeypatch.setattr("vlrt_engine.extract_pit_metrics", lambda *_args, **_kwargs: {
+        "consolidatedAvailable": True, "latestFySalesCr": 500.0, "latestFyCfoCr": 50.0, "pe": 20.0,
+    })
+
+    def valuation_history(_prices, report, *_args, **_kwargs):
+        if report and report["symbol"] != "MISSING_HISTORY":
+            return 50.0, 24, "3Y valuation history"
+        return None, 0, "Missing consolidated Screener history"
+
+    monkeypatch.setattr("vlrt_engine.compute_own_history_valuation_percentile", valuation_history)
+    smallcap_isins = {master[symbol]["isin"] for symbol in symbols if symbol != "OUTSIDE_AMFI"}
+    snapshot = compute_vlrt_snapshot(
+        prices, volumes, benchmark, master, reports, {}, "Risk-On", VlrtConfig(min_peer_obs=2),
+        amfi_smallcap_isins=smallcap_isins,
+    )
+    rows = {row["symbol"]: row for row in snapshot["stocks"]}
+
+    assert "OUTSIDE_AMFI" not in rows
+    assert snapshot["benchmark"] == "NIFTY_SMALLCAP_250_TRI"
+    assert snapshot["matchedAmfiEquities"] == 5
+    assert rows["COVERED_A"]["score"] is not None
+    for symbol in ("MISSING", "MISSING_HISTORY"):
+        row = rows[symbol]
+        assert row["status"] == "AWAITING_VALUATION"
+        assert row["score"] is None and row["vScore"] is None
+        assert row["lScore"] is not None and row["tScore"] is not None
+    assert snapshot["counts"]["AWAITING_VALUATION"] == 2
+    assert rows["SHORT_VOLUME"]["status"] == "DATA_INCOMPLETE"
+    assert rows["SHORT_VOLUME"]["lScore"] is None and rows["SHORT_VOLUME"]["tScore"] is not None
+
+    with_holding = compute_vlrt_snapshot(
+        prices, volumes, benchmark, master, reports, {}, "Risk-On", VlrtConfig(min_peer_obs=2),
+        held_symbols={"OUTSIDE_AMFI"}, amfi_smallcap_isins=smallcap_isins,
+    )
+    holding = next(row for row in with_holding["stocks"] if row["symbol"] == "OUTSIDE_AMFI")
+    assert holding["status"] == "HOLD"
+    assert holding["lScore"] is None and holding["tScore"] is None
+
+
+def test_smallcap_tri_loader_uses_only_the_requested_series(tmp_path, monkeypatch):
+    import strategy_pipeline
+
+    path = tmp_path / "tri.csv"
+    monkeypatch.setattr(strategy_pipeline, "TRI_INDICES_CSV", path)
+    path.write_text("date,NIFTY_50_TRI,NIFTY_SMALLCAP_250_TRI\n2026-12-23,500,250\n")
+    assert strategy_pipeline._load_tri_series("NIFTY_SMALLCAP_250_TRI").tolist() == [250]
+
+    path.write_text("date,NIFTY_50_TRI\n2026-12-23,500\n")
+    with pytest.raises(ValueError, match="Official NIFTY_SMALLCAP_250_TRI history is missing"):
+        strategy_pipeline._load_tri_series("NIFTY_SMALLCAP_250_TRI")
+
+
+def test_vlrt_allocation_uses_confirmed_smallcap_turn_and_market_veto():
+    months = [
+        {"date": "30th Sep 2026", "rsRatio": 95, "rsMomentum": 97},
+        {"date": "31st Oct 2026", "rsRatio": 97, "rsMomentum": 101},
+        {"date": "30th Nov 2026", "rsRatio": 102, "rsMomentum": 103},
+        {"date": "31st Dec 2026", "rsRatio": 97, "rsMomentum": 95, "isPartial": True},
+    ]
+    india = {"instruments": [{"id": "NIFTY_SMALLCAP_250", "seriesByBenchmark": {"NIFTY_50_TRI": {"monthly": months}}}]}
+    sectors = {"sectors": [
+        {"name": str(i), "monthly": {"asOf": "2026-11-30", "quadrant": "Leading" if i < 5 else "Lagging", "isStale": False}}
+        for i in range(10)
+    ]}
+    terminal = {"asOfDate": "21st Dec 2026", "marketRisk": {"regimeLabel": "2. Moderate risk-on"}}
+    cfg = VlrtConfig()
+
+    allocation = build_vlrt_allocation("2026-12-23", terminal, sectors, india, cfg)
+    assert allocation["regime"] == "Risk-On"
+    assert (allocation["targetEquityPct"], allocation["targetCashPct"]) == (90, 10)
+    assert allocation["smallcapRotation"] == {
+        "asOfDate": "2026-11-30", "quadrant": "Leading", "previousQuadrant": "Improving",
+        "laggingToImprovingDate": "2026-10-31",
+    }
+    partial_month = build_vlrt_allocation("2026-12-31", terminal, sectors, india, cfg)
+    assert partial_month["regime"] == "Neutral"
+    assert partial_month["smallcapRotation"]["asOfDate"] == "2026-11-30"
+    assert build_vlrt_allocation("2026-12-23", terminal, {"sectors": sectors["sectors"][:9]}, india, cfg)["regime"] == "Neutral"
+
+    terminal["marketRisk"]["regimeLabel"] = "5. Strong risk-off"
+    allocation = build_vlrt_allocation("2026-12-23", terminal, sectors, india, cfg)
+    assert allocation["regime"] == "Risk-Off" and allocation["targetCashPct"] == 80
+
+    terminal["marketRisk"]["regimeLabel"] = "Risk-On"
+    months.pop(0)
+    assert build_vlrt_allocation("2026-12-23", terminal, sectors, india, cfg)["regime"] == "Mild Risk-On"
+
+
+def test_vlrt_allocation_sets_simulator_entry_cash_reserve(monkeypatch):
+    import strategy_pipeline
+
+    cfg = VlrtConfig(portfolio=PortfolioConfig(initial_cash_inr=1000, position_size_pct_nav=100, max_sector_exposure_pct=100))
+    monkeypatch.setattr(strategy_pipeline, "_read_json", lambda _path: {})
+    monkeypatch.setattr(strategy_pipeline, "_restore_or_create_sim", lambda strategy, config: PortfolioSimulator(
+        strategy, config.portfolio, config.config_version,
+    ))
+    snapshot = {"asOfDate": "2026-12-23", "stocks": []}
+    terminal = {"asOfDate": "2026-12-23", "marketRisk": {"regimeLabel": "Risk-Off"}}
+    sim = strategy_pipeline.apply_vlrt_portfolio(snapshot, cfg, terminal, {})
+    assert snapshot["allocation"]["actualCashPct"] == 100
+    assert snapshot["allocation"]["availableForEntriesInr"] == 200
+    fill = sim.step_day("2026-12-23", "2026-12-24", {"TEST": 10}, {"TEST": 10}, {}, [{"symbol": "TEST"}])
+    assert fill["cash_inr"] == 800
+
+
+def test_live_vlrt_checks_dated_market_sector_and_stock_evidence():
+    from vlrt_live_context import build_live_context, evaluate_live_candidate, select_stock_session
+
+    day = "2026-12-22"
+    weeks = {"asOf": "2026-12-18", "quadrant": "Improving", "isStale": False}
+    monthly = {"asOf": "2026-11-30", "quadrant": "Improving", "previous": "Lagging", "isStale": False}
+    sectors = {"sectors": [{"name": "Capital Goods", "monthly": monthly, "weekly": weeks}]}
+    points = [
+        {"date": "2026-10-31", "rsRatio": 95, "rsMomentum": 97},
+        {"date": "2026-11-30", "rsRatio": 97, "rsMomentum": 101},
+    ]
+    india = {"instruments": [{"id": "NIFTY_SMALLCAP_250",
+                             "seriesByBenchmark": {"NIFTY_50_TRI": {"monthly": points}}}]}
+    terminal = {
+        "asOfDate": "21st Dec 2026", "marketRisk": {"regimeLabel": "2. Moderate risk-on"},
+        "indicators": [{"id": "US_NET_LIQUIDITY", "observationDate": "2026-12-21", "delta": 5}],
+    }
+    cfg = VlrtConfig()
+    context = build_live_context(day, terminal, sectors, india, cfg)
+    assert context["market"]["state"] == "confirmed"
+    assert context["sectors"]["Capital Goods"]["hasSectorFlow"] is False
+    row = evaluate_live_candidate(context["market"], context["sectors"]["Capital Goods"],
+                                  day, day, day, "2026-12-18", 18.0, 8.0)
+    assert "Lagging → Improving" in row["trigger"]["text"]
+    assert [item["asOf"] for item in row["confirmations"]] == ["2026-12-21", "2026-12-18", "2026-12-18"]
+    assert row["pending"] == []
+
+    without_sector = evaluate_live_candidate(context["market"], None, day, day, None, "2026-12-18", 18.0, 8.0)
+    assert "No supportive completed monthly NSE sector rotation." in without_sector["pending"]
+    assert "Stock close or traded volume is missing for the snapshot session." in without_sector["pending"]
+    terminal["marketRisk"]["regimeLabel"] = "5. Risk-off or elevated financial stress"
+    assert build_live_context(day, terminal, sectors, india, cfg)["market"]["state"] == "opposing"
+    terminal["asOfDate"] = "23rd Dec 2026"
+    assert build_live_context(day, terminal, sectors, india, cfg)["market"]["state"] == "pending"
+
+    dates = pd.bdate_range(end="2026-12-23", periods=5)
+    closes = pd.DataFrame({"ONE": [10, 11, 12, 13, None], "TWO": [20, 21, 22, 23, 24]}, index=dates)
+    volume = pd.DataFrame(100.0, index=dates, columns=closes.columns)
+    bench = pd.Series(200.0, index=dates)
+    coverage = select_stock_session(closes, volume, bench, {"ONE", "TWO"})
+    assert coverage["asOf"] == day and coverage["benchmarkAsOf"] == "2026-12-23"
+    assert coverage["matchedStocks"] == 2 and coverage["latestSessionMatchedStocks"] == 1

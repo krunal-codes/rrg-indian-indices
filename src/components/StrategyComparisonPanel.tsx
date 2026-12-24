@@ -10,7 +10,6 @@ interface Props {
 export function StrategyComparisonPanel({ onSelectSymbol }: Props) {
   const [data, setData] = useState<ComparisonPayload | null>(null);
   const [loading, setLoading] = useState(true);
-  const [runningBt, setRunningBt] = useState(false);
 
   const load = () => {
     setLoading(true);
@@ -25,18 +24,7 @@ export function StrategyComparisonPanel({ onSelectSymbol }: Props) {
     load();
   }, []);
 
-  const handleRunBacktest = async () => {
-    setRunningBt(true);
-    try {
-      const res = await fetch('/api/strategies/backtest', { method: 'POST' });
-      const parsed = await readApiJson<{ ok: boolean; payload: ComparisonPayload }>(res);
-      setData(parsed.payload);
-    } finally {
-      setRunningBt(false);
-    }
-  };
-
-  if (loading && !data) return <div className="strategy-panel">Loading strategy comparison & backtest…</div>;
+  if (loading && !data) return <div className="strategy-panel">Loading strategy overlap…</div>;
   if (!data) return null;
 
   return (
@@ -44,9 +32,6 @@ export function StrategyComparisonPanel({ onSelectSymbol }: Props) {
       <div className="strategy-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
           <h4 style={{ margin: 0 }}>Strategy Overlap & Model Portfolio Comparison (As of {data.asOfDate})</h4>
-          <button type="button" className="strategy-btn" onClick={handleRunBacktest} disabled={runningBt}>
-            {runningBt ? 'Running Backtest…' : 'Re-run Historical Backtest'}
-          </button>
         </div>
 
         <div className="strategy-cards-grid" style={{ marginBottom: 10 }}>
@@ -101,71 +86,6 @@ export function StrategyComparisonPanel({ onSelectSymbol }: Props) {
         )}
       </div>
 
-      {data.backtest && (
-        <div className="strategy-panel">
-          <h4>Historical Replay ({data.backtest.window.start} to {data.backtest.window.end}) · Dev 2021–2023 vs Eval 2024+</h4>
-          <div className="strategy-table-wrap">
-            <table className="strategy-table">
-              <thead>
-                <tr>
-                  <th>Strategy / Benchmark</th>
-                  <th>Full CAGR %</th>
-                  <th>Max DD %</th>
-                  <th>Sharpe (6.5% Rf)</th>
-                  <th>Dev 21-23 CAGR %</th>
-                  <th>Eval 24+ CAGR %</th>
-                  <th>Hit Rate %</th>
-                  <th>2x Captures</th>
-                  <th>Avg Cash %</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.backtest.strategies.map((st) => {
-                  const f = st.fullPeriod as Record<string, number | null>;
-                  const d = st.devPeriod_2021_2023 as Record<string, number | null>;
-                  const e = st.evalPeriod_2024_plus as Record<string, number | null>;
-                  return (
-                    <tr key={st.strategy}>
-                      <td><strong>{st.strategy}</strong></td>
-                      <td>{f.cagrPct ?? '—'}%</td>
-                      <td>{f.maxDrawdownPct ?? '—'}%</td>
-                      <td>{f.sharpeRatio ?? '—'}</td>
-                      <td>{d.cagrPct ?? '—'}%</td>
-                      <td>{e.cagrPct ?? '—'}%</td>
-                      <td>{f.hitRatePct ?? '—'}%</td>
-                      <td>{f.multibaggerCount ?? 0}</td>
-                      <td>{f.avgCashPct ?? '—'}%</td>
-                    </tr>
-                  );
-                })}
-                {Object.entries(data.backtest.benchmarks).map(([bname, bm]) => (
-                  <tr key={bname}>
-                    <td><em>{bname}</em></td>
-                    <td>{String(bm.cagrPct ?? '—')}%</td>
-                    <td>{String(bm.maxDrawdownPct ?? '—')}%</td>
-                    <td>{String(bm.sharpeRatio ?? '—')}</td>
-                    <td>—</td>
-                    <td>—</td>
-                    <td>—</td>
-                    <td>—</td>
-                    <td>0%</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {data.backtest.unavailableHistoricalInputs.length > 0 && (
-            <div className="strategy-disclosure">
-              <strong>Recorded Historical Data Gaps & Limitations:</strong>
-              <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-                {data.backtest.unavailableHistoricalInputs.map((g, i) => (
-                  <li key={i}>{g}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }
