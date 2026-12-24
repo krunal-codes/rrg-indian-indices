@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useId, useMemo, useState } from 'react';
 import type { Nifty500Breadth200Dma, StockBreadthPoint, TerminalIntelligencePayload } from '../types/terminal';
 
@@ -28,11 +29,7 @@ function formatMonthTick(isoDate: string): string {
   return `${MONTHS[mIdx] ?? m} ${y.slice(-2)}`;
 }
 
-function formatFullDate(isoDate: string): string {
-  const [y, m, d] = isoDate.split('-');
-  const mIdx = Number(m) - 1;
-  return `${Number(d)} ${MONTHS[mIdx] ?? m} ${y}`;
-}
+const formatFullDate = formatDisplayDate;
 
 function buildTimeTicks(pts: StockBreadthPoint[], range: BreadthRange): Array<{ idx: number; label: string }> {
   if (pts.length === 0) return [];

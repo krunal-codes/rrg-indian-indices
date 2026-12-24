@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import {useEffect,useState} from 'react';
 import snapshots from '../data/screenerBusinessHighlights.json';
 import { screenerBusinessChanges, type ScreenerBusinessSnapshot } from '../data/businessChanges';
@@ -36,6 +37,6 @@ export function BusinessImprovements({symbol,snapshot,serviceError}:{symbol:stri
       <strong>{change.comparison}</strong>
     </div>)}
     {changes.length===0&&<span className="business-empty">{pending?'Awaiting Screener data':unavailable?'Consolidated Screener data unavailable':'No qualifying positive changes in available Screener data'}</span>}
-    <footer><a href={snapshot?.sourceUrl||`https://www.screener.in/company/${encodeURIComponent(symbol)}/consolidated/`} target="_blank" rel="noopener noreferrer" title={`${snapshot?.collectionMode||'Collection pending'}. Source-reported fundamentals only; not proven causes of technical Stage 2 entry.`}>Screener.in{snapshot?.retrievedOn?` · ${stale?'stale snapshot':snapshot.state==='delayed'?'older results · snapshot':'snapshot'} ${snapshot.retrievedOn}`:''}</a></footer>
+    <footer><a href={snapshot?.sourceUrl||`https://www.screener.in/company/${encodeURIComponent(symbol)}/consolidated/`} target="_blank" rel="noopener noreferrer" title={`${snapshot?.collectionMode||'Collection pending'}. Source-reported fundamentals only; not proven causes of technical Stage 2 entry.`}>Screener.in{snapshot?.retrievedOn?` · ${stale?'stale snapshot':snapshot.state==='delayed'?'older results · snapshot':'snapshot'} ${formatDisplayDate(snapshot.retrievedOn)}`:''}</a></footer>
   </section>;
 }

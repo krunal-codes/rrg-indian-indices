@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import snapshotUrl from '../data/topDown.json?url';
 import {loadAsset} from '../data/loadAsset';
@@ -117,13 +118,13 @@ function EvidenceChart({stock,kind,candles=[]}:{stock:OpportunityStock;kind:'pri
     {kind==='price'&&stock.breakoutDate&&(
      <g>
       <line x1={x(pts.findIndex(p=>p.date===stock.breakoutDate))} x2={x(pts.findIndex(p=>p.date===stock.breakoutDate))} y1={pad} y2={height-pad} stroke="#13a77b"/>
-      <text x={width-pad} y={15} textAnchor="end">Breakout {stock.breakoutDate}</text>
+      <text x={width-pad} y={15} textAnchor="end">Breakout {formatDisplayDate(stock.breakoutDate)}</text>
      </g>
     )}
     <text x={0} y={pad}>{format(hi)}</text>
     <text x={0} y={height-pad}>{format(lo)}</text>
-    <text x={pad} y={height-5}>{pts[0]?.date}</text>
-    <text x={width-pad} y={height-5} textAnchor="end">{pts.at(-1)?.date}</text>
+    <text x={pad} y={height-5}>{formatDisplayDate(pts[0]?.date)}</text>
+    <text x={width-pad} y={height-5} textAnchor="end">{formatDisplayDate(pts.at(-1)?.date)}</text>
    </svg>
   </figure>
  );
@@ -261,7 +262,7 @@ export function TopDownView(){
  },[selected?.symbol,selected?.asOf]);
 
  const researchPrompt=(s:OpportunityStock)=>setResearch(
-  `Research ${s.name} (${s.symbol}) using connected Screener.in only for company fundamentals. Require verified consolidated statements and source-reported growth ratios; no standalone or other-provider fallback. Top-down technical observation through ${s.asOf}: ${s.stage}; ${s.reason}. Sector ${s.sector}; resistance ${s.resistance}; breakout ${s.breakoutDate||'awaiting'}; 52W Mansfield RS ${s.mrs}; 30W slope ${s.slope}. These are unvalidated technical hypotheses, not evidence of future multibagger returns. Review business, source-reported TTM growth, valuation, cash flow, leverage, risks and missing evidence. Cite periods, financial basis and source URLs. Source: ${stockLinks(s.symbol).screener}`
+  `Research ${s.name} (${s.symbol}) using connected Screener.in only for company fundamentals. Require verified consolidated statements and source-reported growth ratios; no standalone or other-provider fallback. Top-down technical observation through ${formatDisplayDate(s.asOf)}: ${s.stage}; ${s.reason}. Sector ${s.sector}; resistance ${s.resistance}; breakout ${s.breakoutDate ? formatDisplayDate(s.breakoutDate) : 'awaiting'}; 52W Mansfield RS ${s.mrs}; 30W slope ${s.slope}. These are unvalidated technical hypotheses, not evidence of future multibagger returns. Review business, source-reported TTM growth, valuation, cash flow, leverage, risks and missing evidence. Cite periods, financial basis and source URLs. Source: ${stockLinks(s.symbol).screener}`
  );
 
  const [scores,setScores]=useState<Record<string,unknown>>({});
@@ -646,7 +647,7 @@ export function TopDownView(){
         </div>
         <div className="td-inspector-price-block">
          <strong className="td-inspector-price">₹{format(selected.price)}</strong>
-         <small>{selected.asOf||'Price unavailable'}</small>
+         <small>{selected.asOf ? formatDisplayDate(selected.asOf) : 'Price unavailable'}</small>
         </div>
        </header>
 
@@ -778,7 +779,7 @@ export function TopDownView(){
       <header>
        <div>
         <h2>{selected.symbol} · {selected.name}</h2>
-        <p>{isSubIndustry?selected.subIndustry||selected.sector:selected.sector} · {selected.asOf||'Price unavailable'}</p>
+        <p>{isSubIndustry?selected.subIndustry||selected.sector:selected.sector} · {selected.asOf ? formatDisplayDate(selected.asOf) : 'Price unavailable'}</p>
        </div>
        <button className="watchlist-chip" onClick={()=>drawer.current?.close()}>Close</button>
       </header>
@@ -789,8 +790,8 @@ export function TopDownView(){
       <EvidenceChart stock={selected} kind="volume"/>
       <EvidenceChart stock={selected} kind="mrs"/>
       <div className="td-detail-grid">{columns.map(([key,label])=><div key={key}><small>{label}</small>{cell(selected,key)}</div>)}</div>
-      <p>Base: {selected.baseStart||'unavailable'} → {selected.baseEnd||'unavailable'} · Support ₹{format(selected.support)} · Breakout {selected.breakoutDate||'awaiting / not observed'}</p>
-      <p>Missing: {selected.missing?.join(', ')||'No missing technical indicators reported'}. Market cap: {selected.marketCapSource||'unavailable'} · {selected.marketCapAsOf||'date unavailable'}</p>
+      <p>Base: {selected.baseStart ? formatDisplayDate(selected.baseStart) : 'unavailable'} → {selected.baseEnd ? formatDisplayDate(selected.baseEnd) : 'unavailable'} · Support ₹{format(selected.support)} · Breakout {selected.breakoutDate ? formatDisplayDate(selected.breakoutDate) : 'awaiting / not observed'}</p>
+      <p>Missing: {selected.missing?.join(', ')||'No missing technical indicators reported'}. Market cap: {selected.marketCapSource||'unavailable'} · {selected.marketCapAsOf ? formatDisplayDate(selected.marketCapAsOf) : 'date unavailable'}</p>
       <div className="td-detail-actions">
        <SaveStockButton symbol={selected.symbol}/>
        <span>Saved Stocks</span>
@@ -818,15 +819,15 @@ function regimeText(value:unknown):string{
 
 function cell(s:OpportunityStock,key:string){
  switch(key){
-  case 'cap':return <><span title={s.marketCapSource||'Verified consolidated Screener market cap unavailable'}>{s.marketCapCr==null?'—':`${s.marketCapCr.toLocaleString('en-IN',{maximumFractionDigits:0})} Cr`}</span><small>{s.marketCapAsOf||'Unavailable'}</small></>;
-  case 'price':return <>{format(s.price)}<small>{s.asOf}</small></>;
+  case 'cap':return <><span title={s.marketCapSource||'Verified consolidated Screener market cap unavailable'}>{s.marketCapCr==null?'—':`${s.marketCapCr.toLocaleString('en-IN',{maximumFractionDigits:0})} Cr`}</span><small>{s.marketCapAsOf ? formatDisplayDate(s.marketCapAsOf) : 'Unavailable'}</small></>;
+  case 'price':return <>{format(s.price)}<small>{formatDisplayDate(s.asOf)}</small></>;
   case 'stage':return <span className={`td-stage ${s.stage==='Pre-Stage 2'?'pre':s.stage==='Early Stage 2'?'early':'neutral'}`}>{s.stage}</span>;
   case 'resistance':return <><span>₹{format(s.resistance)}</span><small className={tone(s.distance)}>{format(s.distance,'%')}</small></>;
-  case 'age':return s.breakoutDate?<>{format(s.breakoutAge,s.breakoutAge===1?' week':' weeks')}<small>{s.breakoutDate}</small></>:s.stage==='Pre-Stage 2'?'Awaiting breakout':'—';
-  case 'mrs':return <div className={tone(s.mrsChange)} title={`${s.mrsState} · 4 weeks ago: ${format(s.mrs4)} · change: ${format(s.mrsChange)} · zero crossover: ${s.zeroCross||'none'}`}>{format(s.mrs)} {s.mrsChange==null?'':s.mrsChange>0?'↑':s.mrsChange<0?'↓':'→'}<small>Δ4W {format(s.mrsChange)} · {s.mrsState}</small><Spark values={s.chart.slice(-16).map(p=>p.mrs)}/></div>;
+  case 'age':return s.breakoutDate?<>{format(s.breakoutAge,s.breakoutAge===1?' week':' weeks')}<small>{formatDisplayDate(s.breakoutDate)}</small></>:s.stage==='Pre-Stage 2'?'Awaiting breakout':'—';
+  case 'mrs':return <div className={tone(s.mrsChange)} title={`${s.mrsState} · 4 weeks ago: ${format(s.mrs4)} · change: ${format(s.mrsChange)} · zero crossover: ${s.zeroCross ? formatDisplayDate(s.zeroCross) : 'none'}`}>{format(s.mrs)} {s.mrsChange==null?'':s.mrsChange>0?'↑':s.mrsChange<0?'↓':'→'}<small>Δ4W {format(s.mrsChange)} · {s.mrsState}</small><Spark values={s.chart.slice(-16).map(p=>p.mrs)}/></div>;
   case 'slope':return <div className={tone(s.slope)}>{format(s.slope,'%')} · {s.slopeLabel}<small>SMA ₹{format(s.sma30)}</small></div>;
   case 'volume':return <div className={(s.relativeVolume??0)>=1.5?'td-positive':''}>{format(s.relativeVolume,'×')}{(s.relativeVolume??0)>=2?' ★':''}<small>Breakout {format(s.breakoutVolume,'×')} · {s.volumeDirection}</small></div>;
-  case 'base':return <>{format(s.baseWeeks,' weeks')}<small>{s.baseStart||'No reliable base'}</small></>;
+  case 'base':return <>{format(s.baseWeeks,' weeks')}<small>{s.baseStart ? formatDisplayDate(s.baseStart) : 'No reliable base'}</small></>;
   case 'dist30':return <span className={tone(s.dist30)}>{format(s.dist30,'%')}</span>;
   case 'high':return <>{format(s.distHigh,'%')}<small>Closing high ₹{format(s.historyHigh)}</small><small>{s.distHigh==null?'Unavailable':s.distHigh>=-0.000001?'At available-history closing high':'Below available-history closing high'}</small></>;
   case 'dma':return <span className={tone(s.dist200)}>{format(s.dist200,'%')}<small>{s.dist200==null?'Unavailable':s.dist200>0?'Above':'Below / at'} · SMA ₹{format(s.sma200)}</small></span>;

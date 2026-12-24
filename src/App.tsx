@@ -1,3 +1,4 @@
+import { formatDisplayDate } from './data/displayDate';
 import {stepWindowEndIndex} from './data/rrgWindow';
 import {replaceCheckedType,toggleCheckedView} from './data/rrgSelection';
 import {supportedBenchmarkIds} from './data/benchmarkSupport';
@@ -854,7 +855,7 @@ export function App() {
         </nav>
         <div className="topbar-actions-group">
           <div className="topbar-meta">
-            <span>RRG observations through {bootstrap.asOfDate}</span>
+            <span>RRG observations through {formatDisplayDate(bootstrap.asOfDate)}</span>
           </div>
           <button
             type="button"
@@ -1059,7 +1060,7 @@ export function App() {
                       currentEndDate,
                     ).endPoint?.isPartial,
                 ) && (
-                  <span className="basis-pill">Partial thru {bootstrap.asOfDate}</span>
+                  <span className="basis-pill">Partial thru {formatDisplayDate(bootstrap.asOfDate)}</span>
                 )}
               </div>
               <div className="historic-slider-track">

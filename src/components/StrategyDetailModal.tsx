@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { formatDisplayDate, formatDatesInText } from '../data/displayDate';
 import { readApiJson } from '../data/apiResponse';
 import { VlrtScoreBreakdown } from './VlrtScoreBreakdown';
 import type { StrategyDetailPayload } from '../types/strategy';
@@ -187,11 +188,11 @@ export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props)
                     <div>
                       <h5>Why this status?</h5>
                       {detail.vlrt.liveSignal.trigger ? (
-                        <p>{detail.vlrt.liveSignal.trigger.text} · {detail.vlrt.liveSignal.trigger.asOf} · {detail.vlrt.liveSignal.trigger.source}</p>
+                        <p>{formatDatesInText(detail.vlrt.liveSignal.trigger.text)} · {formatDisplayDate(detail.vlrt.liveSignal.trigger.asOf)} · {formatDatesInText(detail.vlrt.liveSignal.trigger.source)}</p>
                       ) : <p>No trigger yet</p>}
                       {detail.vlrt.liveSignal.confirmations.length > 0 && (
                         <ul>{detail.vlrt.liveSignal.confirmations.map((item) => (
-                          <li key={item.text}>{item.text} · {item.asOf} · {item.source}</li>
+                          <li key={formatDatesInText(item.text)}>{formatDatesInText(item.text)} · {formatDisplayDate(item.asOf)} · {formatDatesInText(item.source)}</li>
                         ))}</ul>
                       )}
                     </div>
@@ -275,7 +276,7 @@ export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props)
                   <div style={{ maxHeight: 200, overflowY: 'auto', fontSize: '0.76rem' }}>
                     {detail.decisionHistory.slice(0, 15).map((h, i) => (
                       <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', borderBottom: '1px solid #1e293b' }}>
-                        <span>{h.signalDate} · {h.strategy.toUpperCase()}</span>
+                        <span>{formatDisplayDate(h.signalDate)} · {h.strategy.toUpperCase()}</span>
                         <span>{h.status} ({h.score ?? '-'})</span>
                       </div>
                     ))}

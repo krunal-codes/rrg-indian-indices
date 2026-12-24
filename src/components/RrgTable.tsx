@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown, ExternalLink } from 'lucide-react';
 import type {
@@ -346,7 +347,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                   {transitionDate === '—' ? (
                     <span className="muted-dash">{quadrant}</span>
                   ) : (
-                    <span>{prevQuadrant.slice(0, 4)}→{quadrant.slice(0, 4)} <span className={showStockCharts ? 'rrg-transition-date' : ''}>({transitionDate})</span></span>
+                    <span>{prevQuadrant.slice(0, 4)}→{quadrant.slice(0, 4)} <span className={showStockCharts ? 'rrg-transition-date' : ''}>({formatDisplayDate(transitionDate)})</span></span>
                   )}
                   {!showStockCharts && <span className="muted-dash" style={{ marginLeft: 5, fontSize: 11 }}>
                     r={Math.hypot(rsRatio - 100, rsMomentum - 100).toFixed(1)}
@@ -364,7 +365,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                       </a>
                       <a className="stage-screener-link" href={stockLinks(instrument.yfTicker).screener} target="_blank" rel="noopener noreferrer" title={`View ${instrument.name} on Screener.in`} aria-label={`View ${instrument.name} on Screener`}><ExternalLink size={13} aria-hidden="true" /></a>
                     </div>
-                    {chart?.asOfDate && chart.asOfDate < chart.requestedAsOf && <span className="rrg-mini-asof">As of {chart.asOfDate}</span>}
+                    {chart?.asOfDate && chart.asOfDate < chart.requestedAsOf && <span className="rrg-mini-asof">As of {formatDisplayDate(chart.asOfDate)}</span>}
                   </> : <span className="muted-dash">—</span>}
                 </td>}
               </tr>
@@ -401,7 +402,7 @@ export const RrgTable: React.FC<RrgTableProps> = ({
                 <td className="col-num muted-dash">—</td>
                 <td className="col-num muted-dash">—</td>
                 <td className="col-num transition-cell">
-                  Starts {inst.series[timeframe][0]?.date}
+                  Starts {formatDisplayDate(inst.series[timeframe][0]?.date)}
                 </td>
                 <td className="col-num muted-dash">—</td>
                 <td className="col-num muted-dash">—</td>

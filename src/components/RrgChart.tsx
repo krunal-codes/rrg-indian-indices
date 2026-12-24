@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useMemo, useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import type { RrgInstrument, RrgPoint, Timeframe } from '../types/rrg';
@@ -768,7 +769,7 @@ export const RrgChart: React.FC<RrgChartProps> = ({
               {hovered.instrument.shortCode} · {curQ}{prevQ !== curQ ? ` (${prevQ} → ${curQ})` : ''}
             </div>
             <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 }}>
-              {hovered.point.date}{hovered.point.isPartial ? ' (Partial)' : ''}
+              {formatDisplayDate(hovered.point.date)}{hovered.point.isPartial ? ' (Partial)' : ''}
             </div>
             <div className="rrg-tooltip-row">
               <span>RS-Ratio:</span>

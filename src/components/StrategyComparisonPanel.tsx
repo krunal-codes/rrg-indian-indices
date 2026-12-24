@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import { useEffect, useState } from 'react';
 import { readApiJson } from '../data/apiResponse';
 import type { ComparisonPayload } from '../types/strategy';
@@ -31,7 +32,7 @@ export function StrategyComparisonPanel({ onSelectSymbol }: Props) {
     <div style={{ marginTop: 18, display: 'grid', gap: 14 }}>
       <div className="strategy-panel">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-          <h4 style={{ margin: 0 }}>Strategy Overlap & Model Portfolio Comparison (As of {data.asOfDate})</h4>
+          <h4 style={{ margin: 0 }}>Strategy Overlap & Model Portfolio Comparison (As of {formatDisplayDate(data.asOfDate)})</h4>
         </div>
 
         <div className="strategy-cards-grid" style={{ marginBottom: 10 }}>

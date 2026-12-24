@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import nseCatalog from '../data/nseClassificationCatalog.json';
@@ -411,7 +412,7 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
               <div
                 key={inst.id}
                 className={`symbol-pill ${quadrant ? QUADRANT_PILL_CLASS[quadrant] : ''}`}
-                title={!pt && firstDate ? `RRG history starts ${firstDate}` : undefined}
+                title={!pt && firstDate ? `RRG history starts ${formatDisplayDate(firstDate)}` : undefined}
               >
                 <button
                   type="button"
@@ -430,7 +431,7 @@ export const RrgSidebar: React.FC<RrgSidebarProps> = ({
                 )}
                 <span className="pill-name" title={inst.name}>
                   {inst.name}
-                  {!pt ? firstDate ? ` (starts ${firstDate})` : ` · No ${timeframe} signal` : ''}
+                  {!pt ? firstDate ? ` (starts ${formatDisplayDate(firstDate)})` : ` · No ${timeframe} signal` : ''}
                 </span>
                 {(inst.id.startsWith('SUB_')||inst.id.startsWith('IND_NSE_')||inst.id.startsWith('SEC_NSE_')) && onDrillSectorStocks && (
                   <button

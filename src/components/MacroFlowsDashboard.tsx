@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useMemo, useState } from 'react';
 import { useAppDatasets } from '../data/liveData';
 import { getQuadrant } from '../types/rrg';
@@ -302,7 +303,7 @@ const NseFiiDiiChart: React.FC<{ rows: IndiaFiiDiiRow[] }> = ({ rows }) => {
               rx={2}
               fill={d.fii >= 0 ? '#1677ff' : '#ef4444'}
             >
-              <title>{`${d.date} FII/FPI: ${fmtInrCr(d.fii)} Cr`}</title>
+              <title>{`${formatDisplayDate(d.date)} FII/FPI: ${fmtInrCr(d.fii)} Cr`}</title>
             </rect>
             <rect
               x={cx + 1}
@@ -312,7 +313,7 @@ const NseFiiDiiChart: React.FC<{ rows: IndiaFiiDiiRow[] }> = ({ rows }) => {
               rx={2}
               fill={d.dii >= 0 ? '#10b981' : '#f59e0b'}
             >
-              <title>{`${d.date} DII: ${fmtInrCr(d.dii)} Cr`}</title>
+              <title>{`${formatDisplayDate(d.date)} DII: ${fmtInrCr(d.dii)} Cr`}</title>
             </rect>
             <text x={cx} y={h - 6} textAnchor="middle" fontSize="8.5" fill="#64748b">
               {d.date.slice(0, 6)}

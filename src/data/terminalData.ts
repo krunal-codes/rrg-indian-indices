@@ -1,3 +1,4 @@
+import { formatDisplayDate } from './displayDate';
 import { getAppDatasets } from './liveData';
 import type { RrgInstrument, Timeframe } from '../types/rrg';
 import { getQuadrant, resolveSeriesWindow } from '../types/rrg';
@@ -62,7 +63,7 @@ export function exportRrgTableCsv(
       ccy,
       inst.returnBasis ?? 'PR',
       inst.dataStatus ?? 'ok',
-      cur.date,
+      formatDisplayDate(cur.date),
     ]);
   }
   const csv = rows.map((r) => r.join(',')).join('\n');

@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import { readApiJson } from '../data/apiResponse';
 import { useEffect, useState } from 'react';
 import { type Timeframe, type Quadrant } from '../types/rrg';
@@ -24,5 +25,5 @@ export function useStageRotation(symbolKey: string, asOf: string, source: unknow
 }
 export function RotationBadge({item, timeframe}: {item?: RotationItem; timeframe:Timeframe}) {
   const series = item?.series[timeframe];
-  return <span title={item?.benchmark ? `${item.benchmark.replaceAll('_',' ')} · ${series?.asOf ?? 'Unavailable'}${series?.status === 'short_window' ? ' · Short history' : ''}${series?.points.at(-1)?.partial ? ' · Partial period' : ''}` : item?.reason ?? 'Rotation unavailable'}>{series?.quadrant ? <span className={`quadrant-badge badge-${series.quadrant.toLowerCase()}`}>{series.quadrant}{series.status === 'short_window' ? '*' : ''}{series.points.at(-1)?.partial ? ' ◦' : ''}</span> : <span className="terminal-subtitle">Unavailable</span>}</span>;
+  return <span title={item?.benchmark ? `${item.benchmark.replaceAll('_',' ')} · ${series?.asOf ? formatDisplayDate(series.asOf) : 'Unavailable'}${series?.status === 'short_window' ? ' · Short history' : ''}${series?.points.at(-1)?.partial ? ' · Partial period' : ''}` : item?.reason ?? 'Rotation unavailable'}>{series?.quadrant ? <span className={`quadrant-badge badge-${series.quadrant.toLowerCase()}`}>{series.quadrant}{series.status === 'short_window' ? '*' : ''}{series.points.at(-1)?.partial ? ' ◦' : ''}</span> : <span className="terminal-subtitle">Unavailable</span>}</span>;
 }

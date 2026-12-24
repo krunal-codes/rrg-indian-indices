@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, {useLayoutEffect,useRef,useState} from 'react';
 import type { StockTrend1y, VolumeSignal, VolumeSpike } from '../types/terminal';
 
@@ -41,7 +42,7 @@ export const StockMiniTrend: React.FC<{ trend?: StockTrend1y | null; symbol: str
   const pricePath = points.map((p, i) => `${i ? 'L' : 'M'}${x(p.date)},${y(p.close)}`).join(' ');
   const spikes = (volumeSignal?.spikes1y ?? []).filter(p => p.date >= points[0].date && p.date <= last.date);
   return <svg ref={chartRef} className={`stage-mini-trend${expanded ? ' stage-expanded-trend' : ''}`} preserveAspectRatio={expanded ? "none" : undefined} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${symbol}: ${trend?.years ?? 1}-year price, 200-day SMA and recent one-year volume spikes`}>
-    <title>{`${symbol} · ${points[0].date} to ${last.date} · ${trend!.priceBasis} close ₹${last.close} · 200-day SMA ${last.sma200 === null ? 'unavailable' : `₹${last.sma200}`} · Price window ${trend?.years ?? 1}Y · Volume surges: ≥2× prior 20-session average; source through ${volumeSignal?.sourceAsOf ?? 'unavailable'}`}</title>
+    <title>{`${symbol} · ${formatDisplayDate(points[0].date)} to ${formatDisplayDate(last.date)} · ${trend!.priceBasis} close ₹${last.close} · 200-day SMA ${last.sma200 === null ? 'unavailable' : `₹${last.sma200}`} · Price window ${trend?.years ?? 1}Y · Volume surges: ≥2× prior 20-session average; source through ${volumeSignal?.sourceAsOf ?? 'unavailable'}`}</title>
     {expanded && [0,.5,1].map(fraction => <g key={fraction}><line x1={pad} x2={w-pad} y1={pad+fraction*(plotBottom-pad)} y2={pad+fraction*(plotBottom-pad)} stroke="var(--border-subtle)" strokeDasharray="3 5" /><text x={pad+4} y={pad+fraction*(plotBottom-pad)-5} fontSize="11" fill="var(--text-secondary)">{(low+(1-fraction)*span).toLocaleString('en-IN',{maximumFractionDigits:0})}</text></g>)}
     <path d={smaPath} className="stage-sma-line" vectorEffect="non-scaling-stroke" fill="none" strokeWidth="2" strokeLinecap="round" />
     <path d={pricePath} className="stage-price-line" vectorEffect="non-scaling-stroke" fill="none" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
@@ -53,7 +54,7 @@ export const StockMiniTrend: React.FC<{ trend?: StockTrend1y | null; symbol: str
       const recent = event.sessionsAgo < 5;
       const barWidth = expanded ? (event.ratio >= 4 ? 3.2 : 2.5) : 2.2;
       return <g key={event.date} className={`stage-volume-event${recent ? ' recent' : ''}`}>
-        <title>{`${event.date} · ${event.ratio.toFixed(2)}× prior 20-session average · ${event.volume.toLocaleString('en-IN')} shares · Price ${event.direction.toLowerCase()}${event.priceChangePct === null ? '' : ` ${event.priceChangePct > 0 ? '+' : ''}${event.priceChangePct.toFixed(2)}%`} · ${event.sessionsAgo} trading sessions ago`}</title>
+        <title>{`${formatDisplayDate(event.date)} · ${event.ratio.toFixed(2)}× prior 20-session average · ${event.volume.toLocaleString('en-IN')} shares · Price ${event.direction.toLowerCase()}${event.priceChangePct === null ? '' : ` ${event.priceChangePct > 0 ? '+' : ''}${event.priceChangePct.toFixed(2)}%`} · ${event.sessionsAgo} trading sessions ago`}</title>
         <rect x={x(event.date) - 3} y={volumeTop} width="6" height={volumeHeight} fill="transparent" />
         <rect x={x(event.date) - barWidth / 2} y={volumeBottom - height} width={barWidth} height={height} rx="1.1" vectorEffect="non-scaling-stroke" fill={color} opacity={opacity} />
         {(recent || (event.direction !== 'Down' && event.ratio >= 4)) && (

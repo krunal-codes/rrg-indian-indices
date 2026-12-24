@@ -1,8 +1,9 @@
+import { formatDisplayDate } from '../data/displayDate';
 import { useEffect, useRef, useState } from 'react';
 import type { AthBreakoutStockRow } from '../types/terminal';
 
 const money = (value: number) => `₹${value.toLocaleString('en-IN', {maximumFractionDigits: 2})}`;
-const dateLabel = (date: string) => new Date(date).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+const dateLabel = formatDisplayDate;
 
 export function AthHistoryChart({stock}: {stock: AthBreakoutStockRow}) {
   const container = useRef<HTMLDivElement>(null);
@@ -51,14 +52,14 @@ export function AthHistoryChart({stock}: {stock: AthBreakoutStockRow}) {
 
   return <div className="ath-history-chart" ref={container}>
     <svg viewBox={`0 0 ${w} ${h}`} role="img" tabIndex={0}
-      aria-label={`${stock.symbol}: constant 10-year weekly price history with 40W SMA, ${first.date} to ${last.date}; prior ATH ${money(stock.priorAth)}`}
+      aria-label={`${stock.symbol}: constant 10-year weekly price history with 40W SMA, ${formatDisplayDate(first.date)} to ${formatDisplayDate(last.date)}; prior ATH ${money(stock.priorAth)}`}
       onMouseMove={event=>{
         const rect=event.currentTarget.getBoundingClientRect();
         const target=(event.clientX-rect.left)*w/rect.width;
         setHover(points.reduce((best,point,i)=>Math.abs(x(point.date)-target)<Math.abs(x(points[best].date)-target)?i:best,0));
       }} onMouseLeave={()=>setHover(null)} onBlur={()=>setHover(null)}
       onKeyDown={event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();setHover(Math.max(0,Math.min(points.length-1,(hover??points.length-1)+(event.key==='ArrowLeft'?-1:1))));}}}>
-      <title>{`${stock.symbol} · Weekly closes & 40W SMA · 10Y fixed window · ${first.date} to ${last.date}`}</title>
+      <title>{`${stock.symbol} · Weekly closes & 40W SMA · 10Y fixed window · ${formatDisplayDate(first.date)} to ${formatDisplayDate(last.date)}`}</title>
       <text x={left} y={13} fontSize="11" fill="var(--text-secondary)">Weekly close · 40W SMA (teal) · Prior ATH (gold) · 10Y constant window</text>
       {Array.from({length:5},(_,i)=>low+(high-low)*i/4).map(value=><g key={value}>
         <line x1={left} x2={right} y1={y(value)} y2={y(value)} stroke="var(--border-subtle)" strokeDasharray="3 5"/>

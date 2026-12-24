@@ -2,6 +2,10 @@
 
 Start here, then read `AGENTS.md`, `FUNDAMENTALS_DATA_POLICY.md` and the newest entries in `research/dvmg/CONTINUATION.md`. This is the current React/Python Relative Strength Terminal at the repository root. The older `wealthlab-clone/` is a separate prototype; do not replace production analytics with its fixtures.
 
+## Current VLRT work — 24-12-2026
+
+Use the [live VLRT handoff](docs/VLRT_LIVE_HANDOFF.md) to continue the stock screen. It covers current signal rules, source updates, missing valuations, verification and the app-wide DD-MM-YYYY display convention. The India RRG handoff below records the separate 15-12-2026 work.
+
 ## Run the current app
 
 Requirements: Node/npm, Python and uv (free); no new paid service is required.

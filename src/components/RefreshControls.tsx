@@ -1,3 +1,4 @@
+import { formatDateInTimeZone } from '../data/displayDate';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {MoreHorizontal, RefreshCw} from 'lucide-react';
 import {readApiJson} from '../data/apiResponse';
@@ -8,7 +9,13 @@ type Source = {state?: string; completed?: number; total?: number; failures?: nu
 type Job = Source & {id?: string; lastSuccessfulAt?: string; message?: string; warnings?: string[]; steps?: {label: string; ok: boolean; error?: string}[]; sources?: Record<string, Source>; sourceUpdatedAt?: Record<string, string | null>};
 type Status = {market: Job; slow: Job; sources?: Record<string, Source>};
 const active = (job: Job) => ['starting', 'running', 'waiting'].includes(job.state ?? '');
-const date = (value?: string | null) => value ? new Intl.DateTimeFormat('en-IN', value.length === 10 ? {dateStyle: 'medium', timeZone: 'Asia/Kolkata'} : {dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Kolkata'}).format(new Date(value)) : 'No recorded update';
+const updateTime = new Intl.DateTimeFormat('en-IN', {timeStyle: 'short', timeZone: 'Asia/Kolkata'});
+const date = (value?: string | null) => {
+  if (!value) return 'No recorded update';
+  const day = formatDateInTimeZone(value, 'Asia/Kolkata');
+  if (day === '—') return 'No recorded update';
+  return value.length === 10 ? day : `${day} · ${updateTime.format(new Date(value))}`;
+};
 
 export function RefreshControls({onMarketUpdated}: {onMarketUpdated: (payloads: Partial<AppDatasets>) => void}) {
   const [status, setStatus] = useState<Status>({market: {state: 'idle'}, slow: {state: 'idle'}});

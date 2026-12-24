@@ -1,3 +1,4 @@
+import { formatDisplayDate, formatDatesInText } from '../data/displayDate.ts';
 import type { BandhanStockRow, StrategyStatus, VlrtStockRow } from '../types/strategy';
 
 export const STATUS_META: Record<
@@ -25,7 +26,7 @@ export function buildVlrtCsv(rows: VlrtStockRow[]): string {
     'Symbol', 'Name', 'Sector', 'Status', 'Score', 'V', 'L', 'R', 'T',
     'Priority', 'RRG Grouping', 'RRG Group', 'Stage', 'Price (INR)', 'SMA200 (INR)',
     'Dist SMA200 %', 'Market Cap (INR crore)', 'Median Trading Value (INR crore)', 'RS12', 'Accel',
-    'Last Signal Date', 'Latest Q', 'Trigger', 'Trigger Date', 'Confirmations', 'Failed Checks', 'Missing Fields',
+    'Last Signal Date', 'Latest Q', 'Trigger', 'Trigger Date', 'Confirmations', 'Failed Checks', 'Missing Fields', 'Valuation Checked On', 'Valuation Financial Period',
   ];
   const lines = [headers.join(',')];
   for (const r of rows) {
@@ -35,12 +36,14 @@ export function buildVlrtCsv(rows: VlrtStockRow[]): string {
         r.lScore ?? '', r.rScore ?? '', r.tScore ?? '', r.priority,
         r.rrgGrouping, r.rrgGroupName, r.stageLabel, r.price, r.sma200 ?? '',
         r.distSma200Pct ?? '', r.marketCapCr ?? '', r.medTradedValCr ?? '',
-        r.rs12 ?? '', r.acceleration ?? '', r.lastSignalDate,
-        r.latestQuarterPeriod ?? '', r.liveSignal?.trigger?.text ?? '',
-        r.liveSignal?.trigger?.asOf ?? '',
-        r.liveSignal?.confirmations.map((item) => `${item.text} (${item.asOf})`).join(' · ') ?? '',
+        r.rs12 ?? '', r.acceleration ?? '', r.lastSignalDate ? formatDisplayDate(r.lastSignalDate) : '',
+        r.latestQuarterPeriod ?? '', formatDatesInText(r.liveSignal?.trigger?.text ?? ''),
+        r.liveSignal?.trigger?.asOf ? formatDisplayDate(r.liveSignal.trigger.asOf) : '',
+        r.liveSignal?.confirmations.map((item) => `${formatDatesInText(item.text)} (${formatDisplayDate(item.asOf)})`).join(' · ') ?? '',
         r.failedChecks.join('; '),
         r.missingFields.join('; '),
+        r.valuationReview?.checkedOn ? formatDisplayDate(r.valuationReview.checkedOn) : '',
+        r.valuationReview?.financialPeriod ? formatDisplayDate(r.valuationReview.financialPeriod) : '',
       ]
         .map(sanitizeCsvCell)
         .join(','),
@@ -67,7 +70,7 @@ export function buildBandhanCsv(rows: BandhanStockRow[]): string {
         r.scenarios4y.base?.expectedCagrPct ?? '',
         r.scenarios4y.bear?.priceMultiple4y ?? '',
         r.scenarios4y.bull?.priceMultiple4y ?? '',
-        r.lastSignalDate, r.failedChecks.join('; '), r.missingFields.join('; '),
+        r.lastSignalDate ? formatDisplayDate(r.lastSignalDate) : '', r.failedChecks.join('; '), r.missingFields.join('; '),
       ]
         .map(sanitizeCsvCell)
         .join(','),

@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import { StockAnalysisButton } from './StockAnalysisButton';
 import { BusinessImprovements, useBusinessFundamentals } from './BusinessImprovements';
 import { readApiJson } from '../data/apiResponse';
@@ -332,7 +333,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void; 
             <span className="s2-meta-pill">
               {savedOnly
                 ? `Saved locally · ${payload.totalStocks} ${payload.totalStocks === 1 ? 'stock' : 'stocks'}`
-                : `Data through ${payload.asOfDate} · ${payload.totalStocks.toLocaleString('en-IN')} stocks`}
+                : `Data through ${formatDisplayDate(payload.asOfDate)} · ${payload.totalStocks.toLocaleString('en-IN')} stocks`}
             </span>
             {customPayload?.listSource && (
               <span className="s2-meta-pill s2-custom-pill">{customPayload.listSource}</span>
@@ -622,7 +623,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void; 
                       <td>
                         <strong>₹{stock.price.toLocaleString('en-IN')}</strong>
                         {stock.above200SmaAsOf && stock.above200SmaAsOf < payload.asOfDate && (
-                          <small className="neg-text">{stock.above200SmaAsOf}</small>
+                          <small className="neg-text">{formatDisplayDate(stock.above200SmaAsOf)}</small>
                         )}
                       </td>
                       <td>
@@ -684,7 +685,7 @@ export const Stage2View: React.FC<{savedOnly?:boolean; onOpenResults?:()=>void; 
                 </div>
                 <div className="s2-inspector-price-block">
                   <strong>₹{selectedStock.price.toLocaleString('en-IN')}</strong>
-                  <small>{selectedStock.savedDataAsOf || selectedStock.above200SmaAsOf || payload.asOfDate}</small>
+                  <small>{formatDisplayDate(selectedStock.savedDataAsOf || selectedStock.above200SmaAsOf || payload.asOfDate)}</small>
                 </div>
               </header>
 

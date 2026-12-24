@@ -1,3 +1,5 @@
+import { formatDateInTimeZone } from './displayDate.ts';
+
 export interface DvmScore {
   symbol: string;
   durability: number | null;
@@ -23,7 +25,7 @@ export function dvmStatus(row?: DvmScore, now = Date.now()): string {
 
 export function dvmDate(row?: DvmScore): string {
   if (!row || !Number.isFinite(Date.parse(row.fetchedAt))) return '';
-  return new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' }).format(new Date(row.fetchedAt));
+  return formatDateInTimeZone(row.fetchedAt, 'Asia/Kolkata');
 }
 
 export type DvmMetric = 'durability' | 'valuation' | 'momentum';

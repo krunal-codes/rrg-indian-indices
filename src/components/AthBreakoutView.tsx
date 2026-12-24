@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Download, ExternalLink, Search } from 'lucide-react';
 import { useAppDatasets } from '../data/liveData';
@@ -112,7 +113,7 @@ export const AthBreakoutView: React.FC = () => {
           <div>
             <h1 className="rrg-title">ATH breakouts</h1>
             <p className="terminal-subtitle">
-              Data through {payload.asOfDate} · Weekly chart (10Y constant window · 40W SMA) · History since {payload.historyStartMonth.slice(0, 4)}
+              Data through {formatDisplayDate(payload.asOfDate)} · Weekly chart (10Y constant window · 40W SMA) · History since {payload.historyStartMonth.slice(0, 4)}
             </p>
           </div>
           <button type="button" className="watchlist-chip" onClick={handleExportCsv}>
@@ -194,11 +195,11 @@ export const AthBreakoutView: React.FC = () => {
               <span><i className="ath-price-key"/>Monthly close · 10Y</span>
               <span><i className="ath-reference-key"/>Prior ATH ₹{stock.priorAth.toLocaleString('en-IN')} · {monthLabel(stock.priorAthMonth)}</span>
               <strong>Now ₹{stock.currentPrice.toLocaleString('en-IN')} · {stock.pctAbovePriorAth>=0?'+':''}{stock.pctAbovePriorAth.toFixed(1)}%</strong>
-              {stock.marketCapCr != null && <span title={stock.marketCapAsOf ? `${stock.marketCapSource ?? 'Market cap'} · ${stock.marketCapAsOf}` : undefined}>MCap ₹{stock.marketCapCr.toLocaleString('en-IN', { maximumFractionDigits: 0 })} Cr</span>}
+              {stock.marketCapCr != null && <span title={stock.marketCapAsOf ? `${stock.marketCapSource ?? 'Market cap'} · ${formatDisplayDate(stock.marketCapAsOf)}` : undefined}>MCap ₹{stock.marketCapCr.toLocaleString('en-IN', { maximumFractionDigits: 0 })} Cr</span>}
             </div>
-            {stock.athTrend?.points.at(-1)?.date && stock.athTrend.points.at(-1)!.date < payload.asOfDate && <span className="neg-text" style={{fontSize:11}}>Older quote · {stock.athTrend.points.at(-1)!.date}</span>}
+            {stock.athTrend?.points.at(-1)?.date && stock.athTrend.points.at(-1)!.date < payload.asOfDate && <span className="neg-text" style={{fontSize:11}}>Older quote · {formatDisplayDate(stock.athTrend.points.at(-1)!.date)}</span>}
             <AthHistoryChart stock={stock}/>
-            <p className="ath-history-coverage">{stock.athTrend?.points.length ? `Available: ${stock.athTrend.points[0].date} – ${stock.athTrend.points.at(-1)!.date}` : 'History unavailable'} · Source: Yahoo Finance · Monthly closes, latest observed session included</p>
+            <p className="ath-history-coverage">{stock.athTrend?.points.length ? `Available: ${formatDisplayDate(stock.athTrend.points[0].date)} – ${formatDisplayDate(stock.athTrend.points.at(-1)!.date)}` : 'History unavailable'} · Source: Yahoo Finance · Monthly closes, latest observed session included</p>
           </article>)}
           {!filtered.length && <p className="terminal-subtitle">No stocks match these filters.</p>}
         </div>

@@ -245,7 +245,7 @@ def provider_get(session,url,redirects=0):
     return response
 
 
-def collect(symbols):
+def collect(symbols, *, only_requested=False):
     import fcntl,time,requests
     BASE.mkdir(parents=True,exist_ok=True)
     current=status()
@@ -256,8 +256,10 @@ def collect(symbols):
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:return
         # Prioritize Pre/Early Stage 2, then Stage 2 / above-200-DMA, then explicit pending/visible stocks.
-        pending=pending_symbols(drain=True)
-        targets=list(dict.fromkeys(_target_symbols(symbols)+pending))
+        if only_requested:
+            targets=list(dict.fromkeys(s for s in symbols if re.fullmatch(r'[A-Z0-9&_.-]{1,30}',s)))
+        else:
+            targets=list(dict.fromkeys(_target_symbols(symbols)+pending_symbols(drain=True)))
         cache=read(CACHE,{})
         today=datetime.now(timezone.utc).date().isoformat()
         targets=[s for s in targets if not checked_today(cache.get(s,{}),today)]
@@ -291,7 +293,7 @@ def collect(symbols):
                 print(f'{symbol}: {type(exc).__name__}',flush=True)
             report['completed']=i+1
             write(CACHE,cache);write(STATUS,report)
-            pending=pending_symbols(drain=True)
+            pending=[] if only_requested else pending_symbols(drain=True)
             if pending:
                 targets.extend(s for s in pending if s not in targets and not checked_today(cache.get(s,{}),today))
                 report['total']=len(targets)
@@ -303,4 +305,6 @@ def collect(symbols):
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser();parser.add_argument('--collect',nargs='*',default=[])
-    collect(parser.parse_args().collect)
+    parser.add_argument('--only-requested',action='store_true',help='Refresh only supplied symbols using the existing provider limits.')
+    args=parser.parse_args()
+    collect(args.collect,only_requested=args.only_requested)

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Download, RefreshCw, Search } from 'lucide-react';
+import { formatDisplayDate, formatDatesInText } from '../data/displayDate';
 import { readApiJson } from '../data/apiResponse';
 import type { StrategyStatus, VlrtSnapshotPayload, VlrtStockRow } from '../types/strategy';
 import { STATUS_META, buildVlrtCsv, downloadCsv, formatInr, formatInrCr, vlrtMissingLabel } from '../utils/strategyHelpers';
@@ -132,7 +133,7 @@ export function VlrtStrategyView() {
           <h2>VLRT Stock Signals</h2>
           <p>
             {data.universe && <><a href={data.universe.sourceUrl} target="_blank" rel="noreferrer">AMFI Small Cap</a> · </>}
-            {data.benchmark === 'NIFTY_SMALLCAP_250_TRI' ? 'Nifty Smallcap 250 TRI' : data.benchmark} · <time dateTime={data.asOfDate}>{data.asOfDate}</time>
+            {data.benchmark === 'NIFTY_SMALLCAP_250_TRI' ? 'Nifty Smallcap 250 TRI' : data.benchmark} · <time dateTime={data.asOfDate}>{formatDisplayDate(data.asOfDate)}</time>
           </p>
         </div>
         <div className="strategy-actions">
@@ -140,7 +141,7 @@ export function VlrtStrategyView() {
             {showCompare ? 'Hide Strategy Overlap' : 'Strategy Overlap'}
           </button>
           <button type="button" className="strategy-btn" disabled={!filtered.length}
-            onClick={() => downloadCsv(`vlrt-signals-${data.asOfDate}.csv`, buildVlrtCsv(filtered))}>
+            onClick={() => downloadCsv(`vlrt-signals-${formatDisplayDate(data.asOfDate)}.csv`, buildVlrtCsv(filtered))}>
             <Download size={15} aria-hidden="true" /> Export CSV
           </button>
           <button type="button" className="strategy-btn primary" onClick={handleRefresh} disabled={refreshing}>
@@ -152,7 +153,7 @@ export function VlrtStrategyView() {
       {error && <p role="alert" className="vlrt-notice">{error}</p>}
       {coverage && coverage.asOf !== coverage.benchmarkAsOf && (
         <p className="vlrt-notice">
-          <strong>Stock data through {coverage.asOf}.</strong> Only {coverage.latestSessionMatchedStocks.toLocaleString()} AMFI {coverage.latestSessionMatchedStocks === 1 ? 'stock had' : 'stocks had'} a close and volume on {coverage.benchmarkAsOf}.
+          <strong>Stock data through {formatDisplayDate(coverage.asOf)}.</strong> Only {coverage.latestSessionMatchedStocks.toLocaleString()} AMFI {coverage.latestSessionMatchedStocks === 1 ? 'stock had' : 'stocks had'} a close and volume on {formatDisplayDate(coverage.benchmarkAsOf)}.
         </p>
       )}
 
@@ -160,7 +161,7 @@ export function VlrtStrategyView() {
         <div className="vlrt-context-heading">
           <div>
             <h3>{context ? marketLabel : 'Market data unavailable'}</h3>
-            <p>{context ? context.market.pending || context.market.trigger?.text : 'Refresh to run the checks.'}</p>
+            <p>{context ? formatDatesInText(context.market.pending || context.market.trigger?.text || '') : 'Refresh to run the checks.'}</p>
           </div>
           {context && <p><strong>{confirmedSectors}</strong> sectors passed</p>}
         </div>
@@ -169,8 +170,8 @@ export function VlrtStrategyView() {
             <details>
               <summary>Market checks <ChevronDown size={15} aria-hidden="true" /></summary>
               <ul className="vlrt-evidence-list">{context.market.evidence.map((item) => (
-                <li key={item.text} data-direction={item.direction}>
-                  <strong>{item.text}</strong><small>{item.asOf} · {item.source}</small>
+                <li key={formatDatesInText(item.text)} data-direction={item.direction}>
+                  <strong>{formatDatesInText(item.text)}</strong><small>{formatDisplayDate(item.asOf)} · {formatDatesInText(item.source)}</small>
                 </li>
               ))}</ul>
               {context.market.missing.length > 0 && <p className="vlrt-muted">Unavailable · {context.market.missing.join(' · ')}</p>}
@@ -180,7 +181,7 @@ export function VlrtStrategyView() {
               <ul className="vlrt-evidence-list">{Object.entries(context.sectors).map(([name, sector]) => (
                 <li key={name}>
                   <strong>{name} · {sector.trigger && sector.confirmation ? 'Confirmed' : 'Pending'}</strong>
-                  {sector.evidence.map((item) => <small key={item.text}>{item.text} · {item.asOf}</small>)}
+                  {sector.evidence.map((item) => <small key={formatDatesInText(item.text)}>{formatDatesInText(item.text)} · {formatDisplayDate(item.asOf)}</small>)}
                   {!sector.hasSectorFlow && <small>No recent foreign buying data</small>}
                 </li>
               ))}</ul>
@@ -196,10 +197,10 @@ export function VlrtStrategyView() {
                 {data.portfolio && <p><strong>Simulated cash</strong> · {formatInrCr(data.portfolio.cashInr)} · NAV {formatInrCr(data.portfolio.navInr)}</p>}
                 <p>{allocation.reason}</p>
                 <ul className="vlrt-evidence-list">
-                  <li>Monthly Smallcap 250 rotation · {allocation.smallcapRotation.quadrant ?? 'Unavailable'} · {allocation.smallcapRotation.asOfDate}
-                    {allocation.smallcapRotation.laggingToImprovingDate && <small>Lagging → Improving on {allocation.smallcapRotation.laggingToImprovingDate}</small>}
+                  <li>Monthly Smallcap 250 rotation · {allocation.smallcapRotation.quadrant ?? 'Unavailable'} · {formatDisplayDate(allocation.smallcapRotation.asOfDate)}
+                    {allocation.smallcapRotation.laggingToImprovingDate && <small>Lagging → Improving on {formatDisplayDate(allocation.smallcapRotation.laggingToImprovingDate)}</small>}
                   </li>
-                  <li>Broad market risk · {allocation.marketRegime ?? 'Unavailable'}{allocation.marketAsOfDate && ` · ${allocation.marketAsOfDate}`}</li>
+                  <li>Broad market risk · {allocation.marketRegime ?? 'Unavailable'}{allocation.marketAsOfDate && ` · ${formatDisplayDate(allocation.marketAsOfDate)}`}</li>
                   <li>Monthly sectors Improving or Leading · {allocation.sectorBreadth.supportiveCount}/{allocation.sectorBreadth.coveredCount}
                     {allocation.sectorBreadth.coveredCount < allocation.sectorBreadth.minimumCount && ' · Insufficient coverage'}
                   </li>
@@ -324,14 +325,19 @@ export function VlrtStrategyView() {
                     <td className="vlrt-setup-cell" role="cell"><span className="vlrt-mobile-label">Setup</span>{row.stageLabel}<small>{row.priority} · {row.rrgGroupName}</small></td>
                     <td className="vlrt-evidence-cell" role="cell">
                       {row.status === 'ENTRY_SIGNAL' && signal && <small className="vlrt-entry-pass">Passed the market, sector and stock checks</small>}
-                      <strong>{signal?.trigger?.text || (signal ? 'No trigger yet' : row.whyNow || 'No trigger yet')}</strong>
-                      {signal?.trigger && <small>Seen on {signal.trigger.asOf}</small>}
+                      <strong>{formatDatesInText(signal?.trigger?.text || (signal ? 'No trigger yet' : row.whyNow || 'No trigger yet'))}</strong>
+                      {signal?.trigger && <small>Seen on {formatDisplayDate(signal.trigger.asOf)}</small>}
                       {blocker && <small className="vlrt-blocker">{blocker}</small>}
+                      {row.valuationReview?.checkedOn && (
+                        <small>Screener.in checked {formatDisplayDate(row.valuationReview.checkedOn)}
+                          {row.valuationReview.financialPeriod && ` · ${formatDisplayDate(row.valuationReview.financialPeriod)}`}
+                        </small>
+                      )}
                       <details>
                         <summary>{row.status === 'ENTRY_SIGNAL' ? 'Why it passed' : 'See checks and score'} <ChevronDown size={14} aria-hidden="true" /></summary>
                         {signal?.confirmations.length ? (
                           <ul className="vlrt-evidence-list">{signal.confirmations.map((item) => (
-                            <li key={item.text}>{item.text}<small>{item.asOf} · {item.source}</small></li>
+                            <li key={formatDatesInText(item.text)}>{formatDatesInText(item.text)}<small>{formatDisplayDate(item.asOf)} · {formatDatesInText(item.source)}</small></li>
                           ))}</ul>
                         ) : <p className="vlrt-muted">No checks confirmed yet.</p>}
                         {(row.failedChecks.length > 0 || row.missingFields.length > 0) && (
@@ -365,7 +371,7 @@ export function VlrtStrategyView() {
       </section>
       <details className="vlrt-method">
         <summary>Data and rules</summary>
-        {data.universe && <p>AMFI classification {data.universe.asOfDate} · {data.universe.matchedNseEquities.toLocaleString()} NSE equities matched by ISIN · {data.totalEvaluated.toLocaleString()} evaluated.</p>}
+        {data.universe && <p>AMFI classification {formatDisplayDate(data.universe.asOfDate)} · {data.universe.matchedNseEquities.toLocaleString()} NSE equities matched by ISIN · {data.totalEvaluated.toLocaleString()} evaluated.</p>}
         <p>{data.benchmarkBasis}. Liquidity and timing ranks use stocks that meet the traded-value floor. Entry signals require market and sector confirmation, current stock observations, positive relative strength and acceleration, and complete stock checks. Rules {data.ruleVersion}.</p>
       </details>
       {selectedSymbol && <StrategyDetailModal symbol={selectedSymbol} onClose={() => setSelectedSymbol(null)} onEvidenceSaved={loadSnapshot} />}

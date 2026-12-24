@@ -40,6 +40,7 @@ from strategy_common import (
 )
 from vlrt_engine import compute_vlrt_snapshot
 from vlrt_live_context import build_live_context, select_stock_session
+from vlrt_official_session import supplement_official_sessions
 from vlrt_allocation import build_vlrt_allocation
 
 TERMINAL_INTEL_JSON = ROOT / "src" / "data" / "terminalIntelligence.json"
@@ -120,12 +121,18 @@ def build_current_vlrt_snapshot(
     universe, smallcap_isins = _load_amfi_smallcap()
     if daily_prices.empty or benchmark_tri.empty:
         raise ValueError(f"VLRT requires stock prices and {cfg.benchmark} observations")
-    symbols = {symbol for symbol, meta in master.items()
-               if meta.get("is_equity", True) and str(meta.get("isin") or "").strip().upper() in smallcap_isins}
-    stock_coverage = select_stock_session(daily_prices, daily_volumes, benchmark_tri, symbols)
+    amfi_identities = {
+        symbol: str(meta.get("isin") or "").strip().upper()
+        for symbol, meta in master.items()
+        if meta.get("is_equity", True) and str(meta.get("isin") or "").strip().upper() in smallcap_isins
+    }
+    daily_prices, daily_volumes, exchange_updates = supplement_official_sessions(
+        daily_prices, daily_volumes, benchmark_tri, amfi_identities, ROOT / ".runtime/vlrt-nse",
+    )
+    stock_coverage = select_stock_session(daily_prices, daily_volumes, benchmark_tri, set(amfi_identities))
     as_of = stock_coverage["asOf"]
     context = build_live_context(as_of, terminal, top_down_payload, _read_json(INDIA_RRG_JSON), cfg)
-    context["stockCoverage"] = stock_coverage
+    context["stockCoverage"] = {**stock_coverage, "exchangeUpdates": exchange_updates}
     snapshot = compute_vlrt_snapshot(
         daily_prices, daily_volumes, benchmark_tri, master, screener_by_sym,
         top_down_payload, raw_regime_label, cfg, held_symbols=held_symbols,
@@ -133,6 +140,18 @@ def build_current_vlrt_snapshot(
     )
     if snapshot["asOfDate"] < universe["asOfDate"]:
         raise ValueError("AMFI small-cap classification is newer than the VLRT market snapshot")
+    valuation_cache = _read_json(ROOT / "data/business-fundamentals/cache.json")
+    for row in snapshot["stocks"]:
+        if row["status"] != "AWAITING_VALUATION":
+            continue
+        source = valuation_cache.get(row["symbol"], {})
+        if not isinstance(source, dict):
+            continue
+        row["valuationReview"] = {
+            "checkedOn": source.get("lastAttemptOn") or source.get("retrievedOn"),
+            "financialPeriod": source.get("financialPeriod") if source.get("financialType") == "consolidated" else None,
+            "sourceUrl": source.get("sourceUrl"),
+        }
     snapshot["liveContext"] = context
     snapshot["universe"] = {**universe, "matchedNseEquities": snapshot.pop("matchedAmfiEquities")}
     return snapshot

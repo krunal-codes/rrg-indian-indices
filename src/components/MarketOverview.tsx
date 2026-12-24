@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useAppDatasets } from '../data/liveData';
 import { Nifty500PhaseView } from './Nifty500PhaseView';
@@ -55,7 +56,7 @@ export const MarketOverview: React.FC<{ onOpenIndiaRrg?: () => void }> = ({ onOp
           </label>
           <button type="button" className="watchlist-chip" onClick={() => setSharedDate(null)}
             disabled={!analysisDate && !cursorDate}>Latest</button>
-          <span role="status">{cursorDate ? `Cursor: ${cursorDate}` : analysisDate ? 'Historical analysis' : 'Latest available observations'}</span>
+          <span role="status">{cursorDate ? `Cursor: ${formatDisplayDate(cursorDate)}` : analysisDate ? 'Historical analysis' : 'Latest available observations'}</span>
         </div>
         <input type="range" aria-label="Connected analysis date" min={0} max={dates.length - 1}
           value={selectedIndex} onChange={(event) => setSharedDate(dates[Number(event.target.value)])} />

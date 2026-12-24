@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
@@ -147,7 +148,7 @@ function MiniLineChart({
           );
         })}
         <text x={pad.l} y={height - 4} fontSize="10" fill="currentColor" opacity={0.6}>
-          {data[0].date}
+          {formatDisplayDate(data[0].date)}
         </text>
         <text x={w - pad.r} y={height - 4} textAnchor="end" fontSize="10" fill="currentColor" opacity={0.6}>
           {data[data.length - 1].date}
@@ -478,7 +479,7 @@ export const EmergingLeadersView: React.FC = () => {
                 Timeframe: <strong>12W Rolling (Weekly)</strong>
               </span>
               <span className="ers-chip">
-                Last Completed Week: <strong>{snapshot.asOfDate}</strong>
+                Last Completed Week: <strong>{formatDisplayDate(snapshot.asOfDate)}</strong>
               </span>
               <span className="ers-chip">
                 Weights:{' '}
@@ -1290,8 +1291,8 @@ export const EmergingLeadersView: React.FC = () => {
                     <h4>Recent Opportunity Category Transitions</h4>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12 }}>
                       {stockDetail.transitions.slice(-6).reverse().map((tr, i) => (
-                        <div key={`${tr.date}-${i}`} style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <span className="ers-muted">{tr.date}</span>
+                        <div key={`${formatDisplayDate(tr.date)}-${i}`} style={{ display: 'flex', justifyContent: 'space-between' }}>
+                          <span className="ers-muted">{formatDisplayDate(tr.date)}</span>
                           <span>{tr.from} → <strong>{tr.to}</strong></span>
                         </div>
                       ))}
@@ -1413,7 +1414,7 @@ export const EmergingLeadersView: React.FC = () => {
               <>
                 <div className="ers-meta-chips">
                   <span className="ers-chip">History: <strong>{backtestReport.historyStart} → {backtestReport.historyEnd}</strong></span>
-                  <span className="ers-chip">OOS Split: <strong>{backtestReport.splitDate}</strong></span>
+                  <span className="ers-chip">OOS Split: <strong>{formatDisplayDate(backtestReport.splitDate)}</strong></span>
                   <span className="ers-chip">Sampled Weeks: <strong>{backtestReport.evalWeeksCount}</strong></span>
                 </div>
                 <div className="ers-table-scroll">

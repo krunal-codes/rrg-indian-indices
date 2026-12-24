@@ -118,6 +118,7 @@ export interface VlrtStockRow {
   whyNow: string | null;
   liveSignal?: VlrtLiveSignal;
   scoreBreakdown?: Record<VlrtFactor, VlrtScorePart>;
+  valuationReview?: { checkedOn: string | null; financialPeriod: string | null; sourceUrl: string | null };
   lastSignalDate: string;
   latestQuarterPeriod: string | null;
   latestQuarterPubDate: string | null;

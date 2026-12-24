@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useMemo, useState } from 'react';
 import { useAppDatasets } from '../data/liveData';
 import { getQuadrant, type Quadrant, type RrgInstrument } from '../types/rrg';
@@ -72,7 +73,7 @@ const Breadth4WTrend: React.FC<{
         ? 'up'
         : 'down';
 
-  const tooltip = series.map((s) => `${s.date}: ${s.pct.toFixed(1)}%`).join(' → ');
+  const tooltip = series.map((s) => `${formatDisplayDate(s.date)}: ${s.pct.toFixed(1)}%`).join(' → ');
   const barW = 9;
   const gap = 4;
   const svgW = series.length * barW + (series.length - 1) * gap;
@@ -229,7 +230,7 @@ export const SectorRotationIntel: React.FC<{
     }
     return m;
   }, [baseRows]);
-  const periodLabel = isMonthly ? `Month ending ${monthlyData.asOfDate}` : `Week ending ${rot.asOfCompletedDate}`;
+  const periodLabel = isMonthly ? `Month ending ${formatDisplayDate(monthlyData.asOfDate)}` : `Week ending ${formatDisplayDate(rot.asOfCompletedDate)}`;
 
   return (
     <section className="rotation-intel-card" aria-label={isMonthly ? 'Monthly sector rotation' : 'Weekly sector rotation'}>

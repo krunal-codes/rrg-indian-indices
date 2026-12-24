@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { findPointOnOrBefore, type ConnectedChartWindow } from '../data/chartConnection';
 import { useAppDatasets } from '../data/liveData';
@@ -73,10 +74,7 @@ function formatCroreSigned(v: number): string {
   return `${sign}₹${Math.round(abs).toLocaleString('en-IN')}`;
 }
 
-function formatFullDate(isoDate: string): string {
-  const [y, m, d] = isoDate.split('-');
-  return `${Number(d)} ${MONTHS[Number(m) - 1] ?? m} ${y}`;
-}
+const formatFullDate = formatDisplayDate;
 
 function buildTimeTicks(pts: Nifty500PhasePoint[], range: PhaseRange): Array<{ idx: number; label: string }> {
   if (pts.length === 0) return [];

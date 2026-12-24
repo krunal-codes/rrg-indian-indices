@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React, { useMemo } from 'react';
 import { AlertTriangle, ShieldAlert } from 'lucide-react';
 import { useAppDatasets } from '../data/liveData';
@@ -30,7 +31,7 @@ export const MarketRiskView: React.FC<{
         <div className="terminal-section-header">
           <div>
             <Heading className="rrg-title">{embedded ? 'Stress & valuations' : 'Stress Triggers, 10Y Breadth & Valuations'}</Heading>
-            {embedded && <p className="terminal-subtitle">Latest snapshot · {intel.asOfDate}. Historical stress and valuation snapshots are unavailable.</p>}
+            {embedded && <p className="terminal-subtitle">Latest snapshot · {formatDisplayDate(intel.asOfDate)}. Historical stress and valuation snapshots are unavailable.</p>}
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {onOpenRiskRegime && (
@@ -50,7 +51,7 @@ export const MarketRiskView: React.FC<{
           {/* 1. Stress Gatekeeper & Active Caution Flags */}
           <div className="regime-banner">
             <div>
-              <div className="regime-kicker">Stress Gatekeeper · As of {intel.asOfDate}</div>
+              <div className="regime-kicker">Stress Gatekeeper · As of {formatDisplayDate(intel.asOfDate)}</div>
               <h2 className="regime-headline">{mr.regimeLabel}</h2>
             </div>
             <div className="regime-india-box">
@@ -90,7 +91,7 @@ export const MarketRiskView: React.FC<{
                     <span className="stress-val">{s.value}</span>
                     <span className="macro-units"> {s.units}</span>
                   </div>
-                  <div className="stress-meta">{s.source} · {s.observationDate}</div>
+                  <div className="stress-meta">{s.source} · {formatDisplayDate(s.observationDate)}</div>
                   <p className="stress-desc">{s.thresholds}</p>
                 </div>
               ))}

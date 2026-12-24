@@ -1265,3 +1265,10 @@ Acceptance:592Python/43JS-TS tests, production build,3023-entry source-manifest 
 ## 2026-12-13 — Stable layout when selecting Recent Stage 1 → 2
 - Removed the recent-entry explanation from inside the filter grid and retained its meaning in the Screen label tooltip. It had forced a full-width row before the two timeframe selectors. Replaced variable screen-specific page headings with the fixed “Stock screener”; selected criteria remain visible in the dropdown. This also prevents longer heading text wrapping and consuming an extra row.
 - Browser compared TIMETECHNO under Stage 2 and Recent Stage 1 → 2: identical 102px control panel, chart top 391px, chart height 350.5px and document height 805px. No scroll or chart shrink when switching. Build passed; no criteria/data changes.
+
+
+## 24-12-2026 · Live VLRT and Antigravity handoff
+
+- Updated the Smallcap 250 TRI and eligible NSE stock observations through 24-12-2026. The VLRT snapshot combines live market, sector and stock checks and records the data behind each entry. Pending valuations now show the latest Screener.in check and consolidated reporting period when available.
+- Adopted DD-MM-YYYY for full dates displayed in the app and VLRT exports. The shared formatter keeps analytical inputs in ISO format.
+- The [Antigravity handoff](ANTIGRAVITY_HANDOFF.md) points to the [live VLRT runbook](docs/VLRT_LIVE_HANDOFF.md). No backtest was run.

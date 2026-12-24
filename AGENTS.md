@@ -10,6 +10,8 @@
 
 - **Screener pacing — user instruction, December 13, 2026**: Never scrape fast. Persist an internal limit of 10 requests per rolling minute with at least 6 seconds between requests, including fallbacks. Use one worker, honor provider Retry-After/cooldowns, and pause on 401/403/429 without bypass.
 
+- **Date display — user instruction, 24-12-2026**: Use DD-MM-YYYY for full calendar dates in the UI, displayed evidence and user-facing exports. Keep machine-readable dates in their original ISO form for APIs, storage and comparisons. Use the shared `src/data/displayDate.ts` formatter.
+
 ## Key Paths
 - Frontend: `src/App.tsx`, `src/components/RrgChart.tsx`, `src/components/RrgTable.tsx`, `src/components/RrgSidebar.tsx`, `src/types/rrg.ts`, `src/data/rrgData.ts`
 - Python engine & scripts: `scripts/rrg_math.py`, `scripts/generate_rrg_data.py`, `scripts/generate_world_rrg_data.py`, `scripts/api_server.py`

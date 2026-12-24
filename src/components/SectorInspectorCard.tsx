@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import React from 'react';
 import {nseGroupDrillId} from '../data/nseClassification';
 import { X } from 'lucide-react';
@@ -53,7 +54,7 @@ export const SectorInspectorCard: React.FC<SectorInspectorCardProps> = ({
         <div>
           <h3 className="inspector-title">{instrument.name}</h3>
           <div className="inspector-sub">
-            {q} {prevQ !== q ? `(${prevQ} → ${q})` : ''} · {endPoint.date}
+            {q} {prevQ !== q ? `(${prevQ} → ${q})` : ''} · {formatDisplayDate(endPoint.date)}
           </div>
         </div>
         <button type="button" className="pill-remove" aria-label="Close inspector" onClick={onClose}>

@@ -783,3 +783,9 @@ Historical PE/PB comparisons are3/5fiscal-year-end observations, not daily media
 
 ### Screen-switch spacing fixed (2026-12-13)
 - Recent Stage 1 → 2 no longer inserts explanatory text into the filter grid or expands the page heading. Criteria are shown by the Screen dropdown, with the five-session/current-quotes explanation in its label tooltip. Verified equal chart dimensions for the same stock before and after switching.
+
+
+## 24-12-2026 · Live VLRT data coverage
+
+- The broad terminal refresh timed out. The successful market-risk observation on 21-12-2026 and older official liquidity/flow observations remain dated in the live screen while stock prices are current through 24-12-2026.
+- Screener.in valuation coverage is still limited by verified consolidated availability, peer counts and month-end valuation history. Check dates identify attempts. An attempted name may still have no usable valuation. Keep provider pacing and cooldowns, and recompute the screen after verified data lands.

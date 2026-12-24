@@ -1,3 +1,4 @@
+import { formatDisplayDate } from '../data/displayDate';
 import { findPointOnOrBefore, type ConnectedChartWindow } from '../data/chartConnection';
 import { createPortal } from 'react-dom';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -571,13 +572,13 @@ export const RiskRegimeModule: React.FC<{
         <section className="terminal-card" style={{ padding: '16px 20px' }}>
           <div className="rot-verdict-top">
             <span className="regime-kicker">
-              Confirmed {timeframe === 'monthly' ? 'Monthly' : 'Weekly'} Regime ({latestConfirmed?.date})
+              Confirmed {timeframe === 'monthly' ? 'Monthly' : 'Weekly'} Regime ({formatDisplayDate(latestConfirmed?.date)})
             </span>
           </div>
 
           <div className="risk-kpi-grid">
             <div className="rot-macro-cell">
-              <span>Previous ({prevConfirmed.date})</span>
+              <span>Previous ({formatDisplayDate(prevConfirmed.date)})</span>
               <strong>
                 {prevConfirmed.regime} ({fmtSignedInt(prevConfirmed.totalScore)})
               </strong>
@@ -597,14 +598,14 @@ export const RiskRegimeModule: React.FC<{
             </div>
             <div className="rot-macro-cell">
               <span>Last Regime Shift</span>
-              <strong>{regimeSummaryMeta.changeDate}</strong>
+              <strong>{formatDisplayDate(regimeSummaryMeta.changeDate)}</strong>
             </div>
           </div>
 
           {provisionalRow && (
             <div className="risk-provisional-note">
-              <strong>Provisional Current {timeframe === 'monthly' ? 'Month' : 'Week'} (Partial as of {dataset.asOfDate}):</strong>{' '}
-              {provisionalRow.regime} ({fmtSignedInt(provisionalRow.totalScore)}/8) — does not replace confirmed {latestConfirmed.date}.
+              <strong>Provisional Current {timeframe === 'monthly' ? 'Month' : 'Week'} (Partial as of {formatDisplayDate(dataset.asOfDate)}):</strong>{' '}
+              {provisionalRow.regime} ({fmtSignedInt(provisionalRow.totalScore)}/8) — does not replace confirmed {formatDisplayDate(latestConfirmed.date)}.
             </div>
           )}
         </section>
@@ -642,7 +643,7 @@ export const RiskRegimeModule: React.FC<{
               </h3>
               <p className="terminal-subtitle" style={{ marginTop: 2, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <span>
-                  Replay Date: <strong>{activeReplayRow.date}</strong>{activeReplayRow.isPartial ? ' (Provisional)' : ''}{!chartsOnly && ' · '}
+                  Replay Date: <strong>{formatDisplayDate(activeReplayRow.date)}</strong>{activeReplayRow.isPartial ? ' (Provisional)' : ''}{!chartsOnly && ' · '}
                   {activeReplayRow.isoDate !== latestConfirmed.isoDate && <>
                     Regime: <strong>{activeReplayRow.regime} ({fmtSignedInt(activeReplayRow.totalScore)}/8)</strong> ·{' '}
                   </>}{!chartsOnly && 'Click any point to inspect constituents'}
@@ -744,7 +745,7 @@ export const RiskRegimeModule: React.FC<{
           {/* Historical Replay Scrubber */}
           <div className={`risk-replay-bar ${compact ? 'overview-extra-replay' : ''}`}>
             <label htmlFor="risk-replay-slider">
-              <strong>Replay History:</strong> {reEvaluatedTimeline[0]?.date} → {reEvaluatedTimeline.at(-1)?.date}
+              <strong>Replay History:</strong> {formatDisplayDate(reEvaluatedTimeline[0]?.date)} → {formatDisplayDate(reEvaluatedTimeline.at(-1)?.date)}
             </label>
             <input
               id="risk-replay-slider"
@@ -846,7 +847,7 @@ export const RiskRegimeModule: React.FC<{
                   <div>
                     <strong>Nifty 500 &gt;200-DMA Breadth</strong>
                     <span className="terminal-subtitle" style={{ marginLeft: 8 }}>
-                      Synced to {activeReplayRow.date}
+                      Synced to {formatDisplayDate(activeReplayRow.date)}
                     </span>
                   </div>
                   <div className="risk-breadth-readout">
@@ -952,7 +953,7 @@ export const RiskRegimeModule: React.FC<{
           <div className="rot-verdict-top" style={{ marginBottom: 10 }}>
             <div>
               <h3 className="rrg-title" style={{ fontSize: 17 }}>
-                Basket Breakdown &amp; Constituents ({activeReplayRow.date})
+                Basket Breakdown &amp; Constituents ({formatDisplayDate(activeReplayRow.date)})
               </h3>
               <p className="terminal-subtitle" style={{ marginTop: 2 }}>
                 Click any basket row to expand constituents, weights, and return attribution.
@@ -1017,7 +1018,7 @@ export const RiskRegimeModule: React.FC<{
                         <tr className="risk-constituents-drawer-row">
                           <td colSpan={7} style={{ padding: '8px 12px 12px', background: 'var(--bg-subtle)', textAlign: 'left' }}>
                             <div className="risk-constituents-header">
-                              <strong>Constituent Attribution ({activePayload.summary.confirmedDate} confirmed):</strong> {inst.purpose}
+                              <strong>Constituent Attribution ({formatDisplayDate(activePayload.summary.confirmedDate)} confirmed):</strong> {inst.purpose}
                             </div>
                             <table className="risk-constituents-subtable">
                               <thead>
@@ -1086,7 +1087,7 @@ export const RiskRegimeModule: React.FC<{
                 What-If Risk Regime Simulator
               </h3>
               <span className="basis-pill" style={{ background: '#fef3c7', color: '#92400e', borderColor: '#fde68a' }}>
-                {isSimModified ? 'Simulated Scenario (Does Not Overwrite Live Data)' : analysisDate ? `Synced to ${latestConfirmed.date}` : 'Synced to Market Actuals'}
+                {isSimModified ? 'Simulated Scenario (Does Not Overwrite Live Data)' : analysisDate ? `Synced to ${formatDisplayDate(latestConfirmed.date)}` : 'Synced to Market Actuals'}
               </span>
             </div>
             <p className="terminal-subtitle" style={{ marginTop: 2 }}>
@@ -1151,7 +1152,7 @@ export const RiskRegimeModule: React.FC<{
         <div className="rot-verdict-top">
           <div>
             <h3 className="rrg-title" style={{ fontSize: 17 }}>
-              {compact ? 'Regime history' : `Historical Risk Regime Timeline (${slicedConfirmedHistory[0]?.date} → ${slicedConfirmedHistory.at(-1)?.date})`}
+              {compact ? 'Regime history' : `Historical Risk Regime Timeline (${formatDisplayDate(slicedConfirmedHistory[0]?.date)} → ${formatDisplayDate(slicedConfirmedHistory.at(-1)?.date)})`}
             </h3>
             {!chartsOnly && <p className="terminal-subtitle" style={{ marginTop: 2 }}>
               Click any historical bar to replay all 4 baskets in the RRG chart above. Common TRI/AMFI base Mar 2007; 38–39M SMA warmup starts Apr 2010.
@@ -1201,7 +1202,7 @@ export const RiskRegimeModule: React.FC<{
                 onBlur={() => { if (!connectedWindow) onCursorDateChange?.(null); }}
                 className={`risk-tl-col ${isSelected ? 'selected' : ''}`}
                 onClick={() => setReplayIsoDate(row.isoDate)}
-                title={`${row.date}: ${row.regime} (${fmtSignedInt(row.totalScore)}/8) | Nifty 50 TRI: ${row.nifty50TriPrice.toLocaleString('en-IN')}`}
+                title={`${formatDisplayDate(row.date)}: ${row.regime} (${fmtSignedInt(row.totalScore)}/8) | Nifty 50 TRI: ${row.nifty50TriPrice.toLocaleString('en-IN')}`}
               >
                 <span
                   className="risk-tl-bar"
