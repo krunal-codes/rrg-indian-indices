@@ -69,6 +69,16 @@ export interface VlrtLiveSignal {
   pending: string[];
 }
 
+export type VlrtFactor = 'V' | 'L' | 'R' | 'T';
+
+export interface VlrtScorePart {
+  weightPct: number;
+  points: number | null;
+  minimum: number | null;
+  passes: boolean | null;
+  inputs: (number | null)[];
+}
+
 export interface VlrtStockRow {
   symbol: string;
   name: string;
@@ -107,6 +117,7 @@ export interface VlrtStockRow {
   priority: string;
   whyNow: string | null;
   liveSignal?: VlrtLiveSignal;
+  scoreBreakdown?: Record<VlrtFactor, VlrtScorePart>;
   lastSignalDate: string;
   latestQuarterPeriod: string | null;
   latestQuarterPubDate: string | null;

@@ -58,7 +58,7 @@ def _cash_flows(terminal: dict, day: date) -> list[dict]:
         sessions = sorted(dated)[-5:]
         if len(sessions) == 5 and (day - sessions[-1]).days <= 7:
             total = sum(dated[session] for session in sessions)
-            evidence.append(_evidence(f"{category} net cash flow over five sessions: ₹{total:+,.0f} cr",
+            evidence.append(_evidence(f"{category} net buying over 5 sessions: INR {total:+,.0f} crore",
                                       sessions[-1], "NSE cash flows", _direction(total)))
     return evidence
 
@@ -111,8 +111,20 @@ def build_live_context(as_of: str, terminal: dict, top_down: dict, india_rrg: di
     observed = _fresh(net_liquidity.get("observationDate"), day, 14)
     delta = net_liquidity.get("delta")
     if observed and _number(delta):
-        point = _evidence(f"US net liquidity change: {delta:+,.1f} USD bn", observed,
-                          "FRED · terminal liquidity measure", _direction(delta))
+        fx = next((row for row in terminal.get("indicators", []) if row.get("id") == "INR=X"), {})
+        # Use a dated exchange rate available on or before the liquidity reading.
+        fx_series = list(fx.get("series", []))
+        fx_series.append({"date": fx.get("observationDate"), "value": fx.get("latestValue")})
+        quotes = [(entry["date"], entry["value"]) for entry in fx_series
+                  if _fresh(entry.get("date"), observed, 7) and _number(entry.get("value")) and entry["value"] > 0]
+        rate_date, rate = max(quotes, default=(None, None))
+        change = "rose" if delta > 0 else "fell" if delta < 0 else "was flat"
+        text = f"US net liquidity {change}"
+        source = "FRED"
+        if rate and delta:
+            text += f" by about INR {abs(delta) * rate * 100:,.0f} crore"
+            source += f" · converted at the {rate_date} exchange rate"
+        point = _evidence(text, observed, source, _direction(delta))
         evidence.append(point)
         liquidity.append(point)
     else:
@@ -131,9 +143,9 @@ def build_live_context(as_of: str, terminal: dict, top_down: dict, india_rrg: di
     if trigger and risk in (REGIME_RISK_ON, REGIME_MILD_RISK_ON) and confirmation:
         market = "confirmed"
     if market == "opposing":
-        pending = "Broad-market risk or monthly small-cap rotation opposes a new signal."
+        pending = "The market or small-cap index is too weak for a new entry."
     elif market == "pending":
-        pending = "Waiting for completed small-cap rotation, supportive market risk and positive foreign flow or US liquidity."
+        pending = "The small-cap index and market risk reading must be positive. Foreign buying or US liquidity must also improve."
     else:
         pending = None
 
@@ -155,20 +167,20 @@ def build_live_context(as_of: str, terminal: dict, top_down: dict, india_rrg: di
             text = f"{name} monthly rotation: {mq}"
             if previous in QUADRANTS and previous != mq:
                 text = f"{name} monthly rotation: {previous} → {mq}"
-            point = _evidence(text, month_date, "NSE sector basket · monthly RRG-style",
+            point = _evidence(text, month_date, "NSE sector trend · monthly RRG-style",
                               "supportive" if mq in SUPPORTIVE_QUADRANTS else "opposing")
             sector_evidence.append(point)
             if mq in SUPPORTIVE_QUADRANTS:
                 sector_trigger = point
         if week_date and week_date < day and weekly.get("isStale") is False and wq in QUADRANTS:
             sector_evidence.append(_evidence(f"{name} weekly rotation: {wq}", week_date,
-                                             "NSE sector basket · weekly RRG-style",
+                                             "NSE sector trend · weekly RRG-style",
                                              "supportive" if wq in SUPPORTIVE_QUADRANTS else "opposing"))
         flow = flow_by_sector.get(name.strip().casefold(), {})
         flow_end = _fresh(flow.get("latestFortnightEnd"), day, 35)
         net = flow.get("latestFortnightCr")
         if flow_end and _number(net):
-            sector_evidence.append(_evidence(f"{name} fortnightly FPI flow: ₹{net:+,.0f} cr", flow_end,
+            sector_evidence.append(_evidence(f"{name} net foreign buying over two weeks: INR {net:+,.0f} crore", flow_end,
                                              sector_flows.get("source") or "NSDL sector FPI", _direction(net)))
         sector_confirmation = next((item for item in sector_evidence if item is not sector_trigger and
                                     item["direction"] == "supportive"), None) if sector_trigger else None
@@ -191,14 +203,14 @@ def evaluate_live_candidate(
     confirmations = [item for item in (market_confirmation, sector_confirmation) if item]
     pending = [market["pending"]] if market["pending"] else []
     if not sector.get("trigger"):
-        pending.append("No supportive completed monthly NSE sector rotation.")
+        pending.append("The sector’s monthly trend needs to be Improving or Leading.")
     elif not sector_confirmation:
-        pending.append("Waiting for supportive weekly sector rotation or positive dated sector FPI flow.")
+        pending.append("The sector needs a positive weekly trend or net foreign buying.")
     if price_date != as_of or volume_date != as_of:
-        pending.append("Stock close or traded volume is missing for the snapshot session.")
+        pending.append("The stock is missing a closing price or traded volume for this date.")
     if weekly_date and _number(rs12) and _number(acceleration) and rs12 > 0 and acceleration > 0:
-        confirmations.append(_evidence(f"Stock relative strength +{rs12:.2f}% with +{acceleration:.2f} pp acceleration",
+        confirmations.append(_evidence(f"The stock beat the index by {rs12:.2f}% over 12 weeks and gained {acceleration:.2f} percentage points of relative momentum",
                                        weekly_date, "Completed weeks vs Nifty Smallcap 250 TRI", "supportive"))
     else:
-        pending.append("Stock needs positive 12-week relative strength and acceleration.")
+        pending.append("The stock needs to beat the index over 12 weeks and pick up speed.")
     return {"trigger": trigger, "confirmations": confirmations, "pending": pending}

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { readApiJson } from '../data/apiResponse';
+import { VlrtScoreBreakdown } from './VlrtScoreBreakdown';
 import type { StrategyDetailPayload } from '../types/strategy';
-import { STATUS_META } from '../utils/strategyHelpers';
+import { STATUS_META, vlrtMissingLabel } from '../utils/strategyHelpers';
 
 interface Props {
   symbol: string;
@@ -159,7 +160,7 @@ export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props)
           <button ref={closeButton} type="button" className="strategy-btn" onClick={onClose}>Close</button>
         </div>
 
-        {loading && <p>Loading stock diagnostics…</p>}
+        {loading && <p>Loading stock details…</p>}
         {error && <p style={{ color: '#f87171' }}>{error}</p>}
 
         {detail && !loading && (
@@ -175,21 +176,19 @@ export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props)
                       {STATUS_META[detail.vlrt.status].shortIcon} {STATUS_META[detail.vlrt.status].label}
                     </span>
                   </h4>
+                  <VlrtScoreBreakdown row={detail.vlrt} />
                   <div className="strategy-card-sub">
-                    Score: <strong>{detail.vlrt.score ?? 'Incomplete'}</strong> (V:{detail.vlrt.vScore ?? '-'} · L:{detail.vlrt.lScore ?? '-'} · R:{detail.vlrt.rScore ?? '-'} · T:{detail.vlrt.tScore ?? '-'})
+                    Group trend ({detail.vlrt.rrgGrouping}): {detail.vlrt.rrgGroupName} · Priority: <strong>{detail.vlrt.priority}</strong>
                   </div>
                   <div className="strategy-card-sub">
-                    RRG ({detail.vlrt.rrgGrouping}): {detail.vlrt.rrgGroupName} · Priority: <strong>{detail.vlrt.priority}</strong>
-                  </div>
-                  <div className="strategy-card-sub">
-                    RS12: {detail.vlrt.rs12 ?? '-'}% · Accel: {detail.vlrt.acceleration ?? '-'} · Stage: {detail.vlrt.stageLabel}
+                    12-week return vs index: {detail.vlrt.rs12 ?? '—'}% · Change in relative momentum: {detail.vlrt.acceleration ?? '—'} · Stage: {detail.vlrt.stageLabel}
                   </div>
                   {detail.vlrt.liveSignal && (
                     <div>
-                      <h5>Trigger and confirmation</h5>
+                      <h5>Why this status?</h5>
                       {detail.vlrt.liveSignal.trigger ? (
                         <p>{detail.vlrt.liveSignal.trigger.text} · {detail.vlrt.liveSignal.trigger.asOf} · {detail.vlrt.liveSignal.trigger.source}</p>
-                      ) : <p>Trigger pending</p>}
+                      ) : <p>No trigger yet</p>}
                       {detail.vlrt.liveSignal.confirmations.length > 0 && (
                         <ul>{detail.vlrt.liveSignal.confirmations.map((item) => (
                           <li key={item.text}>{item.text} · {item.asOf} · {item.source}</li>
@@ -204,7 +203,7 @@ export function StrategyDetailModal({ symbol, onClose, onEvidenceSaved }: Props)
                   )}
                   {detail.vlrt.missingFields.length > 0 && (
                     <div className="strategy-card-sub" style={{ color: '#fbbf24', marginTop: 6 }}>
-                      Missing: {detail.vlrt.missingFields.join(', ')}
+                      Missing: {detail.vlrt.missingFields.map(vlrtMissingLabel).join(', ')}
                     </div>
                   )}
                 </div>

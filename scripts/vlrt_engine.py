@@ -585,41 +585,41 @@ def compute_vlrt_snapshot(
             if row["medTradedValCr"] is None:
                 missing_fields.append("median60dTradedValCr")
             else:
-                safety_failures.append(f"60D median traded val ₹{row['medTradedValCr']:.2f} Cr < ₹{cfg.common.min_median_traded_val_cr:.1f} Cr")
+                safety_failures.append(f"Median daily trading value was INR {row['medTradedValCr']:.2f} crore. Needs INR {cfg.common.min_median_traded_val_cr:.1f} crore.")
 
         if row["consOk"]:
             if row["sectorType"] in ("bank", "nbfc"):
                 if fund.get("ttmPatCr") is None or fund.get("ttmPatCr") <= 0:
-                    safety_failures.append("TTM PAT <= 0 or unavailable")
+                    safety_failures.append("Profit over the last 12 months must be positive")
                 if fund.get("qSalesYoyPct") is None or fund.get("qSalesYoyPct") <= 0:
-                    safety_failures.append("Latest Q revenue YoY <= 0 or undefined")
+                    safety_failures.append("Quarterly revenue growth must be positive")
                 if fund.get("qGnpaYoyDiffPp") is not None and fund["qGnpaYoyDiffPp"] > 0.25:
                     safety_failures.append(f"GNPA deteriorated (+{fund['qGnpaYoyDiffPp']:.2f}pp YoY)")
                 if fund.get("roeLatestPct") is not None and fund["roeLatestPct"] <= 0:
-                    safety_failures.append("ROE <= 0")
+                    safety_failures.append("Return on equity must be positive")
             else:
                 if not row["revOk"]:
-                    safety_failures.append("Annual revenue < ₹100 Cr")
+                    safety_failures.append(f"Annual revenue is below the minimum of INR {cfg.common.min_annual_revenue_cr:g} crore")
                 if not row["cfoOk"]:
-                    safety_failures.append("Latest FY CFO <= 0")
+                    safety_failures.append("Operating cash flow for the last financial year must be positive")
                 if fund.get("ttmPatCr") is None or fund.get("ttmPatCr") <= 0:
-                    safety_failures.append("TTM PAT <= 0 or unavailable")
+                    safety_failures.append("Profit over the last 12 months must be positive")
                 if fund.get("qSalesYoyPct") is None:
                     missing_fields.append("qSalesYoyPct")
                 elif fund["qSalesYoyPct"] <= 0:
-                    safety_failures.append(f"Latest Q sales YoY {fund['qSalesYoyPct']:.1f}% <= 0%")
+                    safety_failures.append(f"Quarterly sales growth was {fund['qSalesYoyPct']:.1f}%. Needs to be positive.")
                 if fund.get("qPatYoyPct") is None:
                     if fund.get("qTurnaroundFlag"):
-                        safety_failures.append("Loss-to-profit turnaround (YoY % undefined)")
+                        safety_failures.append("Quarterly profit growth cannot be calculated from a prior loss")
                     else:
                         missing_fields.append("qPatYoyPct")
                 elif fund["qPatYoyPct"] <= 0:
-                    safety_failures.append(f"Latest Q PAT YoY {fund['qPatYoyPct']:.1f}% <= 0%")
+                    safety_failures.append(f"Quarterly profit growth was {fund['qPatYoyPct']:.1f}%. Needs to be positive.")
                 ic = fund.get("interestCoverage")
                 if ic is None:
                     missing_fields.append("interestCoverage")
                 elif ic <= cfg.min_interest_coverage:
-                    safety_failures.append(f"Interest coverage {ic:.2f}x <= {cfg.min_interest_coverage:.1f}x")
+                    safety_failures.append(f"Interest coverage was {ic:.2f}×. Needs to be above {cfg.min_interest_coverage:g}×.")
 
         valuation_basis = row["ownValBasis"] if pd.isna(o_inv) else "Current multiple or valuation peers unavailable"
         if v_score is None:
@@ -656,11 +656,11 @@ def compute_vlrt_snapshot(
                     gate_failures.append(f"VLRT {vlrt_score:.1f} < {cfg.min_vlrt_score_risk_on:.0f}")
 
         if v_score is not None and v_score < cfg.min_v_score:
-            gate_failures.append(f"V {v_score:.1f} < {cfg.min_v_score:.0f}")
+            gate_failures.append(f"Value score {v_score:.2f}. Needs {cfg.min_v_score:g}.")
         if l_score is not None and l_score < cfg.min_l_score:
-            gate_failures.append(f"L {l_score:.1f} < {cfg.min_l_score:.0f}")
+            gate_failures.append(f"Liquidity score {l_score:.2f}. Needs {cfg.min_l_score:g}.")
         if t_score is not None and t_score < cfg.min_t_score:
-            gate_failures.append(f"T {t_score:.1f} < {cfg.min_t_score:.0f}")
+            gate_failures.append(f"Timing score {t_score:.2f}. Needs {cfg.min_t_score:g}.")
         if signal is None and row["rs12"] is not None and row["rs12"] <= 0:
             gate_failures.append(f"RS12 {row['rs12']:.1f}% <= 0%")
         if signal is None and row["acceleration"] is not None and row["acceleration"] <= 0:
@@ -696,6 +696,24 @@ def compute_vlrt_snapshot(
             status = "WATCH"
         else:
             status = "NOT_ELIGIBLE"
+
+        score_breakdown = None
+        if signal is not None:
+            factor_inputs = {
+                "V": (v_score, cfg.w_valuation, cfg.min_v_score, [p_inv, o_inv]),
+                "L": (l_score, cfg.w_liquidity, cfg.min_l_score, [rv_p, vt_p]),
+                "R": (r_score, cfg.w_risk_appetite, None, [market_score, grp_score]),
+                "T": (t_score, cfg.w_time, cfg.min_t_score, [rs12_rank, acc_rank]),
+            }
+            score_breakdown = {}
+            for key, (score, weight, minimum, inputs) in factor_inputs.items():
+                score_breakdown[key] = {
+                    "weightPct": round(weight * 100, 4),
+                    "points": round(score * weight, 4) if score is not None else None,
+                    "minimum": minimum,
+                    "passes": bool(score >= minimum) if score is not None and minimum is not None else None,
+                    "inputs": [round(float(value), 4) if pd.notna(value) else None for value in inputs],
+                }
 
         counts[status] = counts.get(status, 0) + 1
 
@@ -750,7 +768,7 @@ def compute_vlrt_snapshot(
                 "weeklyQuadrant": rrg_ctx["weeklyQuadrant"],
                 "priority": priority,
                 "whyNow": " · ".join(why_now_parts) if why_now_parts else None,
-                **({"liveSignal": signal} if signal is not None else {}),
+                **({"liveSignal": signal, "scoreBreakdown": score_breakdown} if signal is not None else {}),
                 "lastSignalDate": ref_date_str,
                 "latestQuarterPeriod": fund.get("latestQuarterPeriod"),
                 "latestQuarterPubDate": fund.get("latestQuarterPubDate"),

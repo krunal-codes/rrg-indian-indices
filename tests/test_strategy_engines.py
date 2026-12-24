@@ -541,8 +541,8 @@ def test_live_vlrt_checks_dated_market_sector_and_stock_evidence():
     assert row["pending"] == []
 
     without_sector = evaluate_live_candidate(context["market"], None, day, day, None, "2026-12-18", 18.0, 8.0)
-    assert "No supportive completed monthly NSE sector rotation." in without_sector["pending"]
-    assert "Stock close or traded volume is missing for the snapshot session." in without_sector["pending"]
+    assert "The sector’s monthly trend needs to be Improving or Leading." in without_sector["pending"]
+    assert "The stock is missing a closing price or traded volume for this date." in without_sector["pending"]
     terminal["marketRisk"]["regimeLabel"] = "5. Risk-off or elevated financial stress"
     assert build_live_context(day, terminal, sectors, india, cfg)["market"]["state"] == "opposing"
     terminal["asOfDate"] = "23rd Dec 2026"

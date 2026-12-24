@@ -237,3 +237,21 @@
   .vlrt-setup-cell, .vlrt-evidence-cell { grid-column: 1 / -1; }
   .vlrt-mobile-label { display: block; font-size: .72rem; color: var(--text-secondary); }
 }
+
+.vlrt-entry-guide {
+  margin: 0 16px 12px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  font-size: .82rem;
+}
+.vlrt-entry-guide summary { display: flex; align-items: center; gap: 8px; font-weight: 650; }
+.vlrt-entry-guide p { margin: 6px 0; color: var(--text-secondary); }
+.vlrt-entry-guide ol { padding-left: 20px; margin: 6px 0; }
+.vlrt-entry-guide li + li { margin-top: 4px; }
+.vlrt-shell .vlrt-entry-pass { margin: 0 0 5px; color: var(--sem-leading); font-weight: 600; }
+.vlrt-score-breakdown { margin: 8px 0; font-size: .8rem; }
+.vlrt-score-breakdown dl { margin: 4px 0; }
+.vlrt-score-breakdown dl > div { padding: 5px 0; border-top: 1px solid var(--border-subtle); }
+.vlrt-score-breakdown dt span, .vlrt-score-breakdown small { color: var(--text-secondary); }
+.vlrt-score-breakdown dd { margin: 2px 0 0; }

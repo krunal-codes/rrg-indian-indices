@@ -23,8 +23,8 @@ export function sanitizeCsvCell(value: unknown): string {
 export function buildVlrtCsv(rows: VlrtStockRow[]): string {
   const headers = [
     'Symbol', 'Name', 'Sector', 'Status', 'Score', 'V', 'L', 'R', 'T',
-    'Priority', 'RRG Grouping', 'RRG Group', 'Stage', 'Price', 'SMA200',
-    'Dist SMA200 %', 'Market Cap Cr', 'Med Val Cr', 'RS12', 'Accel',
+    'Priority', 'RRG Grouping', 'RRG Group', 'Stage', 'Price (INR)', 'SMA200 (INR)',
+    'Dist SMA200 %', 'Market Cap (INR crore)', 'Median Trading Value (INR crore)', 'RS12', 'Accel',
     'Last Signal Date', 'Latest Q', 'Trigger', 'Trigger Date', 'Confirmations', 'Failed Checks', 'Missing Fields',
   ];
   const lines = [headers.join(',')];
@@ -88,7 +88,32 @@ export function downloadCsv(filename: string, content: string): void {
 
 export function formatInrCr(amountInr: number): string {
   const cr = amountInr / 1e7;
-  if (Math.abs(cr) >= 1.0) return `₹${cr.toFixed(2)} Cr`;
+  if (Math.abs(cr) >= 1.0) return `INR ${cr.toLocaleString('en-IN', { maximumFractionDigits: 2 })} crore`;
   const lakhs = amountInr / 1e5;
-  return `₹${lakhs.toFixed(2)} L`;
+  if (Math.abs(lakhs) >= 1.0) return `INR ${lakhs.toLocaleString('en-IN', { maximumFractionDigits: 2 })} lakh`;
+  return formatInr(amountInr);
+}
+
+export function formatInr(amount: number): string {
+  return `INR ${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+const VLRT_MISSING_LABELS: Record<string, string> = {
+  screener_snapshot_unavailable: 'Consolidated Screener.in data',
+  'consolidated_statements_unavailable (found standalone)': 'Consolidated financial statements',
+  median60dTradedValCr: 'Median daily trading value',
+  qSalesYoyPct: 'Quarterly sales growth',
+  qPatYoyPct: 'Quarterly profit growth',
+  interestCoverage: 'Interest coverage',
+  'L (RVOL/ValueTrend)': 'Trading volume or trading value history',
+  'T (RS12/Acceleration)': 'Weekly stock performance versus the index',
+};
+
+export function vlrtMissingLabel(field: string): string {
+  const limitedHistory = /^V \(Only (\d+) valid multiple obs \(<(\d+)\)\)$/.exec(field);
+  if (limitedHistory) return `Valuation history has ${limitedHistory[1]} months. Needs ${limitedHistory[2]}.`;
+  if (field === 'V (Missing consolidated Screener history)') return 'Consolidated valuation history from Screener.in';
+  if (field === 'V (Current multiple or valuation peers unavailable)') return 'Current valuation or comparable stocks';
+  if (field.startsWith('V (')) return `Valuation data · ${field.slice(3, -1)}`;
+  return VLRT_MISSING_LABELS[field] ?? field;
 }
