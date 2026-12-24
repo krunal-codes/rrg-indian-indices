@@ -36,6 +36,7 @@ test('buildVlrtCsv and buildBandhanCsv format rows safely', () => {
       valMetric: 'P/E',
       valMultiple: 18,
       valPeerScope: 'Sector: IT',
+      valPeerCount: 12,
       ownValObs: 24,
       rvol: 1.5,
       valTrend: 1.4,
@@ -64,6 +65,8 @@ test('buildVlrtCsv and buildBandhanCsv format rows safely', () => {
   ]);
   assert.ok(vCsv.includes('"' + "'=EVIL" + '"'));
   assert.ok(vCsv.includes('ENTRY_SIGNAL'));
+  assert.ok(vCsv.includes('Valuation Peer Group,Valuation Peer Count'));
+  assert.ok(vCsv.includes('P/E,18,Sector: IT,12'));
 
   const bCsv = buildBandhanCsv([
     {

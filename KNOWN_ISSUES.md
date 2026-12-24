@@ -789,3 +789,7 @@ Historical PE/PB comparisons are3/5fiscal-year-end observations, not daily media
 
 - The broad terminal refresh timed out. The successful market-risk observation on 21-12-2026 and older official liquidity/flow observations remain dated in the live screen while stock prices are current through 24-12-2026.
 - Screener.in valuation coverage is still limited by verified consolidated availability, peer counts and month-end valuation history. Check dates identify attempts. An attempted name may still have no usable valuation. Keep provider pacing and cooldowns, and recompute the screen after verified data lands.
+
+## 24-12-2026 · VLRT P/B coverage
+
+- The live peer-group verification snapshot had 332 stocks assigned P/B and zero usable current P/B multiples. The Value breakdown shows unavailable peer groups. Qualification still depends on the verified consolidated inputs and existing requirements for real estate evidence.

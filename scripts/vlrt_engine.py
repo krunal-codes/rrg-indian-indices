@@ -273,6 +273,32 @@ def compute_liquidity_proxies(
     return rvol, val_trend, med60
 
 
+def rank_valuation_peers(
+    stocks: pd.DataFrame, eligible: pd.Series, min_obs: int,
+) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """Rank a stock against eligible peers using the same valuation multiple."""
+    scores = pd.Series(np.nan, index=stocks.index)
+    groups = pd.Series("Unavailable", index=stocks.index)
+    counts = pd.Series(0, index=stocks.index, dtype=int)
+    peer_rows = stocks.loc[eligible & stocks["valMultiple"].notna()]
+    lenders = peer_rows["sectorType"].isin(["bank", "nbfc"])
+
+    # Start with the broader lender or non-lender pool, split by multiple.
+    for (_, is_lender), peers in peer_rows.groupby(["valMetric", lenders]):
+        groups.loc[peers.index] = "AMFI small-cap lenders" if is_lender else "AMFI small-cap non-lenders"
+        counts.loc[peers.index] = len(peers)
+        scores.loc[peers.index] = rank_percentile_avg(peers["valMultiple"], min_obs=min_obs, ascending=False)
+
+    # Prefer the sector when it has enough valid observations of the same multiple.
+    for (sector, _), peers in peer_rows.groupby(["sector", "valMetric"]):
+        if sector not in ("Unclassified", "Other") and len(peers) >= min_obs:
+            groups.loc[peers.index] = f"Sector: {sector}"
+            counts.loc[peers.index] = len(peers)
+            scores.loc[peers.index] = rank_percentile_avg(peers["valMultiple"], min_obs=min_obs, ascending=False)
+
+    return scores, groups, counts
+
+
 def compute_vlrt_snapshot(
     daily_prices: pd.DataFrame,
     daily_volumes: pd.DataFrame,
@@ -491,29 +517,10 @@ def compute_vlrt_snapshot(
         for column in ("rvol", "valTrend", "rs12", "acceleration")
     )
 
-    # V factor: peer inverse valuation percentile (within sector if >= 10 valid, else broader eligible universe)
-    peer_inv_pct = pd.Series(np.nan, index=df.index)
-    val_peer_scope = pd.Series("Insufficient", index=df.index)
     valuation_eligible = df["commonPass"]
     if valuation_eligible.sum() < cfg.min_peer_obs:
         valuation_eligible = market_eligible
-    valid_val_elig = valuation_eligible & df["valMultiple"].notna()
-
-    # Broader peer groups: non-financials vs lenders
-    for is_lend_grp, grp_label in ((False, "Non-Financial Universe"), (True, "Lender Universe")):
-        sub_mask = valid_val_elig & (df["sectorType"].isin(["bank", "nbfc"]) == is_lend_grp)
-        if sub_mask.sum() >= cfg.min_peer_obs:
-            # Inverse percentile: lower multiple = higher score (ascending=False)
-            broad_inv = rank_percentile_avg(df.loc[sub_mask, "valMultiple"], min_obs=cfg.min_peer_obs, ascending=False)
-            peer_inv_pct.loc[sub_mask] = broad_inv
-            val_peer_scope.loc[sub_mask] = grp_label
-
-    # Override with specific sector if >= min_peer_obs valid observations
-    for sec_name, sec_df in df[valid_val_elig].groupby("sector"):
-        if sec_name not in ("Unclassified", "Other") and len(sec_df) >= cfg.min_peer_obs:
-            sec_inv = rank_percentile_avg(sec_df["valMultiple"], min_obs=cfg.min_peer_obs, ascending=False)
-            peer_inv_pct.loc[sec_df.index] = sec_inv
-            val_peer_scope.loc[sec_df.index] = f"Sector: {sec_name}"
+    peer_inv_pct, val_peer_scope, val_peer_count = rank_valuation_peers(df, valuation_eligible, cfg.min_peer_obs)
 
     # Finalize each stock
     out_stocks: list[dict[str, Any]] = []
@@ -621,7 +628,11 @@ def compute_vlrt_snapshot(
                 elif ic <= cfg.min_interest_coverage:
                     safety_failures.append(f"Interest coverage was {ic:.2f}×. Needs to be above {cfg.min_interest_coverage:g}×.")
 
-        valuation_basis = row["ownValBasis"] if pd.isna(o_inv) else "Current multiple or valuation peers unavailable"
+        valuation_basis = row["ownValBasis"]
+        if pd.notna(o_inv):
+            valuation_basis = "Current multiple or valuation peers unavailable"
+            if p_inv is None and val_peer_count.loc[idx] > 0:
+                valuation_basis = f"{row['valMetric']} peer group has {val_peer_count.loc[idx]} stocks. Needs {cfg.min_peer_obs}."
         if v_score is None:
             missing_fields.append(f"V ({valuation_basis})")
         if l_score is None:
@@ -755,6 +766,7 @@ def compute_vlrt_snapshot(
                 "valMetric": row["valMetric"],
                 "valMultiple": round(row["valMultiple"], 2) if row["valMultiple"] is not None else None,
                 "valPeerScope": val_peer_scope.loc[idx],
+                "valPeerCount": int(val_peer_count.loc[idx]),
                 "ownValObs": row["ownValObs"],
                 "rvol": round(row["rvol"], 2) if row["rvol"] is not None else None,
                 "valTrend": round(row["valTrend"], 2) if row["valTrend"] is not None else None,

@@ -4,7 +4,7 @@ Start here, then read `AGENTS.md`, `FUNDAMENTALS_DATA_POLICY.md` and the newest 
 
 ## Current VLRT work — 24-12-2026
 
-Use the [live VLRT handoff](docs/VLRT_LIVE_HANDOFF.md) to continue the stock screen. It covers current signal rules, source updates, missing valuations, verification and the app-wide DD-MM-YYYY display convention. The India RRG handoff below records the separate 15-12-2026 work.
+Use the [live VLRT handoff](docs/VLRT_LIVE_HANDOFF.md) to continue the stock screen. It covers current signal rules, source updates, missing valuations, verification and the app-wide DD-MM-YYYY display convention. The [latest Screener.in follow-up](docs/VLRT_LIVE_HANDOFF.md#screenerin-follow-up--24-12-2026) records the rerun and six valuation changes. The India RRG handoff below records the separate 15-12-2026 work.
 
 ## Run the current app
 

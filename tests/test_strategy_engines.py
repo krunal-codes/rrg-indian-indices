@@ -23,7 +23,41 @@ from strategy_common import (
     rank_percentile_avg,
 )
 from vlrt_allocation import build_vlrt_allocation
-from vlrt_engine import classify_rrg_priority, compute_vlrt_snapshot
+from vlrt_engine import classify_rrg_priority, compute_vlrt_snapshot, rank_valuation_peers
+
+
+def test_vlrt_valuation_peers_keep_multiples_separate_in_sector_and_fallback():
+    stocks = pd.DataFrame(
+        [("Mixed", "P/E", "non_financial", float(value)) for value in range(10, 20)]
+        + [("Mixed", "P/B", "real_estate", 0.5), ("Property", "P/B", "real_estate", 2.0)]
+        + [("Lenders", "P/B", "bank", float(value)) for value in range(3, 13)]
+        + [("Mixed", "P/E", "non_financial", 1.0), ("Mixed", "P/E", "non_financial", None)],
+        columns=["sector", "valMetric", "sectorType", "valMultiple"],
+    )
+    eligible = pd.Series(True, index=stocks.index)
+    eligible.iloc[-2] = False
+    scores, groups, counts = rank_valuation_peers(stocks, eligible, min_obs=10)
+
+    assert scores.iloc[0] == 100 and scores.iloc[9] == 0
+    assert groups.iloc[0] == "Sector: Mixed" and counts.iloc[0] == 10
+    assert pd.isna(scores.iloc[10])
+    assert groups.iloc[10] == "AMFI small-cap non-lenders" and counts.iloc[10] == 2
+    assert groups.iloc[12] == "Sector: Lenders" and counts.iloc[12] == 10
+    assert counts.iloc[-2:].tolist() == [0, 0]
+
+
+def test_vlrt_valuation_peers_fall_back_to_same_multiple():
+    stocks = pd.DataFrame(
+        [(f"Sector {value}", "P/E", "non_financial", float(value)) for value in range(10, 20)]
+        + [("Property", "P/B", "real_estate", 0.5)],
+        columns=["sector", "valMetric", "sectorType", "valMultiple"],
+    )
+    eligible = pd.Series(True, index=stocks.index)
+    scores, groups, counts = rank_valuation_peers(stocks, eligible, min_obs=10)
+
+    assert scores.iloc[0] == 100 and scores.iloc[9] == 0
+    assert groups.iloc[0] == "AMFI small-cap non-lenders" and counts.iloc[0] == 10
+    assert pd.isna(scores.iloc[-1]) and counts.iloc[-1] == 1
 
 
 def _make_html(

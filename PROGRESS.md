@@ -1272,3 +1272,20 @@ Acceptance:592Python/43JS-TS tests, production build,3023-entry source-manifest 
 - Updated the Smallcap 250 TRI and eligible NSE stock observations through 24-12-2026. The VLRT snapshot combines live market, sector and stock checks and records the data behind each entry. Pending valuations now show the latest Screener.in check and consolidated reporting period when available.
 - Adopted DD-MM-YYYY for full dates displayed in the app and VLRT exports. The shared formatter keeps analytical inputs in ISO format.
 - The [Antigravity handoff](ANTIGRAVITY_HANDOFF.md) points to the [live VLRT runbook](docs/VLRT_LIVE_HANDOFF.md). No backtest was run.
+
+## 24-12-2026 · Screener.in follow-up for live VLRT
+
+- Reran live VLRT and retained all 11 previous entry signals. Pending valuation fell from 774 to 768, with four moving to Watchlist and two becoming ineligible.
+- Updated the [Antigravity runbook](docs/VLRT_LIVE_HANDOFF.md#screenerin-follow-up--24-12-2026) with the six stocks, remaining blockers, and worker status. Updated the local pending CSV and saved a machine-readable comparison. No backtest was run.
+
+
+## 24-12-2026 · VLRT valuation peer groups
+
+- Ranked P/E and P/B separately in sector and broader lender/non-lender groups. The stock details and CSV show the multiple, group and count. Kept the factor weights and scoring thresholds.
+- Verified 89 frontend tests, 8 targeted VLRT Python tests, the production build and the local browser. The live rerun showed 10 entries. A comparison on identical current data found no change from the previous peer rules because no current P/B multiple was available.
+
+
+## 24-12-2026 · VLRT five-year P/E comparison
+
+- Added a separate five-year consolidated Screener.in P/E chart comparison in live VLRT stock details and the CSV. One eligible chart point per month, at least 48 of 60 months and a recent source observation are required for the rank. The three-year valuation input and entry rules are unchanged.
+- The original paced fundamentals refresh completed 791 attempts and the rerun kept all 10 entries. Updated the pending valuation CSV and the Antigravity handoff. No backtest was run.

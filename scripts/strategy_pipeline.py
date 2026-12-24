@@ -41,6 +41,7 @@ from strategy_common import (
 from vlrt_engine import compute_vlrt_snapshot
 from vlrt_live_context import build_live_context, select_stock_session
 from vlrt_official_session import supplement_official_sessions
+from vlrt_pe_history import PE_CHART_CACHE, summarize_pe_history
 from vlrt_allocation import build_vlrt_allocation
 
 TERMINAL_INTEL_JSON = ROOT / "src" / "data" / "terminalIntelligence.json"
@@ -141,7 +142,11 @@ def build_current_vlrt_snapshot(
     if snapshot["asOfDate"] < universe["asOfDate"]:
         raise ValueError("AMFI small-cap classification is newer than the VLRT market snapshot")
     valuation_cache = _read_json(ROOT / "data/business-fundamentals/cache.json")
+    pe_charts = _read_json(PE_CHART_CACHE)
+    session_date = date.fromisoformat(as_of)
     for row in snapshot["stocks"]:
+        if row["valMetric"] == "P/E":
+            row["fiveYearPe"] = summarize_pe_history(pe_charts.get(row["symbol"], {}), session_date)
         if row["status"] != "AWAITING_VALUATION":
             continue
         source = valuation_cache.get(row["symbol"], {})

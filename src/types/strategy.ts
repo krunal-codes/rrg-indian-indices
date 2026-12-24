@@ -103,7 +103,16 @@ export interface VlrtStockRow {
   valMetric: string;
   valMultiple: number | null;
   valPeerScope: string;
+  valPeerCount?: number;
   ownValObs: number;
+  fiveYearPe?: {
+    count: number;
+    minimum: number;
+    latestOn: string | null;
+    latestPe: number | null;
+    cheapness: number | null;
+    sourceUrl: string | null;
+  };
   rvol: number | null;
   valTrend: number | null;
   medTradedValCr: number | null;

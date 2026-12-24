@@ -24,6 +24,8 @@ export function sanitizeCsvCell(value: unknown): string {
 export function buildVlrtCsv(rows: VlrtStockRow[]): string {
   const headers = [
     'Symbol', 'Name', 'Sector', 'Status', 'Score', 'V', 'L', 'R', 'T',
+    'Valuation Multiple Type', 'Valuation Multiple', 'Valuation Peer Group', 'Valuation Peer Count',
+    'Own 5Y PE Cheapness Rank', 'Own 5Y PE Valid Months', 'Latest Chart PE', 'Latest Chart PE Date',
     'Priority', 'RRG Grouping', 'RRG Group', 'Stage', 'Price (INR)', 'SMA200 (INR)',
     'Dist SMA200 %', 'Market Cap (INR crore)', 'Median Trading Value (INR crore)', 'RS12', 'Accel',
     'Last Signal Date', 'Latest Q', 'Trigger', 'Trigger Date', 'Confirmations', 'Failed Checks', 'Missing Fields', 'Valuation Checked On', 'Valuation Financial Period',
@@ -33,7 +35,10 @@ export function buildVlrtCsv(rows: VlrtStockRow[]): string {
     lines.push(
       [
         r.symbol, r.name, r.sector, r.status, r.score ?? '', r.vScore ?? '',
-        r.lScore ?? '', r.rScore ?? '', r.tScore ?? '', r.priority,
+        r.lScore ?? '', r.rScore ?? '', r.tScore ?? '',
+        r.valMetric, r.valMultiple ?? '', r.valPeerScope, r.valPeerCount ?? '',
+        r.fiveYearPe?.cheapness ?? '', r.fiveYearPe?.count ?? '', r.fiveYearPe?.latestPe ?? '',
+        r.fiveYearPe?.latestOn ? formatDisplayDate(r.fiveYearPe.latestOn) : '', r.priority,
         r.rrgGrouping, r.rrgGroupName, r.stageLabel, r.price, r.sma200 ?? '',
         r.distSma200Pct ?? '', r.marketCapCr ?? '', r.medTradedValCr ?? '',
         r.rs12 ?? '', r.acceleration ?? '', r.lastSignalDate ? formatDisplayDate(r.lastSignalDate) : '',
